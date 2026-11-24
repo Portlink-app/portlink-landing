@@ -1,3 +1,102 @@
+# The Working Berth: unified website visual contract
+
+24.11.2026. Execution `portlink-unified-landing-20261124`. Private preview only.
+Tiller owns this contract, palette and symbol. Keel owns route composition and integration. Starboard owns independent acceptance. The numbered One Harbour direction retained below applies only to `/harbour/`; its consumers and reference numbers remain unchanged.
+
+## Positioning & Idea
+
+Portlink connects port-call planning, excursion operations and linked tasks. The company page explains the suite; each product page proves a distinct job and has a direct acquisition path.
+
+On this page, the ship-to-shore connection becomes the Berth Link symbol and the relationship between substantial product evidence rows. The visitor's memorable action is working with a real product example. A departure-date example remains subject to the source boundary in docs/UNIFIED-LANDING-TRUTH.md.
+
+Competitor test: a generic task app can show a board, but cannot supply Portlink's same-call workspace, quay check-in, cruise trade and linked-departure examples. Those working examples carry the idea. The symbol is recognition, never evidence of product functionality.
+
+Inventory: shared port-call record, cruise line, port agent, Shorex DMC, vessel, gangway, estimate versus final account, direct booking, quay check-in, departure, linked task, Norwegian team. No invented customer logos, proof statistics or commercial promises.
+
+## References
+
+Primary composition: https://linear.app/ . Secondary paired evidence fields: https://akercompanies.com/ . Secondary exploration/acquisition separation: https://lightshiprv.com/ . All captured with playwright-cli at 1440x900 and 390x844, at 0/25/50/75/100 percent scroll on 24.11.2026. Evidence: `/Users/nyx/Projects/_evidence/portlink-unified-landing-20261124/tiller/references/` (expires 24.12.2026).
+
+Measured browser values:
+
+| Reference | Desktop | Phone | Bounded adaptation |
+|---|---|---|---|
+| Linear | H1 64px/64px, tracking -1.408px; x=78px, width 1282px; fixed 73px header | H1 38px/41.8px, x=23px, width 343px; fixed 65px header | Large product evidence and persistent direct navigation. Reject its four-line phone title, dark palette, pills and AI positioning. |
+| Aker | First measured H2 36px/36px, tracking -0.72px; paired field 698px, x=22px | 24.7897px/24.7897px, x=15.25px, width 359.5px | Alternating paired fields and grounded photographs. This is a real-estate site, not maritime product evidence. Reject serif, pill/glass actions and decorative numbering. |
+| Lightship | H1 72.0022px/72.0022px, tracking -3.60011px; x=28px | H1 40.1256px/40.1256px, tracking -2.00628px; x=28px | Product, technology and company destinations stay separate. Reject the star symbol, loading theatre and cinematic dependency. |
+
+Aker exposes Lenis, GSAP, eight canvases and one video in the measured DOM. Lightship exposes Lenis and one video. Linear exposed neither Lenis nor GSAP globals in the probe. A missing global is not proof a bundled library is absent. Desktop Lightship's initial capture showed its loader; the stable recapture replaces that first measurement set.
+
+Catalog evidence uses Portlink-isolated design-catalog: Linear style `3affd07f-e21e-46a4-8aee-26accba689a6`, Aker `9b254d6b-c287-43f0-bdc3-99f61afbdac1`, Lightship `236dd313-80f1-4778-a7dd-4edaa82e485e`. 21st search returned product hero 4710 and demo panel 26630; neither scaffold is imported because decorative overlap or mockup framing would obscure complete screenshots. GetLayers was absent from the current tool metadata inventory; no GetLayers composition ID or use is claimed.
+
+Reference lock: preserve substantial product media, persistent navigation, short arguments and distinct chapter compositions. Change three axes: D14 faces instead of reference fonts; neutral/navy/teal semantic roles instead of reference palettes; complete product screenshots and interactive proofs instead of cropped decorative interfaces. No reference asset, stylesheet, font or bundle is shipped.
+
+## Visual System
+
+`app/master-palette.css` is the sole preview override. Import after vendored styles and Tailwind, before normal rules. Do not modify `app/_ds/`, and never apply `data-unified` to html or body. UnifiedShell carries `data-unified data-theme="light"` and the existing `display.variable` and `body.variable` classes from `components/acquisition/fonts.ts`.
+
+Measured correction to the planning sample: next/font registers synthetic family names, not literal Schibsted/Manrope names in fonts.css. Bind `--ds-font-display` to `--acq-display` and `--ds-font-sans` to `--acq-body`. JetBrains Mono is already registered in fonts.css. The specimen uses the same local font files solely for independent raster inspection.
+
+Measured contrast: #111418/#eef0f4 16.19:1; #5a5e65/#e5e7eb 5.26:1; #f2f5f9/#0a2342 14.42:1; #ffffff/#176d7a 5.99:1; #eaf0f4/#25272b 13.01:1; #5fd1e0/#0a2342 8.77:1. Colours and every alias are in the CSS contract. Light: canvas #eef0f4, white surface, ink #111418, muted #5a5e65, primary #25272b with white ink, link #176d7a. Dark: canvas #0c0e12, surface #16191d, ink #eef0f3, primary #eaf0f4 with #25272b ink, link #5fd1e0. Brand: #0a2342 with #f2f5f9 ink; raised #1e3a5f. Brand uses dark action tokens, so a charcoal button never disappears on navy. Theme scopes also set their own foreground and background; rebinding variables alone would leave a dark section with inherited light-theme text.
+
+60-30-10 means neutral remainder, 25 to 35 percent navy authored surface, and at most 10 percent interactive emphasis. Exclude genuine screenshots/photos from the histogram and report their share. Do not recolour product evidence. Lane colours and semantic status indicators remain inside relevant product examples; they are not extra marketing accents. Warning yellow is never small text on white.
+
+Type: Schibsted Grotesk 600 headings, Manrope 400 body/600 actions, JetBrains Mono for real metrics, timestamps and identifiers only. H1 clamp(2.25rem,1.1rem + 4.3vw,4.5rem), line-height 1, tracking -0.035em, 18ch. H2 clamp(1.75rem,1.1rem + 2.4vw,3.25rem), line-height 1.08, tracking -0.025em, 24ch. Body clamp(1rem,0.96rem + 0.15vw,1.125rem), line-height 1.6, 62ch. Shorten any heading exceeding two lines; never clip it. The full exact scale and scopes are executable CSS.
+
+Radius 4/8/12/16px; commitment controls 8px, minimum 44px tall. Inline links underline. Focus uses a 2px ring, 2px offset and surface-matched gap; nested brand and root brand both rebind the gap. No decorative shadow, glass, gradient, eyebrow or pill.
+
+## Storyboard & Motion Spine
+
+Complete route copy, anchors, component ownership, product truth limits, responsive geometry and sculpture specification are pinned in [the visual contract](docs/brand/VISUAL-CONTRACT.md). It carries the recovered Master Plan's sections 2, 3 and 5 without a second planning run.
+
+- Company: split introduction and finite Berth Link sculpture; three horizontal product evidence rows; role links; retained PlatformExplorer; team evidence; existing access form and pilot terms; navy footer.
+- Platform: heading and full-width readiness image; role descriptions; live workspace; AIS planning; upright gangway and season evidence; PDA/FDA sample; explicitly labelled pilot capabilities; access.
+- Embark: departures hero; website booking; dispatch and quay check-in; payment support; cruise-trade sample; linked tasks; qualitative pricing; access.
+- Wheelhouse: board hero; today's work; deterministic departure-date example; linked records; actual view captures; pipeline; import/access explanation; explicitly coming-soon iPhone; access.
+
+Lenis is optional on desktop fine pointers only. Use existing GSAP ScrollTrigger and useGSAP; at most 12px translation over 320ms once for below-fold proof. Content is visible in server HTML and when JavaScript or motion is off. No pinned reading track, no spring package, no invisible mounting gate. Existing useMotionAllowed is the sole preference authority. Pause media and animation outside the viewport and on hidden documents; clean up listeners, observers and GPU resources.
+
+The homepage sculpture may run once for four seconds, then rests. Pointer rotation is bounded and only while interacting. Phones show SVG by default with explicit Animate symbol. Motion off/reduced motion prevents renderer import and context creation. A static frame must look complete. Video posters render first with no film URL in initial HTML. Optional video starts only through existing permitted lifecycle and retains its poster ratio.
+
+## Desktop + Mobile Product Choreography
+
+1440x900: 1280px container, 80px gutters, 12 columns/24px gaps, 72px header, 96px anchor clearance. At 1280x800: 32px gutters, 1216px content. At 768x1024: 32px gutters, 704px content, 8 columns/20px gaps, 64px header and 88px anchor clearance. At 390x844: 20px gutters, 350px content, 4 columns/16px gaps, 64px header and 88px clearance.
+
+Section gaps 96/64/48px desktop/tablet/phone. Hero padding after header 64/40/24px. No fixed hero height. Pair columns collapse below 1024px; every child min-width:0. Product heroes put evidence below copy; only the company hero uses a side sculpture. Primary acquisition is visible without animation; the header action becomes unfilled when the hero action or form submit is visible.
+
+Desktop 2880x1800 product shots keep complete 16:10 bounds, width 100%, height auto, contain. Mobile 780x1688 captures remain upright. A desktop screen reduced to phone width is only an overview: pair it with a genuine phone capture, complete interactive sample or labelled enlarged Detail. No invented mobile UI. Product image frame 12px desktop/8px phone, no browser dots. Photography alone may crop with an explicit focus point. Actual Wheelhouse dimensions are measured by Keel before insertion.
+
+Master Plan copy is authoritative except the following shorter headings, selected to avoid three-line phone headings: company suite "One connected operation."; company access "See Portlink at work."; Platform hero "One call. Shared context."; Platform planning "Plan the whole voyage."; Platform access "Explore your operation."; Embark bookings "Your website. Your bookings."; Embark pricing "Pricing for your operation."; Wheelhouse records "Context on every card." These keep the supporting explanations unchanged. Specimen browser checks must confirm the resulting two-line maximum.
+
+## Symbol and asset contract
+
+Canonical geometry: `lib/brand/portlink-symbol.ts`. Generate exports with `node --import tsx scripts/generate-portlink-symbol.mjs`; `--check` refuses drift. Six filled, non-overlapping bracket rectangles and one gangway compose the same exact paths specified by the master plan. Bounds 8..56 within 64, bar 8. No strokes, filters, masks or external references. Dark, light and brand variants use the exact palette. A monochrome gangway is mandatory at 16px; two colour starts at 24px. Header tile 32px, wordmark 24px Schibsted 600, gap 8px; large lockup 48px/32px/gap12px. External clearspace >=8 units beyond tile. Existing Embark symbol stays its own symbol.
+
+Favicon: generated brand monochrome at 16/32/48px; ICO contains these three true raster sizes. Touch icon: opaque navy 180px square, original 8-unit inset. Keel integrates in existing Next metadata ownership; do not create duplicate root files. OG: 1200x630, neutral ground, navy right field, symbol, short route title and one truthful complete product image. The supplied composition board fixes safe areas; missing Wheelhouse source is Keel's evidence dependency, never a licence to fabricate a screenshot.
+
+## Chose / Over / Because / Revisit-if
+
+Chose: product-performs composition, exact Berth Link geometry, server-rendered product chapters and one optional company sculpture.
+Over: dense-tiles (small fragments would obscure port-call evidence), quiet-instrument (440 to 560px reading column underserves dashboards), and a pinned cinematic route (delays role and access destinations).
+Because: the delivered product examples do the persuasive work and remain usable without motion. Small-size raster checks decide silhouette viability, not a decorative 3D render.
+Revisit-if: a 16px negative-space test fails, genuine product capture cannot support a claim, or founder evaluation rejects the proposed identity. Company-wide adoption and trademark clearance are outside this preview.
+
+The random draw's founder letter, single-field form and shutter reveal are rejected against the explicit brief: retain verified team material, the complete existing form and visible static content. Product-performs supplies evidence scale, not authority to replace working acquisition.
+
+signature-ok: mono https://linear.app/ Only genuine product timestamps, metrics and record identifiers use the required D14 mono; navigation and prose remain Manrope.
+signature-ok: hairline https://linear.app/ Screenshot boundaries, forms and operational tables require separation; no decorative full-page grid.
+signature-ok: outlined-box https://linear.app/ Readable product samples and actual form controls retain functional bounds; marketing sections use space and tone.
+
+## Verification boundary and still unmapped
+
+This is the section 6.2 design handoff, not completion of the integrated website. Tiller verifies symbol rasters, theme aliases, local font consumption and OG/specimen layout. Keel owns all four final route renders, Cold Hero Gates, full verify/build, wiring-kept, exact-HEAD website-verify receipts and private preview; Starboard owns acceptance. No route-wide receipt or live preview is claimed by this asset delivery.
+
+Unmapped here: Wheelhouse source provenance, actual final viewport surface proportions, final route overflow/heading wraps and 3D runtime performance. Each has a named Keel integration gate in the local visual contract and execution state. No unresolved foundational design choice is delegated.
+
+# Preserved One Harbour direction
+
+The following historical contract is retained byte-for-byte. Its numbered sections, typography and waivers apply to `/harbour/` only. They do not override the unified route contract above.
+
 # One Harbour: umbrella page direction, scroll script and execution plan
 
 18.11.2026. Authored by Fable 5.2 on David's brief (event 22707ce6, with additions dc0eae0c, 80aec9d7, 28423d13). Keel builds, Tiller owns the shared design pieces, Starboard accepts. This is a new page beside portlink.app. It edits nothing on the existing landing page.

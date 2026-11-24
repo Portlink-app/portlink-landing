@@ -1,0 +1,253 @@
+/* Unified preview only. See DIRECTION.md. Do not edit app/_ds. */
+
+[data-unified] {
+  --ds-brand: #0a2342;
+  --ds-brand-raised: #1e3a5f;
+  --ds-on-brand: #f2f5f9;
+  --ds-on-brand-muted: #a9b9ce;
+
+  --ds-font-display: var(--acq-display, "Schibsted Grotesk"), sans-serif;
+  --ds-font-sans: var(--acq-body, "Manrope"), sans-serif;
+  --ds-font-mono: "JetBrains Mono", monospace;
+
+  --ds-radius-sm: 4px;
+  --ds-radius-md: 8px;
+  --ds-radius-lg: 12px;
+  --ds-radius-xl: 16px;
+}
+
+[data-unified],
+[data-unified] [data-theme="light"] {
+  color-scheme: light;
+  background: var(--ds-canvas);
+  color: var(--ds-text-1);
+
+  --ds-canvas: #eef0f4;
+  --ds-surface-1: #ffffff;
+  --ds-surface-2: #f7f8fa;
+  --ds-surface-3: #e5e7eb;
+
+  --ds-border-subtle: #d6d9de;
+  --ds-border-strong: #73787f;
+
+  --ds-text-1: #111418;
+  --ds-text-2: #5a5e65;
+
+  --ds-primary: #25272b;
+  --ds-on-primary: #ffffff;
+
+  --ds-accent: #176d7a;
+  --ds-on-accent: #ffffff;
+  --ds-accent-strong: #105663;
+  --ds-accent-subtle: #e0f2f2;
+
+  --ds-focus: #4b53c2;
+  --ds-success: #217632;
+  --ds-warning: #f9ad26;
+  --ds-danger: #b91c1c;
+  --ds-info: #4b53c2;
+
+  --wh-lane-1: #4e5661;
+  --wh-lane-2: #2b88c0;
+  --wh-lane-3: #6f4bac;
+  --wh-lane-4: #84862d;
+  --wh-lane-5: #b54d98;
+  --wh-lane-6: #0c7b60;
+}
+
+[data-unified][data-theme="dark"],
+[data-unified] [data-theme="dark"],
+[data-unified][data-ds-scope="brand"],
+[data-unified] [data-ds-scope="brand"] {
+  color-scheme: dark;
+  background: var(--ds-canvas);
+  color: var(--ds-text-1);
+
+  --ds-canvas: #0c0e12;
+  --ds-surface-1: #16191d;
+  --ds-surface-2: #1e2126;
+  --ds-surface-3: #282b30;
+
+  --ds-border-subtle: #32363c;
+  --ds-border-strong: #767b82;
+
+  --ds-text-1: #eef0f3;
+  --ds-text-2: #a7abb1;
+
+  --ds-primary: #eaf0f4;
+  --ds-on-primary: #25272b;
+
+  --ds-accent: #5fd1e0;
+  --ds-on-accent: #031a1e;
+  --ds-accent-strong: #97e7f2;
+  --ds-accent-subtle: #052f35;
+
+  --ds-focus: #abb9fe;
+  --ds-success: #69ca77;
+  --ds-warning: #fabb41;
+  --ds-danger: #f97770;
+  --ds-info: #93a3fc;
+
+  --wh-lane-1: #9da5b1;
+  --wh-lane-2: #79c0f1;
+  --wh-lane-3: #ae94e6;
+  --wh-lane-4: #c2c564;
+  --wh-lane-5: #e492c9;
+  --wh-lane-6: #58c1a0;
+}
+
+[data-unified][data-ds-scope="brand"],
+[data-unified] [data-ds-scope="brand"] {
+  --ds-text-1: var(--ds-on-brand);
+  --ds-text-2: var(--ds-on-brand-muted);
+
+  background: var(--ds-brand);
+  color: var(--ds-on-brand);
+}
+
+/* Rebind aliases at each scope. Inherited aliases must not retain
+   values resolved in a different parent theme. */
+[data-unified],
+[data-unified] [data-theme],
+[data-unified] [data-ds-scope="brand"] {
+  --ds-text-3: var(--ds-text-2);
+  --ds-text-disabled: var(--ds-text-2);
+  --ds-text-invert: var(--ds-on-primary);
+
+  --ds-border-1: var(--ds-border-subtle);
+  --ds-border-2: var(--ds-border-strong);
+
+  --ds-primary-ink: var(--ds-on-primary);
+  --ds-primary-hover: var(--ds-primary);
+  --ds-primary-faint: var(--ds-surface-3);
+
+  --ds-success-bg: var(--ds-surface-2);
+  --ds-warning-bg: var(--ds-surface-2);
+  --ds-danger-bg: var(--ds-surface-2);
+  --ds-info-bg: var(--ds-surface-2);
+
+  --ds-inverted-bg: var(--ds-brand);
+  --ds-inverted-surface: var(--ds-brand-raised);
+  --ds-inverted-text: var(--ds-on-brand);
+  --ds-inverted-border: var(--ds-on-brand-muted);
+
+  --bg: var(--ds-canvas);
+  --surface: var(--ds-surface-1);
+  --brand: var(--ds-brand);
+  --font-sans: var(--ds-font-sans);
+  --focus-gap: var(--ds-canvas);
+}
+
+[data-unified] {
+  background: var(--ds-canvas);
+  color: var(--ds-text-1);
+  font-family: var(--ds-font-sans);
+}
+
+[data-unified] .surface-1 {
+  --focus-gap: var(--ds-surface-1);
+  background: var(--ds-surface-1);
+}
+
+[data-unified] .surface-2 {
+  --focus-gap: var(--ds-surface-2);
+  background: var(--ds-surface-2);
+}
+
+[data-unified][data-ds-scope="brand"],
+[data-unified] [data-ds-scope="brand"] {
+  --focus-gap: var(--ds-brand);
+}
+
+[data-unified] :focus-visible {
+  outline: 2px solid var(--ds-focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--focus-gap);
+}
+
+[data-unified] .commit-action {
+  background: var(--ds-primary);
+  color: var(--ds-on-primary);
+  border: 1px solid transparent;
+  border-radius: var(--ds-radius-md);
+  min-height: 44px;
+}
+
+[data-unified] .commit-action:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+[data-unified] .interactive-link {
+  color: var(--ds-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+[data-unified] .lane-label {
+  color: var(--ds-text-1);
+}
+[data-unified] {
+  --type-display: clamp(2.25rem, 1.1rem + 4.3vw, 4.5rem);
+  --type-h2: clamp(1.75rem, 1.1rem + 2.4vw, 3.25rem);
+  --type-h3: clamp(1.25rem, 1.05rem + 0.7vw, 1.75rem);
+  --type-lead: clamp(1.0625rem, 0.98rem + 0.35vw, 1.25rem);
+  --type-body: clamp(1rem, 0.96rem + 0.15vw, 1.125rem);
+  --type-small: 0.875rem;
+  --type-metric: clamp(0.875rem, 0.8rem + 0.3vw, 1rem);
+}
+
+[data-unified] h1 {
+  font-family: var(--ds-font-display);
+  font-size: var(--type-display);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  max-width: 18ch;
+  text-wrap: balance;
+}
+
+[data-unified] h2 {
+  font-family: var(--ds-font-display);
+  font-size: var(--type-h2);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  max-width: 24ch;
+  text-wrap: balance;
+}
+
+[data-unified] h3 {
+  font-family: var(--ds-font-display);
+  font-size: var(--type-h3);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+[data-unified] p {
+  font-size: var(--type-body);
+  line-height: 1.6;
+  max-width: 62ch;
+}
+
+[data-unified] .lead {
+  font-size: var(--type-lead);
+  line-height: 1.5;
+  max-width: 48ch;
+}
+
+[data-unified] .telemetry {
+  font-family: var(--ds-font-mono);
+  font-size: var(--type-metric);
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-unified] button,
+[data-unified] input,
+[data-unified] select,
+[data-unified] textarea {
+  font: inherit;
+}

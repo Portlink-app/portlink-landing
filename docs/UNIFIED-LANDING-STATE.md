@@ -526,3 +526,27 @@ David: "Berth Link?? i also hate the new logo suggestion ... i think we already 
 - Because: the P is live and survives directions 1 to 3 unchanged; one module makes the chosen family a data change.
 - Revisit-if: David picks a family (set `mark` per product in `lib/brand/product-marks.ts`; for direction 4 or 5, which alter the P, regenerate `lib/brand/portlink-mark.ts` and run `npx tsx scripts/generate-brand-icons.mjs`), or Kris disagrees at release (rule #33).
 
+
+### What replaced each Berth Link surface (commits `1a901af`, `0e31302`; records `59f7ea5`; local only)
+
+| Surface | Now |
+|---|---|
+| Header logo | Navy P icon tile 32px + "Portlink" (`public/brand/portlink-icon.svg`) |
+| Intro loader | The P rises on navy (inline SVG, `components/brand/PortlinkP.tsx`), then the panel wipes up |
+| Footer | Inline P in on-brand colour + "Portlink" |
+| Fourth carousel card | Company card: P tile "Portlink" / portlink.app, "Portlink AS, built in Norway. One record for ship and shore." (the line leaves as the dive starts) |
+| The dive | Into the P: the held point moves from the P's centre to its solid stem (x 13 to 23.6, y 44 to 58, measured); stage fully navy by g 0.655 at both sizes (measured 1.000 navy share), before the first record letter |
+| Record copy | "One record. Ship and shore." with "Agent, line, ship and operator work on the same call, in Portlink Platform, Embark and Wheelhouse." |
+| Finale sculpture | `components/showreel/pMarkScene.ts`: the clean P read by SVGLoader (bowl stays a hole), extruded in brushed metal; rises, turns and gains depth with the scroll; lazy and render-gated; static P fallback |
+| Favicon set | `app/favicon.ico` (16/32/48), `icon-192/512.png`, `apple-touch-icon.png`, SVG icon, all from `scripts/generate-brand-icons.mjs` (no "o" sliver); share card `public/og/portlink-2026-11-27.png` |
+| Product marks | `lib/brand/product-marks.ts` via `ProductMark` in the header Products menu, home product cards, showreel cards, Embark page and topic-page heroes; Embark and Wheelhouse wordmark-only pending David's pick |
+| Removed | `lib/brand/portlink-symbol.ts`, `scripts/generate-portlink-symbol.mjs`, six `public/brand/portlink-symbol-*.svg`, `docs/brand/symbol-specimen.html`, `components/showreel/berthLinkScene.ts`; brand docs marked superseded |
+
+Verification, 27.11.2026:
+- `npm run prebuild` 0 (journey contract now refuses any Berth Link reference in source, negative-tested with a planted file; new `check:brand` refuses icon vector drift); `next build` 0; `npm run postbuild` 0; `tsc` clean; eslint clean on touched files.
+- website-verify hero-only and full on `/`, `/platform/`, `/embark/`, `/wheelhouse/`: 0 browser FAILs; the first hero run caught the company line covered by the growing P (fixed in `0e31302`). Status FAIL on the same 64 static findings in files this change did not write. No receipt.
+- grep over `.next` for Berth Link, `berthLink`, `portlink-symbol`, `gangwayTint`: 0 files (after moving a stale `.next/dev` from an old dev server and the stale TS build cache to the scratchpad). Served HTML of the four routes: 0.
+- Preview 4462 restarted; Serve https://nyxs-mac-studio.tail79b0ec.ts.net:4463: four routes and all icons 200, existing Serve routes kept.
+- Evidence `/Users/nyx/Projects/_evidence/portlink-unified-landing-20261127/motion-p/`: `home-1440x900.webm`, `home-390x844.webm` (0 page errors), `stills/` (loader, header, products menu, company card, dive 1 to 3, covered, record, finale assembling and rest, footer at both sizes), `sheets/`.
+
+Not done: David's brand-family pick (open; then set `mark` per product); legacy routes outside the four (Nav, Footer, havn, seatrade, acquisition opening, mail wrap) still use `portlink-logo.png` or Embark's older symbol; website-verify receipt (unchanged blockers); Kris's agreement (rule #33); no push, PR or deploy.

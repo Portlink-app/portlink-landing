@@ -66,6 +66,8 @@ export function sample(p: number) {
     sideScale: Math.max(open, 0.0001),
     sidesVisible: open > 0,
     companyCardOpacity: 1 - slideIn,
+    // The company card's line leaves as the dive starts, so the growing P never lies over text.
+    companyLead: 1 - smooth(clamp01((g - 0.4) / 0.04)),
     carouselCta: smooth(clamp01((turn - 0.9) / 0.1)) * (1 - smooth(clamp01((g - 0.4) / 0.06))),
     carouselRotate: spin * -270,
     // The marquee arrives once the card has turned into its slot, so it never meets the hero copy.

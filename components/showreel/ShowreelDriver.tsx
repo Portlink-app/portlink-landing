@@ -50,7 +50,7 @@ function boot(root: HTMLElement): () => void {
   const labelLetters = letters('label')
   const recordLetters = [...letters('record'), ...letters('record2')]
   const tiles = [...root.querySelectorAll<HTMLElement>('[data-sr-tile]')]
-  const sideLeads = [{ e: el.side1, base: 90 }, { e: el.side2, base: 180 }, { e: el.side3, base: 270 }].map(({ e, base }) => ({ e: e.querySelector<HTMLElement>('.sr-side-lead')!, base }))
+  const sideLeads = [{ e: el.side1, base: 90 }, { e: el.side2, base: 180 }, { e: el.side3, base: 270 }].map(({ e, base }) => ({ e: e.querySelector<HTMLElement>('.sr-side-lead')!, base, company: e === el.side3 }))
 
   // Write cache: one DOM write per changed property; originals restored on teardown.
   const cache = new Map<HTMLElement, Record<string, string>>()
@@ -202,10 +202,10 @@ function boot(root: HTMLElement): () => void {
     side(el.side1, 90, f.heroVisible ? 1 : 0)
     side(el.side2, 180, f.heroVisible ? 1 : 0)
     // A card's line shows only while that card faces the viewer, so no turning card ever lies over it.
-    sideLeads.forEach(({ e, base }) => {
+    sideLeads.forEach(({ e, base, company }) => {
       const facing = Math.cos(((base + f.carouselRotate) * Math.PI) / 180)
       const o = Math.min(1, Math.max(0, (facing - 0.75) / 0.2))
-      fade(e, o)
+      fade(e, company ? o * f.companyLead : o)
     })
     side(el.side3, 270, f.companyCardOpacity)
 

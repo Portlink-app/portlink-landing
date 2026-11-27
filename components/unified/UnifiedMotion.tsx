@@ -73,6 +73,16 @@ export default function UnifiedMotion() {
     }
 
     const restores: (() => void)[] = []
+    // Entrances play only for content the visitor scrolls to. Content that is on screen before the
+    // visitor has scrolled (first paint, or a position the browser restores after load on reload or
+    // back) is simply there; a restored position must never show half-revealed headings.
+    let scrolledByVisitor = false
+    const INPUT = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const
+    const markInput = () => { scrolledByVisitor = true; INPUT.forEach(t => window.removeEventListener(t, markInput, true)) }
+    INPUT.forEach(t => window.addEventListener(t, markInput, { capture: true, passive: true }))
+    const reveal = (trigger: Element, tween: gsap.core.Tween, start: string) => {
+      ScrollTrigger.create({ trigger, start, once: true, onEnter: () => { if (scrolledByVisitor) tween.play(); else tween.progress(1) } })
+    }
     const ctx = gsap.context(() => {
       // Chapter headings and copy.
       root.querySelectorAll<HTMLElement>('.u-chapter').forEach(chapter => {
@@ -81,17 +91,10 @@ export default function UnifiedMotion() {
           const restore = splitWords(h)
           if (!restore) return
           restores.push(restore)
-          gsap.from(h.querySelectorAll('.u-w > span'), {
-            yPercent: 108, duration: 0.5, ease: 'expo.out', stagger: 0.03,
-            // Reveal on entry: a heading already on screen never waits with its words masked.
-            scrollTrigger: { trigger: h, start: 'top bottom', once: true },
-          })
+          reveal(h, gsap.from(h.querySelectorAll('.u-w > span'), { yPercent: 108, duration: 0.5, ease: 'expo.out', stagger: 0.03, paused: true }), 'top bottom')
         })
         const copy = [...chapter.querySelectorAll<HTMLElement>(COPY)].filter(outsideOwned)
-        if (copy.length) gsap.from(copy, {
-          y: 24, opacity: 0, duration: 0.7, ease: 'power3.out', stagger: 0.07,
-          scrollTrigger: { trigger: chapter, start: 'top 78%', once: true },
-        })
+        if (copy.length) reveal(chapter, gsap.from(copy, { y: 24, opacity: 0, duration: 0.7, ease: 'power3.out', stagger: 0.07, paused: true }), 'top 78%')
       })
 
       // Product pictures: scrubbed clip wipe and settle.
@@ -141,6 +144,7 @@ export default function UnifiedMotion() {
     const refresh = () => ScrollTrigger.refresh()
     window.addEventListener('load', refresh)
     return () => {
+      INPUT.forEach(t => window.removeEventListener(t, markInput, true))
       window.removeEventListener('load', refresh)
       document.removeEventListener('visibilitychange', onHidden)
       io.disconnect()

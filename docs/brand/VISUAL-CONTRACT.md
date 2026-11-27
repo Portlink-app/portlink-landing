@@ -1,5 +1,7 @@
 # Unified website visual contract
 
+> **Superseded 27.11.2026.** David rejected Berth Link on 27.11.2026 ("Berth Link?? i also hate the new logo suggestion ... i think we already have the waypoint logo"), superseding the confirmation earlier that day. Its module, generator, exports and specimen are removed. The parent mark is today's Portlink P (`lib/brand/portlink-mark.ts`, vendored from portlink-platform `brand-marks.json`); product marks read from `lib/brand/product-marks.ts` and wait for his pick among the five brand families in `/Users/nyx/Projects/portlink/design/brand-family-2026-11-27/`. The Berth Link sections below are history, not instructions.
+
 Tiller implementation handoff, 24.11.2026. Private preview only.
 
 Source: recovered Master Plan, sections 2, 3 and 5. DIRECTION.md and app/master-palette.css settle live measurement corrections. Keel owns integration and truthful capability verification. This file is the local pinned implementation specification; no additional model run is needed.

@@ -381,16 +381,16 @@ Not done: OG image and favicon set (only home icon metadata), WebGL sculpture, u
 
 Plan: `/Users/nyx/Projects/portlink/design/unified-landing/PLAN-2026-11-27.md`. Direction amended in `DIRECTION.md` ("Company home: the showreel"). Motion pass before this: commit `cb58940` (camera stages, procedural sculpture, staged entrance).
 
-**Gates: both confirmed by David 27.11.2026** (relayed by the coordinator: "all confirmed, you are the boss"). Scope is unchanged: local commits and the private preview only, no push or deploy.
+**Gates confirmed by David 27.11.2026** (relayed by the coordinator: "all confirmed, you are the boss"); gate 2 was reversed by David later the same day (see "Berth Link rejected" below). Scope is unchanged: local commits and the private preview only, no push or deploy.
 1. GetLayers licence: confirmed by David 27.11.2026. The GetLayers template may be used on public portlink.app. The build re-implements the timeline as Portlink's own code and ships no template file, shader or model.
-2. Berth Link as the public symbol: confirmed by David 27.11.2026. The "proposed" label is gone from the site: it was the BerthLinkStage aria-label, removed with that component in `3b042d9`, and the symbol source comment now says it is the public symbol. Kris's own agreement (rule #33) is not evidenced in writing here; Starboard carries it at release.
+2. ~~Berth Link as the public symbol: confirmed by David 27.11.2026.~~ **Rejected by David later on 27.11.2026**, superseding this confirmation; see "Berth Link rejected" below. Historical: the "proposed" label is gone from the site: it was the BerthLinkStage aria-label, removed with that component in `3b042d9`, and the symbol source comment now says it is the public symbol. Kris's own agreement (rule #33) is not evidenced in writing here; Starboard carries it at release.
 
 Progress and verification for this build are recorded below as each plan step's gate passes.
 
 ### Showreel home: verified state, 27.11.2026 (Opus 5.5 session, commits `3b042d9` to `9c2f231`, local only)
 
 Built (preview only, port 4462, Serve https://nyxs-mac-studio.tail79b0ec.ts.net:4463, tailnet only, no Funnel; `/`, `/platform/`, `/embark/`, `/wheelhouse/` all 200 locally and over Serve):
-- Home is the :4330 showreel rebuilt on the site's GSAP and Lenis driver (`components/showreel/`): loader, header, hero light shader, clip-based card turn, marquee beneath the carousel, four-card carousel, dive through the Berth Link gangway into "One record. Ship and shore.", edge glow (desktop), products rail (4 real screens), camera flight (14 real screens), finale with the scroll-assembled Berth Link sculpture, CTA and frame. The three product pages keep their calm layouts; the shared header has a native Products menu.
+- Home is the :4330 showreel rebuilt on the site's GSAP and Lenis driver (`components/showreel/`): loader, header, hero light shader, clip-based card turn, marquee beneath the carousel, four-card carousel, dive (since 27.11.2026 into the Portlink P, previously through the Berth Link gangway) into "One record. Ship and shore.", edge glow (desktop), products rail (4 real screens), camera flight (14 real screens), finale with the scroll-assembled sculpture (since 27.11.2026 the Portlink P), CTA and frame. The three product pages keep their calm layouts; the shared header has a native Products menu.
 - Server HTML for `/`: 1 h1, 5 h2, 2 038 words (the :4330 reference: 21). No JavaScript, reduced motion and Motion off all give the static layout (0 canvases, 3 images); the Motion toggle restores the showreel without reload.
 
 Measured:
@@ -410,7 +410,7 @@ Recordings (watched as contact sheets in `sheets/`): `/Users/nyx/Projects/_evide
 Not done:
 - website-verify receipt: blocked by the 64 static findings above and by `bin/website-surface.mjs` not resolving grouped routes (agent-system, outside this worktree; plan step 7).
 - Real-device frame time: only emulated phones measured.
-- Kris's written agreement to Berth Link (rule #33): Starboard carries it at release.
+- Kris's written agreement to the marks (rule #33): Starboard carries it at release. (Berth Link itself is rejected.)
 - Known harmless console warnings: Next.js route prefetch preloads `portlink-logo.png`, `embark-lockup.svg` and two CSS chunks that the current page does not use.
 - Release: no push, PR or deploy; DS v4.1.3 files stay uncommitted under the hold.
 
@@ -516,3 +516,13 @@ Mapped read-only from `portlink-platform` at `2fd760bf905f3238baa457d77babcdff09
 - The platform receiver (proposal above; it needs Kris's side and Keel).
 - website-verify receipt (the 64 static findings and the grouped-route resolver, unchanged).
 - Real-device check.
+
+## Berth Link rejected, 27.11.2026 (David, relayed by the coordinator; supersedes gate 2 above)
+
+David: "Berth Link?? i also hate the new logo suggestion ... i think we already have the waypoint logo". Berth Link is rejected, superseding his confirmation earlier the same day. Nothing is named "waypoint"; the live Portlink mark is the traced rounded P (portlink-platform `src/design-system/assets/brand-marks.json`, also `public/portlink-mark.svg` there; read-only). Five brand-family proposals for Portlink, Wheelhouse and Embark are at `/Users/nyx/Projects/portlink/design/brand-family-2026-11-27/` (README.md, svg/, sheets/). **David has not picked; product marks await his pick among the five families.** Directions 1 to 3 keep today's P untouched, so the P is the parent mark now.
+
+- Chose: today's P on every surface; Embark and Wheelhouse as wordmark-only labels from one module (`lib/brand/product-marks.ts` through `components/brand/ProductMark.tsx`).
+- Over: keeping Berth Link until a pick (rejected), drawing a new symbol (not asked; the five families are the proposals), keeping Embark's older symbol on the unified routes (pre-empts his pick).
+- Because: the P is live and survives directions 1 to 3 unchanged; one module makes the chosen family a data change.
+- Revisit-if: David picks a family (set `mark` per product in `lib/brand/product-marks.ts`; for direction 4 or 5, which alter the P, regenerate `lib/brand/portlink-mark.ts` and run `npx tsx scripts/generate-brand-icons.mjs`), or Kris disagrees at release (rule #33).
+

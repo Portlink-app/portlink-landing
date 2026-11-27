@@ -27,11 +27,10 @@ function Tile({ w, picked = false }: { w: Widget; picked?: boolean }) {
     <div
       style={{
         gridColumn: `span ${w.span}`,
-        background: 'var(--ds-surface-1)',
-        border: picked ? '1px dashed var(--ds-primary)' : '1px solid var(--ds-border-1)',
+        background: picked ? 'var(--ds-primary-faint)' : 'var(--ds-surface-2)',
+        border: 0,
         borderRadius: 'var(--ds-radius-md)',
         padding: '12px 14px',
-        boxShadow: picked ? 'var(--ds-shadow-2)' : 'none',
         transform: picked ? 'translateY(-3px)' : 'none',
         position: 'relative',
       }}
@@ -44,7 +43,7 @@ function Tile({ w, picked = false }: { w: Widget; picked?: boolean }) {
       </div>
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginTop: 8 }}>
         <span style={{ fontSize: 22, fontWeight: 700, color: 'var(--ds-text-1)', letterSpacing: '-0.02em' }}>{w.value}</span>
-        <span style={{ fontSize: 11.5, color: 'var(--ds-text-3)' }}>{w.note}</span>
+        <span style={{ fontSize: 13, color: 'var(--ds-text-3)' }}>{w.note}</span>
       </div>
       {picked && (
         <span
@@ -72,7 +71,7 @@ export default function S1Overview() {
           title="Dashboard"
           meta={
             <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-              <span style={{ fontSize: 11, fontWeight: 600, color: 'var(--ds-primary)', background: 'var(--ds-primary-faint)', padding: '3px 9px', borderRadius: 'var(--ds-radius-pill)' }}>
+              <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--ds-primary)', background: 'var(--ds-primary-faint)', padding: '3px 9px', borderRadius: 'var(--ds-radius-pill)' }}>
                 Editing layout
               </span>
               <Caps>Saved 13:37</Caps>
@@ -94,7 +93,7 @@ export default function S1Overview() {
                   justifyContent: 'center',
                   minHeight: 76,
                   color: 'var(--ds-text-3)',
-                  fontSize: 12,
+                  fontSize: 13,
                   fontWeight: 600,
                 }}
               >
@@ -102,7 +101,7 @@ export default function S1Overview() {
               </div>
             </div>
 
-            <div style={{ border: '1px solid var(--ds-border-1)', borderRadius: 'var(--ds-radius-md)', overflow: 'hidden' }}>
+            <div style={{ border: 0, background: 'var(--ds-surface-2)', borderRadius: 'var(--ds-radius-md)', overflow: 'hidden' }}>
               <div style={{ padding: '9px 12px', borderBottom: '1px solid var(--ds-border-1)', background: 'var(--ds-surface-2)' }}>
                 <Caps>Add a widget</Caps>
               </div>
@@ -117,7 +116,7 @@ export default function S1Overview() {
                       gap: 8,
                       padding: '9px 0',
                       borderTop: i === 0 ? 'none' : '1px solid var(--ds-border-1)',
-                      fontSize: 12.5,
+                      fontSize: 13,
                       color: 'var(--ds-text-2)',
                     }}
                   >
@@ -138,22 +137,21 @@ export default function S1Overview() {
               <div
                 key={w.title}
                 style={{
-                  background: 'var(--ds-surface-1)',
-                  border: i === 1 ? '1px dashed var(--ds-primary)' : '1px solid var(--ds-border-1)',
+                  background: i === 1 ? 'var(--ds-primary-faint)' : 'var(--ds-surface-2)',
+                  border: 0,
                   borderRadius: 'var(--ds-radius-md)',
                   padding: '12px 14px',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   gap: 12,
-                  boxShadow: i === 1 ? 'var(--ds-shadow-2)' : 'none',
                 }}
               >
                 <span style={{ minWidth: 0 }}>
                   <Caps>{w.title}</Caps>
                   <span style={{ display: 'flex', alignItems: 'baseline', gap: 7, marginTop: 6 }}>
                     <span style={{ fontSize: 20, fontWeight: 700, color: 'var(--ds-text-1)' }}>{w.value}</span>
-                    <span style={{ fontSize: 11.5, color: 'var(--ds-text-3)' }}>{w.note}</span>
+                    <span style={{ fontSize: 13, color: 'var(--ds-text-3)' }}>{w.note}</span>
                   </span>
                 </span>
                 <span style={{ display: 'flex', flexDirection: 'column', gap: 6, alignItems: 'center', color: i === 1 ? 'var(--ds-primary)' : 'var(--ds-text-3)', flexShrink: 0 }}>
@@ -172,7 +170,7 @@ export default function S1Overview() {
                 alignItems: 'center',
                 justifyContent: 'space-between',
                 color: 'var(--ds-text-2)',
-                fontSize: 12.5,
+                fontSize: 13,
                 fontWeight: 600,
               }}
             >

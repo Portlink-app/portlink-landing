@@ -62,19 +62,19 @@ function TaskCard({ t }: { t: Task }) {
   return (
     <div
       style={{
-        background: 'var(--ds-surface-1)',
-        border: '1px solid var(--ds-border-1)',
+        background: 'var(--ds-surface-2)',
+        border: 0,
         borderRadius: 'var(--ds-radius-md)',
         padding: '10px 12px',
       }}
     >
-      <span style={{ fontSize: 12.5, fontWeight: 600, color: 'var(--ds-text-1)', lineHeight: 1.35, display: 'block' }}>
+      <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--ds-text-1)', lineHeight: 1.35, display: 'block' }}>
         {t.title}
       </span>
       <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginTop: 8 }}>
-        <Caps style={{ fontSize: 11 }}>{t.dept}</Caps>
-        <span style={{ color: 'var(--ds-text-3)', fontSize: 11 }}>·</span>
-        <Num style={{ fontSize: 11.5, color: t.tone === 'warning' ? 'var(--ds-warning)' : 'var(--ds-text-3)', fontWeight: t.tone === 'warning' ? 600 : 400 }}>
+        <Caps style={{ fontSize: 13 }}>{t.dept}</Caps>
+        <span style={{ color: 'var(--ds-text-3)', fontSize: 13 }}>·</span>
+        <Num style={{ fontSize: 13, color: t.tone === 'warning' ? 'var(--ds-warning)' : 'var(--ds-text-3)', fontWeight: t.tone === 'warning' ? 600 : 400 }}>
           {t.due}
         </Num>
       </div>
@@ -84,12 +84,12 @@ function TaskCard({ t }: { t: Task }) {
 
 function ViewSwitch({ active }: { active: string }) {
   return (
-    <div style={{ display: 'inline-flex', padding: 3, gap: 2, background: 'var(--ds-surface-2)', border: '1px solid var(--ds-border-1)', borderRadius: 'var(--ds-radius-pill)' }}>
+    <div style={{ display: 'inline-flex', padding: 3, gap: 2, background: 'var(--ds-surface-2)', border: 0, borderRadius: 'var(--ds-radius-pill)' }}>
       {views.map((v) => (
         <span
           key={v}
           style={{
-            fontSize: 11.5,
+            fontSize: 13,
             fontWeight: 600,
             padding: '5px 12px',
             borderRadius: 'var(--ds-radius-pill)',
@@ -116,7 +116,7 @@ export default function S5Work() {
                 <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginBottom: 10 }}>
                   <Dot tone={col.tone} size={7} />
                   <Caps>{col.column}</Caps>
-                  <Num style={{ fontSize: 11, color: 'var(--ds-text-3)' }}>{col.tasks.length}</Num>
+                  <Num style={{ fontSize: 13, color: 'var(--ds-text-3)' }}>{col.tasks.length}</Num>
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                   {col.tasks.map((t) => <TaskCard key={t.title} t={t} />)}
@@ -163,9 +163,9 @@ export default function S5Work() {
                           {t.title}
                         </span>
                         <span style={{ display: 'flex', alignItems: 'center', gap: 7, marginTop: 5 }}>
-                          <Caps style={{ fontSize: 11 }}>{t.dept}</Caps>
-                          <span style={{ color: 'var(--ds-text-3)', fontSize: 11 }}>·</span>
-                          <Num style={{ fontSize: 11.5, color: t.tone === 'warning' ? 'var(--ds-warning)' : 'var(--ds-text-3)', fontWeight: t.tone === 'warning' ? 600 : 400 }}>
+                          <Caps style={{ fontSize: 13 }}>{t.dept}</Caps>
+                          <span style={{ color: 'var(--ds-text-3)', fontSize: 13 }}>·</span>
+                          <Num style={{ fontSize: 13, color: t.tone === 'warning' ? 'var(--ds-warning)' : 'var(--ds-text-3)', fontWeight: t.tone === 'warning' ? 600 : 400 }}>
                             {t.due}
                           </Num>
                         </span>

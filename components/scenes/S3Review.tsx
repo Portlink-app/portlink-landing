@@ -59,7 +59,7 @@ export default function S3Review() {
                 />
                 <div style={{ marginTop: 7, display: 'flex', alignItems: 'center', gap: 6 }}>
                   <Dot tone={s.tone} size={6} />
-                  <span style={{ fontSize: 11.5, fontWeight: 600, color: s.state === 'Waiting' ? 'var(--ds-text-3)' : 'var(--ds-text-1)' }}>
+                  <span style={{ fontSize: 13, fontWeight: 600, color: s.state === 'Waiting' ? 'var(--ds-text-3)' : 'var(--ds-text-1)' }}>
                     {s.dept}
                   </span>
                 </div>
@@ -68,7 +68,7 @@ export default function S3Review() {
           </div>
 
           {/* Who owes what */}
-          <div style={{ border: '1px solid var(--ds-border-1)', borderRadius: 'var(--ds-radius-md)', overflow: 'hidden' }}>
+          <div style={{ border: 0, background: 'var(--ds-surface-2)', borderRadius: 'var(--ds-radius-md)', overflow: 'hidden' }}>
             <div style={{ display: 'grid', gridTemplateColumns: '1.1fr 1.3fr 1fr 1.2fr', padding: '9px 14px', background: 'var(--ds-surface-2)', borderBottom: '1px solid var(--ds-border-1)' }}>
               {['Department', 'Owner', 'State', 'When'].map((h) => <Caps key={h}>{h}</Caps>)}
             </div>
@@ -88,7 +88,7 @@ export default function S3Review() {
                 }}
               >
                 <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--ds-text-1)' }}>{s.dept}</span>
-                <span style={{ fontSize: 12.5, color: 'var(--ds-text-2)' }}>{s.who}</span>
+                <span style={{ fontSize: 13, color: 'var(--ds-text-2)' }}>{s.who}</span>
                 <span><Pill tone={s.tone}>{s.state}</Pill></span>
                 <Num style={{ color: 'var(--ds-text-3)' }}>{s.when}</Num>
               </div>
@@ -127,9 +127,9 @@ export default function S3Review() {
                     <Pill tone={s.tone}>{s.state}</Pill>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'baseline', gap: 7, marginTop: 4, flexWrap: 'wrap' }}>
-                    <span style={{ fontSize: 12, color: 'var(--ds-text-2)' }}>{s.who}</span>
-                    <span style={{ color: 'var(--ds-text-3)', fontSize: 11 }}>·</span>
-                    <Num style={{ fontSize: 11.5, color: 'var(--ds-text-3)' }}>{s.when}</Num>
+                    <span style={{ fontSize: 13, color: 'var(--ds-text-2)' }}>{s.who}</span>
+                    <span style={{ color: 'var(--ds-text-3)', fontSize: 13 }}>·</span>
+                    <Num style={{ fontSize: 13, color: 'var(--ds-text-3)' }}>{s.when}</Num>
                   </div>
                 </div>
               </div>

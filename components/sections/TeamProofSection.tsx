@@ -20,7 +20,8 @@ import { useReveal } from '@/hooks/useReveal'
 import { everyone } from './team-members'
 import styles from './TeamProofSection.module.css'
 
-export default function TeamProofSection() {
+/** `kicker` adds the label above the heading: /contact keeps it, the unified home has none. */
+export default function TeamProofSection({ kicker = false }: { kicker?: boolean }) {
   const sectionRef = useReveal()
 
   return (
@@ -33,23 +34,26 @@ export default function TeamProofSection() {
     >
       <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
         <div style={{ textAlign: 'center', marginBottom: 'clamp(28px, 4vw, 44px)' }}>
-          <span
-            className="reveal"
-            style={{
-              display: 'inline-block',
-              fontSize: '12px',
-              textTransform: 'uppercase',
-              letterSpacing: '0.1em',
-              color: 'var(--ds-text-3)',
-              fontWeight: 600,
-            }}
-          >
-            Who is building it
-          </span>
+          {kicker && (
+            <span
+              className="reveal"
+              style={{
+                display: 'inline-block',
+                fontSize: '13px',
+                textTransform: 'uppercase',
+                letterSpacing: '0.1em',
+                color: 'var(--ds-text-3)',
+                fontWeight: 600,
+              }}
+            >
+              Who is building it
+            </span>
+          )}
           <h2
             className="reveal"
             style={{
-              marginTop: '14px',
+              marginTop: kicker ? '14px' : 0,
+              marginInline: 'auto',
               fontSize: 'clamp(1.5rem, 3.2vw, 2.125rem)',
               lineHeight: 1.15,
               letterSpacing: '-0.02em',
@@ -73,14 +77,14 @@ export default function TeamProofSection() {
                 className={styles.photo}
               />
               <div className={styles.bio}><div style={{ fontSize: '15px', fontWeight: 600, color: 'var(--ds-text-1)' }}>{m.name}</div>
-              <div style={{ fontSize: '12.5px', fontWeight: 600, color: 'var(--ds-accent-strong)', marginTop: '3px' }}>
+              <div style={{ fontSize: '13px', fontWeight: 600, color: 'var(--ds-accent-strong)', marginTop: '3px' }}>
                 {m.role}
               </div>
               <p
                 style={{
                   margin: '9px auto 0',
                   maxWidth: '230px',
-                  fontSize: '13px',
+                  fontSize: 'var(--type-body, 13px)',
                   lineHeight: 1.55,
                   color: 'var(--ds-text-3)',
                 }}
@@ -96,7 +100,7 @@ export default function TeamProofSection() {
             className="reveal"
             style={{
               margin: '0 auto 18px',
-              fontSize: '15px',
+              fontSize: 'var(--type-body, 15px)',
               lineHeight: 1.6,
               color: 'var(--ds-text-2, var(--ds-text-3))',
             }}
@@ -113,9 +117,8 @@ export default function TeamProofSection() {
               fontSize: '15px',
               fontWeight: 600,
               color: 'var(--ds-primary)',
-              textDecoration: 'none',
-              borderBottom: '1px solid var(--ds-border-2)',
-              paddingBottom: '2px',
+              textDecoration: 'underline',
+              textUnderlineOffset: '0.2em',
             }}
           >
             Read more about the team and our ethos

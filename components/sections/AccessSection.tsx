@@ -48,30 +48,30 @@ const pilotTerms = [
   },
 ]
 
-export default function AccessSection() {
+export default function AccessSection({ walkthrough }: { walkthrough?: { heading: string; description: string } }) {
   const sectionRef = useReveal()
 
   return (
-    <section ref={sectionRef} id="access" className={styles.section} aria-labelledby="access-title">
+    <section ref={sectionRef} id="access" className={styles.section} data-walkthrough={walkthrough ? '' : undefined} aria-labelledby="access-title">
       <div className={styles.layout}>
         <div className={`reveal ${styles.intro}`}>
-          <h2 id="access-title">Book a 20-minute demo</h2>
-          <p>Tell us how your port calls run today. David or Kris replies within 48 hours to set a time.</p>
+          <h2 id="access-title">{walkthrough?.heading ?? 'Book a 20-minute demo'}</h2>
+          <p>{walkthrough?.description ?? 'Tell us how your port calls run today. David or Kris replies within 48 hours to set a time.'}</p>
         </div>
 
         <div className={`reveal ${styles.form}`}>
-          <MotionProvider><ContactForm intent="pilot" lockIntent /></MotionProvider>
+          <MotionProvider><ContactForm intent="pilot" lockIntent walkthrough={!!walkthrough} /></MotionProvider>
         </div>
 
         <div className={`reveal ${styles.aside}`}>
           <div id="pilot" className={styles.pilot}>
-            <h3>After the demo, the pilot</h3>
-            <ol>
+            <h3>{walkthrough ? 'Shape the next step.' : 'After the demo, the pilot'}</h3>
+            {walkthrough ? <p>Explore a founding pilot with the team. Scope and commercial terms are agreed together.</p> : <ol>
               {pilotTerms.map((term) => (
                 <li key={term.title}><strong>{term.title}.</strong> {term.body}</li>
               ))}
-            </ol>
-            {selfServeUrl && (
+            </ol>}
+            {!walkthrough && selfServeUrl && (
               <a href={`${selfServeUrl}/start`} className={styles.link} data-cta="trial-access">
                 Or start a 90-day trial <ArrowUpRight size={16} aria-hidden="true" />
               </a>

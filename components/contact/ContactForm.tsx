@@ -310,9 +310,11 @@ type ContactFormProps = {
   intent: ContactIntent
   /** When true the question is not asked and `intent` stands as the answer. */
   lockIntent?: boolean
+  /** Presentation only. The pilot payload, validation and mail transport are unchanged. */
+  walkthrough?: boolean
 }
 
-export default function ContactForm({ intent, lockIntent = false }: ContactFormProps) {
+export default function ContactForm({ intent, lockIntent = false, walkthrough = false }: ContactFormProps) {
   /* Unique per mount, so two mounts on one document cannot collide on an input id. The homepage has
      one today, but a duplicate id silently breaks every `label for=`, which is the kind of defect
      that only shows up in a screen reader. */
@@ -411,7 +413,7 @@ export default function ContactForm({ intent, lockIntent = false }: ContactFormP
             <p style={{ fontSize: 16, color: 'var(--text-secondary)', lineHeight: 1.65, marginBottom: 8 }}>
               We have sent a confirmation to{' '}
               <strong style={{ color: 'var(--text-primary)' }}>{data.email}</strong>.{' '}
-              {buildIntent
+              {walkthrough ? 'The team will follow up to arrange a walkthrough.' : buildIntent
                 ? 'David or Kris will read it and reply within 48 hours.'
                 : 'David or Kris will reply within 48 hours to set a time.'}
             </p>
@@ -449,7 +451,7 @@ export default function ContactForm({ intent, lockIntent = false }: ContactFormP
                   onAnimationComplete={(animation) => focusStep('who', animation)}
                   custom={dir}
                   variants={stepVariants}
-                  initial="enter"
+                  initial={walkthrough ? false : 'enter'}
                   animate="center"
                   exit="exit"
                   transition={stepTransition}
@@ -593,7 +595,7 @@ export default function ContactForm({ intent, lockIntent = false }: ContactFormP
                 >
                   <h3 ref={headingRef} tabIndex={-1} style={stepHeading}>{buildIntent ? 'What do you need built?' : 'Your operation'}</h3>
                   <p style={stepLede}>
-                    {buildIntent
+                    {walkthrough ? 'Tell us about the work you would like to explore.' : buildIntent
                       ? 'The more concrete this is, the more useful our first reply will be.'
                       : 'So the 20 minutes are spent on your kind of port call.'}
                   </p>
@@ -719,7 +721,7 @@ export default function ContactForm({ intent, lockIntent = false }: ContactFormP
                       onMouseEnter={(e) => { if (!submitting) e.currentTarget.style.background = 'var(--brand-bright)' }}
                       onMouseLeave={(e) => { if (!submitting) e.currentTarget.style.background = 'var(--brand)' }}
                     >
-                      {submitting ? 'Sending' : buildIntent ? 'Send it' : 'Request the demo'}
+                      {submitting ? 'Sending' : walkthrough ? 'Request a walkthrough' : buildIntent ? 'Send it' : 'Request the demo'}
                       {!submitting && <ChevronRight size={15} />}
                     </button>
                   </div>

@@ -30,8 +30,8 @@
  *           the hook being flipped to start at "yes", a preload link, a <source>, and anything
  *           else that puts film in the bytes the server sends. It cannot name the line.
  *
- * The built pass refuses to report a zero it has not earned: it requires at least one prerendered
- * page to reference the film directory at all. Otherwise "no film shipped" is indistinguishable
+ * The built pass refuses to report a zero it has not earned: it requires the poster of every
+ * mounted film in at least one prerendered page. Otherwise "no film shipped" is indistinguishable
  * from "read the wrong artifact", which is the failure this whole file is a reaction to.
  *
  * SCOPE, stated so a clean verdict cannot be read as more than it is: this judges authored .tsx
@@ -172,6 +172,26 @@ function walk(dir, acc = []) {
   return acc
 }
 
+/**
+ * Posters of the films whose path is composed at runtime (`filmBase` handed to <Film>), which no
+ * quoted `.mp4` literal can reveal. Each mounted film must show its poster in a prerendered page,
+ * or the built pass has not proved it read the page that owns that film.
+ */
+function mountedFilmPosters(registrySrc, authored) {
+  const base = registrySrc.match(/D14_BASE\s*=\s*'([^']+)'/)?.[1]
+  const posters = []
+  for (const group of registrySrc.matchAll(/export const (\w+) = \{([\s\S]*?)\n\} as const/g)) {
+    for (const entry of group[2].matchAll(/(\w+): \{([^{}]*(?:\$\{D14_BASE\}[^{}]*)*)\n  \},/g)) {
+      if (!/\bfilmBase:/.test(entry[2])) continue
+      const ref = `src={${group[1]}.${entry[1]}.filmBase}`
+      if (!authored.some((src) => src.includes(ref))) continue
+      const desktop = entry[2].match(/\bdesktop:\s*`\$\{D14_BASE\}([^`]+)`/)?.[1]
+      posters.push(base && desktop ? `${base}${desktop}` : null)
+    }
+  }
+  return posters
+}
+
 // ── Calibration, against fixtures held in this file ──────────────────────────
 const broken = []
 const judge = (src) => {
@@ -224,6 +244,13 @@ for (const [name, src, want] of [
   if (FILM_EXT.test(src) !== want) broken.push(`film extension: ${name} should be ${want}`)
 }
 
+{
+  const registry = "export const D14_BASE = '/p'\nexport const A = {\n  one: {\n    desktop: `${D14_BASE}/one.webp`,\n    filmBase: `${D14_BASE}/one`,\n  },\n  two: {\n    desktop: `${D14_BASE}/two.webp`,\n  },\n} as const\n"
+  const mounted = mountedFilmPosters(registry, ['<Film src={A.one.filmBase} />'])
+  if (mounted.join() !== '/p/one.webp') broken.push(`film poster reader: a mounted film should yield its poster, got ${mounted.join()}`)
+  if (mountedFilmPosters(registry, ['<img src={A.two.desktop} />']).length !== 0) broken.push('film poster reader: counted a film nothing mounts')
+}
+
 if (broken.length) {
   console.error('check-film-motion: THIS SCRIPT IS BROKEN and judged nothing about the repository.')
   for (const b of broken) console.error(`  - ${b}`)
@@ -263,7 +290,6 @@ const claimSource = parsed.find(({ clean }) => clean.includes(CLAIM_ANCHOR))?.fi
 
 const problems = []
 let videoCount = 0
-const filmDirs = new Set()
 for (const { file, clean } of parsed) {
   for (const v of judgeVideos(clean, allNames)) {
     videoCount++
@@ -271,7 +297,6 @@ for (const { file, clean } of parsed) {
       problems.push(`${file}:${lineOf(clean, v.at)}  a <video> with no reduced-motion guard in front of it. Return the still first: \`if (!${[...allNames][0]}) { return <img .../> }\`.`)
     }
   }
-  for (const m of clean.matchAll(/'(\/[^']*\/)[^'/]*\.(?:mp4|webm|mov|m4v|ogv)'/gi)) filmDirs.add(m[1])
 }
 
 // ── The built-output pass ────────────────────────────────────────────────────
@@ -285,22 +310,32 @@ if (existsSync(builtDir)) {
   }
   let filmDirRefs = 0
   const offences = []
-  const dirs = [...filmDirs]
+  const posters = mountedFilmPosters(readFileSync(join(ROOT, 'components/product/d14Assets.ts'), 'utf8'), parsed.map((f) => f.clean))
+  if (posters.length === 0 || posters.includes(null)) {
+    console.error('check-film-motion: could not resolve the poster of every mounted film, so the built pass has no known positive. This run is void.')
+    process.exit(2)
+  }
+  const served = new Set()
   for (const p of pages) {
     const html = readFileSync(join(builtDir, p), 'utf8')
-    for (const d of dirs) filmDirRefs += html.split(d).length - 1
+    for (const d of posters) {
+      const n = html.split(d).length - 1
+      if (n) served.add(d)
+      filmDirRefs += n
+    }
     const videos = (html.match(/<video[\s/>]/g) || []).length
     const films = (html.match(/[^"'\s]+\.(?:mp4|webm|mov|m4v|ogv)\b/gi) || [])
     if (videos) offences.push(`${BUILT_DIR}/${p}  ${videos} <video> element(s) in the markup the server sends`)
     if (films.length) offences.push(`${BUILT_DIR}/${p}  references a film file before the browser has answered: ${[...new Set(films)].join(', ')}`)
   }
-  if (dirs.length && filmDirRefs === 0) {
-    console.error(`check-film-motion: no prerendered page references ${dirs.join(', ')} at all. A zero from a page that carries no film either way proves nothing, so this run is void rather than clean.`)
-    console.error('If the film moved, this script reads its directory out of the source literals — check that the film still ships.')
+  const unserved = posters.filter((d) => !served.has(d))
+  if (unserved.length) {
+    console.error(`check-film-motion: no prerendered page references the poster(s) ${unserved.join(', ')}. A zero from a page that carries no film either way proves nothing, so this run is void rather than clean.`)
+    console.error('If the film moved, check that it still ships.')
     process.exit(2)
   }
   problems.push(...offences)
-  builtScope = `built output: ${pages.length} prerendered page(s) · ${filmDirRefs} reference(s) to ${dirs.join(', ') || 'the film directory'} (posters, the known-positive) · ${offences.length} film byte(s) in server markup`
+  builtScope = `built output: ${pages.length} prerendered page(s) · ${filmDirRefs} reference(s) to ${posters.length} mounted film poster(s), all served (the known positive) · ${offences.length} film byte(s) in server markup`
 } else if (requireBuilt) {
   console.error(`check-film-motion: --built was passed and ${BUILT_DIR} does not exist. This script judged the source only, which is not what was asked of it.`)
   process.exit(2)

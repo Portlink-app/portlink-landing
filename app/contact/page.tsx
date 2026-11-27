@@ -147,7 +147,7 @@ export default function ContactPage() {
           </div>
         </section>
 
-        <TeamProofSection />
+        <TeamProofSection kicker />
 
         <section
           style={{

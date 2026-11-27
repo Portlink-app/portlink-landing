@@ -43,7 +43,7 @@ Measured contrast: #111418/#eef0f4 16.19:1; #5a5e65/#e5e7eb 5.26:1; #f2f5f9/#0a2
 
 Type: Schibsted Grotesk 600 headings, Manrope 400 body/600 actions, JetBrains Mono for real metrics, timestamps and identifiers only. H1 clamp(2.25rem,1.1rem + 4.3vw,4.5rem), line-height 1, tracking -0.035em, 18ch. H2 clamp(1.75rem,1.1rem + 2.4vw,3.25rem), line-height 1.08, tracking -0.025em, 24ch. Body clamp(1rem,0.96rem + 0.15vw,1.125rem), line-height 1.6, 62ch. Shorten any heading exceeding two lines; never clip it. The full exact scale and scopes are executable CSS.
 
-Radius 4/8/12/16px; commitment controls 8px, minimum 44px tall. Inline links underline. Focus uses a 2px ring, 2px offset and surface-matched gap; nested brand and root brand both rebind the gap. No decorative shadow, glass, gradient, eyebrow or pill.
+Radius 4/8/12/16px; commitment controls 8px, minimum 44px tall. Inline links underline. Focus uses a 2px ring and 2px offset; the offset shows the surface underneath, so no painted gap is needed, and brand scopes rebind the ring colour. No decorative shadow, glass, gradient, eyebrow or pill.
 
 ## Storyboard & Motion Spine
 

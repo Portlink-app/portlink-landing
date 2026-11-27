@@ -135,7 +135,6 @@
   --surface: var(--ds-surface-1);
   --brand: var(--ds-brand);
   --font-sans: var(--ds-font-sans);
-  --focus-gap: var(--ds-canvas);
 }
 
 [data-unified] {
@@ -145,24 +144,16 @@
 }
 
 [data-unified] .surface-1 {
-  --focus-gap: var(--ds-surface-1);
   background: var(--ds-surface-1);
 }
 
 [data-unified] .surface-2 {
-  --focus-gap: var(--ds-surface-2);
   background: var(--ds-surface-2);
-}
-
-[data-unified][data-ds-scope="brand"],
-[data-unified] [data-ds-scope="brand"] {
-  --focus-gap: var(--ds-brand);
 }
 
 [data-unified] :focus-visible {
   outline: 2px solid var(--ds-focus);
   outline-offset: 2px;
-  box-shadow: 0 0 0 2px var(--focus-gap);
 }
 
 [data-unified] .commit-action {

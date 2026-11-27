@@ -480,3 +480,39 @@ Mapped read-only from `portlink-platform` at `2fd760bf905f3238baa457d77babcdff09
 - Values pass through URLs and logs, so keep them short, render them as text and put only validated hex into CSS.
 
 **Owners:** Keel builds; Surgeon reviews; Starboard accepts. Kris's side (rule #33) decides whether the platform takes the receiver at all.
+
+### Your brand panel: verification, 27.11.2026 (commits `13f91d0`, `c3e09e5`, local only)
+
+**Repo checks:**
+- `npm run prebuild`: exit 0. Every check is clean, including `check:access` with 7 new brand-colour cases, the shared brand record and the journey contract.
+- `next build`: 0.
+- `npm run postbuild`: exit 0.
+- `tsc`: clean.
+
+**website-verify, hero-only and full, four routes:**
+- 0 browser FAILs.
+- The same 64 static findings as before the change, all in files this change did not write. No receipt.
+- The first run caught the panel's 1px outline as an outlined box (Chrome lays out a closed details body) plus six static findings in `brand-panel.css`. Fixed: the panel is now an ink fill with flat swatches.
+
+**Browser test (26 of 26 at 1440x900 and at 390x844):**
+- One panel and no "Make it yours" text on `/`, `/platform/`, `/embark/`, `/wheelhouse/` and `/portlink/planning/`.
+- Keyboard open (Enter) and Escape with focus return; the open panel stays inside the viewport with no horizontal scroll.
+- Live re-theme of the Platform, Embark, Wheelhouse and home Explorer samples; white is clamped to a visible fill; an invalid hex is refused.
+- The values survive a reload and a route change.
+- The form prefills, and the intercepted lead carried name and colour. Reset leaves nothing stored.
+
+**Motion:** off and reduced motion open the panel with no animation.
+
+**Preview:**
+- 4462 restarted on this build.
+- Serve https://nyxs-mac-studio.tail79b0ec.ts.net:4463 (tailnet only): all four routes 200.
+
+**Evidence** (`/Users/nyx/Projects/_evidence/portlink-unified-landing-20261127/brand-panel/`):
+- Clips: `brand-panel-1440x900.webm`, `brand-panel-390x844.webm`.
+- Stills at both sizes: `closed`, `open-empty`, `open-filled`, `closed-filled`, `home-scene`, `access-prefilled`.
+- `sheets/brand-panel-390x844.jpg`.
+
+**Not done:**
+- The platform receiver (proposal above; it needs Kris's side and Keel).
+- website-verify receipt (the 64 static findings and the grouped-route resolver, unchanged).
+- Real-device check.

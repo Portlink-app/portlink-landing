@@ -36,10 +36,32 @@ for (const hex of ['#ffffff', '#000000', '#00ff00', '#ff0000', '#0000ff', '#965a
 
 // Verify Stage 1 D14 restoration + personalisation bar + topic deep-links
 const homePage = read('app/page.tsx')
-assert.ok(homePage.includes('<FilmHero />'), 'app/page.tsx must mount <FilmHero />')
+for (const token of ['<Hero company', 'id="suite"', 'id="roles"', 'id="company"', 'id="pain"', 'id="ecosystem"', '<BerthLinkStage />', '<PlatformExplorer />', '<TeamProofSection />', '<AccessSection']) {
+  assert.ok(homePage.includes(token), `app/page.tsx missing required composition token: ${token}`)
+}
 assert.ok(!homePage.includes('<AcquisitionOpening'), 'app/page.tsx must not mount <AcquisitionOpening />')
 
-const portlinkPage = read('app/(product)/portlink/page.tsx')
+// Product routes are thin mounts of a shared page. Each mount is asserted, then the page it
+// mounts plus its chapters (comments stripped, so prose can never satisfy a token).
+const code = (rel) => read(rel).replace(/\/\*[\s\S]*?\*\//g, '')
+function composed(routes, name) {
+  for (const route of routes) {
+    const src = code(`app/(product)/${route}/page.tsx`)
+    assert.ok(src.includes(`import ${name}Page from '@/components/unified/${name}Page'`) && src.includes(`export default ${name}Page`), `app/(product)/${route}/page.tsx must mount ${name}Page`)
+  }
+  const page = code(`components/unified/${name}Page.tsx`)
+  assert.ok(page.includes(`<${name}Chapters />`), `${name}Page must mount its chapters`)
+  return page + code(`components/unified/${name}Chapters.tsx`)
+}
+
+// First-chapter assets reach the page through the media registry. Hold the whole chain:
+// registry entry -> d14() takes the desktop master -> page renders it -> evidence uses that src.
+const media = code('lib/unified-media.ts')
+assert.ok(/function d14\([\s\S]*?src: asset\.desktop,/.test(media), 'd14() must publish the desktop master')
+assert.ok(code('components/unified/ProductEvidence.tsx').includes('src={asset.src}'), 'ProductEvidence must render the registry source')
+
+const portlinkPage = composed(['portlink', 'platform'], 'Platform')
+assert.ok(/readiness: \{ \.\.\.d14\(\{ \.\.\.PORTLINK_D14_ASSETS\.ch1Hero,/.test(media), 'readiness must stay the Platform ch1Hero asset')
 for (const token of [
   'id="overview"',
   'id="live-record"',
@@ -49,19 +71,30 @@ for (const token of [
   'id="demo"',
   '<ProductPersonalisationBar',
   '<PortlinkLiveWorkspaceSample />',
-  'PORTLINK_D14_ASSETS.ch1Hero.desktop',
+  'asset={UNIFIED_MEDIA.readiness}',
   'PORTLINK_D14_ASSETS.ch3VoyageAis.filmBase',
   'PORTLINK_D14_ASSETS.ch4GangwaySignoff.mobile',
   '<PortlinkPdaFdaDiffSample />',
-  'PORTLINK_D14_ASSETS.ch6Deployment.desktop',
+  'asset={UNIFIED_MEDIA.deployment}',
+  'id="roles"',
+  'id="workspace"',
+  'id="planning"',
+  'id="memory"',
+  'id="finance"',
+  "id: 'cruise'",
+  "id: 'agent'",
+  "id: 'dmc'",
+  "id: 'vessel'",
+  'resolveAcquisitionEntry(',
   'topicId="planning"',
   'topicId="coordination"',
   'topicId="accounts"',
 ]) {
-  assert.ok(portlinkPage.includes(token), `app/(product)/portlink/page.tsx missing required D14 token: ${token}`)
+  assert.ok(portlinkPage.includes(token), `Platform composition missing required D14 token: ${token}`)
 }
 
-const embarkPage = read('app/(product)/embark/page.tsx')
+const embarkPage = composed(['embark'], 'Embark') + code('components/unified/Hero.tsx')
+assert.ok(/departures: \{ \.\.\.d14\(\{ \.\.\.EMBARK_D14_ASSETS\.ch1Hero,/.test(media), 'departures must stay the Embark ch1Hero asset')
 for (const token of [
   'id="hero"',
   'id="quay-checkin"',
@@ -72,17 +105,30 @@ for (const token of [
   '/brand/embark-lockup.svg',
   '<ProductPersonalisationBar',
   '<EmbarkQuayCheckInSample />',
-  'EMBARK_D14_ASSETS.ch1Hero.desktop',
+  'asset={UNIFIED_MEDIA.departures}',
   'EMBARK_D14_ASSETS.ch3DispatchRoster.filmBase',
-  'EMBARK_D14_ASSETS.ch4WidgetInvoicing.desktop',
+  'asset={UNIFIED_MEDIA.bookings}',
+  'id="bookings"',
+  'id="payments"',
+  'id="trade"',
+  'id="tasks"',
+  'id="pricing"',
   '<EmbarkCruiseTradeBridge />',
-  'EMBARK_D14_ASSETS.ch6OperatorOverview.desktop',
+  'asset={UNIFIED_MEDIA.operator}',
   'topicId="capacity"',
   'topicId="departures"',
   'topicId="bookings"',
 ]) {
-  assert.ok(embarkPage.includes(token), `app/(product)/embark/page.tsx missing required D14 token: ${token}`)
+  assert.ok(embarkPage.includes(token), `Embark composition missing required D14 token: ${token}`)
 }
+
+const wheelhouseRoute = code('app/(product)/wheelhouse/page.tsx')
+assert.ok(wheelhouseRoute.includes("import WheelhousePage from '@/components/unified/WheelhousePage'") && wheelhouseRoute.includes('export default WheelhousePage'), 'app/(product)/wheelhouse/page.tsx must mount WheelhousePage')
+const wheelhousePage = code('components/unified/WheelhousePage.tsx')
+for (const token of ['id="today"', 'id="automation"', 'id="records"', 'id="views"', 'id="pipeline"', 'id="iphone"', '<WheelhouseAutomationSample />', 'asset={UNIFIED_MEDIA.wheelhouseBoard}', '<AccessSection']) {
+  assert.ok(wheelhousePage.includes(token), `Wheelhouse composition missing required token: ${token}`)
+}
+assert.ok(code('components/product/WheelhouseAutomationSample.tsx').includes('Illustrative workflow'), 'the departure example must carry its Illustrative workflow label')
 
 const fragmentSrc = read('components/acquisition/ProductFragment.tsx')
 for (const token of [

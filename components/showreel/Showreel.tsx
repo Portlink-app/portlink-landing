@@ -13,7 +13,8 @@
  * the chapters after the track say, so it is aria-hidden and its links leave the tab order.
  */
 import { Fragment, type CSSProperties } from 'react'
-import { berthLink, symbolRectPath } from '@/lib/brand/portlink-symbol'
+import { portlinkMark, markBoxTransform } from '@/lib/brand/portlink-mark'
+import ProductMark from '@/components/brand/ProductMark'
 import { UNIFIED_MEDIA, evidenceSrcSet, type ProductEvidence } from '@/lib/unified-media'
 import { TILES } from './timeline'
 import ShowreelDriver from './ShowreelDriver'
@@ -25,9 +26,10 @@ const LABEL = 'Three products. One operation.'
 const RECORD = ['One record.', 'Ship and shore.'] as const
 const CAPABILITIES = ['Port calls', 'Voyage planning', 'PDA to FDA', 'Departures', 'Quay check-in', 'Direct bookings', 'Boards', 'Pipeline']
 
-const brackets = [...berthLink.quay, ...berthLink.vessel].map(symbolRectPath).join('')
-const gangway = symbolRectPath(berthLink.gangway)
-const { link } = berthLink.variants.brand
+/** The clean P in the 64-unit mask box (lib/brand/portlink-mark.ts), for the dive mask and the finale fallback. */
+function PMark({ className }: { className: string }) {
+  return <g transform={markBoxTransform}><g transform={portlinkMark.transform}><path d={portlinkMark.path} className={className} /></g></g>
+}
 
 /** The derivative nearest a target width, never the full master for a decorative copy. */
 function near(asset: ProductEvidence, width: number) {
@@ -60,8 +62,8 @@ function Screen({ asset, width, sizes, eager = false }: { asset: ProductEvidence
 }
 
 const sides = [
-  { key: 'side1', tone: 'dark', mark: '/brand/embark-symbol.svg', name: 'Embark', path: '/embark', asset: UNIFIED_MEDIA.departures, lead: 'Bookings and departures ', strong: 'for tour operators.' },
-  { key: 'side2', tone: 'light', mark: '/brand/portlink-symbol-light.svg', name: 'Wheelhouse', path: '/wheelhouse', asset: UNIFIED_MEDIA.wheelhouseBoard, lead: 'Tasks tied to ', strong: 'the work they belong to.' },
+  { key: 'side1', tone: 'dark', product: 'embark', path: '/embark', asset: UNIFIED_MEDIA.departures, lead: 'Bookings and departures ', strong: 'for tour operators.' },
+  { key: 'side2', tone: 'light', product: 'wheelhouse', path: '/wheelhouse', asset: UNIFIED_MEDIA.wheelhouseBoard, lead: 'Tasks tied to ', strong: 'the work they belong to.' },
 ] as const
 
 const rail = [
@@ -122,23 +124,25 @@ export default function Showreel() {
 
                 {sides.map(side => (
                   <div key={side.key} className={`sr-card sr-side sr-side-${side.tone}`} data-sr={side.key} aria-hidden="true">
-                    <div className="sr-side-top"><span className="sr-side-mark"><img src={side.mark} width={24} height={24} alt="" />{side.name}</span><span>{side.path}</span></div>
+                    <div className="sr-side-top"><ProductMark product={side.product} className="sr-side-mark" /><span>{side.path}</span></div>
                     <div className="sr-frame"><Screen asset={side.asset} width={960} sizes="(orientation: portrait) 60vw, 38vh" /></div>
                     <p className="sr-side-lead">{side.lead}<strong>{side.strong}</strong></p>
                   </div>
                 ))}
 
-                <div className="sr-card sr-side sr-side-berth" data-sr="side3" aria-hidden="true">
-                  <div className="sr-berth-panel" data-sr="panel">
+                {/* The company card: who builds the three products. Its P is the mask the camera dives into. */}
+                <div className="sr-card sr-side sr-side-company" data-sr="side3" aria-hidden="true">
+                  <div className="sr-side-top"><ProductMark product="portlink" className="sr-side-mark" /><span>portlink.app</span></div>
+                  <p className="sr-side-lead">Portlink AS, built in Norway. <strong>One record for ship and shore.</strong></p>
+                  <div className="sr-company-panel" data-sr="panel">
                     <svg className="sr-mask" data-sr="mask" width="100%" height="100%">
-                      <g data-sr="maskGroup"><path d={brackets + gangway} className="sr-mask-fill" /><path d={gangway} fill={link} data-sr="gangway" /></g>
+                      <g data-sr="maskGroup"><PMark className="sr-mask-fill" /></g>
                     </svg>
                     <div className="sr-record" data-sr="record">
                       <p className="sr-record-title"><span><Letters text={RECORD[0]} kind="record" /></span> <span className="sr-faded"><Letters text={RECORD[1]} kind="record2" /></span></p>
-                      <p className="sr-record-body" data-sr="recordBody">Berth Link is the Portlink mark: a quay and a vessel joined by one gangway. Agent, line, ship and operator work on the same call.</p>
+                      <p className="sr-record-body" data-sr="recordBody">Agent, line, ship and operator work on the same call, in Portlink Platform, Embark and Wheelhouse.</p>
                     </div>
                   </div>
-                  <span className="sr-berth-caption">Berth Link</span>
                 </div>
               </div>
 
@@ -151,7 +155,7 @@ export default function Showreel() {
 
               <div className="sr-finale" data-sr="finale" data-ds-scope="brand" aria-hidden="true">
                 <div className="sr-sculpture" data-sr-slot="sculpture">
-                  <svg viewBox="0 0 64 64"><path d={brackets} className="sr-finale-ink" /><path d={gangway} fill={link} /></svg>
+                  <svg viewBox="0 0 64 64"><PMark className="sr-finale-ink" /></svg>
                 </div>
                 <div className="sr-finale-copy" data-sr="finaleCopy">
                   <p className="sr-finale-title"><span>Bring the whole call</span><span className="sr-faded">onto one record.</span></p>

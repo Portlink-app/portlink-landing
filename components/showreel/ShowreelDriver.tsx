@@ -19,7 +19,17 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { MOTION_CHANGE_EVENT } from '@/components/film/useFilm'
 import { sample, panelScale, heroLetter, labelLetter, recordLetter, type Letter } from './timeline'
 import { createShaderCanvas, HERO_LIGHT, EDGE_GLOW, type ShaderCanvas } from './gl'
-import type { BerthLinkScene } from './berthLinkScene'
+import type { PMarkScene } from './pMarkScene'
+
+/**
+ * Points of the P in its 64-unit mask box (y down; lib/brand/portlink-mark.ts markBoxTransform).
+ * P_CENTRE is the middle of its bounding box (x 12.96 to 52.6, y 0.79 to 64.5). P_STEM sits in the
+ * stem, solid from x 13 to 23.6 between y 44 and 58 (measured in the browser; P_STEM is its centre): it
+ * covers the whole stage before the first record letter shows, at 1440x900 and 390x844.
+ */
+const P_CENTRE = [32.78, 32.65] as const
+const P_STEM = [18.3, 51] as const
+const smoothstep = (t: number) => t * t * (3 - 2 * t)
 
 function webgl() {
   try { return !!document.createElement('canvas').getContext('webgl') } catch { return false }
@@ -35,13 +45,12 @@ function boot(root: HTMLElement): () => void {
     finale: q('finale'), finaleCopy: q('finaleCopy'), finaleFrame: q('finaleFrame'), cta: q('cta'), rail: q('rail'), railTrack: q('railTrack'),
   }
   const maskGroup = root.querySelector<SVGGElement>('[data-sr="maskGroup"]')!
-  const gangway = root.querySelector<SVGPathElement>('[data-sr="gangway"]')!
   const letters = (kind: string) => [...root.querySelectorAll<HTMLElement>(`[data-l="${kind}"]`)]
   const heroLetters = letters('hero')
   const labelLetters = letters('label')
   const recordLetters = [...letters('record'), ...letters('record2')]
   const tiles = [...root.querySelectorAll<HTMLElement>('[data-sr-tile]')]
-  const sideLeads = [{ e: el.side1, base: 90 }, { e: el.side2, base: 180 }].map(({ e, base }) => ({ e: e.querySelector<HTMLElement>('.sr-side-lead')!, base }))
+  const sideLeads = [{ e: el.side1, base: 90 }, { e: el.side2, base: 180 }, { e: el.side3, base: 270 }].map(({ e, base }) => ({ e: e.querySelector<HTMLElement>('.sr-side-lead')!, base }))
 
   // Write cache: one DOM write per changed property; originals restored on teardown.
   const cache = new Map<HTMLElement, Record<string, string>>()
@@ -107,7 +116,7 @@ function boot(root: HTMLElement): () => void {
   const wide = window.matchMedia('(min-width: 1024px)').matches
   let heroLight: ShaderCanvas | null = null
   let glow: ShaderCanvas | null = null
-  let sculpture: BerthLinkScene | null = null
+  let sculpture: PMarkScene | null = null
   let sculptureLoading = false
   let disposed = false
   const canvases: HTMLCanvasElement[] = []
@@ -133,15 +142,15 @@ function boot(root: HTMLElement): () => void {
   const ensureSculpture = () => {
     if (sculpture || sculptureLoading || !gl) return
     sculptureLoading = true
-    import('./berthLinkScene').then(({ createBerthLinkScene }) => {
+    import('./pMarkScene').then(({ createPMarkScene }) => {
       if (disposed) return
       const { host, c } = mount('sculpture')
       const narrow = window.matchMedia('(max-width: 767px)').matches
-      sculpture = createBerthLinkScene(c, { pixelRatio: Math.min(window.devicePixelRatio || 1, narrow ? 1.5 : 1.75), assembly: 'manual', onFirstFrame: () => { host.dataset.gl = 'ready' } })
+      sculpture = createPMarkScene(c, { pixelRatio: Math.min(window.devicePixelRatio || 1, narrow ? 1.5 : 1.75), assembly: 'manual', onFirstFrame: () => { host.dataset.gl = 'ready' } })
       const r = host.getBoundingClientRect()
       sculpture.resize(Math.max(1, host.clientWidth || r.width), Math.max(1, host.clientHeight || r.height))
       dirty = true
-    }).catch(() => { /* the static symbol stays */ })
+    }).catch(() => { /* the static P stays */ })
   }
 
   let p = 0
@@ -198,17 +207,19 @@ function boot(root: HTMLElement): () => void {
       const o = Math.min(1, Math.max(0, (facing - 0.75) / 0.2))
       fade(e, o)
     })
-    side(el.side3, 270, f.berthCardOpacity)
+    side(el.side3, 270, f.companyCardOpacity)
 
-    // Through the gangway: the panel holds screen size while the carousel flies back, the symbol grows.
+    // Into the P: the panel holds screen size while the carousel flies back and the P grows. The
+    // point held at the centre of the screen moves from the middle of the P to its solid stem, so
+    // the camera ends inside the letterform and the frame is navy.
     const s = panelScale(f, u, geo.r, geo.fb)
     w(el.panel, 'transform', `translate(-50%, calc(-50% - ${(f.panelRise * H / 100).toFixed(1)}px)) scale(${s.toFixed(4)})`)
     const k = (f.maskSize * u) / 64
-    const ay = 32 - 4 * Math.min(1, (f.maskSize - 8) / 40)
-    const t = `translate(${(W / 2 - 32 * k).toFixed(2)} ${(H / 2 - ay * k).toFixed(2)}) scale(${k.toFixed(4)})`
+    const m = smoothstep(Math.min(1, Math.max(0, (f.maskSize - 8) / 40)))
+    const ax = P_CENTRE[0] + (P_STEM[0] - P_CENTRE[0]) * m
+    const ay = P_CENTRE[1] + (P_STEM[1] - P_CENTRE[1]) * m
+    const t = `translate(${(W / 2 - ax * k).toFixed(2)} ${(H / 2 - ay * k).toFixed(2)}) scale(${k.toFixed(4)})`
     if (maskGroup.getAttribute('transform') !== t) maskGroup.setAttribute('transform', t)
-    const gt = f.gangwayTint.toFixed(3)
-    if (gangway.getAttribute('opacity') !== gt) gangway.setAttribute('opacity', gt)
     recordLetters.forEach((e, i) => letter(e, recordLetter(f, i, recordLetters.length), u))
     fade(el.recordBody, f.recordCopy)
     w(el.recordBody, 'transform', `translateY(${((1 - f.recordCopy) * 3 * u).toFixed(1)}px)`)
@@ -285,7 +296,6 @@ function boot(root: HTMLElement): () => void {
     canvases.forEach(c => { const host = c.parentElement; c.remove(); if (host) delete host.dataset.gl })
     original.forEach((style, e) => { if (style === null) e.removeAttribute('style'); else e.setAttribute('style', style) })
     maskGroup.removeAttribute('transform')
-    gangway.removeAttribute('opacity')
   }
 }
 

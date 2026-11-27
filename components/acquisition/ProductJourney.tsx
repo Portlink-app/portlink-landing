@@ -1,8 +1,9 @@
 'use client'
-/* eslint-disable @next/next/no-img-element, @next/next/no-html-link-for-pages */
+/* eslint-disable @next/next/no-html-link-for-pages */
 
 import Link from 'next/link'
 import ProductHeader from '@/components/product/ProductHeader'
+import ProductMark from '@/components/brand/ProductMark'
 import ProductFragment from './ProductFragment'
 import { useProductSession } from './ProductSession'
 import { demoRecord, productSlug, topics } from './journey-content'
@@ -46,13 +47,9 @@ export default function ProductJourney({ topicId }: { topicId?: string }) {
           <div className="pp-wrap pp-hero-back-grid">
             <div className="pp-hero-front">
               {isEmbark && (
-                <img
-                  src="/brand/embark-lockup.svg"
-                  alt="Embark by Portlink"
-                  width={168}
-                  height={39}
-                  style={{ display: 'block', marginBottom: '14px' }}
-                />
+                <p style={{ margin: '0 0 14px', font: '600 28px/1 var(--ds-font-display, inherit)', letterSpacing: '-0.02em' }}>
+                  <ProductMark product="embark" />
+                </p>
               )}
               <div className="pp-chapter-tag">
                 <span>{isEmbark ? 'Embark by Portlink' : 'Portlink Maritime Operations'}</span>

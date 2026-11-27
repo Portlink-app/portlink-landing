@@ -1,4 +1,3 @@
-/* eslint-disable @next/next/no-img-element */
 /**
  * /embark/ chapters, visual contract 3.5, bounded by docs/UNIFIED-LANDING-TRUTH.md: payment and
  * accounting support depends on configuration, templates are named generically, the cruise-trade
@@ -13,6 +12,7 @@ import { EmbarkCruiseTradeBridge, EmbarkQuayCheckInSample } from '@/components/p
 import { ProductTopicBar } from '@/components/product/ProductTopicBar'
 import { UNIFIED_MEDIA } from '@/lib/unified-media'
 import ProductEvidence from './ProductEvidence'
+import ProductMark from '@/components/brand/ProductMark'
 
 export default function EmbarkChapters() {
   return <>
@@ -20,7 +20,7 @@ export default function EmbarkChapters() {
       <span id="paid-before" aria-hidden="true" />
       <div className="unified-wrap u-pair">
         <div className="u-copy">
-          <img src="/brand/embark-lockup.svg" alt="Embark by Portlink" width={168} height={39} />
+          <p className="u-product-name"><ProductMark product="embark" /></p>
           <h2 id="bookings-title">Your website. Your bookings.</h2>
           <p>Add booking to the site you already have, or launch a new one from an Embark website template.</p>
           <ul className="u-points">

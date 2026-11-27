@@ -24,8 +24,9 @@
 [data-unified] .unified-products-panel a { display: grid; gap: 12px; padding: 10px; border-radius: var(--ds-radius-md); color: var(--ds-text-1); text-decoration: none; }
 [data-unified] .unified-products-panel a:hover, [data-unified] .unified-products-panel a[aria-current="page"] { background: var(--ds-surface-2); }
 [data-unified] .unified-products-panel img { display: block; width: 100%; height: 140px; object-fit: contain; border-radius: 8px; background: var(--ds-surface-2); }
-[data-unified] .unified-products-panel strong { display: block; font-weight: 600; }
-[data-unified] .unified-products-panel span span { display: block; margin-top: 4px; font-size: var(--type-small); color: var(--ds-text-2); }
+[data-unified] .unified-products-panel .unified-products-name { display: flex; font-weight: 600; }
+[data-unified] .unified-products-panel .unified-products-name img { width: 18px; height: 18px; border-radius: 4px; background: none; }
+[data-unified] .unified-products-panel .unified-products-line { display: block; margin-top: 4px; font-size: var(--type-small); color: var(--ds-text-2); }
 @media (prefers-reduced-motion: reduce) { [data-unified] .unified-products[open] .unified-products-panel { animation: none; } }
 html[data-motion="off"] [data-unified] .unified-products[open] .unified-products-panel { animation: none; }
 [data-unified] .unified-menu { position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; border: 0; padding: 20px; background: var(--ds-canvas); color: var(--ds-text-1); }
@@ -82,7 +83,7 @@ html[data-motion="off"] [data-unified] .unified-products[open] .unified-products
 [data-unified] .u-suite-row:nth-child(even) > :first-child { order: 2; }
 [data-unified] .u-suite-row > * { min-width: 0; }
 [data-unified] .u-product-name { display: inline-flex; align-items: center; gap: 12px; font: 600 var(--type-h3)/1.2 var(--ds-font-display); letter-spacing: -0.015em; }
-[data-unified] .u-product-name img { width: 40px; height: 40px; }
+[data-unified] .u-product-name img { width: 40px; height: 40px; border-radius: 9px; }
 /* Company roles: a large link index, not cards. */
 [data-unified] .u-roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 64px; list-style: none; padding: 0; }
 [data-unified] .u-roles li { padding-block: 24px; }
@@ -205,9 +206,7 @@ html[data-motion="off"] [data-unified] .unified-products[open] .unified-products
 @keyframes u-drop { from { transform: translate3d(0, -100%, 0); } to { transform: none; } }
 @keyframes u-open { from { clip-path: inset(10% 7% 10% 7% round 24px); transform: scale(1.04); } to { clip-path: inset(0 0 0 0 round 0); transform: none; } }
 @keyframes u-loader-out { 0%, 45% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 0 100% 0); visibility: hidden; } }
-@keyframes u-loader-in-left { from { transform: translateX(-10px); opacity: 0; } to { transform: none; opacity: 1; } }
-@keyframes u-loader-in-right { from { transform: translateX(10px); opacity: 0; } to { transform: none; opacity: 1; } }
-@keyframes u-loader-link { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes u-loader-p { from { clip-path: inset(100% 0 0 0); transform: translate3d(0, 14px, 0); } to { clip-path: inset(0 0 0 0); transform: none; } }
 @keyframes u-marquee { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
 
 [data-unified] .u-w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.1em; margin-bottom: -0.1em; }
@@ -224,14 +223,11 @@ html[data-intro-loader] [data-unified] .unified-hero .lead { animation-delay: 0.
 html[data-intro-loader] [data-unified] .unified-hero .unified-actions { animation-delay: 0.7s; }
 html[data-intro-loader] [data-unified] .unified-hero-evidence { animation-delay: 0.5s; }
 
-/* Intro loader (company page, once per session): Berth Link assembles on navy, then wipes up. */
+/* Intro loader (company page, once per session): the Portlink P rises on navy, then the panel wipes up. */
 [data-unified] .u-loader { display: none; }
 html[data-intro-loader] [data-unified] .u-loader { display: grid; place-items: center; position: fixed; inset: 0; z-index: 100; background: var(--ds-brand); pointer-events: none; animation: u-loader-out 0.78s cubic-bezier(0.7, 0, 0.2, 1) both; }
-[data-unified] .u-loader svg { width: 96px; height: 96px; }
-[data-unified] .u-loader-quay, [data-unified] .u-loader-vessel { fill: var(--ds-on-brand, #f2f5f9); }
-html[data-intro-loader] [data-unified] .u-loader-quay { animation: u-loader-in-left 0.3s ease-out both; }
-html[data-intro-loader] [data-unified] .u-loader-vessel { animation: u-loader-in-right 0.3s ease-out both; }
-html[data-intro-loader] [data-unified] .u-loader-gangway { transform-box: fill-box; transform-origin: 0 50%; animation: u-loader-link 0.26s cubic-bezier(0.6, 0, 0.2, 1) 0.18s both; }
+[data-unified] .u-loader-p { display: block; color: var(--ds-on-brand, #f2f5f9); }
+html[data-intro-loader] [data-unified] .u-loader-p { animation: u-loader-p 0.42s cubic-bezier(0.16, 1, 0.3, 1) 0.04s both; }
 
 /* Scroll progress under the header (moved by the motion island). */
 [data-unified] .u-progress { position: fixed; inset: 0 0 auto; height: 3px; z-index: 60; pointer-events: none; }
@@ -246,8 +242,6 @@ html[data-intro-loader] [data-unified] .u-loader-gangway { transform-box: fill-b
 /* The hover lift uses the independent `scale` property, so it composes with the scroll reveal's transform. */
 [data-unified] .unified-evidence picture img { transition: scale 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
 @media (hover: hover) { [data-unified] .unified-evidence:hover picture img { scale: 1.015; } [data-unified] .u-camera[data-live] .unified-evidence:hover picture img { scale: none; } }
-[data-unified] .u-product-name img { transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
-[data-unified] .u-suite-row:hover .u-product-name img { transform: rotate(90deg); }
 [data-unified] .u-roles a { transition: color 0.18s ease, text-decoration-thickness 0.18s ease; }
 
 /* Product marquee (company page). Static row of the same names without motion. */

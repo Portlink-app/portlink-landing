@@ -1,10 +1,11 @@
 'use client'
-/* eslint-disable @next/next/no-html-link-for-pages, @next/next/no-img-element */
+/* eslint-disable @next/next/no-html-link-for-pages */
 
 import Link from 'next/link'
 import { useOptionalProductSession } from '@/components/acquisition/ProductSession'
 import { setManualMotion, useMotionAllowed } from '@/components/film/useFilm'
 import BrandPanel from '@/components/brand/BrandPanel'
+import { PRODUCT_MARKS } from '@/lib/brand/product-marks'
 
 type ProductSlug = 'portlink' | 'embark'
 
@@ -48,15 +49,7 @@ export default function ProductHeader({
               className={`pp-switcher-pill ${product === 'embark' ? 'is-active' : ''}`}
               aria-current={product === 'embark' ? 'page' : undefined}
             >
-              <img
-                src="/brand/embark-symbol.svg"
-                alt=""
-                width={16}
-                height={16}
-                aria-hidden="true"
-                style={{ display: 'inline-block', verticalAlign: '-3px', marginRight: 6 }}
-              />
-              Embark
+              {PRODUCT_MARKS.embark.name}
             </Link>
           </div>
         </div>

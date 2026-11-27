@@ -1,11 +1,10 @@
-/* eslint-disable @next/next/no-img-element */
 import type { ReactNode } from 'react'
 import Link from 'next/link'
 import { display, body } from '@/components/acquisition/fonts'
 import CookieSettingsButton from '@/components/consent/CookieSettingsButton'
 import SiteHeader from './SiteHeader'
 import UnifiedMotion from './UnifiedMotion'
-import { berthLink, symbolRectPath } from '@/lib/brand/portlink-symbol'
+import PortlinkP from '@/components/brand/PortlinkP'
 import '@/app/master-palette.css'
 import './unified.css'
 
@@ -19,14 +18,12 @@ import './unified.css'
  */
 const introScript = (loader: boolean) => `(function(){try{var d=document.documentElement;if(matchMedia('(prefers-reduced-motion: reduce)').matches||d.dataset.motion==='off')return;d.dataset.intro='play';d.dataset.showreel='1';${loader ? "if(!sessionStorage.getItem('pl-intro')){sessionStorage.setItem('pl-intro','1');d.dataset.introLoader='1';setTimeout(function(){delete d.dataset.introLoader},1200)}" : ''}}catch(e){}})()`
 
-const { link } = berthLink.variants.brand
-
 export default function UnifiedShell({ children, loader = false }: { children: ReactNode; loader?: boolean }) {
   return (
     <div data-unified data-theme="light" className={`${display.variable} ${body.variable}`}>
       <script dangerouslySetInnerHTML={{ __html: introScript(loader) }} />
       {loader && <div className="u-loader" aria-hidden="true">
-        <svg viewBox="0 0 64 64"><path className="u-loader-quay" d={berthLink.quay.map(symbolRectPath).join('')} /><path className="u-loader-vessel" d={berthLink.vessel.map(symbolRectPath).join('')} /><path className="u-loader-gangway" d={symbolRectPath(berthLink.gangway)} fill={link} /></svg>
+        <PortlinkP height={96} className="u-loader-p" />
       </div>}
       <div className="u-progress" aria-hidden="true"><span /></div>
       <SiteHeader />
@@ -39,7 +36,7 @@ export default function UnifiedShell({ children, loader = false }: { children: R
         <div className="unified-wrap unified-footer-grid">
           <div>
             <Link href="/" className="unified-wordmark unified-footer-lockup" aria-label="Portlink home">
-              <img src="/brand/portlink-symbol-brand.svg" width={48} height={48} alt="" />Portlink
+              <PortlinkP height={44} />Portlink
             </Link>
             <p>Connected software for maritime operations.</p>
             <p>Portlink AS, Oslo, Norway</p>

@@ -6,13 +6,15 @@ import { useEffect, useRef, useState } from 'react'
 import { useMotionAllowed, setManualMotion } from '@/components/film/useFilm'
 import { UNIFIED_MEDIA, type ProductEvidence } from '@/lib/unified-media'
 import BrandPanel from '@/components/brand/BrandPanel'
+import ProductMark from '@/components/brand/ProductMark'
+import { PRODUCT_MARKS, type ProductKey } from '@/lib/brand/product-marks'
 
 /** Products menu rows: one line each and a small real screen (PLAN-2026-11-27.md, site map). */
-const products: readonly { name: string; href: string; line: string; asset: ProductEvidence }[] = [
-  { name: 'Portlink Platform', href: '/platform/', line: 'One record for every port call.', asset: UNIFIED_MEDIA.readiness },
-  { name: 'Embark', href: '/embark/', line: 'Bookings and departures for tour operators.', asset: UNIFIED_MEDIA.departures },
-  { name: 'Wheelhouse', href: '/wheelhouse/', line: 'Tasks tied to the work they belong to.', asset: UNIFIED_MEDIA.wheelhouseBoard },
-]
+const products: readonly { product: ProductKey; href: string; line: string; asset: ProductEvidence }[] = ([
+  { product: 'platform', line: 'One record for every port call.', asset: UNIFIED_MEDIA.readiness },
+  { product: 'embark', line: 'Bookings and departures for tour operators.', asset: UNIFIED_MEDIA.departures },
+  { product: 'wheelhouse', line: 'Tasks tied to the work they belong to.', asset: UNIFIED_MEDIA.wheelhouseBoard },
+] as const).map(p => ({ ...p, href: PRODUCT_MARKS[p.product].href }))
 const thumb = (asset: ProductEvidence) => [...asset.derivatives].sort((a, b) => Math.abs(a.width - 640) - Math.abs(b.width - 640))[0] ?? asset
 
 const destinations = [['Platform', '/platform/'], ['Embark', '/embark/'], ['Wheelhouse', '/wheelhouse/'], ['Team', '/team/']] as const
@@ -73,7 +75,7 @@ export default function SiteHeader() {
       <div className="unified-wrap unified-header-inner">
         <Link href="/" aria-label="Portlink home" className="unified-wordmark">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/portlink-symbol-light.svg" width={32} height={32} alt="" />Portlink
+          <img src="/brand/portlink-icon.svg" width={32} height={32} alt="" />Portlink
         </Link>
         <nav className="unified-desktop-nav" aria-label="Main navigation">
           <details className="unified-products" ref={productsMenu}>
@@ -84,7 +86,7 @@ export default function SiteHeader() {
                 return <Link key={p.href} href={p.href} aria-current={current(p.href) ? 'page' : undefined}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={t.src} width={t.width} height={t.height} alt="" loading="lazy" decoding="async" />
-                  <span><strong>{p.name}</strong><span>{p.line}</span></span>
+                  <span><ProductMark product={p.product} size={18} className="unified-products-name" /><span className="unified-products-line">{p.line}</span></span>
                 </Link>
               })}
             </div>

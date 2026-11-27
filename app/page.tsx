@@ -1,4 +1,3 @@
-/* eslint-disable @next/next/no-img-element */
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import UnifiedShell from '@/components/unified/UnifiedShell'
@@ -8,29 +7,30 @@ import AccessSection from '@/components/sections/AccessSection'
 import PlatformExplorer from '@/components/scenes/PlatformExplorer'
 import TeamProofSection from '@/components/sections/TeamProofSection'
 import { UNIFIED_MEDIA } from '@/lib/unified-media'
+import ProductMark from '@/components/brand/ProductMark'
+import { PRODUCT_MARKS } from '@/lib/brand/product-marks'
 
 export const metadata: Metadata = {
   title: 'Portlink | Maritime work, connected.',
   description: 'Portlink connects port calls, excursion operations and the work around them.',
-  icons: { icon: '/brand/portlink-symbol-brand-mono.svg' },
   robots: { index: false, follow: false },
 }
 
 const suite = [
   {
-    name: 'Portlink Platform', mark: '/brand/portlink-symbol-light.svg', href: '/platform/', cta: 'See Platform',
+    product: 'platform', cta: 'See Platform',
     title: 'One record for every port call.',
     body: 'Cruise lines, port agents, shorex teams and vessels work on the same call. Each role sees the part it is responsible for.',
     asset: UNIFIED_MEDIA.readiness,
   },
   {
-    name: 'Embark', mark: '/brand/embark-symbol.svg', href: '/embark/', cta: 'See Embark',
+    product: 'embark', cta: 'See Embark',
     title: 'Bookings and departures for tour operators.',
     body: 'Direct bookings, guide assignment and quay check-in in one back office, built for small excursion operators.',
     asset: UNIFIED_MEDIA.departures,
   },
   {
-    name: 'Wheelhouse', mark: '/brand/portlink-symbol-light.svg', href: '/wheelhouse/', cta: 'See Wheelhouse',
+    product: 'wheelhouse', cta: 'See Wheelhouse',
     title: 'Tasks tied to the work they belong to.',
     body: 'Boards, timelines and a pipeline where a card can link to a port call, voyage, vessel, deal or contact.',
     asset: UNIFIED_MEDIA.wheelhouseBoard,
@@ -60,12 +60,12 @@ export default function Home() {
         </div>
         <div className="u-suite">
           {suite.map(product => (
-            <article key={product.href} className="u-suite-row">
+            <article key={product.product} className="u-suite-row">
               <div className="u-copy">
-                <p className="u-product-name"><img src={product.mark} width={40} height={40} alt="" />{product.name}</p>
+                <p className="u-product-name"><ProductMark product={product.product} size={40} /></p>
                 <h3>{product.title}</h3>
                 <p>{product.body}</p>
-                <p><Link href={product.href} className="interactive-link">{product.cta}</Link></p>
+                <p><Link href={PRODUCT_MARKS[product.product].href} className="interactive-link">{product.cta}</Link></p>
               </div>
               <ProductEvidence asset={product.asset} />
             </article>

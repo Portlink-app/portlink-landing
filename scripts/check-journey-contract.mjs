@@ -122,7 +122,7 @@ for (const token of [
   'id="paid-before"',
   'id="cruise-bridge"',
   'id="demo"',
-  '/brand/embark-lockup.svg',
+  '<ProductMark product="embark"',
   '<EmbarkQuayCheckInSample />',
   'asset={UNIFIED_MEDIA.departures}',
   'EMBARK_D14_ASSETS.ch3DispatchRoster.filmBase',
@@ -186,3 +186,31 @@ assert.ok(form.includes('useBrand()') && form.includes('body: JSON.stringify(req
 assert.ok(code('app/api/access/route.ts').includes('brandColor?: string'), 'the access API must accept the optional brand colour')
 
 console.log('journey contract: audience/topic authority, contrast, 6-chapter D14 restoration, Your brand panel and re-theming, and 6 topic stages pass')
+
+// Berth Link was rejected by David on 27.11.2026; the Portlink P is the parent mark and product
+// marks wait for his pick among the five brand families. No source may name or draw Berth Link, and
+// every unified surface takes product names and marks from the one module (lib/brand/product-marks.ts).
+{
+  const banned = /berth[\s-]?link|portlink-symbol|embark-lockup|gangwayTint/i
+  const walk = (dir) => fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true }).flatMap((e) => {
+    const rel = path.join(dir, e.name)
+    if (e.isDirectory()) return walk(rel)
+    return /\.(tsx?|mjs|css|svg|json)$/.test(e.name) ? [rel] : []
+  })
+  const offenders = ['app', 'components', 'lib', 'public/brand'].flatMap(walk).filter((rel) => banned.test(read(rel)))
+  assert.deepEqual(offenders, [], `Berth Link (or its assets) is still named in: ${offenders.join(', ')}`)
+  assert.ok(!fs.existsSync(path.join(ROOT, 'lib/brand/portlink-symbol.ts')), 'the Berth Link geometry module is retired')
+  for (const [rel, token] of [
+    ['components/unified/SiteHeader.tsx', '<ProductMark product={p.product}'],
+    ['components/unified/SiteHeader.tsx', '/brand/portlink-icon.svg'],
+    ['app/page.tsx', '<ProductMark product={product.product}'],
+    ['components/showreel/Showreel.tsx', '<ProductMark product={side.product}'],
+    ['components/showreel/Showreel.tsx', '<ProductMark product="portlink"'],
+    ['components/unified/EmbarkChapters.tsx', '<ProductMark product="embark"'],
+    ['components/unified/UnifiedShell.tsx', '<PortlinkP'],
+    ['components/showreel/ShowreelDriver.tsx', "import('./pMarkScene')"],
+  ]) assert.ok(code(rel).includes(token), `${rel} must render the brand through the brand module (${token})`)
+  const marks = read('lib/brand/product-marks.ts')
+  for (const key of ['portlink', 'platform', 'embark', 'wheelhouse']) assert.ok(new RegExp(`\\b${key}: \\{ name:`).test(marks), `product-marks.ts must define ${key}`)
+}
+console.log('brand: no Berth Link in source, P icons match the clean vector source, product marks read from lib/brand/product-marks.ts')

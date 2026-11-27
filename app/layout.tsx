@@ -17,7 +17,8 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: '/' },
   icons: {
-    icon: '/favicon.ico',
+    // app/favicon.ico is linked by Next itself; the SVG tile is offered beside it.
+    icon: [{ url: '/brand/portlink-icon.svg', type: 'image/svg+xml' }],
     apple: '/apple-touch-icon.png',
   },
   openGraph: { ...ogDefaults, url: '/', title, description },

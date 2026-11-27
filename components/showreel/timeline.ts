@@ -8,7 +8,7 @@
  * clip and the masks grow by transform, which is what keeps layout shift at zero.
  *
  * p maps onto a virtual axis v (0 to 4750). Chapters, in v:
- *   0 to 2000    hero card, carousel turn, the dive through the gangway (as g = v / 2000)
+ *   0 to 2000    hero card, carousel turn, the dive into the Portlink P (as g = v / 2000)
  *   1600 to 3100 products rail
  *   2680 to 3680 camera flight through the screens
  *   3680 to 4580 arrival at the finale
@@ -39,7 +39,7 @@ export function sample(p: number) {
   const turn = clamp01(g / (2 / 15)) // hero card turns into the first carousel slot
   const open = clamp01((g - 0.1) / 0.05) // carousel opens to its radius
   const spin = clamp01((g - 0.15) / 0.25) // carousel turns -270 degrees
-  const dive = clamp01((g - 0.4) / 0.35) // carousel flies back, the camera dives through the gangway
+  const dive = clamp01((g - 0.4) / 0.35) // carousel flies back, the camera dives into the P
   const fly = dive * dive
 
   const rail = clamp01((v - RAIL_START) / RAIL_LEN)
@@ -65,7 +65,7 @@ export function sample(p: number) {
     cardRotate: turn * 90,
     sideScale: Math.max(open, 0.0001),
     sidesVisible: open > 0,
-    berthCardOpacity: 1 - slideIn,
+    companyCardOpacity: 1 - slideIn,
     carouselCta: smooth(clamp01((turn - 0.9) / 0.1)) * (1 - smooth(clamp01((g - 0.4) / 0.06))),
     carouselRotate: spin * -270,
     // The marquee arrives once the card has turned into its slot, so it never meets the hero copy.
@@ -73,11 +73,12 @@ export function sample(p: number) {
     marqueeOpacity: smooth(clamp01((turn - 0.7) / 0.3)) * (1 - smooth(clamp01((g - 0.4) / 0.06))),
     marqueeBlur: (1 - smooth(clamp01((turn - 0.7) / 0.3))) * 20,
     backdrop: clamp01((0.75 - g) / 0.03),
-    // The Berth Link mask: 8 units across at rest, then the camera passes through the gangway.
-    maskSize: 8 + Math.pow(dive, 4) * 2400,
-    gangwayTint: 1 - smooth(clamp01(dive * 2.2)),
+    // The P mask on the company card: 8 units tall at rest, then the camera goes into its stem.
+    // Cubic, so the solid stem covers the whole stage by g 0.645 (1440x900 and 390x844, 15 % margin),
+    // before any record letter is visible.
+    maskSize: 8 + Math.pow(dive, 3) * 2800,
     panelRise: smooth(slideIn) * 100,
-    recordCopy: smooth(clamp01((g - 0.64) / 0.1)),
+    recordCopy: smooth(clamp01((g - 0.69) / 0.08)),
     glow: Math.min(clamp01((v - 1200) / 350), 1 - clamp01((v - 2900) / 350)),
     railActive: v > RAIL_START,
     railY: (1 - railEnter) * 100,
@@ -124,7 +125,7 @@ export function labelLetter(f: Frame, index: number): Letter {
 
 /** "One record. Ship and shore.": letters rise into focus once the frame is navy. */
 export function recordLetter(f: Frame, index: number, total: number): Letter {
-  const a = clamp01((f.g - 0.6) / 0.135)
+  const a = clamp01((f.g - 0.65) / 0.12)
   const inv = 1 - smooth(clamp01((a - (index / total) * 0.55) / 0.45))
   return { y: inv * 70, blur: inv * 2, opacity: Math.max(0, 1 - inv * 1.3) }
 }

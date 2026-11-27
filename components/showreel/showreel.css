@@ -114,13 +114,12 @@ html[data-showreel] [data-unified] .sr-side-dark { background: var(--ds-brand); 
 html[data-showreel] [data-unified] .sr-side-light { background: var(--ds-surface-1); color: var(--ds-text-1); border: 1px solid var(--ds-surface-3); }
 html[data-showreel] [data-unified] .sr-side-top { display: flex; justify-content: space-between; align-items: center; font-size: clamp(13px, 1.45cqmin, 15px); opacity: 0.85; }
 html[data-showreel] [data-unified] .sr-side-mark { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; opacity: 1; }
-html[data-showreel] [data-unified] .sr-side-mark img { width: 3cqmin; height: 3cqmin; }
+html[data-showreel] [data-unified] .sr-side-mark img { width: 3cqmin; height: 3cqmin; border-radius: 0.7cqmin; }
 html[data-showreel] [data-unified] .sr-side .sr-frame { margin-block: auto; border-radius: 1.2cqmin; border: 1px solid var(--ds-surface-3); }
 html[data-showreel] [data-unified] .sr-side-lead { font: 400 clamp(16px, 3.2cqmin, 34px)/1.08 var(--ds-font-display); letter-spacing: -0.02em; }
 html[data-showreel] [data-unified] .sr-side-lead strong { font-weight: 700; }
-html[data-showreel] [data-unified] .sr-side-berth { overflow: visible; align-items: center; justify-content: flex-end; background: var(--ds-surface-2); border: 1px solid var(--ds-surface-3); }
-html[data-showreel] [data-unified] .sr-berth-caption { position: relative; z-index: 0; font-size: clamp(13px, 1.6cqmin, 16px); font-weight: 600; color: var(--ds-text-2); }
-html[data-showreel] [data-unified] .sr-berth-panel { position: absolute; left: 50%; top: 50%; z-index: 1; width: 100cqw; height: 100cqh; transform: translate(-50%, -50%); pointer-events: none; }
+html[data-showreel] [data-unified] .sr-side-company { overflow: visible; justify-content: space-between; background: var(--ds-surface-2); color: var(--ds-text-1); border: 1px solid var(--ds-surface-3); }
+html[data-showreel] [data-unified] .sr-company-panel { position: absolute; left: 50%; top: 50%; z-index: 1; width: 100cqw; height: 100cqh; transform: translate(-50%, -50%); pointer-events: none; }
 html[data-showreel] [data-unified] .sr-mask { position: absolute; inset: 0; overflow: visible; }
 html[data-showreel] [data-unified] .sr-mask-fill { fill: var(--ds-brand); }
 html[data-showreel] [data-unified] .sr-record { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3cqmin; padding: 6cqmin; text-align: center; color: var(--ds-on-brand); }

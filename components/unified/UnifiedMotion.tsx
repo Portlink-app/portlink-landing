@@ -83,7 +83,8 @@ export default function UnifiedMotion() {
           restores.push(restore)
           gsap.from(h.querySelectorAll('.u-w > span'), {
             yPercent: 108, duration: 0.5, ease: 'expo.out', stagger: 0.03,
-            scrollTrigger: { trigger: h, start: 'top 88%', once: true },
+            // Reveal on entry: a heading already on screen never waits with its words masked.
+            scrollTrigger: { trigger: h, start: 'top bottom', once: true },
           })
         })
         const copy = [...chapter.querySelectorAll<HTMLElement>(COPY)].filter(outsideOwned)

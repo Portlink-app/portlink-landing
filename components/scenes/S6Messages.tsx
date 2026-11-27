@@ -9,10 +9,14 @@
  */
 
 import { AppFrame, Caps, Narrow, Num, Pill, Wide } from './ui'
+import { useBrand } from '@/components/brand/useBrand'
+
+/** The visitor's own organisation in the sample thread: their company name from Your brand, or the sample line. */
+const useOwnOrg = () => useBrand().brand.companyName || 'Nordvik Line'
 
 type Message = { org: string; who: string; when: string; body: string; attachment?: string; own?: boolean }
 
-const thread: Message[] = [
+const threadFor = (OWN_ORG: string): Message[] => [
   {
     org: 'Havnegata Agency',
     who: 'Agent desk',
@@ -20,7 +24,7 @@ const thread: Message[] = [
     body: 'Berth 4 is held for 08:00. Pilot boards at the pilot station, 06:40.',
   },
   {
-    org: 'Nordvik Line',
+    org: OWN_ORG,
     who: 'Marine Ops',
     when: '18 Sep 09:31',
     body: 'Understood. Passenger count is up 140 on the last manifest. Does that change the gangway plan?',
@@ -35,9 +39,10 @@ const thread: Message[] = [
   },
 ]
 
-const participants = ['Nordvik Line · Marine Ops', 'Havnegata Agency', 'Fjord Excursions AS']
+const participantsFor = (OWN_ORG: string) => [`${OWN_ORG} · Marine Ops`, 'Havnegata Agency', 'Fjord Excursions AS']
 
 function ContextCard({ compact = false }: { compact?: boolean }) {
+  const ownOrg = useOwnOrg()
   return (
     <div
       style={{
@@ -58,7 +63,7 @@ function ContextCard({ compact = false }: { compact?: boolean }) {
         <div style={{ marginTop: 12 }}>
           <Caps>Participants</Caps>
           <div style={{ marginTop: 7, display: 'flex', flexDirection: 'column', gap: 7 }}>
-            {participants.map((p) => (
+            {participantsFor(ownOrg).map((p) => (
               <span key={p} style={{ fontSize: 13, color: 'var(--ds-text-2)', display: 'flex', alignItems: 'center', gap: 7 }}>
                 <span
                   style={{
@@ -88,9 +93,10 @@ function ContextCard({ compact = false }: { compact?: boolean }) {
 }
 
 function Thread() {
+  const ownOrg = useOwnOrg()
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-      {thread.map((m) => (
+      {threadFor(ownOrg).map((m) => (
         <div
           key={m.when}
           style={{

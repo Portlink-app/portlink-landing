@@ -73,3 +73,73 @@ export function resetPreferences(product: AcquisitionProduct, storage: () => Pre
   try { storage().removeItem(preferenceKey(product)); return true }
   catch { return false }
 }
+
+/*
+ * Shared brand record (BrandPanel, 27.11.2026). One record for every route, so the name and colour a
+ * visitor enters on any page follow them across the site and into the access form. It reuses the
+ * preference projection above (same name and colour rules, unknown fields dropped) and the same
+ * seven-day envelope. Audience stays per product. A pre-existing per-product name or colour is read
+ * once as a fallback, and blanked there when the shared record is saved, so nothing is held twice.
+ */
+export type BrandPreferences = { companyName: string; brandColor: string }
+export type BrandEnvelope = { version: 1; scope: 'brand'; savedAt: number; brand: BrandPreferences }
+export const BRAND_KEY = 'portlink:acquisition:v1:brand'
+const products: AcquisitionProduct[] = ['platform', 'embark']
+
+export function defaultBrand(): BrandPreferences {
+  return { companyName: '', brandColor: '' }
+}
+
+export function validateBrand(input: unknown): BrandPreferences | null {
+  if (!input || typeof input !== 'object' || Array.isArray(input)) return null
+  const value = input as Record<string, unknown>
+  const clean = validatePreferences({ companyName: value.companyName, brandColor: value.brandColor, audience: 'cruise' })
+  return clean ? { companyName: clean.companyName, brandColor: clean.brandColor } : null
+}
+
+export function encodeBrand(input: unknown, now: number): string | null {
+  const brand = validateBrand(input)
+  if (!brand || !Number.isSafeInteger(now) || now < 0) return null
+  return JSON.stringify({ version: 1, scope: 'brand', savedAt: now, brand } satisfies BrandEnvelope)
+}
+
+export function decodeBrand(raw: string | null, now: number): BrandPreferences | null {
+  if (!raw || raw.length > MAX_RECORD_LENGTH || !Number.isSafeInteger(now) || now < 0) return null
+  try {
+    const envelope = JSON.parse(raw) as Partial<BrandEnvelope> | null
+    if (!envelope || envelope.version !== 1 || envelope.scope !== 'brand' ||
+        !Number.isSafeInteger(envelope.savedAt) || typeof envelope.savedAt !== 'number' ||
+        envelope.savedAt < 0 || envelope.savedAt > now || now - envelope.savedAt >= PREFERENCE_MAX_AGE_MS) return null
+    return validateBrand(envelope.brand)
+  } catch { return null }
+}
+
+export function readBrand(storage: () => PreferenceStorage, now = Date.now()): BrandPreferences | null {
+  try {
+    const shared = decodeBrand(storage().getItem(BRAND_KEY), now)
+    if (shared) return shared
+    for (const product of products) {
+      const legacy = readPreferences(product, storage, now)
+      if (legacy && (legacy.companyName || legacy.brandColor)) return { companyName: legacy.companyName, brandColor: legacy.brandColor }
+    }
+    return null
+  } catch { return null }
+}
+
+export function saveBrand(input: unknown, storage: () => PreferenceStorage, now = Date.now()): boolean {
+  const encoded = encodeBrand(input, now)
+  if (!encoded) return false
+  try {
+    storage().setItem(BRAND_KEY, encoded)
+    for (const product of products) {
+      const legacy = readPreferences(product, storage, now)
+      if (legacy && (legacy.companyName || legacy.brandColor)) savePreferences(product, { ...legacy, companyName: '', brandColor: '' }, storage, now)
+    }
+    return true
+  } catch { return false }
+}
+
+/** Reset stores an empty record (not a removal), so a legacy per-product copy can never come back. */
+export function resetBrand(storage: () => PreferenceStorage, now = Date.now()): boolean {
+  return saveBrand(defaultBrand(), storage, now)
+}

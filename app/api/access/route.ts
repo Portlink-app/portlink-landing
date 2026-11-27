@@ -71,6 +71,8 @@ interface AccessRequest {
   // Shared
   keyPorts?: string
   message?: string
+  /** Optional brand colour from the site's Your brand panel: exactly #rrggbb, or absent. */
+  brandColor?: string
 }
 
 /** Anything a caller can put on the wire. Nothing here is trusted to be a string. */
@@ -314,6 +316,10 @@ function buildAdminEmail(data: AccessRequest): string {
         <td style="padding:8px 12px 8px 0;font-size:13px;color:#6b7280;white-space:nowrap;vertical-align:top">Company</td>
         <td style="padding:8px 0;font-size:14px;color:#111827">${esc(data.company)}</td>
       </tr>
+      ${data.brandColor ? `<tr>
+        <td style="padding:8px 12px 8px 0;font-size:13px;color:#6b7280;white-space:nowrap;vertical-align:top">Brand colour</td>
+        <td style="padding:8px 0;font-size:14px;color:#111827"><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:${data.brandColor};vertical-align:-1px;margin-right:6px"></span>${esc(data.brandColor)}</td>
+      </tr>` : ''}
     </table>
 
     ${detailBlock}
@@ -401,6 +407,7 @@ export async function POST(request: Request) {
     existingSystems: optional(body.existingSystems, 200),
     keyPorts: optional(body.keyPorts, 200),
     message: block(body.message, 2000) || undefined,
+    brandColor: typeof body.brandColor === 'string' && /^#[0-9a-f]{6}$/i.test(body.brandColor.trim()) ? body.brandColor.trim().toLowerCase() : undefined,
   }
 
   // Nothing above this line can reach the network. The client is built only for a submission that

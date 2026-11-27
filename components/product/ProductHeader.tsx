@@ -4,6 +4,7 @@
 import Link from 'next/link'
 import { useOptionalProductSession } from '@/components/acquisition/ProductSession'
 import { setManualMotion, useMotionAllowed } from '@/components/film/useFilm'
+import BrandPanel from '@/components/brand/BrandPanel'
 
 type ProductSlug = 'portlink' | 'embark'
 
@@ -77,6 +78,7 @@ export default function ProductHeader({
         )}
 
         <div className="pp-header-actions">
+          <BrandPanel tone={tone} />
           <button
             type="button"
             className={`pp-motion-toggle ${motionAllowed ? 'is-on' : 'is-off'}`}

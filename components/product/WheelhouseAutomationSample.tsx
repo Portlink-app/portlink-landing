@@ -8,6 +8,8 @@
  * is a shipped Platform Wheelhouse automation. Dates are computed in UTC, formatted dd.mm.yyyy.
  */
 import { useState } from 'react'
+import { useBrand } from '@/components/brand/useBrand'
+import { brandScope } from '@/lib/customer-brand'
 
 const DEPARTURE = Date.UTC(2026, 5, 9) // 09.06.2026
 const DAY = 86_400_000
@@ -32,13 +34,15 @@ const iso = (ms: number) => new Date(ms).toISOString().slice(0, 10)
 export function WheelhouseAutomationSample() {
   const [shift, setShift] = useState(0)
   const departure = DEPARTURE + shift * DAY
+  const { brand } = useBrand()
+  const scope = brandScope(brand.brandColor)
 
   return (
-    <div className="wh-sample" data-ui data-testid="wheelhouse-departure-example">
+    <div className="wh-sample" data-ui data-testid="wheelhouse-departure-example" data-brand={scope ? '' : undefined} style={scope as React.CSSProperties | undefined}>
       <div className="wh-controls">
         <span className="wh-label">Illustrative workflow</span>
         <p>Departure</p>
-        <p className="wh-departure">RIB safari, <time dateTime={iso(departure)}>{date(departure)}</time></p>
+        <p className="wh-departure">{brand.companyName ? `${brand.companyName}: ` : ''}RIB safari, <time dateTime={iso(departure)}>{date(departure)}</time></p>
         <div className="wh-buttons" role="group" aria-label="Move the departure">
           {SHIFTS.map(option => (
             <button key={option.days} type="button" aria-pressed={shift === option.days} onClick={() => setShift(option.days)}>{option.label}</button>

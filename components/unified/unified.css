@@ -163,11 +163,10 @@ html[data-motion="off"] [data-unified] .unified-products[open] .unified-products
 [data-unified] .pp-gangway-back-scrim { background: rgba(8, 19, 31, 0.88); }
 /* Tiller values, unified routes only (topic pages and demo keep product.css):
    surfaces separate by fill, no 1px box; readable text outside data-ui is 13px or more. */
-[data-unified] :is(.pp-personalise-bar, .pp-sample-controls, .pp-callout-pill, .pp-stage-frame, .pp-gangway-stage,
+[data-unified] :is(.pp-sample-controls, .pp-callout-pill, .pp-stage-frame, .pp-gangway-stage,
   .pp-topic-bar, .pp-sibling-card, .pp-bridge-controls, .pp-segmented) { border: 0; }
 [data-unified] .pp-diff-card { border: 2px solid transparent; }
 [data-unified] .pp-diff-card.is-active { border: 2px solid #0F766E; }
-[data-unified] .pp-personalise-label,
 [data-unified] .pp-callout-pill .pp-callout-pill-meta,
 [data-unified] :is(.pp-brand-badge, .pp-brand-badge span, .pp-chip):not([data-ui] *) { font-size: 13px; }
 /* Gangway photo: data-focus="78 70" (the bow mast). These positions centre that point in each crop. */

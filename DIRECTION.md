@@ -595,6 +595,30 @@ CLS is 0. `saveData` or a slow connection gets the stills path.
 - The form is the existing pilot form and mail route. No new backend.
 - A personalised "your worst pains and how we address them" sheet (T:277) is a follow-up document the founders send themselves. It never goes on a public URL.
 
+### 9.1 Your brand panel (David, 27.11.2026)
+
+David: the "make it yours" should be "a sticky small panel you can open up to enter your business name and select your brand color", not "a big section on the page, taking away from presenting the product".
+
+- **Chose:** one small "Your brand" disclosure in the sticky header on every page (`components/brand/BrandPanel.tsx`, mounted by `SiteHeader` and `ProductHeader`). Closed, it is a 44px tab showing a colour dot and the company name. Open, it drops down like the Products menu with company name, six preset colours, a custom picker, a hex field, Reset and Done. Values live in one shared browser record (`lib/acquisition-preferences.ts` brand record, seven days, no server call), re-theme every coded sample live, and arrive filled in on the access form.
+- **Over:**
+  - A floating corner tab: any fixed overlay sits on page text or a CTA at some scroll position, and the cookie notice is in the page flow.
+  - Keeping the in-page section in a smaller form.
+  - A per-product record, which made the name not follow the visitor between routes.
+- **Because:**
+  - The header is already sticky, so the tab is always one click away and never covers content.
+  - The native disclosure works with the keyboard and screen readers and without layout work.
+  - One record means one value for the samples, the scenes and the form.
+- **Colour safety:** the requested colour is never used as text. `customerBrand()` derives:
+  - a fill (`surface`, near-white darkened to stay visible on white) with a black or white foreground;
+  - an accent (`ink`, at least 4,5:1 on white and on its own tint);
+  - a tint.
+
+  The journey contract checks these bounds across the colour cube.
+- **Screenshots never re-theme** (real captures stay as captured).
+- **Revisit-if:**
+  - visitors miss the tab in recordings or analytics;
+  - the platform onboarding gets a receiver for the values (docs/UNIFIED-LANDING-STATE.md, "Your brand hand-off"), and the prefill can then travel past the lead email.
+
 ## 10. Evidence and limits of this document
 
 **Read this session:**

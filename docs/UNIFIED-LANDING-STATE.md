@@ -413,3 +413,70 @@ Not done:
 - Kris's written agreement to Berth Link (rule #33): Starboard carries it at release.
 - Known harmless console warnings: Next.js route prefetch preloads `portlink-logo.png`, `embark-lockup.svg` and two CSS chunks that the current page does not use.
 - Release: no push, PR or deploy; DS v4.1.3 files stay uncommitted under the hold.
+
+## Your brand panel, 27.11.2026 (David's change request, relayed by the coordinator)
+
+The "Make it yours" page section is gone from every page. Name and colour now live in one small "Your brand" disclosure in the sticky header (decision: `DIRECTION.md` 9.1).
+
+**Removed as a page section:**
+- `components/unified/PlatformChapters.tsx` (`#workspace`, Platform and `/portlink/`).
+- `components/unified/EmbarkChapters.tsx` (`#quay-checkin`).
+- `components/acquisition/ProductJourney.tsx` (the six topic pages).
+- The component itself (`ProductPersonalisationBar`; `ProductTopicBar` kept in `components/product/ProductTopicBar.tsx`), and its CSS in `product.css` and `unified.css`.
+
+**Panel:**
+- `components/brand/BrandPanel.tsx`, mounted in `SiteHeader` (home, Platform, Embark, Wheelhouse, every route in `UnifiedShell`) and in `ProductHeader` (topic pages).
+- Store: `components/brand/useBrand.ts` over the shared record in `lib/acquisition-preferences.ts` (`portlink:acquisition:v1:brand`).
+- An older per-product name or colour is read once, then blanked.
+- `ProductSession` reads name and colour from the store; audience stays per product.
+- No design-system registry exists in this repo. The panel reuses the Products-menu disclosure pattern and the master-palette tokens.
+
+**What re-themes, and what does not:**
+
+| Surface | Name | Colour |
+|---|---|---|
+| Platform live workspace sample (`#workspace`): seat and timeline buttons, record tabs, readiness meter, role dot, badge, card edge, "Viewing as" | yes | yes |
+| Platform PDA/FDA sample: active card, badge, card edge | yes | yes |
+| Embark quay check-in and trade-bridge samples: badge, card edge, primary action, active toggles, operator name in titles and rows | yes | yes |
+| Wheelhouse departure example: pressed button, moved-task tint, departure line prefix | yes | yes |
+| Home Explorer scenes: primary accents, tints, the Messages own organisation and participants, the Calls list's own line | yes (S6, S2) | yes (all seven scenes) |
+| Topic-page fragment and demo modal "Sample workspace" header | yes | yes |
+| Real screenshots and films: ProductEvidence, showreel screens, camera flight, hero captures, Products menu thumbnails | no | no |
+| Site chrome: header, footer, CTAs, the Portlink brand | no | no |
+
+**Onboarding prefill:**
+- The access form (`ContactForm`, every mount) shows the stored company name in Company until the visitor edits it.
+- When a colour is set, a line under Company says it is sent, and the request carries an optional `brandColor`.
+- `/api/access` accepts only `#rrggbb` (lower-cased); anything else is dropped without refusing the lead. It adds one "Brand colour" row to the admin mail. Required fields and subject are unchanged.
+- Privacy page updated.
+
+**Tests (no real mail):**
+- `check:access` adds seven cases (valid colour, four hostile values, absent) through its in-process Resend interceptor.
+- The browser test intercepts `/api/access` with `page.route`, at 1440x900 and 390x844 (26 of 26 pass at each). The submitted payload carried `company: "Hurtigruten"`, `brandColor: "#e30613"`.
+
+### Your brand hand-off to the platform onboarding (follow-up for Starboard and Keel; nothing built)
+
+Mapped read-only from `portlink-platform` at `2fd760bf905f3238baa457d77babcdff09087872`, branch `docs/direction-12-craft-20260922`. No receiver exists today.
+
+**What the platform has:**
+- `/onboarding` (`src/app/onboarding/page.tsx`) requires sign-in and reads only `?new`.
+- `src/app/(app)/layout.tsx:28` redirects a user with no workspace there and drops the query.
+- The magic link keeps `next` (`src/lib/auth/magic-link.ts:60-62`).
+- `createWorkspace` (`src/modules/onboarding/actions.ts`) takes name, type, country and currency, then calls the security-definer RPC `create_workspace_with_admin` (`supabase/migrations/0055_workspace_slug.sql`). There is no colour parameter.
+- There is no workspace colour anywhere. `workspaces.settings` (jsonb, admin-only update) and `logo_url` exist.
+- The app shell themes per user, not per workspace.
+- The 11.11 note about a billing claim in this path is out of date: `src/modules/billing/` no longer exists.
+
+**Proposed smallest safe receiver:**
+1. The landing "Start" link appends `?name=<company>&color=<hex>` from the brand record, only after the visitor clicks it, never automatically.
+2. `onboarding/page.tsx` validates both on the server (same rules as `validateBrand`: plain text up to 100 characters, exactly `#rrggbb`) and passes them to `onboarding-wizard.tsx` as initial values only. Nothing is written on page load.
+3. Keep the parameters through the login `next` round-trip and the `(app)/layout.tsx` redirect.
+4. On submit, after the RPC succeeds, merge the colour into `workspaces.settings.brand.color` with a normal update (the creator is admin; no migration). A shared `src/lib/brand-color.ts` validator replaces the private regex in `sea-basemap.ts`.
+5. Applying the colour in the app shell is separate work (`app-shell.tsx`, `src/lib/queries/workspace.ts`, a CSS variable).
+
+**Risks:**
+- Submitting creates a real workspace.
+- A prefilled name can collide on the slug (`0055:90`).
+- Values pass through URLs and logs, so keep them short, render them as text and put only validated hex into CSS.
+
+**Owners:** Keel builds; Surgeon reviews; Starboard accepts. Kris's side (rule #33) decides whether the platform takes the receiver at all.

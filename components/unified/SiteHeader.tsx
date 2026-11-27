@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { useMotionAllowed, setManualMotion } from '@/components/film/useFilm'
 import { UNIFIED_MEDIA, type ProductEvidence } from '@/lib/unified-media'
+import BrandPanel from '@/components/brand/BrandPanel'
 
 /** Products menu rows: one line each and a small real screen (PLAN-2026-11-27.md, site map). */
 const products: readonly { name: string; href: string; line: string; asset: ProductEvidence }[] = [
@@ -92,6 +93,7 @@ export default function SiteHeader() {
           <Link href="/contact/" aria-current={current('/contact/') ? 'page' : undefined}>Contact</Link>
           {motionControl}
         </nav>
+        <BrandPanel />
         <a className={`unified-header-action ${primaryVisible ? '' : 'commit-action'}`} href="#access">Book a walkthrough</a>
         <button className="unified-menu-trigger" ref={trigger} type="button" aria-expanded={open} aria-controls="unified-menu" onClick={() => setOpen(true)}>Menu</button>
       </div>

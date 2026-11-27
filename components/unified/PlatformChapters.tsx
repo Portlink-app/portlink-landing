@@ -9,7 +9,7 @@ import Link from 'next/link'
 import Film from '@/components/clone/Film'
 import { PORTLINK_D14_ASSETS } from '@/components/product/d14Assets'
 import { PortlinkLiveWorkspaceSample, PortlinkPdaFdaDiffSample } from '@/components/product/PortlinkLiveWorkspaceSample'
-import { ProductPersonalisationBar, ProductTopicBar } from '@/components/product/ProductPersonalisationBar'
+import { ProductTopicBar } from '@/components/product/ProductTopicBar'
 import { resolveAcquisitionEntry } from '@/lib/acquisition'
 import { selfServeUrl } from '@/lib/site'
 import { UNIFIED_MEDIA } from '@/lib/unified-media'
@@ -72,7 +72,6 @@ export default function PlatformChapters() {
         </div>
         <div className="u-sample pp pp--portlink">
           <p className="u-sample-label"><strong>Interactive example</strong><span>Sample data, not a live account.</span></p>
-          <ProductPersonalisationBar defaultTopic="planning" />
           <PortlinkLiveWorkspaceSample />
         </div>
       </div>

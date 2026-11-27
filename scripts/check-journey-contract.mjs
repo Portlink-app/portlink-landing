@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { customerBrand } from '../lib/customer-brand.ts'
+import { brandScope, contrastRatio, customerBrand } from '../lib/customer-brand.ts'
 import { demoRecord, topics } from '../components/acquisition/journey-content.ts'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -34,7 +34,19 @@ for (const hex of ['#ffffff', '#000000', '#00ff00', '#ff0000', '#0000ff', '#965a
   assert.ok(customerBrand(hex).contrast >= 4.5)
 }
 
-// Verify Stage 1 D14 restoration + personalisation bar + topic deep-links
+// Derived visitor-brand colours hold their contrast for any colour (BrandPanel, 27.11.2026).
+for (let r = 0; r < 256; r += 51) for (let g = 0; g < 256; g += 51) for (let b = 0; b < 256; b += 51) {
+  const hex = '#' + [r, g, b].map((c) => c.toString(16).padStart(2, '0')).join('')
+  const x = customerBrand(hex)
+  assert.equal(x.effective, hex, 'the requested colour is preserved')
+  assert.ok(contrastRatio(x.surface, x.onSurface) >= 4.5, `${hex}: fill text`)
+  assert.ok(contrastRatio(x.ink, '#ffffff') >= 4.5 && contrastRatio(x.ink, x.tint) >= 4.5, `${hex}: accent on white and tint`)
+  assert.ok(contrastRatio(x.surface, '#ffffff') >= 1.35, `${hex}: fill visible on white`)
+}
+assert.equal(brandScope(''), undefined, 'no chosen colour leaves every sample on its designed default')
+assert.equal(brandScope('url(x)'), undefined)
+
+// Verify Stage 1 D14 restoration + topic deep-links (the personalisation section became the Your brand panel, below)
 const homePage = read('app/page.tsx')
 for (const token of ['<Showreel />', 'id="suite"', 'id="roles"', 'id="company"', 'id="pain"', 'id="ecosystem"', '<PlatformExplorer />', '<TeamProofSection />', '<AccessSection']) {
   assert.ok(homePage.includes(token), `app/page.tsx missing required composition token: ${token}`)
@@ -78,7 +90,6 @@ for (const token of [
   'id="gangway-signoff"',
   'id="pda-fda"',
   'id="demo"',
-  '<ProductPersonalisationBar',
   '<PortlinkLiveWorkspaceSample />',
   'asset={UNIFIED_MEDIA.readiness}',
   'PORTLINK_D14_ASSETS.ch3VoyageAis.filmBase',
@@ -112,7 +123,6 @@ for (const token of [
   'id="cruise-bridge"',
   'id="demo"',
   '/brand/embark-lockup.svg',
-  '<ProductPersonalisationBar',
   '<EmbarkQuayCheckInSample />',
   'asset={UNIFIED_MEDIA.departures}',
   'EMBARK_D14_ASSETS.ch3DispatchRoster.filmBase',
@@ -151,4 +161,28 @@ for (const token of [
   assert.ok(fragmentSrc.includes(token), `ProductFragment.tsx missing D14 stage integration: ${token}`)
 }
 
-console.log('journey contract: audience/topic authority, contrast, 6-chapter D14 restoration, personalisation bar, and 6 topic stages pass')
+// The Your brand panel replaces the "Make it yours" page section everywhere (David, 27.11.2026):
+// one header disclosure on every route, no section mount left, and every coded sample re-themes.
+for (const rel of ['components/unified/PlatformChapters.tsx', 'components/unified/EmbarkChapters.tsx', 'components/acquisition/ProductJourney.tsx', 'components/unified/WheelhousePage.tsx', 'app/page.tsx']) {
+  const src = code(rel)
+  assert.ok(!src.includes('ProductPersonalisationBar') && !/Make it yours/i.test(src), `${rel} must not mount the old personalisation section`)
+}
+assert.ok(!fs.existsSync(path.join(ROOT, 'components/product/ProductPersonalisationBar.tsx')), 'the personalisation section component is retired')
+assert.ok(code('components/unified/SiteHeader.tsx').includes('<BrandPanel />'), 'SiteHeader must mount the Your brand panel (home, Platform, Embark, Wheelhouse)')
+assert.ok(code('components/unified/UnifiedShell.tsx').includes('<SiteHeader />'), 'UnifiedShell must mount SiteHeader')
+assert.ok(code('components/product/ProductHeader.tsx').includes('<BrandPanel'), 'ProductHeader must mount the Your brand panel (topic pages)')
+for (const page of ['app/page.tsx', 'components/unified/PlatformPage.tsx', 'components/unified/EmbarkPage.tsx', 'components/unified/WheelhousePage.tsx']) {
+  assert.ok(code(page).includes('<UnifiedShell'), `${page} must render inside UnifiedShell, so it carries the header panel`)
+}
+const panelSrc = code('components/brand/BrandPanel.tsx')
+for (const token of ['<details', '<summary', 'autoComplete="organization"', 'type="color"', 'aria-pressed=', 'clearBrand()', "event.key === 'Escape'", 'role="status"']) {
+  assert.ok(panelSrc.includes(token), `BrandPanel missing ${token}`)
+}
+for (const rel of ['components/product/PortlinkLiveWorkspaceSample.tsx', 'components/product/EmbarkQuayCheckInSample.tsx', 'components/product/WheelhouseAutomationSample.tsx', 'components/scenes/PlatformExplorer.tsx', 'components/acquisition/ProductDemo.tsx']) {
+  assert.ok(/data-brand=\{[^}]*\}/.test(code(rel)) && code(rel).includes('brandScope('), `${rel} must scope the visitor brand on its sample root`)
+}
+const form = code('components/contact/ContactForm.tsx')
+assert.ok(form.includes('useBrand()') && form.includes('body: JSON.stringify(request)') && /brandColor: brand\.brandColor/.test(form), 'the access form must prefill the company and send the brand colour')
+assert.ok(code('app/api/access/route.ts').includes('brandColor?: string'), 'the access API must accept the optional brand colour')
+
+console.log('journey contract: audience/topic authority, contrast, 6-chapter D14 restoration, Your brand panel and re-theming, and 6 topic stages pass')

@@ -41,6 +41,7 @@
 import { useId, useRef, useState, type FormEvent } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { reportIdentity, send } from '@/lib/intel/client'
+import { useBrand } from '@/components/brand/useBrand'
 import { CheckCircle, ChevronRight, ChevronLeft, Hammer, Ship } from 'lucide-react'
 import {
   ORG_TYPE_LABEL,
@@ -335,6 +336,13 @@ export default function ContactForm({ intent, lockIntent = false, walkthrough = 
   const set = <K extends keyof FormData>(key: K, value: FormData[K]) =>
     setData((d) => ({ ...d, [key]: value }))
 
+  // Your brand (components/brand/BrandPanel.tsx) arrives filled in: the company name until the
+  // visitor edits the field, and the brand colour, which is sent with the request (optional).
+  const { brand } = useBrand()
+  const [companyEdited, setCompanyEdited] = useState(false)
+  const company = companyEdited ? data.company : data.company || brand.companyName
+  const request = { ...data, company, ...(brand.brandColor ? { brandColor: brand.brandColor } : {}) }
+
   const go = (next: StepId, direction: number) => {
     pendingFocus.current = next
     setDir(direction)
@@ -366,13 +374,13 @@ export default function ContactForm({ intent, lockIntent = false, walkthrough = 
       const res = await fetch('/api/access', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+        body: JSON.stringify(request),
       })
       const payload = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null
       if (!res.ok || !payload?.ok) throw new Error(payload?.error || 'Something went wrong. Please try again.')
       // Visitor intelligence: link this visitor's pages to the person, only if they switched on
       // "Remember me". Without it this does nothing. docs/VISITOR-INTELLIGENCE.md.
-      reportIdentity({ email: data.email, name: data.name, company: data.company, role: data.role })
+      reportIdentity({ email: data.email, name: data.name, company, role: data.role })
       // The funnel's last step: a request the API accepted, as opposed to a submit attempt, which
       // VisitorTracker already records for every step. Same first-party tracker, same refusals.
       send({ t: 'form', p: location.pathname, formId: `sent-${data.intent}` })
@@ -551,9 +559,15 @@ export default function ContactForm({ intent, lockIntent = false, walkthrough = 
                       )}
                     </div>
 
-                    <Field id={fid('company')} label="Company" value={data.company}
-                      onChange={(v) => set('company', v)} placeholder="Your company name"
+                    <Field id={fid('company')} label="Company" value={company}
+                      onChange={(v) => { setCompanyEdited(true); set('company', v) }} placeholder="Your company name"
                       autoComplete="organization" required />
+                    {brand.brandColor && (
+                      <p data-testid="access-brand-colour" style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, margin: '-4px 0 0', lineHeight: 1.5, color: 'var(--ink-2, #4a5260)' }}>
+                        <span aria-hidden="true" style={{ width: 14, height: 14, borderRadius: 4, background: brand.brandColor, boxShadow: 'inset 0 0 0 1px rgb(0 0 0 / 0.16)' }} />
+                        Your brand colour, {brand.brandColor}, is sent with this request.
+                      </p>
+                    )}
 
                     {/* Honeypot: off-screen, tab-skipped, never filled by people. */}
                     <label aria-hidden style={{ position: 'absolute', left: -9999, top: 0, width: 1, height: 1, overflow: 'hidden' }}>

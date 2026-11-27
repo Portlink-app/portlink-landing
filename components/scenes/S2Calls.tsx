@@ -14,6 +14,7 @@
  */
 
 import { AppFrame, Caps, Narrow, Num, Pill, Wide, type Tone } from './ui'
+import { useBrand } from '@/components/brand/useBrand'
 
 type Call = {
   vessel: string
@@ -62,6 +63,9 @@ function Chips() {
 }
 
 export default function S2Calls() {
+  // The visitor's company (Your brand) stands in for the sample's own line, Nordvik Line.
+  const own = useBrand().brand.companyName
+  const lineOf = (c: Call) => (own && c.line === 'Nordvik Line' ? own : c.line)
   return (
     <>
       {/* ── Wide: the ledger, as it is in the product ───────────────────── */}
@@ -90,7 +94,7 @@ export default function S2Calls() {
               }}
             >
               <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--ds-text-1)' }}>{c.vessel}</span>
-              <span style={{ fontSize: 13, color: 'var(--ds-text-2)' }}>{c.line}</span>
+              <span style={{ fontSize: 13, color: 'var(--ds-text-2)' }}>{lineOf(c)}</span>
               <span style={{ fontSize: 13, color: 'var(--ds-text-2)' }}>{c.port}</span>
               <Num>{c.eta}</Num>
               <Num>{c.etd}</Num>
@@ -131,7 +135,7 @@ export default function S2Calls() {
                 </div>
 
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 6 }}>
-                  <Caps style={{ fontSize: 13 }}>{c.line}</Caps>
+                  <Caps style={{ fontSize: 13 }}>{lineOf(c)}</Caps>
                   <span style={{ color: 'var(--ds-text-3)', fontSize: 13 }}>·</span>
                   <span style={{ fontSize: 13, color: c.agent === 'Not appointed' ? 'var(--ds-danger)' : 'var(--ds-text-3)', fontWeight: c.agent === 'Not appointed' ? 600 : 400 }}>
                     {c.agent}

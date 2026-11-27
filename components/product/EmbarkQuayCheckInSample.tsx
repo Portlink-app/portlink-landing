@@ -8,7 +8,7 @@
 import { useState } from 'react'
 import { Check, Plus } from 'lucide-react'
 import { useOptionalProductSession } from '@/components/acquisition/ProductSession'
-import { customerBrand } from '@/lib/customer-brand'
+import { brandScope, customerBrand } from '@/lib/customer-brand'
 
 type BoatId = 'havorn' | 'fjordsyn'
 type GuideId = 'marte' | 'erik'
@@ -176,7 +176,7 @@ export function EmbarkQuayCheckInSample() {
   }
 
   return (
-    <div className="pp-sample-shell" data-testid="embark-quay-checkin-sample">
+    <div className="pp-sample-shell" data-testid="embark-quay-checkin-sample" data-brand={brandScope(session?.preferences.brandColor ?? '') ? '' : undefined} style={brandScope(session?.preferences.brandColor ?? '') as React.CSSProperties | undefined}>
       {/* Interactive controls bar */}
       <div className="pp-sample-controls">
         <div className="pp-control-block">
@@ -246,7 +246,7 @@ export function EmbarkQuayCheckInSample() {
         <div
           className="pp-ui-card"
           data-ui
-          style={{ borderTop: `4px solid ${brand.effective}` }}
+          style={{ borderTop: `4px solid ${brand.surface}` }}
         >
           <div className="pp-ui-hd">
             <div>
@@ -257,7 +257,7 @@ export function EmbarkQuayCheckInSample() {
                 <span className="pp-sep" aria-hidden="true">·</span>
                 <span
                   className="pp-brand-badge"
-                  style={{ backgroundColor: brand.effective, color: brand.foreground }}
+                  style={{ backgroundColor: brand.surface, color: brand.onSurface }}
                 >
                   {operatorName}
                 </span>
@@ -425,7 +425,7 @@ export function EmbarkCruiseTradeBridge() {
   const operatorName = session?.preferences.companyName || 'Fjordland Adventures AS'
 
   return (
-    <div className="pp-bridge-shell" data-testid="embark-cruise-trade-bridge">
+    <div className="pp-bridge-shell" data-testid="embark-cruise-trade-bridge" data-brand={brandScope(session?.preferences.brandColor ?? '') ? '' : undefined} style={brandScope(session?.preferences.brandColor ?? '') as React.CSSProperties | undefined}>
       <div className="pp-bridge-controls">
         <span className="pp-control-label">Request state</span>
         <div className="pp-segmented" role="group" aria-label="Trade request state">
@@ -495,7 +495,7 @@ export function EmbarkCruiseTradeBridge() {
         <div
           className="pp-ui-card pp-bridge-card"
           data-ui
-          style={{ borderTop: `4px solid ${brand.effective}` }}
+          style={{ borderTop: `4px solid ${brand.surface}` }}
         >
           <div className="pp-ui-hd">
             <div>
@@ -504,7 +504,7 @@ export function EmbarkCruiseTradeBridge() {
                 <span className="pp-sep" aria-hidden="true">·</span>
                 <span
                   className="pp-brand-badge"
-                  style={{ backgroundColor: brand.effective, color: brand.foreground }}
+                  style={{ backgroundColor: brand.surface, color: brand.onSurface }}
                 >
                   {operatorName}
                 </span>

@@ -1662,7 +1662,7 @@ html[data-motion="off"] .pp *::after {
 }
 
 /* ==========================================================================
-   D14 Integrated Personalisation Bar ("Make it yours") & Topic Deep-Link Bar
+   D14 Topic Deep-Link Bar (the "Make it yours" bar was removed 27.11.2026; see BrandPanel)
    ========================================================================== */
 
 .pp :is(button, a, input, select) {
@@ -1700,193 +1700,6 @@ html[data-motion="off"] .pp *::after {
   line-height: 1.2;
   border: 1px solid rgba(15, 23, 42, 0.18);
   white-space: nowrap;
-}
-
-.pp-personalise-bar {
-  margin-bottom: 32px;
-  padding: 20px 24px;
-  border-radius: var(--pp-r-card);
-  background: #FFFFFF;
-  border: 1px solid #CBD5E1;
-  color: #0F172A;
-}
-
-.pp-personalise-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 16px;
-  padding-bottom: 4px;
-}
-
-.pp-personalise-title-group {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-}
-
-.pp-personalise-title {
-  font-family: var(--pp-display);
-  font-size: 18px;
-  font-weight: 700;
-  color: #0F172A;
-  letter-spacing: -0.01em;
-}
-
-.pp-personalise-note {
-  font-size: 13.5px;
-  color: #475569;
-}
-
-.pp-personalise-grid {
-  display: grid;
-  grid-template-columns: minmax(180px, 1.15fr) minmax(240px, 1.5fr) minmax(170px, 1fr) auto;
-  gap: 16px;
-  align-items: end;
-}
-
-.pp-personalise-field {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.pp-personalise-label {
-  font-size: 12.5px;
-  font-weight: 700;
-  color: #334155;
-}
-
-.pp-personalise-input,
-.pp-personalise-select {
-  height: 42px;
-  padding: 6px 12px;
-  border-radius: 8px;
-  border: 1px solid #94A3B8;
-  background: #F8FAFC;
-  color: #0F172A;
-  font-size: 14px;
-  font-weight: 600;
-  width: 100%;
-}
-
-.pp-personalise-colour-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-}
-
-.pp-swatch-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 36px;
-  padding: 0 10px;
-  border-radius: 8px;
-  border: 1px solid #CBD5E1;
-  background: #F8FAFC;
-  color: #1E293B;
-  font-size: 12.5px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.pp-swatch-btn[aria-pressed="true"] {
-  border-color: #0F172A;
-  background: #E2E8F0;
-  font-weight: 700;
-}
-
-.pp-swatch-dot {
-  width: 14px;
-  height: 14px;
-  border-radius: 4px;
-  border: 1px solid rgba(15, 23, 42, 0.25);
-  flex-shrink: 0;
-}
-
-.pp-color-picker {
-  width: 36px;
-  height: 36px;
-  padding: 2px;
-  border-radius: 8px;
-  border: 1px solid #94A3B8;
-  background: #FFFFFF;
-  cursor: pointer;
-}
-
-.pp-hex-input {
-  width: 96px;
-  height: 36px;
-  padding: 4px 8px;
-  border-radius: 8px;
-  border: 1px solid #94A3B8;
-  background: #F8FAFC;
-  color: #0F172A;
-  font-family: var(--pp-figures);
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.pp-personalise-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
-.pp-personalise-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 42px;
-  padding: 0 14px;
-  border-radius: 10px;
-  border: 1px solid #334155;
-  background: #FFFFFF;
-  color: #0F172A;
-  font-size: 13.5px;
-  font-weight: 700;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.pp-personalise-btn:hover {
-  background: #F1F5F9;
-}
-
-.pp-personalise-reset {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 42px;
-  padding: 0 12px;
-  border-radius: 10px;
-  border: 1px solid #CBD5E1;
-  background: transparent;
-  color: #475569;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.pp-personalise-status {
-  margin-top: 10px;
-  font-size: 12.5px;
-  color: #475569;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.pp-personalise-error {
-  color: #881337;
-  font-weight: 600;
 }
 
 .pp-topic-bar {
@@ -1990,23 +1803,27 @@ html[data-motion="off"] .pp *::after {
 }
 
 @media (max-width: 1120px) {
-  .pp-personalise-grid {
-    grid-template-columns: 1fr 1fr;
-  }
   .pp-topic-nav-grid {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 767px) {
-  .pp-personalise-grid {
-    grid-template-columns: 1fr;
-  }
-  .pp-personalise-bar {
-    padding: 16px;
-  }
   .pp-topic-bar {
     flex-direction: column;
     align-items: stretch;
   }
 }
+
+/* ==========================================================================
+   Visitor brand (BrandPanel, 27.11.2026). A coded sample root carries data-brand plus the
+   --visitor-* values from lib/customer-brand.ts brandScope() only once the visitor picks a colour;
+   otherwise none of this applies and each sample keeps its designed colours. Fills use --visitor with
+   its measured foreground; accents and selected states use --visitor-ink (>= 4.5:1 on white and tint).
+   :is(.pp, [data-unified]) lifts these above the unified-route overrides in unified.css.
+   ========================================================================== */
+:is(.pp, [data-unified]) [data-brand] :is(.pp-seg-btn.is-active, .pp-ui-tab.is-active) { background: var(--visitor-ink); color: var(--visitor-on-ink); }
+:is(.pp, [data-unified]) [data-brand] :is(.pp-ui-meter i.is-filled, .pp-role-dot) { background: var(--visitor-ink); }
+:is(.pp, [data-unified]) [data-brand] .pp-diff-card.is-active { border-color: var(--visitor-ink); }
+:is(.pp, [data-unified]) [data-brand] .pp-action-primary:not(:disabled) { background: var(--visitor-ink); border-color: var(--visitor-ink); color: var(--visitor-on-ink); }
+:is(.pp, [data-unified]) [data-brand] .pp-brand-badge { background: var(--visitor); color: var(--visitor-fg); }

@@ -11,7 +11,7 @@
 import { useState } from 'react'
 import { useOptionalProductSession } from '@/components/acquisition/ProductSession'
 import type { AcquisitionAudience } from '@/lib/acquisition-preferences'
-import { customerBrand } from '@/lib/customer-brand'
+import { brandScope, customerBrand } from '@/lib/customer-brand'
 
 export type PortlinkSeatId = 'cl' | 'pa' | 'dmc' | 'ship'
 export type PortlinkStageId = 't48' | 'berth' | 'shorex' | 'settlement'
@@ -380,7 +380,7 @@ export function PortlinkLiveWorkspaceSample() {
   }
 
   return (
-    <div className="pp-sample-shell" data-testid="portlink-live-workspace-sample">
+    <div className="pp-sample-shell" data-testid="portlink-live-workspace-sample" data-brand={brandScope(session?.preferences.brandColor ?? '') ? '' : undefined} style={brandScope(session?.preferences.brandColor ?? '') as React.CSSProperties | undefined}>
       {/* Top interactive controls bar */}
       <div className="pp-sample-controls">
         <div className="pp-control-block">
@@ -430,7 +430,7 @@ export function PortlinkLiveWorkspaceSample() {
           <span className="pp-role-person">{seat.person}</span>
           <span
             className="pp-brand-badge"
-            style={{ backgroundColor: brand.effective, color: brand.foreground }}
+            style={{ backgroundColor: brand.surface, color: brand.onSurface }}
           >
             {activeOrg}
           </span>
@@ -442,7 +442,7 @@ export function PortlinkLiveWorkspaceSample() {
       <div
         className="pp-ui-card"
         data-ui
-        style={{ borderTop: `4px solid ${brand.effective}` }}
+        style={{ borderTop: `4px solid ${brand.surface}` }}
       >
         <div className="pp-ui-hd">
           <div>
@@ -589,7 +589,7 @@ export function PortlinkPdaFdaDiffSample() {
   const activeCompany = session?.preferences.companyName || 'Nordkyst Cruise Line'
 
   return (
-    <div className="pp-diff-shell" data-testid="portlink-pda-fda-diff">
+    <div className="pp-diff-shell" data-testid="portlink-pda-fda-diff" data-brand={brandScope(session?.preferences.brandColor ?? '') ? '' : undefined} style={brandScope(session?.preferences.brandColor ?? '') as React.CSSProperties | undefined}>
       {/* Three-card interactive ledger selector */}
       <div className="pp-diff-cards" role="group" aria-label="Select disbursement account stage">
         <button
@@ -639,7 +639,7 @@ export function PortlinkPdaFdaDiffSample() {
       <div
         className="pp-ui-card pp-diff-table-card"
         data-ui
-        style={{ borderTop: `4px solid ${brand.effective}` }}
+        style={{ borderTop: `4px solid ${brand.surface}` }}
       >
         <div className="pp-ui-hd">
           <div>
@@ -648,7 +648,7 @@ export function PortlinkPdaFdaDiffSample() {
               <span className="pp-sep" aria-hidden="true">·</span>
               <span
                 className="pp-brand-badge"
-                style={{ backgroundColor: brand.effective, color: brand.foreground }}
+                style={{ backgroundColor: brand.surface, color: brand.onSurface }}
               >
                 {activeCompany}
               </span>

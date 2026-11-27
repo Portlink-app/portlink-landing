@@ -55,7 +55,14 @@ export default function Privacy() {
           <p style={p}>
             The access form takes your name, work email, company and role, plus the operational questions
             shown for your role, such as fleet size, port calls per year, the tools you use today and the
-            ports you work. There is an optional message field.
+            ports you work. There is an optional message field. If you set a brand colour in the
+            Your brand panel, that colour is sent with the form too.
+          </p>
+          <p style={p}>
+            <strong>Your brand panel.</strong> The company name and colour you enter there stay in this
+            browser&apos;s local storage for seven days, to show the product examples in your colours
+            and to fill in the access form. Nothing is sent anywhere until you submit that form. Reset
+            in the panel clears them.
           </p>
           <p style={p}>
             <strong>This form stores nothing.</strong> It sends two emails through Resend and keeps no

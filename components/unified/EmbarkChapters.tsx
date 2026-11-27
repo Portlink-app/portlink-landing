@@ -10,7 +10,7 @@ import Link from 'next/link'
 import Film from '@/components/clone/Film'
 import { EMBARK_D14_ASSETS } from '@/components/product/d14Assets'
 import { EmbarkCruiseTradeBridge, EmbarkQuayCheckInSample } from '@/components/product/EmbarkQuayCheckInSample'
-import { ProductPersonalisationBar, ProductTopicBar } from '@/components/product/ProductPersonalisationBar'
+import { ProductTopicBar } from '@/components/product/ProductTopicBar'
 import { UNIFIED_MEDIA } from '@/lib/unified-media'
 import ProductEvidence from './ProductEvidence'
 
@@ -62,7 +62,6 @@ export default function EmbarkChapters() {
         </div>
         <div className="u-sample pp pp--embark">
           <p className="u-sample-label"><strong>Interactive example</strong><span>Sample departures, not a live account.</span></p>
-          <ProductPersonalisationBar defaultTopic="capacity" />
           <EmbarkQuayCheckInSample />
         </div>
         <ProductTopicBar topicId="capacity" title="Capacity and quay check-in" summary="See capacity change, resolve seat shortages and check guests in." />

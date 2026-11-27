@@ -3,7 +3,6 @@
 
 import Link from 'next/link'
 import ProductHeader from '@/components/product/ProductHeader'
-import { ProductPersonalisationBar } from '@/components/product/ProductPersonalisationBar'
 import ProductFragment from './ProductFragment'
 import { useProductSession } from './ProductSession'
 import { demoRecord, productSlug, topics } from './journey-content'
@@ -91,8 +90,6 @@ export default function ProductJourney({ topicId }: { topicId?: string }) {
           id={activeTopic.anchor}
         >
           <div className="pp-wrap">
-            <ProductPersonalisationBar defaultTopic={activeTopic.id} />
-
             <ProductFragment
               product={s.product}
               audience={s.preferences.audience}

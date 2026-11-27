@@ -1,4 +1,4 @@
-/** Berth Link, preview proposal. The sole geometry source for SVG and mesh generation. */
+/** Berth Link, the Portlink public symbol (confirmed by David 27.11.2026). The sole geometry source for SVG and mesh generation. */
 export const berthLink = {
   viewBox: [0, 0, 64, 64],
   tileRadius: 12,

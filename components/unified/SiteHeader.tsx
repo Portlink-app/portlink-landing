@@ -4,6 +4,15 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { useMotionAllowed, setManualMotion } from '@/components/film/useFilm'
+import { UNIFIED_MEDIA, type ProductEvidence } from '@/lib/unified-media'
+
+/** Products menu rows: one line each and a small real screen (PLAN-2026-11-27.md, site map). */
+const products: readonly { name: string; href: string; line: string; asset: ProductEvidence }[] = [
+  { name: 'Portlink Platform', href: '/platform/', line: 'One record for every port call.', asset: UNIFIED_MEDIA.readiness },
+  { name: 'Embark', href: '/embark/', line: 'Bookings and departures for tour operators.', asset: UNIFIED_MEDIA.departures },
+  { name: 'Wheelhouse', href: '/wheelhouse/', line: 'Tasks tied to the work they belong to.', asset: UNIFIED_MEDIA.wheelhouseBoard },
+]
+const thumb = (asset: ProductEvidence) => [...asset.derivatives].sort((a, b) => Math.abs(a.width - 640) - Math.abs(b.width - 640))[0] ?? asset
 
 const destinations = [['Platform', '/platform/'], ['Embark', '/embark/'], ['Wheelhouse', '/wheelhouse/'], ['Team', '/team/']] as const
 
@@ -13,6 +22,7 @@ export default function SiteHeader() {
   const trigger = useRef<HTMLButtonElement>(null)
   const [open, setOpen] = useState(false)
   const [primaryVisible, setPrimaryVisible] = useState(true)
+  const productsMenu = useRef<HTMLDetailsElement>(null)
   const motion = useMotionAllowed()
 
   useEffect(() => {
@@ -26,6 +36,19 @@ export default function SiteHeader() {
     })
     document.querySelectorAll('[data-unified-primary], [data-unified] #access button[type="submit"]').forEach(el => observer.observe(el))
     return () => observer.disconnect()
+  }, [pathname])
+
+  // The Products menu is a native disclosure (works without JavaScript); close it on navigation,
+  // Escape and any click outside it.
+  useEffect(() => {
+    const menu = productsMenu.current
+    if (!menu) return
+    menu.open = false
+    const outside = (event: PointerEvent) => { if (menu.open && !menu.contains(event.target as Node)) menu.open = false }
+    const escape = (event: KeyboardEvent) => { if (event.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary')?.focus() } }
+    document.addEventListener('pointerdown', outside)
+    document.addEventListener('keydown', escape)
+    return () => { document.removeEventListener('pointerdown', outside); document.removeEventListener('keydown', escape) }
   }, [pathname])
 
   useEffect(() => {
@@ -42,6 +65,7 @@ export default function SiteHeader() {
     }
   }, [open])
 
+  const current = (href: string) => pathname.replace(/\/$/, '') === href.slice(0, -1)
   const motionControl = <button type="button" aria-pressed={motion} onClick={() => setManualMotion(!motion)}>Motion {motion ? 'on' : 'off'}</button>
   return (
     <header className="unified-header">
@@ -51,7 +75,21 @@ export default function SiteHeader() {
           <img src="/brand/portlink-symbol-light.svg" width={32} height={32} alt="" />Portlink
         </Link>
         <nav className="unified-desktop-nav" aria-label="Main navigation">
-          {destinations.map(([label, href]) => <Link key={href} href={href} aria-current={pathname.replace(/\/$/, '') === href.slice(0, -1) ? 'page' : undefined}>{label}</Link>)}
+          <details className="unified-products" ref={productsMenu}>
+            <summary data-current={products.some(p => current(p.href)) ? '' : undefined}>Products</summary>
+            <div className="unified-products-panel">
+              {products.map(p => {
+                const t = thumb(p.asset)
+                return <Link key={p.href} href={p.href} aria-current={current(p.href) ? 'page' : undefined}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={t.src} width={t.width} height={t.height} alt="" loading="lazy" decoding="async" />
+                  <span><strong>{p.name}</strong><span>{p.line}</span></span>
+                </Link>
+              })}
+            </div>
+          </details>
+          <Link href="/team/" aria-current={current('/team/') ? 'page' : undefined}>Team</Link>
+          <Link href="/contact/" aria-current={current('/contact/') ? 'page' : undefined}>Contact</Link>
           {motionControl}
         </nav>
         <a className={`unified-header-action ${primaryVisible ? '' : 'commit-action'}`} href="#access">Book a walkthrough</a>

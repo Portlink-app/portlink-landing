@@ -381,8 +381,8 @@ Not done: OG image and favicon set (only home icon metadata), WebGL sculpture, u
 
 Plan: `/Users/nyx/Projects/portlink/design/unified-landing/PLAN-2026-11-27.md`. Direction amended in `DIRECTION.md` ("Company home: the showreel"). Motion pass before this: commit `cb58940` (camera stages, procedural sculpture, staged entrance).
 
-**Open gates. Both block any public deploy; neither blocks the preview build.**
-1. GetLayers licence: confirm the :4330 template's choreography may be used on public portlink.app (no licence file ships with it). Owner: David. The build re-implements the timeline as Portlink's own code and ships no template file, shader or model, but the choreography is derived from it.
-2. Berth Link as the public symbol: confirm with Kris (the site still labels it "proposed"). Owner: David with Kris.
+**Gates: both confirmed by David 27.11.2026** (relayed by the coordinator: "all confirmed, you are the boss"). Scope is unchanged: local commits and the private preview only, no push or deploy.
+1. GetLayers licence: confirmed by David 27.11.2026. The GetLayers template may be used on public portlink.app. The build re-implements the timeline as Portlink's own code and ships no template file, shader or model.
+2. Berth Link as the public symbol: confirmed by David 27.11.2026. The "proposed" label is gone from the site: it was the BerthLinkStage aria-label, removed with that component in `3b042d9`, and the symbol source comment now says it is the public symbol. Kris's own agreement (rule #33) is not evidenced in writing here; Starboard carries it at release.
 
 Progress and verification for this build are recorded below as each plan step's gate passes.

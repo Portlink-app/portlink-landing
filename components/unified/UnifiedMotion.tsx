@@ -65,8 +65,11 @@ export default function UnifiedMotion() {
       // ease would be overwritten on the next frame, pulling the page back. Lenis writes scrollY
       // to its animated position itself, so a native scroll more than 2px away from it is an
       // outside jump: adopt it. Scroll events run before animation frames, so this lands first.
+      // A wheel turn straight after a jump can arrive before that scroll event; it would ease from
+      // the old position and pull the page back, so the same check runs first on wheel (capture).
       resync = () => { if (Math.abs(window.scrollY - instance.animatedScroll) > 2) instance.scrollTo(window.scrollY, { immediate: true, force: true }) }
       window.addEventListener('scroll', resync, { passive: true })
+      window.addEventListener('wheel', resync, { passive: true, capture: true })
     }
 
     const restores: (() => void)[] = []
@@ -79,7 +82,7 @@ export default function UnifiedMotion() {
           if (!restore) return
           restores.push(restore)
           gsap.from(h.querySelectorAll('.u-w > span'), {
-            yPercent: 108, duration: 0.8, ease: 'expo.out', stagger: 0.05,
+            yPercent: 108, duration: 0.5, ease: 'expo.out', stagger: 0.03,
             scrollTrigger: { trigger: h, start: 'top 88%', once: true },
           })
         })
@@ -143,7 +146,7 @@ export default function UnifiedMotion() {
       ctx.revert()
       restores.forEach(fn => fn())
       if (tick) gsap.ticker.remove(tick)
-      if (resync) window.removeEventListener('scroll', resync)
+      if (resync) { window.removeEventListener('scroll', resync); window.removeEventListener('wheel', resync, { capture: true }) }
       lenis?.destroy()
     }
   }, [motion, pathname])

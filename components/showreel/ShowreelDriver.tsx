@@ -41,6 +41,7 @@ function boot(root: HTMLElement): () => void {
   const labelLetters = letters('label')
   const recordLetters = [...letters('record'), ...letters('record2')]
   const tiles = [...root.querySelectorAll<HTMLElement>('[data-sr-tile]')]
+  const sideLeads = [{ e: el.side1, base: 90 }, { e: el.side2, base: 180 }].map(({ e, base }) => ({ e: e.querySelector<HTMLElement>('.sr-side-lead')!, base }))
 
   // Write cache: one DOM write per changed property; originals restored on teardown.
   const cache = new Map<HTMLElement, Record<string, string>>()
@@ -51,6 +52,11 @@ function boot(root: HTMLElement): () => void {
     if (c[prop] === value) return
     c[prop] = value
     e.style.setProperty(prop, value)
+  }
+  // A layer faded to nothing is hidden too, so its text leaves hit testing and the accessibility tree.
+  const fade = (e: HTMLElement, o: number) => {
+    w(e, 'opacity', o.toFixed(3))
+    w(e, 'visibility', o > 0.001 ? 'visible' : 'hidden')
   }
   const letter = (e: HTMLElement, l: Letter, u: number) => {
     w(e, 'transform', `translate3d(0, ${l.y.toFixed(2)}%, 0)`)
@@ -150,9 +156,10 @@ function boot(root: HTMLElement): () => void {
     const { W, H, u } = geo
     w(el.backdrop, 'opacity', f.backdrop.toFixed(3))
     w(el.glow, 'opacity', f.glow.toFixed(3))
-    w(el.marquee, 'opacity', f.marqueeOpacity.toFixed(3))
+    fade(el.marquee, f.marqueeOpacity)
     w(el.marquee, 'filter', f.marqueeBlur > 0.1 ? `blur(${f.marqueeBlur.toFixed(1)}px)` : 'none')
-    w(el.rig, 'transform', `translate3d(${(f.rigX * W / 100).toFixed(1)}px, ${(f.rigY * H / 100).toFixed(1)}px, ${f.rigZ.toFixed(1)}px)`)
+    w(el.rig, 'transform', `translate3d(${(f.rigX * W / 100).toFixed(1)}px, ${(f.rigY * H / 100).toFixed(1)}px, 0)`)
+    w(el.rig, '--rz', `${f.rigZ.toFixed(1)}px`)
     w(el.carousel, 'transform', `translateZ(${(-f.fly * geo.fb * u).toFixed(1)}px) rotateY(${f.carouselRotate.toFixed(2)}deg)`)
 
     // Hero card: clip from the full card to the carousel card, turn 90 degrees, step out to the radius.
@@ -161,8 +168,7 @@ function boot(root: HTMLElement): () => void {
     w(el.hero, 'clip-path', `inset(${iy.toFixed(1)}px ${ix.toFixed(1)}px round ${(2.2 * u).toFixed(1)}px)`)
     w(el.hero, 'transform', `rotateZ(${f.cardRotate.toFixed(2)}deg) translateZ(${(f.open * geo.r * u + 1).toFixed(1)}px)`)
     w(el.hero, 'opacity', f.heroVisible ? '1' : '0')
-    w(el.heroCopy, 'opacity', f.heroCopy.toFixed(3))
-    w(el.heroCopy, 'visibility', f.heroCopy > 0 ? 'visible' : 'hidden')
+    fade(el.heroCopy, f.heroCopy)
     heroLetters.forEach((e, i) => letter(e, heroLetter(f, i, heroLetters.length), u))
     labelLetters.forEach((e, i) => letter(e, labelLetter(f, i), u))
 
@@ -186,6 +192,12 @@ function boot(root: HTMLElement): () => void {
     }
     side(el.side1, 90, f.heroVisible ? 1 : 0)
     side(el.side2, 180, f.heroVisible ? 1 : 0)
+    // A card's line shows only while that card faces the viewer, so no turning card ever lies over it.
+    sideLeads.forEach(({ e, base }) => {
+      const facing = Math.cos(((base + f.carouselRotate) * Math.PI) / 180)
+      const o = Math.min(1, Math.max(0, (facing - 0.75) / 0.2))
+      fade(e, o)
+    })
     side(el.side3, 270, f.berthCardOpacity)
 
     // Through the gangway: the panel holds screen size while the carousel flies back, the symbol grows.
@@ -198,10 +210,10 @@ function boot(root: HTMLElement): () => void {
     const gt = f.gangwayTint.toFixed(3)
     if (gangway.getAttribute('opacity') !== gt) gangway.setAttribute('opacity', gt)
     recordLetters.forEach((e, i) => letter(e, recordLetter(f, i, recordLetters.length), u))
-    w(el.recordBody, 'opacity', f.recordCopy.toFixed(3))
+    fade(el.recordBody, f.recordCopy)
     w(el.recordBody, 'transform', `translateY(${((1 - f.recordCopy) * 3 * u).toFixed(1)}px)`)
 
-    w(el.cta, 'opacity', f.carouselCta.toFixed(3))
+    fade(el.cta, f.carouselCta)
     w(el.cta, 'transform', `translate(-50%, ${((1 - f.carouselCta) * 2.5 * H / 100).toFixed(1)}px)`)
     w(el.cta, 'pointer-events', f.carouselCta > 0.5 ? 'auto' : 'none')
 
@@ -217,11 +229,11 @@ function boot(root: HTMLElement): () => void {
     }
     const go = f.grid.toFixed(3)
     tiles.forEach(tile => w(tile, 'opacity', go))
-    w(el.finale, 'opacity', f.finaleVisible ? '1' : '0')
+    fade(el.finale, f.finaleVisible ? 1 : 0)
     w(el.finale, 'border-radius', `${f.finaleRadius.toFixed(1)}px`)
-    w(el.finaleCopy, 'opacity', f.finaleCopy.toFixed(3))
+    fade(el.finaleCopy, f.finaleCopy)
     w(el.finaleCopy, 'transform', `translateY(${((1 - f.finaleCopy) * 6 * H / 100).toFixed(1)}px)`)
-    w(el.finaleFrame, 'opacity', f.finaleFrame.toFixed(3))
+    fade(el.finaleFrame, f.finaleFrame)
 
     // Scenes.
     if (f.live.hero) ensureHero()

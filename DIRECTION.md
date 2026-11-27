@@ -69,7 +69,7 @@ Chose: Lenis + GSAP ScrollTrigger + a procedural Three.js sculpture and a scrubb
 
 ### Company home: the showreel (supersedes the company bullet above)
 
-**Ruling, 27.11.2026 (David, relayed by the coordinator):** "Yes, build it", approving `/Users/nyx/Projects/portlink/design/unified-landing/PLAN-2026-11-27.md`: the home is built from the :4330 showreel, re-skinned to Berth Link and the master palette, with three calm product pages. Preview only until two open gates close: the GetLayers licence for the template's choreography, and Kris's confirmation of Berth Link as the public symbol. Neither blocks the build; both block any public deploy.
+**Ruling, 27.11.2026 (David, relayed by the coordinator):** "Yes, build it", approving `/Users/nyx/Projects/portlink/design/unified-landing/PLAN-2026-11-27.md`: the home is built from the :4330 showreel, re-skinned to Berth Link and the master palette, with three calm product pages. **Gates confirmed by David 27.11.2026** (relayed by the coordinator: "all confirmed, you are the boss"): the GetLayers template may be used on public portlink.app, and Berth Link is the public symbol. Kris's own agreement (rule #33) is not evidenced in writing here; Starboard carries it at release. Scope stays local commits and the private preview; release is a separate step.
 
 Storyboard (one scroll value p from 0 to 1 over the showreel track, 1 300vh on desktop and tablet, 1 100vh on phones; the template's timeline is re-implemented as Portlink's own pure functions of p, the 11 numbered moments are the plan's inventory):
 
@@ -86,7 +86,7 @@ Storyboard (one scroll value p from 0 to 1 over the showreel track, 1 300vh on d
 
 Guarantees for the showreel. Every word, heading and link a reader needs is in server HTML: the hero card's h1, lead and actions, and the chapters after the track. Decorative copies (cards, rail, tiles, finale) are `aria-hidden` with non-focusable links. An inline script sets `html[data-showreel]` before first paint only when motion is allowed; only then does CSS give the track its height and make the stage sticky, so no layout shift ever comes from the showreel mounting, and scroll-driven motion uses transform, opacity, filter and clip only. Without JavaScript, with reduced motion or with Motion off the home is the navy hero card and the chapters, with no track and no WebGL. Turning Motion off removes the track at once. Shaders and the sculpture are created only while their scene range is near, render only while visible, and are disposed on unmount.
 
-Chose: re-implement the showreel's choreography on the site's GSAP and Lenis driver with clip and transform geometry. Over: importing the template's react-spring engine and components (a second motion engine, template code under an unanswered licence, width and height animation that measured CLS 1.81) and over the harbour scene (WebKit p95 28 ms). Because: the reference look with one engine, no layout shift and content readable without JavaScript. Revisit-if: phone p95 above 20 ms in Chromium 4x or WebKit, CLS at or above 0.1, or the licence answer requires a rebuild without the choreography.
+Chose: re-implement the showreel's choreography on the site's GSAP and Lenis driver with clip and transform geometry. Over: importing the template's react-spring engine and components (a second motion engine, template code inside the site, width and height animation that measured CLS 1.81) and over the harbour scene (WebKit p95 28 ms). Because: the reference look with one engine, no layout shift and content readable without JavaScript. Revisit-if: phone p95 above 20 ms in Chromium 4x or WebKit, or CLS at or above 0.1. (The licence question is closed: confirmed by David 27.11.2026.)
 
 ## Desktop + Mobile Product Choreography
 
@@ -109,7 +109,7 @@ Favicon: generated brand monochrome at 16/32/48px; ICO contains these three true
 Chose: product-performs composition, exact Berth Link geometry, server-rendered product chapters and one optional company sculpture.
 Over: dense-tiles (small fragments would obscure port-call evidence), quiet-instrument (440 to 560px reading column underserves dashboards), and a pinned cinematic route (delays role and access destinations).
 Because: the delivered product examples do the persuasive work and remain usable without motion. Small-size raster checks decide silhouette viability, not a decorative 3D render.
-Revisit-if: a 16px negative-space test fails, genuine product capture cannot support a claim, or founder evaluation rejects the proposed identity. Company-wide adoption and trademark clearance are outside this preview.
+Revisit-if: a 16px negative-space test fails, genuine product capture cannot support a claim, or Kris does not agree at release (Berth Link confirmed as the public symbol by David 27.11.2026; Kris's own agreement (rule #33) is not evidenced in writing here, Starboard carries it at release). Company-wide adoption and trademark clearance are outside this preview.
 
 The random draw's founder letter, single-field form and shutter reveal are rejected against the explicit brief: retain verified team material, the complete existing form and visible static content. Product-performs supplies evidence scale, not authority to replace working acquisition.
 

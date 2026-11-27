@@ -68,8 +68,9 @@ export function sample(p: number) {
     berthCardOpacity: 1 - slideIn,
     carouselCta: smooth(clamp01((turn - 0.9) / 0.1)) * (1 - smooth(clamp01((g - 0.4) / 0.06))),
     carouselRotate: spin * -270,
-    marqueeOpacity: turn * (1 - clamp01((g - 0.58) / 0.12)),
-    marqueeBlur: (1 - turn) * 20,
+    // The marquee arrives once the card has turned into its slot, so it never meets the hero copy.
+    marqueeOpacity: smooth(clamp01((turn - 0.7) / 0.3)) * (1 - clamp01((g - 0.58) / 0.12)),
+    marqueeBlur: (1 - smooth(clamp01((turn - 0.7) / 0.3))) * 20,
     backdrop: clamp01((0.75 - g) / 0.03),
     // The Berth Link mask: 8 units across at rest, then the camera passes through the gangway.
     maskSize: 8 + Math.pow(dive, 4) * 2400,

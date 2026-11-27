@@ -1,0 +1,119 @@
+/* eslint-disable @next/next/no-img-element */
+/**
+ * /embark/ chapters, visual contract 3.5, bounded by docs/UNIFIED-LANDING-TRUTH.md: payment and
+ * accounting support depends on configuration, templates are named generically, the cruise-trade
+ * sample is labelled illustrative and no OTA sync or competitor fee is claimed. Pricing stays
+ * qualitative (lib/unified-pricing.ts keeps public pricing off). Legacy /embark/ fragments
+ * (#quay-checkin, #paid-before, #cruise-bridge, #demo) stay as landing targets.
+ */
+import Link from 'next/link'
+import Film from '@/components/clone/Film'
+import { EMBARK_D14_ASSETS } from '@/components/product/d14Assets'
+import { EmbarkCruiseTradeBridge, EmbarkQuayCheckInSample } from '@/components/product/EmbarkQuayCheckInSample'
+import { ProductPersonalisationBar, ProductTopicBar } from '@/components/product/ProductPersonalisationBar'
+import { UNIFIED_MEDIA } from '@/lib/unified-media'
+import ProductEvidence from './ProductEvidence'
+
+export default function EmbarkChapters() {
+  return <>
+    <section id="bookings" className="u-chapter" data-tone="surface" aria-labelledby="bookings-title">
+      <span id="paid-before" aria-hidden="true" />
+      <div className="unified-wrap u-pair">
+        <div className="u-copy">
+          <img src="/brand/embark-lockup.svg" alt="Embark by Portlink" width={168} height={39} />
+          <h2 id="bookings-title">Your website. Your bookings.</h2>
+          <p>Add booking to the site you already have, or launch a new one from an Embark website template.</p>
+          <ul className="u-points">
+            <li><strong>Seats are held while guests book.</strong><span>Capacity is locked when a booking starts, so two guests cannot take the last place on a boat.</span></li>
+            <li><strong>Templates when you want a new site.</strong><span>Website templates come with the website option, styled to your business.</span></li>
+          </ul>
+        </div>
+        <ProductEvidence asset={UNIFIED_MEDIA.bookings} />
+      </div>
+      <div className="unified-wrap"><ProductTopicBar topicId="bookings" title="Direct bookings" summary="Keep website bookings, group arrangements and payments explicit." /></div>
+    </section>
+
+    <section id="dispatch" className="u-chapter" aria-labelledby="dispatch-title">
+      <div className="unified-wrap">
+        <div className="u-intro">
+          <h2 id="dispatch-title">Know what leaves today.</h2>
+          <p>Departures, boats, guides and check-in in one operational view. <a href="#quay-checkin" className="interactive-link">Try quay check-in</a></p>
+        </div>
+        <figure className="unified-evidence">
+          <Film
+            src={EMBARK_D14_ASSETS.ch3DispatchRoster.filmBase}
+            poster={EMBARK_D14_ASSETS.ch3DispatchRoster.desktop}
+            alt={UNIFIED_MEDIA.dispatch.alt}
+            width={EMBARK_D14_ASSETS.ch3DispatchRoster.width}
+            height={EMBARK_D14_ASSETS.ch3DispatchRoster.height}
+            className="u-film"
+          />
+          <figcaption>Embark dispatch. Historical demonstration data.</figcaption>
+        </figure>
+        <ProductTopicBar topicId="departures" title="Departures and guides" summary="Bring booked guests, boats and guide assignments together." />
+      </div>
+    </section>
+
+    <section id="quay-checkin" className="u-chapter" data-tone="surface" aria-labelledby="checkin-title">
+      <div className="unified-wrap">
+        <div className="u-intro">
+          <h2 id="checkin-title">Check guests in on the pier.</h2>
+          <p>Board a group, swap in a bigger boat when seats run short, and see the change on the departure.</p>
+        </div>
+        <div className="u-sample pp pp--embark">
+          <p className="u-sample-label"><strong>Interactive example</strong><span>Sample departures, not a live account.</span></p>
+          <ProductPersonalisationBar defaultTopic="capacity" />
+          <EmbarkQuayCheckInSample />
+        </div>
+        <ProductTopicBar topicId="capacity" title="Capacity and quay check-in" summary="See capacity change, resolve seat shortages and check guests in." />
+      </div>
+    </section>
+
+    <section id="payments" className="u-chapter" data-ds-scope="brand" aria-labelledby="payments-title">
+      <div className="unified-wrap u-pair u-pair--flip">
+        <div className="u-copy">
+          <h2 id="payments-title">Built for Nordic payments.</h2>
+          <p>Take payment the way local guests and business customers expect, wherever your account is set up for it.</p>
+          <ul className="u-points">
+            <li><strong>Vipps MobilePay.</strong><span>Offered at checkout when it is configured for your account and the booking&apos;s currency.</span></li>
+            <li><strong>Card payments.</strong><span>Through your connected payment account. Until one is connected, Embark takes no live payments.</span></li>
+            <li><strong>Accounting.</strong><span>Connections for Fiken, Tripletex and e-conomic, active once each one is configured.</span></li>
+          </ul>
+        </div>
+        <ProductEvidence asset={UNIFIED_MEDIA.operator} />
+      </div>
+    </section>
+
+    <section id="trade" className="u-chapter" aria-labelledby="trade-title">
+      <span id="cruise-bridge" aria-hidden="true" />
+      <div className="unified-wrap">
+        <div className="u-intro">
+          <h2 id="trade-title">Connect to cruise demand.</h2>
+          <p>Handle cruise requests and partner bookings next to your daily departures. <Link href="/platform/#dmc" className="interactive-link">How DMCs work in Portlink</Link></p>
+        </div>
+        <div className="u-sample pp pp--embark">
+          <p className="u-sample-label"><strong>Illustrative workflow</strong><span>How a DMC request and a departure could meet. Not a description of a live connection.</span></p>
+          <EmbarkCruiseTradeBridge />
+        </div>
+      </div>
+    </section>
+
+    <section className="u-chapter" data-tone="surface" aria-label="Tasks and pricing">
+      <span id="demo" aria-hidden="true" />
+      <div className="unified-wrap u-pair u-pair--even">
+        <article id="tasks" className="u-copy" aria-labelledby="tasks-title">
+          <h2 id="tasks-title">Keep the follow-up moving.</h2>
+          <p>The work around a departure, from supplier checks to guest follow-up, belongs in Wheelhouse, Portlink&apos;s task product. <Link href="/wheelhouse/#automation" className="interactive-link">See Wheelhouse</Link></p>
+        </article>
+        <article id="pricing" className="u-copy" aria-labelledby="pricing-title">
+          <h2 id="pricing-title">Pricing for your operation.</h2>
+          <p>Transparent Nordic pricing with no per-seat fees. Tell us about your season and we will show you what it costs.</p>
+          <div className="u-next">
+            <a href="#access" className="interactive-link">Ask for pricing</a>
+            <a href="/start/?product=embark&audience=operator" className="interactive-link">Talk to the team</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </>
+}

@@ -21,6 +21,8 @@ export const MOTION_CHANGE_EVENT = 'portlink:motion-change'
 export function setManualMotion(enabled: boolean): void {
   if (typeof document === 'undefined') return
   document.documentElement.dataset.motion = enabled ? 'on' : 'off'
+  // The unified routes' CSS entrance (html[data-intro]) must not replay once motion is off.
+  if (!enabled) delete document.documentElement.dataset.intro
   window.dispatchEvent(new CustomEvent(MOTION_CHANGE_EVENT, { detail: { enabled } }))
 }
 

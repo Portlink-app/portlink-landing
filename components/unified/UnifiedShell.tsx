@@ -5,12 +5,28 @@ import { display, body } from '@/components/acquisition/fonts'
 import CookieSettingsButton from '@/components/consent/CookieSettingsButton'
 import SiteHeader from './SiteHeader'
 import UnifiedMotion from './UnifiedMotion'
+import { berthLink, symbolRectPath } from '@/lib/brand/portlink-symbol'
 import '@/app/master-palette.css'
 import './unified.css'
 
-export default function UnifiedShell({ children }: { children: ReactNode }) {
+/*
+ * Runs while the document is parsed, before the hero paints. Only when motion is allowed does it
+ * set html[data-intro], which starts the CSS entrance (unified.css, "Staged entrance"); without
+ * JavaScript, with reduced motion or with Motion off nothing is ever hidden. The company page also
+ * asks for the intro loader, once per browser session, cleared after it has played.
+ */
+const introScript = (loader: boolean) => `(function(){try{var d=document.documentElement;if(matchMedia('(prefers-reduced-motion: reduce)').matches||d.dataset.motion==='off')return;d.dataset.intro='play';${loader ? "if(!sessionStorage.getItem('pl-intro')){sessionStorage.setItem('pl-intro','1');d.dataset.introLoader='1';setTimeout(function(){delete d.dataset.introLoader},1200)}" : ''}}catch(e){}})()`
+
+const { link } = berthLink.variants.brand
+
+export default function UnifiedShell({ children, loader = false }: { children: ReactNode; loader?: boolean }) {
   return (
     <div data-unified data-theme="light" className={`${display.variable} ${body.variable}`}>
+      <script dangerouslySetInnerHTML={{ __html: introScript(loader) }} />
+      {loader && <div className="u-loader" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><path className="u-loader-quay" d={berthLink.quay.map(symbolRectPath).join('')} /><path className="u-loader-vessel" d={berthLink.vessel.map(symbolRectPath).join('')} /><path className="u-loader-gangway" d={symbolRectPath(berthLink.gangway)} fill={link} /></svg>
+      </div>}
+      <div className="u-progress" aria-hidden="true"><span /></div>
       <SiteHeader />
       <main id="main" tabIndex={-1}>
         {children}

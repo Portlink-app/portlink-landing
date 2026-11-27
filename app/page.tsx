@@ -47,7 +47,7 @@ const roles = [
 ] as const
 
 export default function Home() {
-  return <UnifiedShell>
+  return <UnifiedShell loader>
     <Hero company title="Maritime work, connected." description="Portlink connects port calls, excursion operations and the work around them. Built in Norway for teams on shore and at sea." explore={{ href: '#suite', label: 'Explore the products' }}>
       <BerthLinkStage />
     </Hero>
@@ -75,6 +75,13 @@ export default function Home() {
         </div>
       </div>
     </section>
+
+    {/* Product marquee: decorative repetition of the capability names; the static row reads the same. */}
+    <div className="u-marquee" data-ds-scope="brand" aria-hidden="true">
+      <div className="u-marquee-track">
+        {[0, 1].map(copy => <span key={copy}>{['Port calls', 'Voyage planning', 'PDA to FDA', 'Departures', 'Quay check-in', 'Direct bookings', 'Boards', 'Pipeline'].map(item => <span key={item}>{item}</span>)}</span>)}
+      </div>
+    </div>
 
     <section id="roles" className="u-chapter" aria-labelledby="roles-title">
       <div className="unified-wrap">

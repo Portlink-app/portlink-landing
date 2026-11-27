@@ -1,13 +1,17 @@
 'use client'
 
 /**
- * Motion spine for the unified routes (DIRECTION.md, Storyboard & Motion Spine).
+ * Motion spine for the unified routes (DIRECTION.md, Storyboard & Motion Spine, ruling 27.11.2026).
  *
  * Content is complete in server HTML. Only once useMotionAllowed() is true (never on the server,
  * never under reduced motion or Motion off) does this island:
- *  - run Lenis on desktop fine pointers, synced to the GSAP ticker;
- *  - give the parts of each chapter one entrance: at most 12px of travel over 320ms, staggered,
- *    triggered once by ScrollTrigger as the chapter enters.
+ *  - run Lenis on fine pointers from 1024px, synced to the GSAP ticker, adopting outside jumps;
+ *  - raise each chapter's h2 word by word from a mask, then its copy, points and samples;
+ *  - open product pictures with a scrubbed clip wipe while they settle from 1.12 scale;
+ *  - expand navy chapters from an inset rounded panel to full bleed as they arrive;
+ *  - turn the product marks in like emblems, fill the scroll progress bar, pause the marquee
+ *    while it is off screen.
+ * The hero entrance is CSS (html[data-intro]); the camera stages and the sculpture own themselves.
  * Everything is reverted on unmount or when motion is switched off, so no element is left hidden.
  */
 import { useEffect } from 'react'
@@ -17,7 +21,25 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 import { useMotionAllowed } from '@/components/film/useFilm'
 
-const PARTS = ':scope h2, :scope .u-intro p, :scope [data-reveal], :scope .unified-evidence, :scope .u-suite-row, :scope .u-roles li, :scope .u-points li'
+const COPY = ':scope .u-intro p, :scope .u-copy > p, :scope .u-copy > .u-next, :scope [data-reveal], :scope .u-roles li, :scope .u-points li, :scope .u-record-types li, :scope .u-sample, :scope .u-role-tabs, :scope .u-pilot-list li'
+const outsideOwned = (el: Element) => !el.closest('[data-ui], .unified-hero, .u-camera, .unified-symbol-stage')
+
+/** Wrap each word of a text-only heading in a mask; returns the restore function. */
+function splitWords(heading: HTMLElement) {
+  if (heading.children.length || !heading.textContent?.trim()) return null
+  const original = heading.textContent
+  heading.textContent = ''
+  original.split(/(\s+)/).forEach(part => {
+    if (/^\s+$/.test(part) || !part) { heading.append(part); return }
+    const mask = document.createElement('span')
+    mask.className = 'u-w'
+    const word = document.createElement('span')
+    word.textContent = part
+    mask.append(word)
+    heading.append(mask)
+  })
+  return () => { heading.textContent = original }
+}
 
 export default function UnifiedMotion() {
   const motion = useMotionAllowed()
@@ -26,7 +48,7 @@ export default function UnifiedMotion() {
   useEffect(() => {
     if (!motion) return
     gsap.registerPlugin(ScrollTrigger)
-    const root = document.querySelector('[data-unified] main')
+    const root = document.querySelector<HTMLElement>('[data-unified] main')
     if (!root) return
 
     let lenis: Lenis | null = null
@@ -47,26 +69,79 @@ export default function UnifiedMotion() {
       window.addEventListener('scroll', resync, { passive: true })
     }
 
+    const restores: (() => void)[] = []
     const ctx = gsap.context(() => {
-      root.querySelectorAll<HTMLElement>(':scope > section, :scope > div > section, :scope .u-chapter').forEach(chapter => {
-        const parts = [...chapter.querySelectorAll<HTMLElement>(PARTS)].filter(el => !el.closest('[data-ui]'))
-        if (!parts.length) return
-        gsap.from(parts, {
-          y: 12,
-          opacity: 0,
-          duration: 0.32,
-          ease: 'power2.out',
-          stagger: 0.07,
-          scrollTrigger: { trigger: chapter, start: 'top 85%', once: true },
+      // Chapter headings and copy.
+      root.querySelectorAll<HTMLElement>('.u-chapter').forEach(chapter => {
+        const headings = [...chapter.querySelectorAll<HTMLElement>('h2')].filter(outsideOwned)
+        headings.forEach(h => {
+          const restore = splitWords(h)
+          if (!restore) return
+          restores.push(restore)
+          gsap.from(h.querySelectorAll('.u-w > span'), {
+            yPercent: 108, duration: 0.8, ease: 'expo.out', stagger: 0.05,
+            scrollTrigger: { trigger: h, start: 'top 88%', once: true },
+          })
+        })
+        const copy = [...chapter.querySelectorAll<HTMLElement>(COPY)].filter(outsideOwned)
+        if (copy.length) gsap.from(copy, {
+          y: 24, opacity: 0, duration: 0.7, ease: 'power3.out', stagger: 0.07,
+          scrollTrigger: { trigger: chapter, start: 'top 78%', once: true },
         })
       })
+
+      // Product pictures: scrubbed clip wipe and settle.
+      root.querySelectorAll<HTMLElement>('.unified-evidence > picture, .u-figures picture').forEach(picture => {
+        if (!outsideOwned(picture)) return
+        const img = picture.querySelector('img')
+        const trigger = { trigger: picture, start: 'top 96%', end: 'top 45%', scrub: 0.5 }
+        gsap.fromTo(picture, { clipPath: 'inset(16% 4% 0% 4% round 16px)' }, { clipPath: 'inset(0% 0% 0% 0% round 12px)', ease: 'none', scrollTrigger: trigger })
+        if (img) gsap.fromTo(img, { scale: 1.12 }, { scale: 1, ease: 'none', scrollTrigger: trigger })
+      })
+
+      // Upright phone captures rise instead: a clip on that tall lazy image kept Chrome from loading it.
+      root.querySelectorAll<HTMLElement>('.u-phone').forEach(phone => {
+        if (outsideOwned(phone)) gsap.from(phone, { y: 48, opacity: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: phone, start: 'top 85%', once: true } })
+      })
+
+      // Section-to-section: navy chapters expand from an inset panel to full bleed.
+      root.querySelectorAll<HTMLElement>('.u-chapter[data-ds-scope="brand"], .u-marquee').forEach(section => {
+        gsap.fromTo(section, { clipPath: 'inset(4% 3% 4% 3% round 32px)' }, {
+          clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none',
+          scrollTrigger: { trigger: section, start: 'top bottom', end: 'top 30%', scrub: 0.5 },
+        })
+      })
+
+      // Product marks turn in like emblems.
+      root.querySelectorAll<HTMLElement>('.u-suite-row').forEach(row => {
+        const mark = row.querySelector('.u-product-name img')
+        if (mark) gsap.from(mark, { rotate: -180, scale: 0.4, opacity: 0, duration: 0.9, ease: 'back.out(1.6)', scrollTrigger: { trigger: row, start: 'top 80%', once: true } })
+      })
+
+      // Scroll progress.
+      const bar = document.querySelector('[data-unified] .u-progress span')
+      if (bar) gsap.to(bar, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: document.documentElement, start: 'top top', end: 'bottom bottom', scrub: 0.3 } })
     }, root)
+
+    // Marquee runs only while on screen.
+    const marquees = [...root.querySelectorAll<HTMLElement>('.u-marquee')]
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      const el = e.target as HTMLElement
+      if (e.isIntersecting) delete el.dataset.paused; else el.dataset.paused = ''
+    }))
+    marquees.forEach(m => io.observe(m))
 
     const onHidden = () => { if (document.visibilityState !== 'visible') lenis?.stop(); else lenis?.start() }
     document.addEventListener('visibilitychange', onHidden)
+    // Images and the sculpture settle the layout after load; measure again once they have.
+    const refresh = () => ScrollTrigger.refresh()
+    window.addEventListener('load', refresh)
     return () => {
+      window.removeEventListener('load', refresh)
       document.removeEventListener('visibilitychange', onHidden)
+      io.disconnect()
       ctx.revert()
+      restores.forEach(fn => fn())
       if (tick) gsap.ticker.remove(tick)
       if (resync) window.removeEventListener('scroll', resync)
       lenis?.destroy()

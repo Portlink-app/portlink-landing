@@ -185,3 +185,101 @@
   [data-unified] .unified-footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
   [data-unified] .unified-footer-grid > :first-child { grid-column: 1 / -1; }
 }
+
+/* ---------------------------------------------------------------------------------------------
+ * Motion (DIRECTION.md, Storyboard & Motion Spine, ruling 27.11.2026).
+ * Everything here is keyed on html[data-intro] (set before paint only when motion is allowed) or on
+ * attributes the motion island sets, so the static page is the default and is always complete.
+ * ------------------------------------------------------------------------------------------- */
+@keyframes u-rise { from { transform: translate3d(0, 108%, 0); } to { transform: none; } }
+@keyframes u-fade-up { from { opacity: 0; transform: translate3d(0, 24px, 0); } to { opacity: 1; transform: none; } }
+@keyframes u-drop { from { transform: translate3d(0, -100%, 0); } to { transform: none; } }
+@keyframes u-open { from { clip-path: inset(10% 7% 10% 7% round 24px); transform: scale(1.04); } to { clip-path: inset(0 0 0 0 round 0); transform: none; } }
+@keyframes u-loader-out { 0%, 45% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 0 100% 0); visibility: hidden; } }
+@keyframes u-loader-in-left { from { transform: translateX(-10px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes u-loader-in-right { from { transform: translateX(10px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes u-loader-link { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes u-marquee { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+
+[data-unified] .u-w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+[data-unified] .u-w > span { display: inline-block; will-change: transform; }
+
+/* Staged entrance: header, headline words, lead, actions, hero picture. Done by 1.2 s. */
+html[data-intro] [data-unified] .unified-header { animation: u-drop 0.7s cubic-bezier(0.2, 0.7, 0, 1) both; }
+html[data-intro] [data-unified] .unified-hero h1 .u-w > span { animation: u-rise 0.62s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(0.12s + var(--i, 0) * 0.06s); }
+html[data-intro] [data-unified] .unified-hero .lead { animation: u-fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.36s both; }
+html[data-intro] [data-unified] .unified-hero .unified-actions { animation: u-fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.46s both; }
+html[data-intro] [data-unified] .unified-hero-evidence { animation: u-open 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both; }
+html[data-intro-loader] [data-unified] .unified-hero h1 .u-w > span { animation-delay: calc(0.48s + var(--i, 0) * 0.05s); }
+html[data-intro-loader] [data-unified] .unified-hero .lead { animation-delay: 0.62s; }
+html[data-intro-loader] [data-unified] .unified-hero .unified-actions { animation-delay: 0.7s; }
+html[data-intro-loader] [data-unified] .unified-hero-evidence { animation-delay: 0.5s; }
+
+/* Intro loader (company page, once per session): Berth Link assembles on navy, then wipes up. */
+[data-unified] .u-loader { display: none; }
+html[data-intro-loader] [data-unified] .u-loader { display: grid; place-items: center; position: fixed; inset: 0; z-index: 100; background: var(--ds-brand); pointer-events: none; animation: u-loader-out 0.78s cubic-bezier(0.7, 0, 0.2, 1) both; }
+[data-unified] .u-loader svg { width: 96px; height: 96px; }
+[data-unified] .u-loader-quay, [data-unified] .u-loader-vessel { fill: var(--ds-on-brand, #f2f5f9); }
+html[data-intro-loader] [data-unified] .u-loader-quay { animation: u-loader-in-left 0.3s ease-out both; }
+html[data-intro-loader] [data-unified] .u-loader-vessel { animation: u-loader-in-right 0.3s ease-out both; }
+html[data-intro-loader] [data-unified] .u-loader-gangway { transform-box: fill-box; transform-origin: 0 50%; animation: u-loader-link 0.26s cubic-bezier(0.6, 0, 0.2, 1) 0.18s both; }
+
+/* Scroll progress under the header (moved by the motion island). */
+[data-unified] .u-progress { position: fixed; inset: 0 0 auto; height: 3px; z-index: 60; pointer-events: none; }
+[data-unified] .u-progress span { display: block; height: 100%; background: var(--ds-accent); transform: scaleX(0); transform-origin: 0 50%; }
+
+/* Hover and press. */
+[data-unified] .commit-action { transition: transform 0.18s ease, background-color 0.2s ease; }
+[data-unified] .commit-action:active { transform: scale(0.97); }
+[data-unified] .interactive-link { text-decoration-thickness: 1px; transition: text-decoration-thickness 0.18s ease, text-underline-offset 0.18s ease, color 0.18s ease; }
+[data-unified] .interactive-link:hover { text-decoration-thickness: 2px; text-underline-offset: 0.28em; }
+[data-unified] .unified-evidence picture { display: block; overflow: hidden; border-radius: inherit; }
+/* The hover lift uses the independent `scale` property, so it composes with the scroll reveal's transform. */
+[data-unified] .unified-evidence picture img { transition: scale 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+@media (hover: hover) { [data-unified] .unified-evidence:hover picture img { scale: 1.015; } [data-unified] .u-camera[data-live] .unified-evidence:hover picture img { scale: none; } }
+[data-unified] .u-product-name img { transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+[data-unified] .u-suite-row:hover .u-product-name img { transform: rotate(90deg); }
+[data-unified] .u-roles a { transition: color 0.18s ease, text-decoration-thickness 0.18s ease; }
+
+/* Product marquee (company page). Static row of the same names without motion. */
+[data-unified] .u-marquee { overflow: hidden; padding-block: 40px; background: var(--ds-brand); color: var(--ds-on-brand, #f2f5f9); }
+[data-unified] .u-marquee-track { display: flex; width: max-content; gap: 56px; font: 600 clamp(1.75rem, 1.2rem + 2vw, 3rem)/1.1 var(--ds-font-display); letter-spacing: -0.025em; white-space: nowrap; padding-inline: 28px; }
+[data-unified] .u-marquee-track > span, [data-unified] .u-marquee-track > span > span { display: inline-flex; align-items: center; gap: 56px; }
+[data-unified] .u-marquee-track > span > span::after { content: ''; width: 18px; height: 18px; background: var(--ds-accent-on-brand, #5fd1e0); border-radius: 2px; }
+html[data-intro] [data-unified] .u-marquee-track { animation: u-marquee 38s linear infinite; }
+[data-unified] .u-marquee[data-paused] .u-marquee-track { animation-play-state: paused; }
+
+/* Camera stage (product heroes). Static: the capture with its three steps listed below. */
+[data-unified] .u-camera-viewport { position: relative; overflow: hidden; border-radius: var(--ds-radius-lg, 12px); background: var(--ds-surface-1); }
+[data-unified] .u-camera-viewport img { display: block; width: 100%; height: auto; transform-origin: 0 0; will-change: transform; }
+[data-unified] .u-camera-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 24px 0 0; padding: 0; list-style: none; }
+[data-unified] .u-camera-steps li { display: grid; gap: 6px; align-content: start; }
+[data-unified] .u-camera-steps .u-step-count { font-size: var(--type-small); color: var(--ds-text-2); font-variant-numeric: tabular-nums; }
+[data-unified] .u-camera-steps strong { font: 600 var(--type-h3)/1.2 var(--ds-font-display); letter-spacing: -0.015em; }
+[data-unified] .u-camera-steps p { margin: 0; color: var(--ds-text-1); }
+[data-unified] .u-camera-bar { display: none; }
+/* Live (desktop, motion allowed): the stage holds while the steps scroll past. */
+[data-unified] .u-camera[data-live] { height: calc(100vh + var(--steps, 3) * 75vh); }
+[data-unified] .u-camera[data-live] .u-camera-sticky { position: sticky; top: 88px; }
+[data-unified] .u-camera[data-live] .unified-evidence { max-width: calc((100vh - 168px) * 1.6); margin-inline: auto; }
+[data-unified] .u-camera[data-live] .u-camera-frame { position: relative; }
+[data-unified] .u-camera[data-live] .u-camera-steps { display: block; position: absolute; left: 24px; bottom: 24px; width: min(380px, 42%); margin: 0; }
+[data-unified] .u-camera[data-live] .u-camera-steps li { position: absolute; left: 0; bottom: 0; width: 100%; padding: 20px 24px; background: var(--ds-surface-1); color: var(--ds-text-1); border-radius: var(--ds-radius-lg, 12px); opacity: 0; visibility: hidden; }
+[data-unified] .u-camera[data-live] .u-camera-bar { display: block; position: absolute; left: 0; right: 0; top: 0; height: 3px; z-index: 2; }
+[data-unified] .u-camera[data-live] .u-camera-bar span { display: block; height: 100%; background: var(--ds-accent); transform: scaleX(0); transform-origin: 0 50%; }
+@media (max-width: 767px) { [data-unified] .u-camera-steps { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
+
+/* Safety net: no CSS motion for reduced motion or Motion off, whatever the attributes say. */
+@media (prefers-reduced-motion: reduce) {
+  html[data-intro] [data-unified] *, html[data-intro] [data-unified] .u-loader { animation: none !important; }
+  [data-unified] .u-loader { display: none !important; }
+}
+html[data-motion="off"] [data-unified] * { animation: none !important; }
+html[data-motion="off"] [data-unified] .u-loader { display: none !important; }
+
+/* Sculpture over the static SVG frame (BerthLinkStage). */
+[data-unified] .unified-symbol-stage { position: relative; overflow: hidden; }
+[data-unified] .unified-symbol-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.6s ease; }
+[data-unified] .unified-symbol-stage svg { transition: opacity 0.6s ease; }
+[data-unified] .unified-symbol-stage[data-gl="ready"] canvas { opacity: 1; }
+[data-unified] .unified-symbol-stage[data-gl="ready"] svg { opacity: 0; }

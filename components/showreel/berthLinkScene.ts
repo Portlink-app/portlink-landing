@@ -1,7 +1,7 @@
 /**
- * Procedural Berth Link sculpture (DIRECTION.md, motion ruling 27.11.2026). Imported lazily by
- * BerthLinkStage only when motion is allowed and the hero is near the viewport; nothing here runs on
- * the server. Geometry is extruded from the canonical rectangles in lib/brand/portlink-symbol.ts
+ * Procedural Berth Link sculpture (DIRECTION.md, motion ruling 27.11.2026). Imported lazily by the
+ * showreel driver only when motion is allowed and the finale is near; nothing here runs on the
+ * server. Assembly runs once on its own ('time') or follows the scroll ('manual'). Geometry is extruded from the canonical rectangles in lib/brand/portlink-symbol.ts
  * (each bracket as one unioned outline, never overlapping boxes), so the silhouette is the symbol.
  * Brushed metal brackets, a cyan gangway, navy ground supplied by the stage. No model file.
  *
@@ -51,11 +51,13 @@ export type BerthLinkScene = {
   stop(): void
   setPointer(x: number, y: number): void
   setScroll(progress: number): void
+  /** Only with assembly 'manual': 0 apart, 1 joined (brackets close, then the gangway extends). */
+  setAssemble(progress: number): void
   resize(width: number, height: number): void
   dispose(): void
 }
 
-export function createBerthLinkScene(canvas: HTMLCanvasElement, { pixelRatio, onFirstFrame }: { pixelRatio: number; onFirstFrame: () => void }): BerthLinkScene {
+export function createBerthLinkScene(canvas: HTMLCanvasElement, { pixelRatio, onFirstFrame, assembly = 'time' }: { pixelRatio: number; onFirstFrame: () => void; assembly?: 'time' | 'manual' }): BerthLinkScene {
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' })
   renderer.setPixelRatio(pixelRatio)
   renderer.outputColorSpace = SRGBColorSpace
@@ -101,6 +103,7 @@ export function createBerthLinkScene(canvas: HTMLCanvasElement, { pixelRatio, on
 
   const pointer = { x: 0, y: 0, tx: 0, ty: 0 }
   let scroll = 0
+  let assembled = 0
   let raf = 0
   let running = false
   let born = -1
@@ -115,12 +118,12 @@ export function createBerthLinkScene(canvas: HTMLCanvasElement, { pixelRatio, on
     const dt = Math.min(0.05, (now - (last || now)) / 1000)
     last = now
     // Assembly, once: brackets close in, then the gangway extends between them.
-    const a = easeOut(t / 1.1)
+    const a = assembly === 'manual' ? easeOut(assembled / 0.6) : easeOut(t / 1.1)
     quay.position.x = -14 * (1 - a)
     vessel.position.x = 14 * (1 - a)
     quay.rotation.z = -0.12 * (1 - a)
     vessel.rotation.z = 0.12 * (1 - a)
-    gangway.scale.x = Math.max(0.001, easeOut((t - 0.75) / 0.6))
+    gangway.scale.x = Math.max(0.001, assembly === 'manual' ? easeOut((assembled - 0.55) / 0.45) : easeOut((t - 0.75) / 0.6))
     pointer.x += (pointer.tx - pointer.x) * Math.min(1, dt * 4)
     pointer.y += (pointer.ty - pointer.y) * Math.min(1, dt * 4)
     root.rotation.y = -0.58 + Math.sin(t * 0.35) * 0.26 + pointer.x * 0.35 + scroll * 1.3
@@ -136,6 +139,7 @@ export function createBerthLinkScene(canvas: HTMLCanvasElement, { pixelRatio, on
     stop() { running = false; cancelAnimationFrame(raf) },
     setPointer(x, y) { pointer.tx = x; pointer.ty = y },
     setScroll(p) { scroll = Math.min(1, Math.max(0, p)) },
+    setAssemble(p) { assembled = Math.min(1, Math.max(0, p)) },
     resize(width, height) {
       renderer.setSize(width, height, false)
       camera.aspect = width / Math.max(1, height)

@@ -376,3 +376,13 @@ Chose: commit with ambient git identity; leave `app/_ds/*` and `scripts/check-ds
 Verification at this checkpoint: `npm run verify` 0 (ESLint 0 errors, 18 img warnings), `tsc` 0, `ds:check --strict` ok v4.1.3, every postbuild step 0 (anchors: 211 links, 20 routes), humanize pass clean (no dashes, no buzzwords; disclaimers kept verbatim). website-verify: 0 browser FAIL on `/`, `/platform/`, `/embark/`, `/wheelhouse/` in hero-only and full mode; overall still FAIL on 64 static taste findings and signature findings across the whole repo (vendored `app/_ds`, generated `app/_fonts/fonts.css`, shared `product.css`, neighbouring routes), so no receipt. The surface-descriptor path is still blocked by `bin/website-surface.mjs` (grouped routes unresolved).
 
 Not done: OG image and favicon set (only home icon metadata), WebGL sculpture, unified pricing flag, imports chapter. Remaining WARNs: grey-body, outlined-box, size-count on the routes; on home also `#product-consent` lopsided/empty-middle (shared AccessSection), side-scroll at 768, name-only-title at 390, no-footage on home and Wheelhouse.
+
+## Showreel home build, 27.11.2026 (David: "Yes, build it" on PLAN-2026-11-27.md)
+
+Plan: `/Users/nyx/Projects/portlink/design/unified-landing/PLAN-2026-11-27.md`. Direction amended in `DIRECTION.md` ("Company home: the showreel"). Motion pass before this: commit `cb58940` (camera stages, procedural sculpture, staged entrance).
+
+**Open gates. Both block any public deploy; neither blocks the preview build.**
+1. GetLayers licence: confirm the :4330 template's choreography may be used on public portlink.app (no licence file ships with it). Owner: David. The build re-implements the timeline as Portlink's own code and ships no template file, shader or model, but the choreography is derived from it.
+2. Berth Link as the public symbol: confirm with Kris (the site still labels it "proposed"). Owner: David with Kris.
+
+Progress and verification for this build are recorded below as each plan step's gate passes.

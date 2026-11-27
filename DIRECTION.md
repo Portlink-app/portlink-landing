@@ -67,6 +67,27 @@ Guarantees. Content is complete in server HTML; without JavaScript, with reduced
 
 Chose: Lenis + GSAP ScrollTrigger + a procedural Three.js sculpture and a scrubbed camera over real captures. Over: the 12px/320ms cap, and over copying the template's particle sphere and sparkle star. Because: David's ruling sets the floor; the camera stage gives the reference's motion while showing only real product screens; the sculpture uses the canonical geometry, no model file. Revisit-if: phone frame time exceeds 20 ms p95 in Chromium or WebKit, or founders ask for a calmer register.
 
+### Company home: the showreel (supersedes the company bullet above)
+
+**Ruling, 27.11.2026 (David, relayed by the coordinator):** "Yes, build it", approving `/Users/nyx/Projects/portlink/design/unified-landing/PLAN-2026-11-27.md`: the home is built from the :4330 showreel, re-skinned to Berth Link and the master palette, with three calm product pages. Preview only until two open gates close: the GetLayers licence for the template's choreography, and Kris's confirmation of Berth Link as the public symbol. Neither blocks the build; both block any public deploy.
+
+Storyboard (one scroll value p from 0 to 1 over the showreel track, 1 300vh on desktop and tablet, 1 100vh on phones; the template's timeline is re-implemented as Portlink's own pure functions of p, the 11 numbered moments are the plan's inventory):
+
+1. Loader (#1, adapted): Berth Link assembles on navy and wipes up, once per session, 0.78 s, never locks scroll.
+2. Header drops in (#2, kept, 0.7 s).
+3. Hero card (#3, #4): full-bleed navy card, a moving navy and harbour-cyan light field (Portlink's own WebGL shader, pixel ratio 1, 36 fps), the real h1, lead and actions; centre, a framed uncropped Platform readiness screen tilting with the cursor. Scrolling, the headline letters drop and blur out from the last letter, the card shrinks by clip (never by width or height) and turns 90 degrees into the first carousel slot, where the slider has panned to the upright gangway sign-off phone capture.
+4. Marquee (#5, kept): product capabilities in navy display type behind the carousel, focusing in as the card turns.
+5. Carousel (#6, re-skinned): four cards turn through -270 degrees: Platform (phone capture), Embark (departures), Wheelhouse (board), and a Berth Link card.
+6. Through the gangway (#7 slot): the particle sphere and star are dropped. The small navy Berth Link on the fourth card grows until the camera passes through the gangway and the frame is navy; "One record. Ship and shore." rises letter by letter with its supporting line.
+7. Edge glow (#8, adapted): a quiet harbour-cyan glow in two corners behind the navy chapters; desktop only.
+8. Products rail (#9, adapted): four framed real screens slide in and pan sideways (port calls, voyage planning, departures, boards). No video until real recordings exist.
+9. Camera flight (#10, re-skinned): the camera flies through 14 real screens across all three products in depth, uncropped on navy tiles.
+10. Finale (#11, replaced): the camera arrives in a navy frame where the procedural Berth Link sculpture assembles with the scroll (brackets close, gangway extends) and the call to action lands; a canvas-coloured frame closes the scene, and the server chapters follow (suite, roles, ecosystem, team, access).
+
+Guarantees for the showreel. Every word, heading and link a reader needs is in server HTML: the hero card's h1, lead and actions, and the chapters after the track. Decorative copies (cards, rail, tiles, finale) are `aria-hidden` with non-focusable links. An inline script sets `html[data-showreel]` before first paint only when motion is allowed; only then does CSS give the track its height and make the stage sticky, so no layout shift ever comes from the showreel mounting, and scroll-driven motion uses transform, opacity, filter and clip only. Without JavaScript, with reduced motion or with Motion off the home is the navy hero card and the chapters, with no track and no WebGL. Turning Motion off removes the track at once. Shaders and the sculpture are created only while their scene range is near, render only while visible, and are disposed on unmount.
+
+Chose: re-implement the showreel's choreography on the site's GSAP and Lenis driver with clip and transform geometry. Over: importing the template's react-spring engine and components (a second motion engine, template code under an unanswered licence, width and height animation that measured CLS 1.81) and over the harbour scene (WebKit p95 28 ms). Because: the reference look with one engine, no layout shift and content readable without JavaScript. Revisit-if: phone p95 above 20 ms in Chromium 4x or WebKit, CLS at or above 0.1, or the licence answer requires a rebuild without the choreography.
+
 ## Desktop + Mobile Product Choreography
 
 1440x900: 1280px container, 80px gutters, 12 columns/24px gaps, 72px header, 96px anchor clearance. At 1280x800: 32px gutters, 1216px content. At 768x1024: 32px gutters, 704px content, 8 columns/20px gaps, 64px header and 88px anchor clearance. At 390x844: 20px gutters, 350px content, 4 columns/16px gaps, 64px header and 88px clearance.

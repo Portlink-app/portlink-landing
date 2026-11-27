@@ -12,10 +12,12 @@ import './unified.css'
 /*
  * Runs while the document is parsed, before the hero paints. Only when motion is allowed does it
  * set html[data-intro], which starts the CSS entrance (unified.css, "Staged entrance"); without
- * JavaScript, with reduced motion or with Motion off nothing is ever hidden. The company page also
+ * JavaScript, with reduced motion or with Motion off nothing is ever hidden. It also sets
+ * html[data-showreel], which only the home showreel reads (components/showreel/showreel.css), so its
+ * track and sticky stage exist from the first paint and never shift the page. The company page also
  * asks for the intro loader, once per browser session, cleared after it has played.
  */
-const introScript = (loader: boolean) => `(function(){try{var d=document.documentElement;if(matchMedia('(prefers-reduced-motion: reduce)').matches||d.dataset.motion==='off')return;d.dataset.intro='play';${loader ? "if(!sessionStorage.getItem('pl-intro')){sessionStorage.setItem('pl-intro','1');d.dataset.introLoader='1';setTimeout(function(){delete d.dataset.introLoader},1200)}" : ''}}catch(e){}})()`
+const introScript = (loader: boolean) => `(function(){try{var d=document.documentElement;if(matchMedia('(prefers-reduced-motion: reduce)').matches||d.dataset.motion==='off')return;d.dataset.intro='play';d.dataset.showreel='1';${loader ? "if(!sessionStorage.getItem('pl-intro')){sessionStorage.setItem('pl-intro','1');d.dataset.introLoader='1';setTimeout(function(){delete d.dataset.introLoader},1200)}" : ''}}catch(e){}})()`
 
 const { link } = berthLink.variants.brand
 

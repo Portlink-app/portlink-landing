@@ -24,11 +24,6 @@
 [data-unified] .unified-hero-evidence { min-width: 0; margin-top: 48px; }
 [data-unified] .unified-hero-company { display: grid; grid-template-columns: 1.25fr 1fr; align-items: center; gap: 64px; }
 [data-unified] .unified-hero-company .unified-hero-evidence { margin: 0; }
-[data-unified] .unified-symbol-stage { aspect-ratio: 1; display: grid; place-items: center; background: var(--ds-brand); border-radius: var(--ds-radius-lg); }
-[data-unified] .unified-symbol-stage img { width: 100%; height: auto; }
-[data-unified] .unified-symbol-stage svg { width: 62%; height: auto; overflow: visible; }
-[data-unified] .unified-symbol-figure figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-top: 16px; font-size: var(--type-small); color: var(--ds-text-2); }
-[data-unified] .unified-symbol-figure figcaption button { background: none; border: 0; padding: 0; font-weight: 600; }
 [data-unified] .unified-evidence img { display: block; width: 100%; height: auto; object-fit: contain; border-radius: var(--ds-radius-lg); }
 [data-unified] .unified-evidence figcaption { margin-top: 12px; font-size: var(--type-small); color: var(--ds-text-2); }
 [data-unified] .unified-detail { display: none; }
@@ -44,7 +39,6 @@
   [data-unified] .unified-header-action { margin-left: auto; padding-inline: 0; }
   [data-unified] .unified-hero { padding-block: 40px 64px; }
   [data-unified] .unified-hero-company { grid-template-columns: 1fr; gap: 40px; }
-  [data-unified] .unified-symbol-stage { max-width: 540px; margin-inline: auto; }
 }
 /* Chapters. Space and one tone step separate sections; no rules, boxes or shadows (DIRECTION.md). */
 [data-unified] .u-chapter { padding-block: 96px; }
@@ -277,9 +271,3 @@ html[data-intro] [data-unified] .u-marquee-track { animation: u-marquee 38s line
 html[data-motion="off"] [data-unified] * { animation: none !important; }
 html[data-motion="off"] [data-unified] .u-loader { display: none !important; }
 
-/* Sculpture over the static SVG frame (BerthLinkStage). */
-[data-unified] .unified-symbol-stage { position: relative; overflow: hidden; }
-[data-unified] .unified-symbol-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.6s ease; }
-[data-unified] .unified-symbol-stage svg { transition: opacity 0.6s ease; }
-[data-unified] .unified-symbol-stage[data-gl="ready"] canvas { opacity: 1; }
-[data-unified] .unified-symbol-stage[data-gl="ready"] svg { opacity: 0; }

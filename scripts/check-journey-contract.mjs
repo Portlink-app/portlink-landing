@@ -36,10 +36,19 @@ for (const hex of ['#ffffff', '#000000', '#00ff00', '#ff0000', '#0000ff', '#965a
 
 // Verify Stage 1 D14 restoration + personalisation bar + topic deep-links
 const homePage = read('app/page.tsx')
-for (const token of ['<Hero company', 'id="suite"', 'id="roles"', 'id="company"', 'id="pain"', 'id="ecosystem"', '<BerthLinkStage />', '<PlatformExplorer />', '<TeamProofSection />', '<AccessSection']) {
+for (const token of ['<Showreel />', 'id="suite"', 'id="roles"', 'id="company"', 'id="pain"', 'id="ecosystem"', '<PlatformExplorer />', '<TeamProofSection />', '<AccessSection']) {
   assert.ok(homePage.includes(token), `app/page.tsx missing required composition token: ${token}`)
 }
 assert.ok(!homePage.includes('<AcquisitionOpening'), 'app/page.tsx must not mount <AcquisitionOpening />')
+// The showreel must keep the reader-facing hero in server HTML: a real h1, the primary action and both
+// in-page destinations, and its decorative layers out of the accessibility tree (DIRECTION.md showreel).
+const showreel = read('components/showreel/Showreel.tsx')
+for (const token of ['<h1 id="hero-title"', 'data-unified-primary', 'href="#access"', 'href="#suite"', 'className="sr-lead"']) {
+  assert.ok(showreel.includes(token), `Showreel.tsx missing required hero token: ${token}`)
+}
+assert.ok(!/['"]use client['"]/.test(showreel), 'Showreel.tsx must stay a server component so the hero is in server HTML')
+assert.ok((showreel.match(/aria-hidden="true"/g) ?? []).length >= 8, 'Showreel decorative layers must be aria-hidden')
+assert.ok(!/<h[2-6]/.test(showreel), 'Showreel decorative layers must not add headings')
 
 // Product routes are thin mounts of a shared page. Each mount is asserted, then the page it
 // mounts plus its chapters (comments stripped, so prose can never satisfy a token).

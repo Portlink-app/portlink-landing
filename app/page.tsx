@@ -2,8 +2,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import UnifiedShell from '@/components/unified/UnifiedShell'
-import Hero from '@/components/unified/Hero'
-import BerthLinkStage from '@/components/unified/BerthLinkStage'
+import Showreel from '@/components/showreel/Showreel'
 import ProductEvidence from '@/components/unified/ProductEvidence'
 import AccessSection from '@/components/sections/AccessSection'
 import PlatformExplorer from '@/components/scenes/PlatformExplorer'
@@ -48,9 +47,8 @@ const roles = [
 
 export default function Home() {
   return <UnifiedShell loader>
-    <Hero company title="Maritime work, connected." description="Portlink connects port calls, excursion operations and the work around them. Built in Norway for teams on shore and at sea." explore={{ href: '#suite', label: 'Explore the products' }}>
-      <BerthLinkStage />
-    </Hero>
+    {/* The showreel (DIRECTION.md, "Company home: the showreel"): the hero card carries the h1, lead and actions in server HTML. */}
+    <Showreel />
 
     <section id="suite" className="u-chapter" data-tone="surface" aria-labelledby="suite-title">
       {/* Legacy fragments kept as landing targets: Nav and Footer on neighbouring pages link /#pain ("Problem") and /#ecosystem ("How it connects"). */}

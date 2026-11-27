@@ -11,7 +11,7 @@
  *  - expand navy chapters from an inset rounded panel to full bleed as they arrive;
  *  - turn the product marks in like emblems, fill the scroll progress bar, pause the marquee
  *    while it is off screen.
- * The hero entrance is CSS (html[data-intro]); the camera stages and the sculpture own themselves.
+ * The hero entrance is CSS (html[data-intro]); the camera stages and the home showreel own themselves.
  * Everything is reverted on unmount or when motion is switched off, so no element is left hidden.
  */
 import { useEffect } from 'react'
@@ -22,7 +22,7 @@ import Lenis from 'lenis'
 import { useMotionAllowed } from '@/components/film/useFilm'
 
 const COPY = ':scope .u-intro p, :scope .u-copy > p, :scope .u-copy > .u-next, :scope [data-reveal], :scope .u-roles li, :scope .u-points li, :scope .u-record-types li, :scope .u-sample, :scope .u-role-tabs, :scope .u-pilot-list li'
-const outsideOwned = (el: Element) => !el.closest('[data-ui], .unified-hero, .u-camera, .unified-symbol-stage')
+const outsideOwned = (el: Element) => !el.closest('[data-ui], .unified-hero, .u-camera, .sr')
 
 /** Wrap each word of a text-only heading in a mask; returns the restore function. */
 function splitWords(heading: HTMLElement) {

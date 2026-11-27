@@ -1,0 +1,310 @@
+'use client'
+
+/**
+ * Drives the home showreel (Showreel.tsx, timeline.ts). Renders nothing.
+ *
+ * html[data-showreel] decides the layout. UnifiedShell's inline script sets it before first paint
+ * when motion is allowed; this keeps it in step afterwards (reduced-motion change, the Motion toggle)
+ * and boots or tears down the scene to match. It is never removed on unmount, so a soft navigation
+ * back to the home renders the showreel layout from the first frame.
+ *
+ * Booted: one ScrollTrigger over the track gives p (Lenis updates it on fine pointers, native scroll
+ * elsewhere); each tick writes only the styles whose value changed. Shaders and the sculpture are
+ * created when their range is near, render only inside it and while the document is visible, and are
+ * disposed on teardown, which also restores every touched element to its server markup.
+ */
+import { useEffect } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { MOTION_CHANGE_EVENT } from '@/components/film/useFilm'
+import { sample, panelScale, heroLetter, labelLetter, recordLetter, type Letter } from './timeline'
+import { createShaderCanvas, HERO_LIGHT, EDGE_GLOW, type ShaderCanvas } from './gl'
+import type { BerthLinkScene } from './berthLinkScene'
+
+function webgl() {
+  try { return !!document.createElement('canvas').getContext('webgl') } catch { return false }
+}
+
+function boot(root: HTMLElement): () => void {
+  gsap.registerPlugin(ScrollTrigger)
+  const q = (k: string) => root.querySelector<HTMLElement>(`[data-sr="${k}"]`)!
+  const el = {
+    stage: q('stage'), backdrop: q('backdrop'), glow: q('glow'), marquee: q('marquee'), rig: q('rig'), carousel: q('carousel'),
+    hero: q('hero'), heroCopy: q('heroCopy'), slider: q('slider'), pan1: q('pan1'), pan2: q('pan2'),
+    side1: q('side1'), side2: q('side2'), side3: q('side3'), panel: q('panel'), recordBody: q('recordBody'),
+    finale: q('finale'), finaleCopy: q('finaleCopy'), finaleFrame: q('finaleFrame'), cta: q('cta'), rail: q('rail'), railTrack: q('railTrack'),
+  }
+  const maskGroup = root.querySelector<SVGGElement>('[data-sr="maskGroup"]')!
+  const gangway = root.querySelector<SVGPathElement>('[data-sr="gangway"]')!
+  const letters = (kind: string) => [...root.querySelectorAll<HTMLElement>(`[data-l="${kind}"]`)]
+  const heroLetters = letters('hero')
+  const labelLetters = letters('label')
+  const recordLetters = [...letters('record'), ...letters('record2')]
+  const tiles = [...root.querySelectorAll<HTMLElement>('[data-sr-tile]')]
+
+  // Write cache: one DOM write per changed property; originals restored on teardown.
+  const cache = new Map<HTMLElement, Record<string, string>>()
+  const original = new Map<HTMLElement, string | null>()
+  const w = (e: HTMLElement, prop: string, value: string) => {
+    let c = cache.get(e)
+    if (!c) { c = {}; cache.set(e, c); original.set(e, e.getAttribute('style')) }
+    if (c[prop] === value) return
+    c[prop] = value
+    e.style.setProperty(prop, value)
+  }
+  const letter = (e: HTMLElement, l: Letter, u: number) => {
+    w(e, 'transform', `translate3d(0, ${l.y.toFixed(2)}%, 0)`)
+    w(e, 'filter', l.blur > 0.02 ? `blur(${(l.blur * u).toFixed(1)}px)` : 'none')
+    w(e, 'opacity', l.opacity.toFixed(3))
+  }
+
+  // Geometry, read from the stage (CSS owns the numbers per layout).
+  const geo = { W: 0, H: 0, u: 0, cw: 42, ch: 62, r: 27, fb: 40, cardW: 0, cardH: 0, boxW: 0, boxH: 0, maxPan: 0 }
+  const measure = () => {
+    const cs = getComputedStyle(el.stage)
+    const num = (name: string, fallback: number) => parseFloat(cs.getPropertyValue(name)) || fallback
+    geo.W = el.stage.clientWidth
+    geo.H = el.stage.clientHeight
+    geo.u = Math.min(geo.W, geo.H) / 100
+    geo.cw = num('--sr-cw', 42); geo.ch = num('--sr-ch', 62); geo.r = num('--sr-r', 27); geo.fb = num('--sr-fb', 40)
+    geo.cardW = el.hero.offsetWidth
+    geo.cardH = el.hero.offsetHeight
+    geo.boxW = el.slider.offsetWidth
+    geo.boxH = el.slider.offsetHeight
+    const vp = el.rail.clientWidth
+    geo.maxPan = Math.max(0, el.railTrack.scrollWidth - vp + 3 * geo.u)
+    cache.clear()
+  }
+  measure()
+
+  // Decorative screens get their sources now (see Screen in Showreel.tsx); tiles wait for the flight.
+  root.querySelectorAll<HTMLImageElement>('img[data-srcset]').forEach(img => {
+    if (img.dataset.sizes) img.sizes = img.dataset.sizes
+    img.srcset = img.dataset.srcset!
+  })
+  const reflow = () => { measure(); dirty = true }
+  root.querySelectorAll('img').forEach(img => { if (!img.complete) img.addEventListener('load', reflow, { once: true }) })
+
+  // Pointer: hero tilt and the light field lean towards the cursor (fine pointers only).
+  const fine = window.matchMedia('(pointer: fine)').matches
+  const tilt = { x: 0, y: 0, tx: 0, ty: 0 }
+  const onPointer = (e: PointerEvent) => {
+    tilt.tx = -((e.clientY / window.innerHeight) * 2 - 1) * 9
+    tilt.ty = ((e.clientX / window.innerWidth) * 2 - 1) * 12
+    const r = el.hero.getBoundingClientRect()
+    heroLight?.setPointer((e.clientX - r.left) / Math.max(1, r.width), 1 - (e.clientY - r.top) / Math.max(1, r.height))
+  }
+  if (fine) window.addEventListener('pointermove', onPointer, { passive: true })
+
+  // Scenes, created on demand.
+  const gl = webgl()
+  const wide = window.matchMedia('(min-width: 1024px)').matches
+  let heroLight: ShaderCanvas | null = null
+  let glow: ShaderCanvas | null = null
+  let sculpture: BerthLinkScene | null = null
+  let sculptureLoading = false
+  let disposed = false
+  const canvases: HTMLCanvasElement[] = []
+  const mount = (slot: string, cls = 'sr-canvas') => {
+    const host = root.querySelector<HTMLElement>(`[data-sr-slot="${slot}"]`)!
+    const c = document.createElement('canvas')
+    c.className = cls
+    c.setAttribute('aria-hidden', 'true')
+    host.appendChild(c)
+    canvases.push(c)
+    return { host, c }
+  }
+  const ensureHero = () => {
+    if (heroLight || !gl) return
+    const { host, c } = mount('hero-light')
+    try { heroLight = createShaderCanvas(c, HERO_LIGHT, { fps: 36, pixelRatio: 1 }); if (heroLight) host.dataset.gl = 'ready' } catch { heroLight = null }
+  }
+  const ensureGlow = () => {
+    if (glow || !gl || !wide) return
+    const { c } = mount('glow')
+    try { glow = createShaderCanvas(c, EDGE_GLOW, { fps: 30, pixelRatio: 1 }) } catch { glow = null }
+  }
+  const ensureSculpture = () => {
+    if (sculpture || sculptureLoading || !gl) return
+    sculptureLoading = true
+    import('./berthLinkScene').then(({ createBerthLinkScene }) => {
+      if (disposed) return
+      const { host, c } = mount('sculpture')
+      const narrow = window.matchMedia('(max-width: 767px)').matches
+      sculpture = createBerthLinkScene(c, { pixelRatio: Math.min(window.devicePixelRatio || 1, narrow ? 1.5 : 1.75), assembly: 'manual', onFirstFrame: () => { host.dataset.gl = 'ready' } })
+      const r = host.getBoundingClientRect()
+      sculpture.resize(Math.max(1, host.clientWidth || r.width), Math.max(1, host.clientHeight || r.height))
+      dirty = true
+    }).catch(() => { /* the static symbol stays */ })
+  }
+
+  let p = 0
+  let dirty = true
+  let onScreen = false
+  let docVisible = document.visibilityState === 'visible'
+  const run = (scene: { start(): void; stop(): void } | null, on: boolean) => { if (!scene) return; if (on && onScreen && docVisible) scene.start(); else scene.stop() }
+  let srcSet = false
+
+  function apply() {
+    const f = sample(p)
+    const { W, H, u } = geo
+    w(el.backdrop, 'opacity', f.backdrop.toFixed(3))
+    w(el.glow, 'opacity', f.glow.toFixed(3))
+    w(el.marquee, 'opacity', f.marqueeOpacity.toFixed(3))
+    w(el.marquee, 'filter', f.marqueeBlur > 0.1 ? `blur(${f.marqueeBlur.toFixed(1)}px)` : 'none')
+    w(el.rig, 'transform', `translate3d(${(f.rigX * W / 100).toFixed(1)}px, ${(f.rigY * H / 100).toFixed(1)}px, ${f.rigZ.toFixed(1)}px)`)
+    w(el.carousel, 'transform', `translateZ(${(-f.fly * geo.fb * u).toFixed(1)}px) rotateY(${f.carouselRotate.toFixed(2)}deg)`)
+
+    // Hero card: clip from the full card to the carousel card, turn 90 degrees, step out to the radius.
+    const ix = Math.max(0, (f.turn * (geo.cardW - geo.ch * u)) / 2)
+    const iy = Math.max(0, (f.turn * (geo.cardH - geo.cw * u)) / 2)
+    w(el.hero, 'clip-path', `inset(${iy.toFixed(1)}px ${ix.toFixed(1)}px round ${(2.2 * u).toFixed(1)}px)`)
+    w(el.hero, 'transform', `rotateZ(${f.cardRotate.toFixed(2)}deg) translateZ(${(f.open * geo.r * u + 1).toFixed(1)}px)`)
+    w(el.hero, 'opacity', f.heroVisible ? '1' : '0')
+    w(el.heroCopy, 'opacity', f.heroCopy.toFixed(3))
+    w(el.heroCopy, 'visibility', f.heroCopy > 0 ? 'visible' : 'hidden')
+    heroLetters.forEach((e, i) => letter(e, heroLetter(f, i, heroLetters.length), u))
+    labelLetters.forEach((e, i) => letter(e, labelLetter(f, i), u))
+
+    // Slider: from the portrait hero window to just past the carousel face (card plus 4 units, as the
+    // reference does on desktop), by clip; tilt fades as it turns.
+    const sw = Math.min(0.9 * W, 0.46 * H) * (1 - f.turn) + (geo.ch + 4) * u * f.turn
+    const sh = 0.62 * H * (1 - f.turn) + (geo.cw + 4) * u * f.turn
+    const sx = Math.max(0, (geo.boxW - sw) / 2)
+    const sy = Math.max(0, (geo.boxH - sh) / 2)
+    w(el.slider, 'clip-path', `inset(${sy.toFixed(1)}px ${sx.toFixed(1)}px round ${(1.6 * u).toFixed(1)}px)`)
+    w(el.slider, 'transform', `translate(-50%, -50%) rotateX(${(tilt.x * f.tilt).toFixed(2)}deg) rotateY(${(tilt.y * f.tilt).toFixed(2)}deg)`)
+    w(el.pan1, 'transform', `translateX(${f.heroPan.toFixed(2)}%)`)
+    w(el.pan2, 'transform', `translateX(${f.heroPan.toFixed(2)}%)`)
+
+    // Side cards open out of the hero card's edge.
+    const sideZ = (f.open * geo.r * u).toFixed(1)
+    const side = (e: HTMLElement, base: number, opacity: number) => {
+      w(e, 'transform', `rotateY(${base}deg) translateZ(${sideZ}px) scaleX(${f.sideScale.toFixed(4)})`)
+      w(e, 'visibility', f.sidesVisible && opacity > 0 ? 'visible' : 'hidden')
+      w(e, 'opacity', opacity.toFixed(3))
+    }
+    side(el.side1, 90, f.heroVisible ? 1 : 0)
+    side(el.side2, 180, f.heroVisible ? 1 : 0)
+    side(el.side3, 270, f.berthCardOpacity)
+
+    // Through the gangway: the panel holds screen size while the carousel flies back, the symbol grows.
+    const s = panelScale(f, u, geo.r, geo.fb)
+    w(el.panel, 'transform', `translate(-50%, calc(-50% - ${(f.panelRise * H / 100).toFixed(1)}px)) scale(${s.toFixed(4)})`)
+    const k = (f.maskSize * u) / 64
+    const ay = 32 - 4 * Math.min(1, (f.maskSize - 8) / 40)
+    const t = `translate(${(W / 2 - 32 * k).toFixed(2)} ${(H / 2 - ay * k).toFixed(2)}) scale(${k.toFixed(4)})`
+    if (maskGroup.getAttribute('transform') !== t) maskGroup.setAttribute('transform', t)
+    const gt = f.gangwayTint.toFixed(3)
+    if (gangway.getAttribute('opacity') !== gt) gangway.setAttribute('opacity', gt)
+    recordLetters.forEach((e, i) => letter(e, recordLetter(f, i, recordLetters.length), u))
+    w(el.recordBody, 'opacity', f.recordCopy.toFixed(3))
+    w(el.recordBody, 'transform', `translateY(${((1 - f.recordCopy) * 3 * u).toFixed(1)}px)`)
+
+    w(el.cta, 'opacity', f.carouselCta.toFixed(3))
+    w(el.cta, 'transform', `translate(-50%, ${((1 - f.carouselCta) * 2.5 * H / 100).toFixed(1)}px)`)
+    w(el.cta, 'pointer-events', f.carouselCta > 0.5 ? 'auto' : 'none')
+
+    // Products rail.
+    w(el.rail, 'visibility', f.railActive ? 'visible' : 'hidden')
+    w(el.rail, 'transform', `translate(${(f.railX * W / 100).toFixed(1)}px, ${f.railY.toFixed(2)}%) scale(${f.railScale.toFixed(4)})`)
+    w(el.railTrack, 'transform', `translateX(${(-f.railPan * geo.maxPan).toFixed(1)}px)`)
+
+    // Flight and finale.
+    if (f.live.tiles && !srcSet) {
+      srcSet = true
+      tiles.forEach(tile => { const img = tile.querySelector('img'); if (img?.dataset.src) img.src = img.dataset.src })
+    }
+    const go = f.grid.toFixed(3)
+    tiles.forEach(tile => w(tile, 'opacity', go))
+    w(el.finale, 'opacity', f.finaleVisible ? '1' : '0')
+    w(el.finale, 'border-radius', `${f.finaleRadius.toFixed(1)}px`)
+    w(el.finaleCopy, 'opacity', f.finaleCopy.toFixed(3))
+    w(el.finaleCopy, 'transform', `translateY(${((1 - f.finaleCopy) * 6 * H / 100).toFixed(1)}px)`)
+    w(el.finaleFrame, 'opacity', f.finaleFrame.toFixed(3))
+
+    // Scenes.
+    if (f.live.hero) ensureHero()
+    run(heroLight, f.live.hero)
+    if (f.live.glow) ensureGlow()
+    run(glow, f.live.glow)
+    if (f.live.finale) ensureSculpture()
+    if (sculpture) { sculpture.setAssemble(f.assemble); sculpture.setScroll(0.15 * (1 - f.assemble)) }
+    run(sculpture, f.live.finale)
+  }
+
+  const trigger = ScrollTrigger.create({
+    trigger: root.querySelector('[data-sr-track]'),
+    start: () => `top ${parseFloat(getComputedStyle(el.stage).top) || 0}px`,
+    end: 'bottom bottom',
+    invalidateOnRefresh: true,
+    onUpdate: self => { p = self.progress; dirty = true },
+    onRefresh: self => { measure(); p = self.progress; dirty = true; heroLight?.resize(); glow?.resize(); if (sculpture) { const h = root.querySelector<HTMLElement>('[data-sr-slot="sculpture"]')!; sculpture.resize(h.clientWidth, h.clientHeight) } },
+  })
+  p = trigger.progress
+
+  // The stage is on screen from the track's top entering until its bottom leaves.
+  const io = new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; dirty = true })
+  io.observe(root.querySelector('[data-sr-track]')!)
+  const onVis = () => { docVisible = document.visibilityState === 'visible'; dirty = true }
+  document.addEventListener('visibilitychange', onVis)
+
+  const tick = () => {
+    if (fine) {
+      const dx = tilt.tx - tilt.x
+      const dy = tilt.ty - tilt.y
+      if (Math.abs(dx) > 0.01 || Math.abs(dy) > 0.01) { tilt.x += dx * 0.1; tilt.y += dy * 0.1; if (p < 0.1) dirty = true }
+    }
+    if (!dirty) return
+    dirty = false
+    apply()
+  }
+  gsap.ticker.add(tick)
+  apply()
+
+  return () => {
+    disposed = true
+    gsap.ticker.remove(tick)
+    trigger.kill()
+    io.disconnect()
+    document.removeEventListener('visibilitychange', onVis)
+    if (fine) window.removeEventListener('pointermove', onPointer)
+    heroLight?.dispose(); glow?.dispose(); sculpture?.dispose()
+    canvases.forEach(c => { const host = c.parentElement; c.remove(); if (host) delete host.dataset.gl })
+    original.forEach((style, e) => { if (style === null) e.removeAttribute('style'); else e.setAttribute('style', style) })
+    maskGroup.removeAttribute('transform')
+    gangway.removeAttribute('opacity')
+  }
+}
+
+export default function ShowreelDriver() {
+  useEffect(() => {
+    const root = document.querySelector<HTMLElement>('[data-sr-root]')
+    if (!root) return
+    const html = document.documentElement
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let teardown: (() => void) | null = null
+    const sync = () => {
+      if (!mq.matches && html.dataset.motion !== 'off') {
+        const fresh = html.dataset.showreel !== '1'
+        html.dataset.showreel = '1'
+        if (!teardown) teardown = boot(root)
+        if (fresh) ScrollTrigger.refresh()
+      } else {
+        delete html.dataset.showreel
+        teardown?.()
+        teardown = null
+        ScrollTrigger.refresh()
+      }
+    }
+    sync()
+    mq.addEventListener('change', sync)
+    window.addEventListener(MOTION_CHANGE_EVENT, sync)
+    return () => {
+      mq.removeEventListener('change', sync)
+      window.removeEventListener(MOTION_CHANGE_EVENT, sync)
+      teardown?.()
+    }
+  }, [])
+  return null
+}

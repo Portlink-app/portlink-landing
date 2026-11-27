@@ -17,7 +17,7 @@ const mobile = UNIFIED_MEDIA.wheelhouseMobile
 
 export default function WheelhousePage() {
   return <UnifiedShell>
-    <Hero title="Tasks that follow the work." description="Keep maritime tasks connected to port calls, voyages and commercial records." explore={{ href: '#automation', label: 'Try the departure example' }}>
+    <Hero product="wheelhouse" title="Tasks that follow the work." description="Keep maritime tasks connected to port calls, voyages and commercial records." explore={{ href: '#automation', label: 'Try the departure example' }}>
       <CameraStage asset={UNIFIED_MEDIA.wheelhouseBoard} steps={[
         { title: 'One board, many views.', body: 'Board, pipeline, dashboard, calendar, timeline, table and to-do over the same work.', region: { x: 0.18, y: 0.16, w: 0.55, h: 0.14 } },
         { title: 'See where work stands.', body: 'Lanes from backlog to in progress, with priority and due date on every card.', region: { x: 0.19, y: 0.3, w: 0.41, h: 0.56 } },

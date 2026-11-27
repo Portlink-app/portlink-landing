@@ -17,7 +17,7 @@ const products: readonly { product: ProductKey; href: string; line: string; asse
 ] as const).map(p => ({ ...p, href: PRODUCT_MARKS[p.product].href }))
 const thumb = (asset: ProductEvidence) => [...asset.derivatives].sort((a, b) => Math.abs(a.width - 640) - Math.abs(b.width - 640))[0] ?? asset
 
-const destinations = [['Platform', '/platform/'], ['Embark', '/embark/'], ['Wheelhouse', '/wheelhouse/'], ['Team', '/team/']] as const
+const productDestinations = [['Platform', 'platform'], ['Embark', 'embark'], ['Wheelhouse', 'wheelhouse']] as const
 
 export default function SiteHeader() {
   const pathname = usePathname()
@@ -86,7 +86,7 @@ export default function SiteHeader() {
                 return <Link key={p.href} href={p.href} aria-current={current(p.href) ? 'page' : undefined}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={t.src} width={t.width} height={t.height} alt="" loading="lazy" decoding="async" />
-                  <span><ProductMark product={p.product} size={18} className="unified-products-name" /><span className="unified-products-line">{p.line}</span></span>
+                  <span><ProductMark product={p.product} size={20} className="unified-products-name" /><span className="unified-products-line">{p.line}</span></span>
                 </Link>
               })}
             </div>
@@ -102,7 +102,8 @@ export default function SiteHeader() {
       <dialog ref={dialog} id="unified-menu" className="unified-menu" aria-label="Navigation" onCancel={() => setOpen(false)} onClose={() => setOpen(false)}>
         <div className="unified-menu-top"><span className="unified-wordmark">Portlink</span><button type="button" onClick={() => setOpen(false)}>Close menu</button></div>
         <nav aria-label="Mobile navigation" onClick={event => { if ((event.target as HTMLElement).closest('a')) setOpen(false) }}>
-          {destinations.map(([label, href]) => <Link href={href} key={href}>{label}</Link>)}
+          {productDestinations.map(([label, product]) => <Link href={PRODUCT_MARKS[product].href} key={product}><ProductMark product={product} size={28} label={label} /></Link>)}
+          <Link href="/team/">Team</Link>
           <Link href="/contact/">Contact</Link>
           <a href="#access">Book a walkthrough</a>
         </nav>

@@ -5,6 +5,7 @@ import CookieSettingsButton from '@/components/consent/CookieSettingsButton'
 import SiteHeader from './SiteHeader'
 import UnifiedMotion from './UnifiedMotion'
 import PortlinkP from '@/components/brand/PortlinkP'
+import ProductMark from '@/components/brand/ProductMark'
 import '@/app/master-palette.css'
 import './unified.css'
 
@@ -41,7 +42,7 @@ export default function UnifiedShell({ children, loader = false }: { children: R
             <p>Connected software for maritime operations.</p>
             <p>Portlink AS, Oslo, Norway</p>
           </div>
-          <nav aria-label="Products"><Link href="/platform/">Platform</Link><Link href="/embark/">Embark</Link><Link href="/wheelhouse/">Wheelhouse</Link><Link href="/portlink/">Port-call overview</Link></nav>
+          <nav aria-label="Products"><Link href="/platform/"><ProductMark product="platform" ground="navy" size={18} label="Platform" /></Link><Link href="/embark/"><ProductMark product="embark" ground="navy" size={18} /></Link><Link href="/wheelhouse/"><ProductMark product="wheelhouse" ground="navy" size={18} /></Link><Link href="/portlink/">Port-call overview</Link></nav>
           <nav aria-label="Company"><Link href="/team/#mission">Team &amp; ethos</Link><Link href="/contact/">Contact</Link><Link href="/privacy/">Privacy</Link><Link href="/#pilot">Pilot programme</Link><CookieSettingsButton /></nav>
         </div>
       </footer>

@@ -36,7 +36,7 @@
     "check:font-hosts:live": "node scripts/check-font-hosts.mjs --live",
     "fonts:sync": "node scripts/sync-fonts.mjs",
     "check:acquisition": "tsx scripts/check-acquisition.mjs && tsx scripts/check-acquisition-preferences.mjs && tsx scripts/check-journey-contract.mjs && npm run check:brand",
-    "check:brand": "tsx scripts/generate-brand-icons.mjs --check",
+    "check:brand": "tsx scripts/generate-brand-icons.mjs --check && node scripts/import-brand-family.mjs --check",
     "check:acquisition:http": "node scripts/check-acquisition-http.mjs"
   },
   "dependencies": {

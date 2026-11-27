@@ -114,7 +114,7 @@ html[data-showreel] [data-unified] .sr-side-dark { background: var(--ds-brand); 
 html[data-showreel] [data-unified] .sr-side-light { background: var(--ds-surface-1); color: var(--ds-text-1); border: 1px solid var(--ds-surface-3); }
 html[data-showreel] [data-unified] .sr-side-top { display: flex; justify-content: space-between; align-items: center; font-size: clamp(13px, 1.45cqmin, 15px); opacity: 0.85; }
 html[data-showreel] [data-unified] .sr-side-mark { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; opacity: 1; }
-html[data-showreel] [data-unified] .sr-side-mark img { width: 3cqmin; height: 3cqmin; border-radius: 0.7cqmin; }
+html[data-showreel] [data-unified] .sr-side-mark img { width: clamp(18px, 3cqmin, 28px); height: clamp(18px, 3cqmin, 28px); }
 html[data-showreel] [data-unified] .sr-side .sr-frame { margin-block: auto; border-radius: 1.2cqmin; border: 1px solid var(--ds-surface-3); }
 html[data-showreel] [data-unified] .sr-side-lead { font: 400 clamp(16px, 3.2cqmin, 34px)/1.08 var(--ds-font-display); letter-spacing: -0.02em; }
 html[data-showreel] [data-unified] .sr-side-lead strong { font-weight: 700; }

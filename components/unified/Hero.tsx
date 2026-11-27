@@ -1,11 +1,14 @@
 import type { CSSProperties, ReactNode } from 'react'
+import ProductMark from '@/components/brand/ProductMark'
+import type { ProductKey } from '@/lib/brand/product-marks'
 
-export default function Hero({ title, description, explore, children, company = false }: {
-  title: string; description: string; explore: { href: string; label: string }; children: ReactNode; company?: boolean
+export default function Hero({ title, description, explore, children, company = false, product }: {
+  title: string; description: string; explore: { href: string; label: string }; children: ReactNode; company?: boolean; product?: ProductKey
 }) {
   return (
     <section id="hero" className={`unified-wrap unified-hero ${company ? 'unified-hero-company' : ''}`}>
       <div className="unified-hero-copy">
+        {product && <p className="unified-hero-product"><ProductMark product={product} size={32} /></p>}
         {/* Words in masks for the staged entrance; the text and its wrapping are unchanged. */}
         <h1>{title.split(' ').map((word, i, words) => <span key={i}><span className="u-w" style={{ '--i': i } as CSSProperties}><span>{word}</span></span>{i < words.length - 1 ? ' ' : ''}</span>)}</h1>
         <p className="lead">{description}</p>

@@ -191,7 +191,7 @@ console.log('journey contract: audience/topic authority, contrast, 6-chapter D14
 // marks wait for his pick among the five brand families. No source may name or draw Berth Link, and
 // every unified surface takes product names and marks from the one module (lib/brand/product-marks.ts).
 {
-  const banned = /berth[\s-]?link|portlink-symbol|embark-lockup|gangwayTint/i
+  const banned = /berth[\s-]?link|portlink-symbol|brand\/embark-lockup|gangwayTint/i
   const walk = (dir) => fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true }).flatMap((e) => {
     const rel = path.join(dir, e.name)
     if (e.isDirectory()) return walk(rel)
@@ -210,7 +210,18 @@ console.log('journey contract: audience/topic authority, contrast, 6-chapter D14
     ['components/unified/UnifiedShell.tsx', '<PortlinkP'],
     ['components/showreel/ShowreelDriver.tsx', "import('./pMarkScene')"],
   ]) assert.ok(code(rel).includes(token), `${rel} must render the brand through the brand module (${token})`)
+  // Brand family 1 "Alphabet" (David, 27.11.2026): every product entry shows its family mark.
+  for (const [rel, token] of [
+    ['components/unified/PlatformPage.tsx', '<Hero product="platform"'],
+    ['components/unified/EmbarkPage.tsx', '<Hero product="embark"'],
+    ['components/unified/WheelhousePage.tsx', '<Hero product="wheelhouse"'],
+    ['components/unified/Hero.tsx', '<ProductMark product={product}'],
+    ['components/unified/UnifiedShell.tsx', '<ProductMark product="embark" ground="navy"'],
+    ['components/unified/UnifiedShell.tsx', '<ProductMark product="wheelhouse" ground="navy"'],
+    ['components/showreel/Showreel.tsx', "ground={side.tone === 'dark' ? 'navy' : 'light'}"],
+  ]) assert.ok(code(rel).includes(token), `${rel} must show the Alphabet product mark (${token})`)
   const marks = read('lib/brand/product-marks.ts')
+  assert.ok(/family\('embark'\)/.test(marks) && /family\('wheelhouse'\)/.test(marks) && /family\('platform'\)/.test(marks), 'Platform, Embark and Wheelhouse must use the Alphabet family files')
   for (const key of ['portlink', 'platform', 'embark', 'wheelhouse']) assert.ok(new RegExp(`\\b${key}: \\{ name:`).test(marks), `product-marks.ts must define ${key}`)
 }
 console.log('brand: no Berth Link in source, P icons match the clean vector source, product marks read from lib/brand/product-marks.ts')

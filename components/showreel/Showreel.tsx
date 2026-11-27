@@ -124,7 +124,7 @@ export default function Showreel() {
 
                 {sides.map(side => (
                   <div key={side.key} className={`sr-card sr-side sr-side-${side.tone}`} data-sr={side.key} aria-hidden="true">
-                    <div className="sr-side-top"><ProductMark product={side.product} className="sr-side-mark" /><span>{side.path}</span></div>
+                    <div className="sr-side-top"><ProductMark product={side.product} ground={side.tone === 'dark' ? 'navy' : 'light'} className="sr-side-mark" /><span>{side.path}</span></div>
                     <div className="sr-frame"><Screen asset={side.asset} width={960} sizes="(orientation: portrait) 60vw, 38vh" /></div>
                     <p className="sr-side-lead">{side.lead}<strong>{side.strong}</strong></p>
                   </div>

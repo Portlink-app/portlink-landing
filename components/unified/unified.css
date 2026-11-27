@@ -25,7 +25,7 @@
 [data-unified] .unified-products-panel a:hover, [data-unified] .unified-products-panel a[aria-current="page"] { background: var(--ds-surface-2); }
 [data-unified] .unified-products-panel img { display: block; width: 100%; height: 140px; object-fit: contain; border-radius: 8px; background: var(--ds-surface-2); }
 [data-unified] .unified-products-panel .unified-products-name { display: flex; font-weight: 600; }
-[data-unified] .unified-products-panel .unified-products-name img { width: 18px; height: 18px; border-radius: 4px; background: none; }
+[data-unified] .unified-products-panel .unified-products-name img { width: 20px; height: 20px; background: none; }
 [data-unified] .unified-products-panel .unified-products-line { display: block; margin-top: 4px; font-size: var(--type-small); color: var(--ds-text-2); }
 @media (prefers-reduced-motion: reduce) { [data-unified] .unified-products[open] .unified-products-panel { animation: none; } }
 html[data-motion="off"] [data-unified] .unified-products[open] .unified-products-panel { animation: none; }
@@ -33,6 +33,7 @@ html[data-motion="off"] [data-unified] .unified-products[open] .unified-products
 [data-unified] .unified-menu-top { display: flex; justify-content: space-between; align-items: center; }
 [data-unified] .unified-menu nav { display: grid; gap: 16px; padding-block: 48px; }
 [data-unified] .unified-menu nav a { font-size: 28px; padding-block: 8px; }
+[data-unified] .unified-menu nav .product-mark { gap: 12px; }
 [data-unified] .unified-hero { padding-block: 64px 96px; }
 [data-unified] .unified-hero-copy { max-width: 900px; }
 [data-unified] .unified-hero-copy .lead { margin-top: 32px; color: var(--ds-text-1); }
@@ -83,7 +84,9 @@ html[data-motion="off"] [data-unified] .unified-products[open] .unified-products
 [data-unified] .u-suite-row:nth-child(even) > :first-child { order: 2; }
 [data-unified] .u-suite-row > * { min-width: 0; }
 [data-unified] .u-product-name { display: inline-flex; align-items: center; gap: 12px; font: 600 var(--type-h3)/1.2 var(--ds-font-display); letter-spacing: -0.015em; }
-[data-unified] .u-product-name img { width: 40px; height: 40px; border-radius: 9px; }
+[data-unified] .u-product-name img { width: 40px; height: 40px; }
+[data-unified] .unified-hero-product { margin-bottom: 24px; font: 600 20px/1 var(--ds-font-display); letter-spacing: -0.01em; }
+[data-unified] .unified-footer nav .product-mark { gap: 10px; }
 /* Company roles: a large link index, not cards. */
 [data-unified] .u-roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 64px; list-style: none; padding: 0; }
 [data-unified] .u-roles li { padding-block: 24px; }

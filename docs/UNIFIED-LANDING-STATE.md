@@ -386,3 +386,30 @@ Plan: `/Users/nyx/Projects/portlink/design/unified-landing/PLAN-2026-11-27.md`. 
 2. Berth Link as the public symbol: confirmed by David 27.11.2026. The "proposed" label is gone from the site: it was the BerthLinkStage aria-label, removed with that component in `3b042d9`, and the symbol source comment now says it is the public symbol. Kris's own agreement (rule #33) is not evidenced in writing here; Starboard carries it at release.
 
 Progress and verification for this build are recorded below as each plan step's gate passes.
+
+### Showreel home: verified state, 27.11.2026 (Opus 5.5 session, commits `3b042d9` to `9c2f231`, local only)
+
+Built (preview only, port 4462, Serve https://nyxs-mac-studio.tail79b0ec.ts.net:4463, tailnet only, no Funnel; `/`, `/platform/`, `/embark/`, `/wheelhouse/` all 200 locally and over Serve):
+- Home is the :4330 showreel rebuilt on the site's GSAP and Lenis driver (`components/showreel/`): loader, header, hero light shader, clip-based card turn, marquee beneath the carousel, four-card carousel, dive through the Berth Link gangway into "One record. Ship and shore.", edge glow (desktop), products rail (4 real screens), camera flight (14 real screens), finale with the scroll-assembled Berth Link sculpture, CTA and frame. The three product pages keep their calm layouts; the shared header has a native Products menu.
+- Server HTML for `/`: 1 h1, 5 h2, 2 038 words (the :4330 reference: 21). No JavaScript, reduced motion and Motion off all give the static layout (0 canvases, 3 images); the Motion toggle restores the showreel without reload.
+
+Measured:
+| Check | Result |
+|---|---|
+| Phone frame time p95, 390x844, Chromium 4x CPU | home 16,7 ms (hero and scroll); product pages 16,7 to 16,8 ms |
+| Phone frame time p95, WebKit | home hero 17 ms, scroll 18 ms; product pages 18 to 19 ms |
+| Layout shift, phone | 0 on all four routes (reference :4330: 1,81) |
+| Layout shift, desktop full wheel scroll | home 0,0000; Platform 0,0077; Embark 0,0077; Wheelhouse 0,0052 |
+| Repo checks | `npm run verify` 0, journey contract 0, `ds:check` ok v4.1.3, `npm run build` 0, built anchors 213 links across 20 routes |
+| website-verify hero-only and full | 0 browser FAILs on all four routes; status FAIL on 64 static findings, all in files this build did not write (vendored `app/_ds` 33, generated `app/_fonts/fonts.css` 20, `app/(product)/product.css` 5, master palette, API routes, one acquisition module). No receipt. |
+
+Defects found by the gates and recordings and fixed at the source: shader canvas over the h1 (late-title); decorative text behind 3D cards (faded layers now hidden); the camera rig pushed behind the perspective, which stopped Chrome hit-testing the finale and its button (camera depth now a custom property on the flying layers); Lenis pulling a programmatic jump back on the next wheel turn; chapter headings left masked at the viewport edge and half-revealed on a restored scroll position (entrances now play only after the visitor scrolls); marquee over the front card and the carousel CTA (own band, smaller carousel on desktop and tablet); gradients and shadows replaced by flat fills and borders; small text raised to 13px.
+
+Recordings (watched as contact sheets in `sheets/`): `/Users/nyx/Projects/_evidence/portlink-unified-landing-20261127/motion/` holds `home`, `platform`, `embark`, `wheelhouse` at `-1440x900.webm` and `-390x844.webm`; 0 page errors in every recording.
+
+Not done:
+- website-verify receipt: blocked by the 64 static findings above and by `bin/website-surface.mjs` not resolving grouped routes (agent-system, outside this worktree; plan step 7).
+- Real-device frame time: only emulated phones measured.
+- Kris's written agreement to Berth Link (rule #33): Starboard carries it at release.
+- Known harmless console warnings: Next.js route prefetch preloads `portlink-logo.png`, `embark-lockup.svg` and two CSS chunks that the current page does not use.
+- Release: no push, PR or deploy; DS v4.1.3 files stay uncommitted under the hold.

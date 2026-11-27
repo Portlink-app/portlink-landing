@@ -34,6 +34,7 @@ export default function BrandPanel({ tone = 'light' }: { tone?: 'light' | 'dark'
   const [colourError, setColourError] = useState('')
   const chosen = brand.brandColor
   const swatch = chosen ? customerBrand(chosen).surface : undefined
+  const custom = !!chosen && !BRAND_PRESETS.some(([, value]) => value === chosen)
 
   useEffect(() => {
     const menu = panel.current
@@ -101,7 +102,8 @@ export default function BrandPanel({ tone = 'light' }: { tone?: 'light' | 'dark'
                 <span style={{ background: value }} aria-hidden="true" />
               </button>
             ))}
-            <label className="bp-swatch bp-custom" title="Custom colour">
+            <label className="bp-swatch bp-custom" title="Custom colour" data-active={custom ? '' : undefined}>
+              <span aria-hidden="true" style={custom ? { background: swatch } : undefined}>{custom ? null : '+'}</span>
               <span className="bp-visually-hidden">Custom colour</span>
               <input type="color" value={chosen || '#173b57'} onChange={event => applyColour(event.target.value)} />
             </label>

@@ -550,3 +550,11 @@ Verification, 27.11.2026:
 - Evidence `/Users/nyx/Projects/_evidence/portlink-unified-landing-20261127/motion-p/`: `home-1440x900.webm`, `home-390x844.webm` (0 page errors), `stills/` (loader, header, products menu, company card, dive 1 to 3, covered, record, finale assembling and rest, footer at both sizes), `sheets/`.
 
 Not done: David's brand-family pick (open; then set `mark` per product); legacy routes outside the four (Nav, Footer, havn, seatrade, acquisition opening, mail wrap) still use `portlink-logo.png` or Embark's older symbol; website-verify receipt (unchanged blockers); Kris's agreement (rule #33); no push, PR or deploy.
+
+## Product marks: brand family 1 "Alphabet", 27.11.2026 (David's pick, relayed by the coordinator)
+
+**Ruling, 27.11.2026 (David, relayed by the coordinator): product marks are brand family 1, "Alphabet".** Source: `/Users/nyx/Projects/portlink/design/brand-family-2026-11-27/svg/d1-alphabet/` and its README.md. Portlink keeps today's P untouched (the family's P path is byte-identical to `lib/brand/portlink-mark.ts`). Wheelhouse is a W of three board columns; Embark an E whose middle arm runs past the stem as the gangway; Platform, Portlink's own product, is the P on the same family tile and is always labelled "Portlink Platform".
+- Chose: Alphabet. Files copied unedited to `public/brand/alphabet/` by `scripts/import-brand-family.mjs` (`npm run check:brand` refuses an edited or stale copy); light grounds show the family tile, navy grounds the designed on-navy mark without its plate; all through `lib/brand/product-marks.ts` and `ProductMark` (never below 16px; tiles used at 18px and up).
+- Over: the four other families (2 Bridge tile, 3 Signals, 4 Harbour cut, 5 Chart waypoint).
+- Because: David's pick; it is also the clearest at small sizes in the family's own size test (all three read at 16px) and keeps the P unchanged.
+- Revisit-if: trademark counsel objects. Open: Kris's written agreement (rule #33), and `/Users/nyx/Projects/portlink/design/brand-family-2026-11-27/TRADEMARK-CHECK-2026-11-27.md` (Wheelhouse and Embark are registered by others in the US for marine software; no legal clearance yet).

@@ -384,7 +384,7 @@ export function PortlinkLiveWorkspaceSample() {
       {/* Top interactive controls bar */}
       <div className="pp-sample-controls">
         <div className="pp-control-block">
-          <span className="pp-control-label">1. Choose your seat (role-scoped SECTION_VIS)</span>
+          <span className="pp-control-label">Choose your seat</span>
           <div className="pp-segmented" role="group" aria-label="Choose your seat">
             {SEATS.map((s) => (
               <button
@@ -401,7 +401,7 @@ export function PortlinkLiveWorkspaceSample() {
         </div>
 
         <div className="pp-control-block">
-          <span className="pp-control-label">2. Scrub the port-call timeline</span>
+          <span className="pp-control-label">Move along the call</span>
           <div className="pp-segmented pp-segmented--timeline" role="group" aria-label="Scrub the call timeline">
             {STAGES.map((st) => (
               <button

@@ -427,7 +427,7 @@ export function EmbarkCruiseTradeBridge() {
   return (
     <div className="pp-bridge-shell" data-testid="embark-cruise-trade-bridge">
       <div className="pp-bridge-controls">
-        <span className="pp-control-label">Simulate live Portlink-to-Embark trade sync (api/trade/v1/requests)</span>
+        <span className="pp-control-label">Request state</span>
         <div className="pp-segmented" role="group" aria-label="Trade request state">
           <button
             type="button"
@@ -435,7 +435,7 @@ export function EmbarkCruiseTradeBridge() {
             aria-pressed={!confirmed}
             onClick={() => setConfirmed(false)}
           >
-            1. Incoming DMC Request (Pending)
+            Incoming request
           </button>
           <button
             type="button"
@@ -443,7 +443,7 @@ export function EmbarkCruiseTradeBridge() {
             aria-pressed={confirmed}
             onClick={() => setConfirmed(true)}
           >
-            2. Confirmed &amp; Synced to Portlink Call
+            Allocation confirmed
           </button>
         </div>
       </div>
@@ -534,7 +534,7 @@ export function EmbarkCruiseTradeBridge() {
           <div className="pp-ui-footer-bar">
             <span className="pp-ui-footer-note">
               {confirmed
-                ? 'Synced to Portlink call BGO-2026-0806 and deducted from public web widget inventory.'
+                ? 'Allocation confirmed for call BGO-2026-0806. These seats leave public widget inventory.'
                 : 'Prices are only ever shared on request; confirming locks quota on your departure board.'}
             </span>
             <button
@@ -544,7 +544,7 @@ export function EmbarkCruiseTradeBridge() {
             >
               {confirmed ? (
                 <>
-                  Confirmed &amp; Synced <Check className="pp-inline-icon" size={14} strokeWidth={2.5} aria-hidden="true" /> (Click to reset)
+                  Confirmed <Check className="pp-inline-icon" size={14} strokeWidth={2.5} aria-hidden="true" /> Reset
                 </>
               ) : (
                 'Confirm allocation & pricing'

@@ -38,7 +38,7 @@ export default function ProductFragment({
           <div className="pp-role-banner-main">
             <span className="pp-role-dot" aria-hidden="true" />
             <strong>{record.title}</strong>
-            <span className="pp-role-person">Role-scoped SECTION_VIS ({audience})</span>
+            <span className="pp-role-person">Role view ({audience})</span>
           </div>
           <p className="pp-role-note">{record.unavailable}</p>
         </div>

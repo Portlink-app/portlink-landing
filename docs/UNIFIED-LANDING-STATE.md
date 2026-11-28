@@ -706,3 +706,33 @@ The refined set (path A) replaces the Alphabet copies: `public/brand/marks/` fro
 - Repo gates on the final build: `npm run verify` exit 0 (0 errors, 15 warnings); grid static 0 FAIL, live 0 FAIL on 1 697 section-level blocks on 15 routes; rasters 0 FAIL on 278 placements, 18 routes, both engines, 4 widths; `--kept` 0 FAIL; wiring 0 FAIL (49 links, 1 input); text below 13 px 0 on 14 routes.
 - Evidence `fixes/after/step6/` (brand panel with "Hurtigruten" in custom `#d52b1e` at 1440 and 390, Embark sample and capture with the name, Platform and home capture and sample, long-name stills at 390, `brand6.json`).
 - Not done: `--visitor-name` as a CSS string (the spec's pre-hydration CSS path) is unnecessary because the name is real DOM text before hydration; a visitor whose record is still v1 sees the name after hydration once, then never again.
+
+### Fix phase step 7: motion (C1, C2, C4, C5, B14; 28.11.2026)
+
+- C2: the intro loader is gone (UnifiedShell prop, markup, script branch, CSS, the raster check's skip line). The showreel headline words only settle (transform), never fade, so the H1 is readable at first paint.
+- C1, measured, not guessed (Chromium timeline traces, `fixes/tools/trace7.mjs`, `lt7.mjs`):
+  - start-up: the driver boots after the first paint (rAF then a task of its own); the WebGL probe and each shader get their own idle slot; `gl.ts` compiles without sync queries (`KHR_parallel_shader_compile`, completion polled once a frame, `onReady` after the first drawn frame). Before: a synchronous link of 327 ms at 4x on Metal.
+  - finale: the three.js chunk evaluated in the same task as the whole sculpture build (285 to 655 ms). Now the chunk loads in one idle slot, the scene is created in a later one, and `pMarkScene` builds in stages (geometry; room environment; material via `compileAsync`), from `live.finalePrep` (about three screens before the finale).
+  - software GL: the 1 104 ms "before" task was `Commit > GLES2::ReadPixels`: with SwiftShader every sculpture frame is drawn on the CPU and read back (50 ms or more each). `webgl()` now refuses software renderers (renderer name, plus `failIfMajorPerformanceCaveat`, which alone does not catch SwiftShader); those visitors keep the static ground and P, the showreel still runs.
+  - Chose: staged idle builds plus the software-GL guard. Over: a cheaper environment or material (changes the decided look), or only starting earlier (the task stays over 200 ms). Because: same look on hardware GL, no task over 200 ms, and CPU-only devices stop at 50 ms frames. Revisit-if: a target device class with weak but hardware GL shows frames over 33 ms in the finale.
+- C4: both marquees move only with the visitor's scroll (driver writes the `sr-marquee-track` offset from p; `u-marquee` is a GSAP scrub); no CSS infinite animation remains. WCAG 2.2.2 is met without a pause button because nothing moves without input; the header Motion toggle (keyboard reachable) stops everything.
+- C5: not added as a new link. The existing "Explore the products" under the H1 already reaches `#suite`, the product strip right after the showreel; verified at 1440 and 390. A second link would duplicate it (rule #37).
+- B14: finale copy reaches full opacity at 40 % of its arrival; only the sculpture keeps fading.
+- Gate (`fixes/tools/motion7.mjs`; before `fixes/before/step7/`, after `fixes/after/step7/`):
+  - home 1440, Chromium 4x, default headless: H1 859 -> 149 ms, p95 33,4 -> 16,7 ms, longest task 1 079 -> 111 ms, CLS 0. Every route at 1440 and 390: p95 <= 16,8 ms, longest <= 194 ms.
+  - hardware GPU (`GPU=1`, Metal, 3 runs): home 1440 longest 497 / 167 / 170 ms, p95 16,8 ms, H1 200 to 203 ms. The 497 ms was the first run after a rebuild (cold shader cache) and did not recur; recorded, not hidden.
+  - WebKit: p95 18 to 19 ms, H1 62 to 299 ms on every route.
+  - reduced motion: 0 canvases and 0 hidden text on all 5 routes.
+  - `interact7.json`: the marquee stays still for 3 s without input and moves with scroll; the Motion toggle is reached by Tab with a visible focus ring, Enter turns it off (showreel torn down, 0 canvases) and on again; "Explore the products" is in the first screen and lands `#suite` (top 96 px at 1440, 88 px at 390).
+- Repo gates on the step 7 build: `npm run verify` exit 0 (0 errors, 15 warnings); grid live 0 FAIL on 1 697 blocks, 15 routes; rasters 0 FAIL (chromium, webkit); `--kept` 0 FAIL (24 routes crawled, 21 on the new design); wiring 0 FAIL (49 links, 1 input).
+- Watch: `/embark/` at 390 showed H1 at 390 ms once (default run); 121 to 241 ms on the three GPU runs. Re-measure in the final run.
+
+### Session handover, 28.11.2026 (context limit)
+
+- Done and committed: steps 0 to 6 and 5b (`2e5f18b`, `6896143`, `25fc58b`, `afa3205`, `24a1715`, `b33d62b`, `8dbcf14`, `32e6b99`, `c789e23`), step 7 (next commit).
+- Still uncommitted on purpose: the design-system hold files (`app/_ds/*`, `scripts/check-ds-version.mjs`); never stage them.
+- Next, in order:
+  1. Step 8 housekeeping: sitemap from one route registry with a sitemap test (E3); `/seatrade/report/` 500 (E1); JSON-LD mailbox (E10, G24); `sizes` per column (B12); `/start/` 308.
+  2. Final: `npm run verify`, build, restart (`bash .serve-preview-logs/restart-4462.sh`), `website-verify --hero-only` then full (receipt at HEAD), Tailscale route checks on :4463, scroll recordings of home and the product pages into `fixes/after/final/`.
+  3. Final report to the coordinator: per-step done/deferred, findings closed by severity (of 14 / 39 / 21), check numbers, coverage table, commits, evidence paths, open gates and decisions, what was not verified.
+- Open decisions to list: redirect `/portlink/`, retire `/harbour/`, de-index `/innovasjon-norge/` (kept and restyled, not approved); recapture Wheelhouse; 3x phone captures; fjord master (download approval); 48-hour reply, security summary, DPA, mailbox; Platform colour honesty (decision 1, with Kris); Kris's agreement; trademark clearance; the Embark name-only challenge; the C6 DOT deferral; raster check stays standalone.

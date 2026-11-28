@@ -4,7 +4,6 @@ import { display, body } from '@/components/acquisition/fonts'
 import CookieSettingsButton from '@/components/consent/CookieSettingsButton'
 import SiteHeader from './SiteHeader'
 import UnifiedMotion from './UnifiedMotion'
-import PortlinkP from '@/components/brand/PortlinkP'
 import ProductMark from '@/components/brand/ProductMark'
 import PortlinkWordmark from '@/components/brand/PortlinkWordmark'
 import { visitorScript } from '@/components/brand/visitor-script'
@@ -16,10 +15,10 @@ import './unified.css'
  * set html[data-intro], which starts the CSS entrance (unified.css, "Staged entrance"); without
  * JavaScript, with reduced motion or with Motion off nothing is ever hidden. It also sets
  * html[data-showreel], which only the home showreel reads (components/showreel/showreel.css), so its
- * track and sticky stage exist from the first paint and never shift the page. The company page also
- * asks for the intro loader, once per browser session, cleared after it has played.
+ * track and sticky stage exist from the first paint and never shift the page. No intro loader: the H1
+ * is readable at first paint on every route (fix phase step 7, ASSESSMENT C2).
  */
-const introScript = (loader: boolean) => `(function(){try{var d=document.documentElement;if(matchMedia('(prefers-reduced-motion: reduce)').matches||d.dataset.motion==='off')return;d.dataset.intro='play';d.dataset.showreel='1';${loader ? "if(!sessionStorage.getItem('pl-intro')){sessionStorage.setItem('pl-intro','1');d.dataset.introLoader='1';setTimeout(function(){delete d.dataset.introLoader},1200)}" : ''}}catch(e){}})()`
+const introScript = `(function(){try{var d=document.documentElement;if(matchMedia('(prefers-reduced-motion: reduce)').matches||d.dataset.motion==='off')return;d.dataset.intro='play';d.dataset.showreel='1'}catch(e){}})()`
 
 const scope = { 'data-unified': '', 'data-theme': 'light', className: `${display.variable} ${body.variable}` } as const
 
@@ -60,9 +59,8 @@ export function UnifiedFooterChrome() {
   return <div {...scope} className={`${scope.className} unified-chrome`}><UnifiedFooter /></div>
 }
 
-export default function UnifiedShell({ children, loader = false, access = '#access', motion = true, footerNote, lang }: {
+export default function UnifiedShell({ children, access = '#access', motion = true, footerNote, lang }: {
   children: ReactNode
-  loader?: boolean
   /** Where "Book a walkthrough" goes: the page's own #access, or /#access on a page without one. */
   access?: string
   /** false leaves out Lenis and GSAP (the Seatrade pages stay a plain column). */
@@ -72,12 +70,9 @@ export default function UnifiedShell({ children, loader = false, access = '#acce
 }) {
   return (
     <div {...scope}>
-      <script dangerouslySetInnerHTML={{ __html: introScript(loader) }} />
+      <script dangerouslySetInnerHTML={{ __html: introScript }} />
       {/* Brand contract: the visitor's stored colours and name, before first paint (visitor-script.ts). */}
       <script dangerouslySetInnerHTML={{ __html: visitorScript }} />
-      {loader && <div className="u-loader" aria-hidden="true">
-        <PortlinkP height={96} className="u-loader-p" />
-      </div>}
       <div className="u-progress" aria-hidden="true"><span /></div>
       <SiteHeader access={access} />
       <main id="main" tabIndex={-1} lang={lang}>

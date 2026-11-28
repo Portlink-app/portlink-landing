@@ -13,7 +13,7 @@
 import {
   ACESFilmicToneMapping, Box3, CanvasTexture, Color, DirectionalLight, ExtrudeGeometry, Group, Mesh,
   MeshPhysicalMaterial, PerspectiveCamera, PMREMGenerator, RepeatWrapping, Scene, SRGBColorSpace,
-  Vector3, WebGLRenderer, type Shape,
+  Vector3, WebGLRenderer, type Shape, type Texture,
 } from 'three'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import { SVGLoader } from 'three/examples/jsm/loaders/SVGLoader.js'
@@ -60,6 +60,19 @@ export type PMarkScene = {
 const DEPTH = 6
 const BEVEL = 0.7
 
+/** The next idle moment (or a short timeout), so each build stage gets a task of its own. */
+function later(fn: () => void): () => void {
+  const ric = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback
+  if (ric) { const id = ric(fn, { timeout: 600 }); return () => window.cancelIdleCallback?.(id) }
+  const id = window.setTimeout(fn, 16); return () => window.clearTimeout(id)
+}
+
+/**
+ * Builds in stages, one idle slot each, and draws nothing until the last one has finished (ASSESSMENT
+ * C1: built in one task with the three.js chunk it cost 285 to 655 ms at 4x CPU): renderer and camera
+ * now; then the extruded P; then the room environment; then the material, compiled with compileAsync
+ * so the first frame never waits on the driver. `onFirstFrame` runs after the first drawn frame.
+ */
 export function createPMarkScene(canvas: HTMLCanvasElement, { pixelRatio, onFirstFrame, assembly = 'time' }: { pixelRatio: number; onFirstFrame: () => void; assembly?: 'time' | 'manual' }): PMarkScene {
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' })
   renderer.setPixelRatio(pixelRatio)
@@ -68,36 +81,62 @@ export function createPMarkScene(canvas: HTMLCanvasElement, { pixelRatio, onFirs
   renderer.toneMappingExposure = 0.82
 
   const scene = new Scene()
-  const pmrem = new PMREMGenerator(renderer)
-  const room = new RoomEnvironment()
-  const env = pmrem.fromScene(room, 0.04).texture
-  scene.environment = env
-  scene.environmentIntensity = 0.55
-
   const camera = new PerspectiveCamera(30, 1, 1, 400)
   camera.position.set(0, 0, 150)
-
-  // SVG space is y down. Turning the solid half a turn about x puts it y up without mirroring the
-  // outline, so face winding (and the hole in the bowl) is kept; then centre it on its own box.
-  const geometry = new ExtrudeGeometry(markShapes(), { depth: DEPTH - BEVEL * 2, bevelEnabled: true, bevelThickness: BEVEL, bevelSize: BEVEL * 0.6, bevelSegments: 3, curveSegments: 6 })
-  geometry.rotateX(Math.PI)
-  geometry.computeBoundingBox()
-  const centre = (geometry.boundingBox ?? new Box3()).getCenter(new Vector3())
-  geometry.translate(-centre.x, -centre.y, -centre.z)
-
-  const brushed = brushedTexture()
-  const metal = new MeshPhysicalMaterial({ color: new Color(tokenHex(canvas, '--pl-metal', '#a7b3c1')), metalness: 1, roughness: 0.34, roughnessMap: brushed, bumpMap: brushed, bumpScale: 0.25, anisotropy: 0.8, envMapIntensity: 0.8, clearcoat: 0.25, clearcoatRoughness: 0.3 })
-  const mark = new Mesh(geometry, metal)
   const root = new Group()
-  root.add(mark)
   root.scale.setScalar(0.8)
   scene.add(root)
-
   const key = new DirectionalLight('#ffffff', 1.15)
   key.position.set(50, 70, 90)
   const rim = new DirectionalLight(tokenHex(canvas, '--pl-metal-rim', '#c9d6e6'), 0.9)
   rim.position.set(-70, -30, 40)
   scene.add(key, rim)
+
+  let geometry: ExtrudeGeometry | null = null
+  let pmrem: PMREMGenerator | null = null
+  let room: RoomEnvironment | null = null
+  let env: Texture | null = null
+  let brushed: CanvasTexture | null = null
+  let metal: MeshPhysicalMaterial | null = null
+  let mark: Mesh | null = null
+  let ready = false
+  let disposed = false
+  let cancel = () => {}
+
+  const stages: (() => Promise<unknown> | void)[] = [
+    // SVG space is y down. Turning the solid half a turn about x puts it y up without mirroring the
+    // outline, so face winding (and the hole in the bowl) is kept; then centre it on its own box.
+    () => {
+      const g = new ExtrudeGeometry(markShapes(), { depth: DEPTH - BEVEL * 2, bevelEnabled: true, bevelThickness: BEVEL, bevelSize: BEVEL * 0.6, bevelSegments: 3, curveSegments: 6 })
+      g.rotateX(Math.PI)
+      g.computeBoundingBox()
+      const centre = (g.boundingBox ?? new Box3()).getCenter(new Vector3())
+      g.translate(-centre.x, -centre.y, -centre.z)
+      geometry = g
+    },
+    () => {
+      pmrem = new PMREMGenerator(renderer)
+      room = new RoomEnvironment()
+      env = pmrem.fromScene(room, 0.04).texture
+      scene.environment = env
+      scene.environmentIntensity = 0.55
+    },
+    () => {
+      brushed = brushedTexture()
+      metal = new MeshPhysicalMaterial({ color: new Color(tokenHex(canvas, '--pl-metal', '#a7b3c1')), metalness: 1, roughness: 0.34, roughnessMap: brushed, bumpMap: brushed, bumpScale: 0.25, anisotropy: 0.8, envMapIntensity: 0.8, clearcoat: 0.25, clearcoatRoughness: 0.3 })
+      mark = new Mesh(geometry!, metal)
+      root.add(mark)
+      return renderer.compileAsync(scene, camera)
+    },
+  ]
+  const step = (i: number) => {
+    cancel = later(() => {
+      if (disposed) return
+      if (i === stages.length) { ready = true; if (running) { cancelAnimationFrame(raf); raf = requestAnimationFrame(frame) } return }
+      Promise.resolve(stages[i]()).then(() => { if (!disposed) step(i + 1) }, () => { /* the static P stays */ })
+    })
+  }
+  step(0)
 
   const pointer = { x: 0, y: 0, tx: 0, ty: 0 }
   let scroll = 0
@@ -109,7 +148,7 @@ export function createPMarkScene(canvas: HTMLCanvasElement, { pixelRatio, onFirs
   let last = 0
 
   function frame(now: number) {
-    if (!running) return
+    if (!running || !ready || !mark) return
     raf = requestAnimationFrame(frame)
     if (born < 0) born = now
     const t = (now - born) / 1000
@@ -142,9 +181,11 @@ export function createPMarkScene(canvas: HTMLCanvasElement, { pixelRatio, onFirs
       camera.updateProjectionMatrix()
     },
     dispose() {
+      disposed = true
       running = false
+      cancel()
       cancelAnimationFrame(raf)
-      geometry.dispose(); metal.dispose(); brushed.dispose(); env.dispose(); pmrem.dispose(); room.dispose()
+      geometry?.dispose(); metal?.dispose(); brushed?.dispose(); env?.dispose(); pmrem?.dispose(); room?.dispose()
       renderer.dispose()
       renderer.forceContextLoss()
     },

@@ -223,9 +223,6 @@ html[data-motion="off"] [data-unified] .unified-products[open] .unified-products
 @keyframes u-fade-up { from { opacity: 0; transform: translate3d(0, 24px, 0); } to { opacity: 1; transform: none; } }
 @keyframes u-drop { from { transform: translate3d(0, -100%, 0); } to { transform: none; } }
 @keyframes u-open { from { clip-path: inset(10% 7% 10% 7% round 24px); transform: scale(1.04); } to { clip-path: inset(0 0 0 0 round 0); transform: none; } }
-@keyframes u-loader-out { 0%, 45% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 0 100% 0); visibility: hidden; } }
-@keyframes u-loader-p { from { clip-path: inset(100% 0 0 0); transform: translate3d(0, 14px, 0); } to { clip-path: inset(0 0 0 0); transform: none; } }
-@keyframes u-marquee { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
 
 [data-unified] .u-w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.1em; margin-bottom: -0.1em; }
 [data-unified] .u-w > span { display: inline-block; will-change: transform; }
@@ -236,16 +233,6 @@ html[data-intro] [data-unified] .unified-hero h1 .u-w > span { animation: u-rise
 html[data-intro] [data-unified] .unified-hero .lead { animation: u-fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.36s both; }
 html[data-intro] [data-unified] .unified-hero .unified-actions { animation: u-fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.46s both; }
 html[data-intro] [data-unified] .unified-hero-evidence { animation: u-open 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both; }
-html[data-intro-loader] [data-unified] .unified-hero h1 .u-w > span { animation-delay: calc(0.48s + var(--i, 0) * 0.05s); }
-html[data-intro-loader] [data-unified] .unified-hero .lead { animation-delay: 0.62s; }
-html[data-intro-loader] [data-unified] .unified-hero .unified-actions { animation-delay: 0.7s; }
-html[data-intro-loader] [data-unified] .unified-hero-evidence { animation-delay: 0.5s; }
-
-/* Intro loader (company page, once per session): the Portlink P rises on navy, then the panel wipes up. */
-[data-unified] .u-loader { display: none; }
-html[data-intro-loader] [data-unified] .u-loader { display: grid; place-items: center; position: fixed; inset: 0; z-index: 100; background: var(--ds-brand); pointer-events: none; animation: u-loader-out 0.78s cubic-bezier(0.7, 0, 0.2, 1) both; }
-[data-unified] .u-loader-p { display: block; color: var(--ds-on-brand, #f2f5f9); }
-html[data-intro-loader] [data-unified] .u-loader-p { animation: u-loader-p 0.42s cubic-bezier(0.16, 1, 0.3, 1) 0.04s both; }
 
 /* Scroll progress under the header (moved by the motion island). */
 [data-unified] .u-progress { position: fixed; inset: 0 0 auto; height: 3px; z-index: 60; pointer-events: none; }
@@ -262,13 +249,12 @@ html[data-intro-loader] [data-unified] .u-loader-p { animation: u-loader-p 0.42s
 @media (hover: hover) { [data-unified] .unified-evidence:hover picture img { scale: 1.015; } [data-unified] .u-camera .unified-evidence:hover picture img { scale: none; } }
 [data-unified] .u-roles a { transition: color 0.18s ease, text-decoration-thickness 0.18s ease; }
 
-/* Product marquee (company page). Static row of the same names without motion. */
+/* Product marquee (company page). Moves only with the visitor's scroll (UnifiedMotion scrub), never on its
+   own (WCAG 2.2.2, ASSESSMENT C4); a static row of the same names without motion. */
 [data-unified] .u-marquee { overflow: hidden; padding-block: 40px; background: var(--ds-brand); color: var(--ds-on-brand, #f2f5f9); }
 [data-unified] .u-marquee-track { display: flex; width: max-content; gap: 48px; font: 600 clamp(1.75rem, 1.2rem + 2vw, 3rem)/1.1 var(--ds-font-display); letter-spacing: -0.025em; white-space: nowrap; padding-inline: 24px; }
 [data-unified] .u-marquee-track > span, [data-unified] .u-marquee-track > span > span { display: inline-flex; align-items: center; gap: 48px; }
 [data-unified] .u-marquee-track > span > span::after { content: ''; width: 18px; height: 18px; background: var(--ds-accent-on-brand, #5fd1e0); border-radius: 4px; }
-html[data-intro] [data-unified] .u-marquee-track { animation: u-marquee 38s linear infinite; }
-[data-unified] .u-marquee[data-paused] .u-marquee-track { animation-play-state: paused; }
 
 /* Camera stage (product heroes). Static: the capture at readable scale (CaptureFrame) on step 1's
    region, with the three steps listed below; phones get the coded surface. */
@@ -302,11 +288,9 @@ html[data-intro] [data-unified] .u-marquee-track { animation: u-marquee 38s line
 
 /* Safety net: no CSS motion for reduced motion or Motion off, whatever the attributes say. */
 @media (prefers-reduced-motion: reduce) {
-  html[data-intro] [data-unified] *, html[data-intro] [data-unified] .u-loader { animation: none !important; }
-  [data-unified] .u-loader { display: none !important; }
+  html[data-intro] [data-unified] * { animation: none !important; }
 }
 html[data-motion="off"] [data-unified] * { animation: none !important; }
-html[data-motion="off"] [data-unified] .u-loader { display: none !important; }
 
 
 /* ---- Fix plan step 5: the pages rebuilt on the shell (team, contact, privacy, topic pages, 404) and

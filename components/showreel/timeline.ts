@@ -102,6 +102,8 @@ export function sample(p: number) {
       glow: v > 1000 && v < RAIL_END + 350,
       rail: v > RAIL_START - 600 && v < RAIL_END + 350,
       finale: v > FLIGHT_START - 300,
+      /** About three screens before the finale: the sculpture builds in idle slots while still off stage. */
+      finalePrep: v > FLIGHT_START - 1100,
     },
   }
 }

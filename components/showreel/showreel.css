@@ -67,11 +67,11 @@ html[data-showreel] [data-unified] .sr-glow { display: block; position: absolute
    front card stands at the carousel radius, nearer the camera, so it reads up to about 20% larger: the band
    starts below that, and the carousel CTA keeps its own band at the bottom. */
 html[data-showreel] [data-unified] .sr-marquee { display: block; position: absolute; left: 0; right: 0; top: calc(50% + (var(--sr-ch) * 0.6 + 3) * 1cqmin); z-index: 3; opacity: 0; visibility: hidden; overflow: hidden; pointer-events: none; }
-html[data-showreel] [data-unified] .sr-marquee-track { display: flex; width: max-content; animation: sr-marquee 25s linear infinite; }
+/* Moved by the driver from scroll progress only, never on its own (WCAG 2.2.2, ASSESSMENT C4). */
+html[data-showreel] [data-unified] .sr-marquee-track { display: flex; width: max-content; will-change: transform; }
 html[data-showreel] [data-unified] .sr-marquee-track > span { display: flex; align-items: center; }
 html[data-showreel] [data-unified] .sr-marquee-track > span > span { display: inline-flex; align-items: center; gap: 3cqw; padding-inline: 1.5cqw; font: 600 clamp(22px, 3.2cqw, 52px)/1.05 var(--ds-font-display); letter-spacing: -0.03em; color: var(--ds-brand); white-space: nowrap; }
 html[data-showreel] [data-unified] .sr-marquee-track > span > span::after { content: ''; width: 1.4cqw; height: 1.4cqw; border: 2px solid var(--ds-accent); border-radius: 50%; }
-@keyframes sr-marquee { to { transform: translateX(-50%); } }
 
 html[data-showreel] [data-unified] .sr-scene { position: absolute; inset: 0; z-index: 2; perspective: 1500px; }
 html[data-showreel] [data-unified] .sr-rig, html[data-showreel] [data-unified] .sr-carousel { position: absolute; inset: 0; transform-style: preserve-3d; }
@@ -188,14 +188,12 @@ html[data-showreel] [data-unified] .sr-finale-frame { position: absolute; inset:
 }
 
 /* Entrance, keyed like the rest of the unified routes on html[data-intro]. */
-@keyframes sr-word-in { from { opacity: 0; transform: translateY(45%); } }
+/* The headline is readable at first paint: the words only settle, they never fade in (ASSESSMENT C2). */
+@keyframes sr-word-in { from { transform: translateY(0.28em); } }
 @keyframes sr-pop { from { opacity: 0; transform: scale(0.94); } }
-html[data-intro] [data-unified] .sr-hero h1 .sr-word { animation: sr-word-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(0.12s + var(--w, 0) * 0.05s); }
-html[data-intro] [data-unified] .sr-hero-foot { animation: u-fade-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both; }
+html[data-intro] [data-unified] .sr-hero h1 .sr-word { animation: sr-word-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--w, 0) * 0.04s); }
+html[data-intro] [data-unified] .sr-hero-foot { animation: u-fade-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both; }
 html[data-intro] [data-unified] .sr-slider-wrap { animation: sr-pop 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both; }
-html[data-intro-loader] [data-unified] .sr-hero h1 .sr-word { animation-delay: calc(0.42s + var(--w, 0) * 0.05s); }
-html[data-intro-loader] [data-unified] .sr-hero-foot { animation-delay: 0.5s; }
-html[data-intro-loader] [data-unified] .sr-slider-wrap { animation-delay: 0.45s; }
 @media (prefers-reduced-motion: reduce) {
   [data-unified] .sr-marquee-track { animation: none; }
 }

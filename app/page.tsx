@@ -46,7 +46,7 @@ const roles = [
 ] as const
 
 export default function Home() {
-  return <UnifiedShell loader>
+  return <UnifiedShell>
     {/* The showreel (DIRECTION.md, "Company home: the showreel"): the hero card carries the h1, lead and actions in server HTML. */}
     <Showreel />
 

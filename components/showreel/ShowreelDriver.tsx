@@ -30,9 +30,26 @@ import type { PMarkScene } from './pMarkScene'
 const P_CENTRE = [32.78, 32.65] as const
 const P_STEM = [18.3, 51] as const
 const smoothstep = (t: number) => t * t * (3 - 2 * t)
+/** Marquee passes over the whole track: the words drift with the scroll, about a fifth of a pass while on show. */
+const MARQUEE_LOOPS = 4
 
+/**
+ * Hardware WebGL only. On a software rasteriser every frame of a canvas is drawn on the CPU and read
+ * back for compositing: measured 28.11.2026 in Chromium with SwiftShader, the sculpture's first frame
+ * blocked the page for 1 104 ms and each later one for 50 ms or more. Those visitors keep the static
+ * ground and the static P; the showreel itself still runs. failIfMajorPerformanceCaveat alone does
+ * not catch SwiftShader, so the renderer name is read as well.
+ */
+const SOFTWARE_GL = /swiftshader|llvmpipe|softpipe|software|basic render/i
 function webgl() {
-  try { return !!document.createElement('canvas').getContext('webgl') } catch { return false }
+  try {
+    const g = document.createElement('canvas').getContext('webgl', { failIfMajorPerformanceCaveat: true })
+    if (!g) return false
+    const info = g.getExtension('WEBGL_debug_renderer_info')
+    const renderer = String(g.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : g.RENDERER))
+    g.getExtension('WEBGL_lose_context')?.loseContext()
+    return !SOFTWARE_GL.test(renderer)
+  } catch { return false }
 }
 
 function boot(root: HTMLElement): () => void {
@@ -45,6 +62,7 @@ function boot(root: HTMLElement): () => void {
     finale: q('finale'), finaleCopy: q('finaleCopy'), finaleFrame: q('finaleFrame'), cta: q('cta'), rail: q('rail'), railTrack: q('railTrack'),
   }
   const maskGroup = root.querySelector<SVGGElement>('[data-sr="maskGroup"]')!
+  const marqueeTrack = el.marquee.querySelector<HTMLElement>('.sr-marquee-track')
   const letters = (kind: string) => [...root.querySelectorAll<HTMLElement>(`[data-l="${kind}"]`)]
   const heroLetters = letters('hero')
   const labelLetters = letters('label')
@@ -110,8 +128,23 @@ function boot(root: HTMLElement): () => void {
   }
   if (fine) window.addEventListener('pointermove', onPointer, { passive: true })
 
-  // Scenes, created on demand.
-  const gl = webgl()
+  // Scenes, created on demand, and never in the start-up task (ASSESSMENT C1): the WebGL probe and each
+  // shader compile get an idle slot of their own after the first paint, one scene per slot.
+  let gl = false
+  let slotFree = false
+  const idle = (cb: () => void) => {
+    const ric = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback
+    if (ric) { const id = ric(cb, { timeout: 1200 }); return () => window.cancelIdleCallback?.(id) }
+    const id = window.setTimeout(cb, 120); return () => window.clearTimeout(id)
+  }
+  let cancelCreate = () => {}
+  let cancelIdle = idle(() => { gl = webgl(); slotFree = true; dirty = true })
+  const take = () => {
+    if (!slotFree) return false
+    slotFree = false
+    cancelIdle = idle(() => { slotFree = true; dirty = true })
+    return true
+  }
   const wide = window.matchMedia('(min-width: 1024px)').matches
   let heroLight: ShaderCanvas | null = null
   let glow: ShaderCanvas | null = null
@@ -129,19 +162,21 @@ function boot(root: HTMLElement): () => void {
     return { host, c }
   }
   const ensureHero = () => {
-    if (heroLight || !gl) return
+    if (heroLight || !gl || !take()) return
     const { host, c } = mount('hero-light')
-    try { heroLight = createShaderCanvas(c, HERO_LIGHT, { fps: 36, pixelRatio: 1 }); if (heroLight) host.dataset.gl = 'ready' } catch { heroLight = null }
+    try { heroLight = createShaderCanvas(c, HERO_LIGHT, { fps: 36, pixelRatio: 1, onReady: () => { host.dataset.gl = 'ready' } }) } catch { heroLight = null }
   }
   const ensureGlow = () => {
-    if (glow || !gl || !wide) return
+    if (glow || !gl || !wide || !take()) return
     const { c } = mount('glow')
     try { glow = createShaderCanvas(c, EDGE_GLOW, { fps: 30, pixelRatio: 1 }) } catch { glow = null }
   }
   const ensureSculpture = () => {
-    if (sculpture || sculptureLoading || !gl) return
+    if (sculpture || sculptureLoading || !gl || !take()) return
     sculptureLoading = true
-    import('./pMarkScene').then(({ createPMarkScene }) => {
+    // The three.js chunk evaluates in this slot; the scene is created in a later one, and builds
+    // itself in further idle slots (pMarkScene), so no step shares a task with another.
+    import('./pMarkScene').then(({ createPMarkScene }) => { cancelCreate = idle(() => {
       if (disposed) return
       const { host, c } = mount('sculpture')
       const narrow = window.matchMedia('(max-width: 767px)').matches
@@ -149,7 +184,7 @@ function boot(root: HTMLElement): () => void {
       const r = host.getBoundingClientRect()
       sculpture.resize(Math.max(1, host.clientWidth || r.width), Math.max(1, host.clientHeight || r.height))
       dirty = true
-    }).catch(() => { /* the static P stays */ })
+    }) }).catch(() => { /* the static P stays */ })
   }
 
   let p = 0
@@ -164,6 +199,8 @@ function boot(root: HTMLElement): () => void {
     w(el.backdrop, 'opacity', f.backdrop.toFixed(3))
     w(el.glow, 'opacity', f.glow.toFixed(3))
     fade(el.marquee, f.marqueeOpacity)
+    // The product words move with scroll only, never on their own (WCAG 2.2.2, ASSESSMENT C4).
+    if (marqueeTrack) w(marqueeTrack, 'transform', `translateX(${(-((p * MARQUEE_LOOPS) % 1) * 50).toFixed(2)}%)`)
     w(el.marquee, 'filter', f.marqueeBlur > 0.1 ? `blur(${f.marqueeBlur.toFixed(1)}px)` : 'none')
     w(el.rig, 'transform', `translate3d(${(f.rigX * W / 100).toFixed(1)}px, ${(f.rigY * H / 100).toFixed(1)}px, 0)`)
     w(el.rig, '--rz', `${f.rigZ.toFixed(1)}px`)
@@ -243,7 +280,8 @@ function boot(root: HTMLElement): () => void {
     // Flight and finale.
     fade(el.finale, f.finaleVisible ? 1 : 0)
     w(el.finale, 'border-radius', `${f.finaleRadius.toFixed(1)}px`)
-    fade(el.finaleCopy, f.finaleCopy)
+    // Full contrast as soon as the copy is legible; only the sculpture keeps fading (ASSESSMENT B14).
+    fade(el.finaleCopy, Math.min(1, f.finaleCopy * 2.5))
     w(el.finaleCopy, 'transform', `translateY(${((1 - f.finaleCopy) * 6 * H / 100).toFixed(1)}px)`)
     fade(el.finaleFrame, f.finaleFrame)
 
@@ -252,7 +290,7 @@ function boot(root: HTMLElement): () => void {
     run(heroLight, f.live.hero)
     if (f.live.glow) ensureGlow()
     run(glow, f.live.glow)
-    if (f.live.finale) ensureSculpture()
+    if (f.live.finalePrep) ensureSculpture()
     if (sculpture) { sculpture.setAssemble(f.assemble); sculpture.setScroll(0.15 * (1 - f.assemble)) }
     run(sculpture, f.live.finale)
   }
@@ -288,6 +326,8 @@ function boot(root: HTMLElement): () => void {
 
   return () => {
     disposed = true
+    cancelIdle()
+    cancelCreate()
     gsap.ticker.remove(tick)
     trigger.kill()
     io.disconnect()
@@ -307,7 +347,9 @@ export default function ShowreelDriver() {
     const html = document.documentElement
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
     let teardown: (() => void) | null = null
+    let alive = true
     const sync = () => {
+      if (!alive) return
       if (!mq.matches && html.dataset.motion !== 'off') {
         const fresh = html.dataset.showreel !== '1'
         html.dataset.showreel = '1'
@@ -320,10 +362,16 @@ export default function ShowreelDriver() {
         ScrollTrigger.refresh()
       }
     }
-    sync()
+    // First boot after the first paint that shows the H1, in a task of its own (ASSESSMENT C1). The
+    // stage is laid out by CSS from html[data-showreel] already, so the wait shifts nothing.
+    let timer = 0
+    const frame = requestAnimationFrame(() => { timer = window.setTimeout(sync, 0) })
     mq.addEventListener('change', sync)
     window.addEventListener(MOTION_CHANGE_EVENT, sync)
     return () => {
+      alive = false
+      cancelAnimationFrame(frame)
+      window.clearTimeout(timer)
       mq.removeEventListener('change', sync)
       window.removeEventListener(MOTION_CHANGE_EVENT, sync)
       teardown?.()

@@ -128,15 +128,12 @@ export default function UnifiedMotion() {
       // Scroll progress.
       const bar = document.querySelector('[data-unified] .u-progress span')
       if (bar) gsap.to(bar, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: document.documentElement, start: 'top top', end: 'bottom bottom', scrub: 0.3 } })
-    }, root)
 
-    // Marquee runs only while on screen.
-    const marquees = [...root.querySelectorAll<HTMLElement>('.u-marquee')]
-    const io = new IntersectionObserver(entries => entries.forEach(e => {
-      const el = e.target as HTMLElement
-      if (e.isIntersecting) delete el.dataset.paused; else el.dataset.paused = ''
-    }))
-    marquees.forEach(m => io.observe(m))
+      // Marquee: moves with the visitor's scroll only, never on its own (WCAG 2.2.2, ASSESSMENT C4).
+      root.querySelectorAll<HTMLElement>('.u-marquee-track').forEach(track => {
+        gsap.fromTo(track, { xPercent: 0 }, { xPercent: -25, ease: 'none', scrollTrigger: { trigger: track.parentElement, start: 'top bottom', end: 'bottom top', scrub: 0.4 } })
+      })
+    }, root)
 
     const onHidden = () => { if (document.visibilityState !== 'visible') lenis?.stop(); else lenis?.start() }
     document.addEventListener('visibilitychange', onHidden)
@@ -147,7 +144,6 @@ export default function UnifiedMotion() {
       INPUT.forEach(t => window.removeEventListener(t, markInput, true))
       window.removeEventListener('load', refresh)
       document.removeEventListener('visibilitychange', onHidden)
-      io.disconnect()
       ctx.revert()
       restores.forEach(fn => fn())
       if (tick) gsap.ticker.remove(tick)

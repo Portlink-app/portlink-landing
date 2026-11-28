@@ -1,6 +1,6 @@
 /**
  * The clean Portlink P as inline SVG in currentColor, for grounds where the navy tile would vanish
- * (navy footer, the intro loader). Geometry: lib/brand/portlink-mark.ts. Server-safe.
+ * (navy footer). Geometry: lib/brand/portlink-mark.ts. Server-safe.
  */
 import { portlinkMark } from '@/lib/brand/portlink-mark'
 

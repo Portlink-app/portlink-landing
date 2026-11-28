@@ -291,7 +291,7 @@
    One mapping rule. The pre-paint script (components/brand/visitor-script.ts) and applyVisitorBrand
    (components/brand/useBrand.ts) write --visitor-* on <html> only when the visitor chose a colour.
    A coded sample opts in with data-brand-scope ("dark" on navy grounds); nothing else ever reads the
-   visitor colour, so Portlink's header, footer, loader, sculpture and shaders keep Portlink's tokens. */
+   visitor colour, so Portlink's header, footer, sculpture and shaders keep Portlink's tokens. */
 [data-visitor-brand] [data-brand-scope] {
   --ds-primary: var(--visitor-ink);
   --ds-on-primary: var(--visitor-on-ink);

@@ -102,7 +102,6 @@ async function run({ routes, engines, widths, json, base = BASE }) {
       const v = WIDTHS[wk]
       const ctx = await browser.newContext({ viewport: { width: v.width, height: v.height }, deviceScaleFactor: v.dpr, isMobile: name === 'chromium' && v.dpr === 3, hasTouch: v.dpr === 3 })
       await ctx.addCookies([{ name: 'pl_consent', value: 'v4.1.analytics-0_remember-0', url: base }])
-      await ctx.addInitScript(() => { try { sessionStorage.setItem('pl-intro', '1') } catch {} })
       const page = await ctx.newPage()
       for (const route of routes) {
         await page.goto(base + route, { waitUntil: 'load' }).catch(() => {})

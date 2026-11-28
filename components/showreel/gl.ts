@@ -76,14 +76,20 @@ void main() {
 
 export type ShaderCanvas = { start(): void; stop(): void; setPointer(x: number, y: number): void; resize(): void; dispose(): void }
 
-export function createShaderCanvas(canvas: HTMLCanvasElement, fragment: string, { fps = 36, pixelRatio = 1 } = {}): ShaderCanvas | null {
+/**
+ * Compiles without stalling the page (ASSESSMENT C1, measured 28.11.2026: a synchronous link took 327 ms
+ * at 4x CPU on Metal). Compile and link are queued, completion is polled once a frame
+ * (KHR_parallel_shader_compile; without it the first poll simply waits for the driver), and only then
+ * are the locations read and the first frame drawn. `onReady` runs after that first frame.
+ */
+export function createShaderCanvas(canvas: HTMLCanvasElement, fragment: string, { fps = 36, pixelRatio = 1, onReady }: { fps?: number; pixelRatio?: number; onReady?: () => void } = {}): ShaderCanvas | null {
   const gl = canvas.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: true, depth: false, stencil: false, powerPreference: 'low-power' })
   if (!gl) return null
+  const parallel = gl.getExtension('KHR_parallel_shader_compile')
   const shader = (type: number, src: string) => {
     const s = gl.createShader(type)!
     gl.shaderSource(s, src)
     gl.compileShader(s)
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s) ?? 'shader')
     return s
   }
   const vs = shader(gl.VERTEX_SHADER, 'attribute vec2 a; void main() { gl_Position = vec4(a, 0.0, 1.0); }')
@@ -92,20 +98,34 @@ export function createShaderCanvas(canvas: HTMLCanvasElement, fragment: string, 
   gl.attachShader(program, vs)
   gl.attachShader(program, fs)
   gl.linkProgram(program)
-  gl.useProgram(program)
   const buffer = gl.createBuffer()
   gl.bindBuffer(gl.ARRAY_BUFFER, buffer)
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
-  const loc = gl.getAttribLocation(program, 'a')
-  gl.enableVertexAttribArray(loc)
-  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0)
-  const uRes = gl.getUniformLocation(program, 'u_res')
-  const uTime = gl.getUniformLocation(program, 'u_time')
-  const uMouse = gl.getUniformLocation(program, 'u_mouse')
-  // Portlink's colours from the tokens, once (C6); a shader that does not declare one gets a null location.
-  for (const [uniform, [token, fallback]] of Object.entries(SHADER_COLORS)) {
-    const at = gl.getUniformLocation(program, uniform)
-    if (at) gl.uniform3f(at, ...tokenRgb(canvas, token, fallback))
+  let uRes: WebGLUniformLocation | null = null
+  let uTime: WebGLUniformLocation | null = null
+  let uMouse: WebGLUniformLocation | null = null
+  let linked = false
+  let failed = false
+  let first = true
+  /** True once the program is linked and bound; false while the driver is still compiling. */
+  function settle(): boolean {
+    if (linked || failed) return linked
+    if (parallel && !gl!.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR)) return false
+    if (!gl!.getProgramParameter(program, gl!.LINK_STATUS)) { failed = true; return false }
+    gl!.useProgram(program)
+    const loc = gl!.getAttribLocation(program, 'a')
+    gl!.enableVertexAttribArray(loc)
+    gl!.vertexAttribPointer(loc, 2, gl!.FLOAT, false, 0, 0)
+    uRes = gl!.getUniformLocation(program, 'u_res')
+    uTime = gl!.getUniformLocation(program, 'u_time')
+    uMouse = gl!.getUniformLocation(program, 'u_mouse')
+    // Portlink's colours from the tokens, once (C6); a shader that does not declare one gets a null location.
+    for (const [uniform, [token, fallback]] of Object.entries(SHADER_COLORS)) {
+      const at = gl!.getUniformLocation(program, uniform)
+      if (at) gl!.uniform3f(at, ...tokenRgb(canvas, token, fallback))
+    }
+    linked = true
+    return true
   }
 
   const mouse = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5 }
@@ -125,6 +145,7 @@ export function createShaderCanvas(canvas: HTMLCanvasElement, fragment: string, 
     if (!running) return
     raf = requestAnimationFrame(frame)
     if (now - last < interval) return
+    if (!settle()) { if (failed) running = false; return }
     last = now
     mouse.x += (mouse.tx - mouse.x) * 0.12
     mouse.y += (mouse.ty - mouse.y) * 0.12
@@ -132,6 +153,7 @@ export function createShaderCanvas(canvas: HTMLCanvasElement, fragment: string, 
     gl!.uniform1f(uTime, (now - born) / 1000)
     gl!.uniform2f(uMouse, mouse.x, mouse.y)
     gl!.drawArrays(gl!.TRIANGLES, 0, 3)
+    if (first) { first = false; onReady?.() }
   }
   resize()
   return {

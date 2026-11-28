@@ -86,7 +86,8 @@ export default function Showreel() {
                   <div className="sr-slider-wrap" aria-hidden="true">
                     <div className="sr-slider" data-sr="slider">
                       <div className="sr-panel" data-sr="pan1">
-                        <span className="sr-chip">Portlink Platform</span>
+                        {/* Platform's card signs with its dot P like the Embark and Wheelhouse cards (light tile on the raised navy chip; 20px reads the small file). */}
+                        <span className="sr-chip"><ProductMark product="platform" ground="navy" size={20} /></span>
                         {/* A portrait panel: the readiness record in live type, never the 16:10 screen shrunk (surface rule). */}
                         <div className="sr-frame sr-frame-surface"><ProductSurface surface="readiness" /></div>
                         <span className="sr-chip sr-chip-soft">{hero.caption}</span>

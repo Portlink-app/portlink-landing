@@ -805,8 +805,35 @@ Commits `f35b91b`, `b8139d7`, `6839474`, `e77dc1b`, `151524d` (local only).
 - Closed with a recorded qualification:
   - A6: Embark captures are name-only, challenged with evidence in step 6;
   - B6 and B7: closed by the surface rule, not by 3x recaptures;
-  - C6: the DOT variant was deferred with reason;
+  - C6: the dot P is on every Platform mark; the company sculpture keeps the plain P (C6 completion below);
   - G2: the 48-hour reply is kept.
+
+### C6 completion: the Platform dot P (28.11.2026, coordinator relaying David's pick)
+
+Convention: one teal element per product mark (P dot, W column, E gangway).
+
+- Source: the refined set (`review-2026-11-28/svg/refined/`) has the dot Platform P. The four served files (`platform-icon`, `-small`, `-on-navy`, `-on-navy-small`) are byte-identical copies, pinned by `import-brand-family.mjs --check` (in `verify`, passing).
+- Size rule: `lib/brand/product-marks.ts` switches to the `-small` file under 24 px (`SMALL_MARK_PX`). There the teal fills the whole counter instead of a dot. Favicons and tabs keep the company P (`portlink-favicon.svg`, touch icon), as DIRECTION's company rule says.
+- Added: the showreel's Platform card. Its "Portlink Platform" chip was text only, while the Embark and Wheelhouse cards carry their marks. It now renders `ProductMark product="platform" ground="navy" size={20}` (commit below).
+- Kept as text on purpose: the suite rail tags. Every rail card names all three products the same way, and marks on top of each card would make the icon-topped card row the inspector rejects.
+- Sculpture: DIRECTION.md calls the finale the "finite company sculpture (now the Portlink P)". Company surfaces keep the plain P, so the 3D scene is unchanged.
+- Where the dot P renders, measured in Chromium (`fixes/final/dot-p/dotp-probe.json`):
+
+  | Placement | Size | File |
+  |---|---|---|
+  | Platform hero | 32 px | full dot tile |
+  | Home product card | 40 px at rest | full dot tile |
+  | Phone menu | 28 px | full dot tile |
+  | Products menu | 20 px | small |
+  | 404 index | 20 px | small |
+  | Showreel Platform card | 20 px | small, light on navy; 16 to 28 px while the card flies |
+  | Footer | 18 px | small, light on navy |
+  | Coded product records' context line | 16 px | small |
+
+- Weakest size: 16 px, the context line of coded product records. The small cut still reads as the P with a teal counter, but the teal is a fleck. It is visible only on the showreel rail cards at 1440 (`zoom-1440-rail-card-mark.png`); elsewhere the frames crop the record from its title down. 16 px is `ProductMark`'s floor.
+- The home card mark passes through small sizes with the full dot file only during its turn-in, below the fold; it is not seen at rest.
+- Checks on build `sPV2VmryIt23QbpzwwTlD`: verify exit 0 (0 errors, 14 warnings), grid live 0 FAIL, routes 0 FAIL. Rasters skip SVG, so the earlier 0 FAIL stands.
+- Evidence `fixes/final/dot-p/`: 12 placement stills at 1440x900 and 390x844, `marks-zoom.png` (device-pixel crops of each mark) and `dotp-probe.json`.
 
 ## Next steps (28.11.2026)
 

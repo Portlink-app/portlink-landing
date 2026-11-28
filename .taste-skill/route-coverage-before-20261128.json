@@ -1,0 +1,477 @@
+{
+ "base": "http://127.0.0.1:4462",
+ "takenAt": "2026-11-28T12:03:46.202Z",
+ "pages": {
+  "/": {
+   "status": 200,
+   "location": null,
+   "unified": true,
+   "links": [
+    "#access",
+    "#main",
+    "#suite",
+    "/",
+    "/#pilot",
+    "/contact/",
+    "/embark/",
+    "/platform/",
+    "/platform/#agent",
+    "/platform/#cruise",
+    "/platform/#dmc",
+    "/platform/#vessel",
+    "/portlink/",
+    "/privacy/",
+    "/team/",
+    "/team/#mission",
+    "/wheelhouse/"
+   ],
+   "inputs": []
+  },
+  "/platform/": {
+   "status": 200,
+   "location": null,
+   "unified": true,
+   "links": [
+    "#access",
+    "#agent",
+    "#cruise",
+    "#dmc",
+    "#finance",
+    "#live-record",
+    "#main",
+    "#vessel",
+    "#workspace",
+    "/",
+    "/#pilot",
+    "/contact/",
+    "/embark/",
+    "/embark/#trade",
+    "/platform/",
+    "/portlink/",
+    "/portlink/accounts/",
+    "/portlink/coordination/",
+    "/portlink/planning/",
+    "/privacy/",
+    "/team/",
+    "/team/#mission",
+    "/wheelhouse/",
+    "/wheelhouse/#automation"
+   ],
+   "inputs": []
+  },
+  "/portlink/": {
+   "status": 200,
+   "location": null,
+   "unified": true,
+   "links": [
+    "#access",
+    "#agent",
+    "#cruise",
+    "#dmc",
+    "#finance",
+    "#live-record",
+    "#main",
+    "#vessel",
+    "#workspace",
+    "/",
+    "/#pilot",
+    "/contact/",
+    "/embark/",
+    "/embark/#trade",
+    "/platform/",
+    "/portlink/",
+    "/portlink/accounts/",
+    "/portlink/coordination/",
+    "/portlink/planning/",
+    "/privacy/",
+    "/team/",
+    "/team/#mission",
+    "/wheelhouse/",
+    "/wheelhouse/#automation"
+   ],
+   "inputs": []
+  },
+  "/embark/": {
+   "status": 200,
+   "location": null,
+   "unified": true,
+   "links": [
+    "#access",
+    "#dispatch",
+    "#main",
+    "#quay-checkin",
+    "/",
+    "/#pilot",
+    "/contact/",
+    "/embark/",
+    "/embark/bookings/",
+    "/embark/capacity/",
+    "/embark/departures/",
+    "/platform/",
+    "/platform/#dmc",
+    "/portlink/",
+    "/privacy/",
+    "/start/?product=embark&audience=operator",
+    "/team/",
+    "/team/#mission",
+    "/wheelhouse/",
+    "/wheelhouse/#automation"
+   ],
+   "inputs": []
+  },
+  "/wheelhouse/": {
+   "status": 200,
+   "location": null,
+   "unified": true,
+   "links": [
+    "#access",
+    "#automation",
+    "#main",
+    "/",
+    "/#pilot",
+    "/contact/",
+    "/embark/",
+    "/embark/#dispatch",
+    "/platform/",
+    "/platform/#workspace",
+    "/portlink/",
+    "/privacy/",
+    "/team/",
+    "/team/#mission",
+    "/wheelhouse/"
+   ],
+   "inputs": []
+  },
+  "/team/": {
+   "status": 200,
+   "location": null,
+   "unified": false,
+   "links": [
+    "#main",
+    "/",
+    "/#access",
+    "/#dashboard",
+    "/#ecosystem",
+    "/#pain",
+    "/#pilot",
+    "/contact/",
+    "/embark/",
+    "/portlink/",
+    "/privacy/",
+    "/team/",
+    "/team/#mission"
+   ],
+   "inputs": []
+  },
+  "/contact/": {
+   "status": 200,
+   "location": null,
+   "unified": false,
+   "links": [
+    "#main",
+    "/",
+    "/#access",
+    "/#dashboard",
+    "/#ecosystem",
+    "/#pain",
+    "/#pilot",
+    "/contact/",
+    "/embark/",
+    "/portlink/",
+    "/privacy/",
+    "/team/",
+    "/team/#mission"
+   ],
+   "inputs": [
+    "intent-_R_epbsnlb_"
+   ]
+  },
+  "/privacy/": {
+   "status": 200,
+   "location": null,
+   "unified": false,
+   "links": [
+    "#main",
+    "/",
+    "/#access",
+    "/#dashboard",
+    "/#ecosystem",
+    "/#pain",
+    "/#pilot",
+    "/contact/",
+    "/embark/",
+    "/portlink/",
+    "/privacy/",
+    "/privacy/#objection",
+    "/seatrade/terms/",
+    "/team/",
+    "/team/#mission"
+   ],
+   "inputs": []
+  },
+  "/portlink/planning/": {
+   "status": 200,
+   "location": null,
+   "unified": false,
+   "links": [
+    "#main",
+    "/",
+    "/#access",
+    "/contact/",
+    "/embark/",
+    "/portlink/",
+    "/portlink/#gangway-signoff",
+    "/portlink/#live-record",
+    "/portlink/#pda-fda",
+    "/portlink/#voyage-ais",
+    "/portlink/accounts/",
+    "/portlink/coordination/",
+    "/privacy/",
+    "/start/?product=platform&audience=cruise",
+    "/team/#mission"
+   ],
+   "inputs": []
+  },
+  "/portlink/coordination/": {
+   "status": 200,
+   "location": null,
+   "unified": false,
+   "links": [
+    "#main",
+    "/",
+    "/#access",
+    "/contact/",
+    "/embark/",
+    "/portlink/",
+    "/portlink/#gangway-signoff",
+    "/portlink/#live-record",
+    "/portlink/#pda-fda",
+    "/portlink/#voyage-ais",
+    "/portlink/accounts/",
+    "/portlink/planning/",
+    "/privacy/",
+    "/start/?product=platform&audience=cruise",
+    "/team/#mission"
+   ],
+   "inputs": []
+  },
+  "/portlink/accounts/": {
+   "status": 200,
+   "location": null,
+   "unified": false,
+   "links": [
+    "#main",
+    "/",
+    "/#access",
+    "/contact/",
+    "/embark/",
+    "/portlink/",
+    "/portlink/#gangway-signoff",
+    "/portlink/#live-record",
+    "/portlink/#pda-fda",
+    "/portlink/#voyage-ais",
+    "/portlink/coordination/",
+    "/portlink/planning/",
+    "/privacy/",
+    "/start/?product=platform&audience=cruise",
+    "/team/#mission"
+   ],
+   "inputs": []
+  },
+  "/embark/departures/": {
+   "status": 200,
+   "location": null,
+   "unified": false,
+   "links": [
+    "#main",
+    "/",
+    "/#access",
+    "/contact/",
+    "/embark/",
+    "/embark/#cruise-bridge",
+    "/embark/#dispatch",
+    "/embark/#paid-before",
+    "/embark/#quay-checkin",
+    "/embark/bookings/",
+    "/embark/capacity/",
+    "/portlink/",
+    "/privacy/",
+    "/start/?product=embark&audience=operator",
+    "/team/#mission"
+   ],
+   "inputs": []
+  },
+  "/embark/capacity/": {
+   "status": 200,
+   "location": null,
+   "unified": false,
+   "links": [
+    "#main",
+    "/",
+    "/#access",
+    "/contact/",
+    "/embark/",
+    "/embark/#cruise-bridge",
+    "/embark/#dispatch",
+    "/embark/#paid-before",
+    "/embark/#quay-checkin",
+    "/embark/bookings/",
+    "/embark/departures/",
+    "/portlink/",
+    "/privacy/",
+    "/start/?product=embark&audience=operator",
+    "/team/#mission"
+   ],
+   "inputs": []
+  },
+  "/embark/bookings/": {
+   "status": 200,
+   "location": null,
+   "unified": false,
+   "links": [
+    "#main",
+    "/",
+    "/#access",
+    "/contact/",
+    "/embark/",
+    "/embark/#cruise-bridge",
+    "/embark/#dispatch",
+    "/embark/#paid-before",
+    "/embark/#quay-checkin",
+    "/embark/capacity/",
+    "/embark/departures/",
+    "/portlink/",
+    "/privacy/",
+    "/start/?product=embark&audience=operator",
+    "/team/#mission"
+   ],
+   "inputs": []
+  },
+  "/innovasjon-norge/": {
+   "status": 200,
+   "location": null,
+   "unified": false,
+   "links": [
+    "#main",
+    "/",
+    "/#access",
+    "/#dashboard",
+    "/#ecosystem",
+    "/#pain",
+    "/#pilot",
+    "/contact/",
+    "/embark/",
+    "/portlink/",
+    "/privacy/",
+    "/team/",
+    "/team/#mission"
+   ],
+   "inputs": []
+  },
+  "/seatrade/": {
+   "status": 200,
+   "location": null,
+   "unified": false,
+   "links": [
+    "#main",
+    "/",
+    "/seatrade/terms/"
+   ],
+   "inputs": []
+  },
+  "/seatrade/terms/": {
+   "status": 200,
+   "location": null,
+   "unified": false,
+   "links": [
+    "#main",
+    "/",
+    "/seatrade/"
+   ],
+   "inputs": []
+  },
+  "/seatrade/me/": {
+   "status": 200,
+   "location": null,
+   "unified": false,
+   "links": [
+    "#main",
+    "/",
+    "/seatrade/"
+   ],
+   "inputs": []
+  },
+  "/seatrade/unsubscribed/": {
+   "status": 200,
+   "location": null,
+   "unified": false,
+   "links": [
+    "#main",
+    "/"
+   ],
+   "inputs": []
+  },
+  "/seatrade/report/": {
+   "status": 500,
+   "location": null,
+   "unified": false,
+   "links": [],
+   "inputs": []
+  },
+  "/portlink+griegconnect/": {
+   "status": 200,
+   "location": null,
+   "unified": false,
+   "links": [
+    "#main",
+    "#sammen",
+    "#sporsmal",
+    "/"
+   ],
+   "inputs": [
+    "website"
+   ]
+  },
+  "/harbour/": {
+   "status": 200,
+   "location": null,
+   "unified": false,
+   "links": [
+    "#harbour-s1",
+    "#main",
+    "#session",
+    "/",
+    "/#access",
+    "/#dashboard",
+    "/#ecosystem",
+    "/#pain",
+    "/#pilot",
+    "/contact/",
+    "/embark/",
+    "/portlink/",
+    "/privacy/",
+    "/team/",
+    "/team/#mission"
+   ],
+   "inputs": [
+    "intent-_R_5pbsnlb_"
+   ]
+  },
+  "/this-page-does-not-exist/": {
+   "status": 404,
+   "location": null,
+   "unified": false,
+   "links": [
+    "#main"
+   ],
+   "inputs": []
+  },
+  "/start/": {
+   "status": 307,
+   "location": "/#access",
+   "unified": false,
+   "links": [],
+   "inputs": []
+  }
+ }
+}

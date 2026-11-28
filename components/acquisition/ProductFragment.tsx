@@ -61,7 +61,7 @@ export default function ProductFragment({
 
       {product === 'platform' && topic === 'coordination' && <div className="u-fragment-pair">
         <figure className="u-phone">
-          <CaptureFrame asset={UNIFIED_MEDIA.gangway} frameRatio={UNIFIED_MEDIA.gangway.width / UNIFIED_MEDIA.gangway.height} />
+          <CaptureFrame asset={UNIFIED_MEDIA.gangway} frameRatio={UNIFIED_MEDIA.gangway.width / UNIFIED_MEDIA.gangway.height} maxPx={390} />
           <figcaption>{UNIFIED_MEDIA.gangway.caption}</figcaption>
         </figure>
         <ProductEvidence asset={UNIFIED_MEDIA.deployment} />

@@ -125,7 +125,7 @@ export function MemoryChapter({ bar = true }: { bar?: boolean }) {
           <p>Across the season, every call sits in one deployment view, so the next visit starts from what the last one recorded.</p>
         </div>
         <figure className="u-phone">
-          <CaptureFrame asset={UNIFIED_MEDIA.gangway} frameRatio={UNIFIED_MEDIA.gangway.width / UNIFIED_MEDIA.gangway.height} />
+          <CaptureFrame asset={UNIFIED_MEDIA.gangway} frameRatio={UNIFIED_MEDIA.gangway.width / UNIFIED_MEDIA.gangway.height} maxPx={390} />
         </figure>
       </div>
       <div className="u-figures-single">

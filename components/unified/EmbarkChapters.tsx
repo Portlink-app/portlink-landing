@@ -30,7 +30,7 @@ export function BookingsChapter({ bar = true }: { bar?: boolean }) {
           <li><strong>Templates when you want a new site.</strong><span>Website templates come with the website option, styled to your business.</span></li>
         </ul>
       </div>
-      <ProductEvidence asset={UNIFIED_MEDIA.bookings} />
+      <ProductEvidence asset={UNIFIED_MEDIA.bookings} span={6} />
     </div>
     {bar && <div className="unified-wrap"><ProductTopicBar topicId="bookings" title="Direct bookings" summary="Keep website bookings, group arrangements and payments explicit." /></div>}
   </section>
@@ -91,7 +91,7 @@ export function PaymentsChapter() {
         </ul>
         <p className="u-status">Each method is active once it is configured for your account.</p>
       </div>
-      <ProductEvidence asset={UNIFIED_MEDIA.operator} />
+      <ProductEvidence asset={UNIFIED_MEDIA.operator} span={6} />
     </div>
   </section>
 }

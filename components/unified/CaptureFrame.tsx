@@ -21,13 +21,32 @@ import './capture-frame.css'
 
 export type Focus = { x: number; y: number }
 
-export default function CaptureFrame({ asset, focus = asset.focus, frameRatio = 16 / 10, eager = false, children, className }: {
+/**
+ * The `sizes` of a capture (fix plan step 8, B12). The image renders max(box, readable width) wide,
+ * so that is what it declares. Lazy images lead with `auto`: the browser then uses the laid-out
+ * width, whatever the column (HTML `sizes=auto`, Chromium 126+). The rest is the fallback for
+ * engines without `auto` and for the eager camera image: the box from its column span on the grid
+ * contract (`--ds-container` 1 280, 32 px gutters, 24 px gaps from 1024; one column below), capped
+ * at `maxPx` for phone frames. Below 640 px the raster is hidden behind its coded surface, so 1px.
+ */
+export function captureSizes(rw: number, { span = 12, maxPx, eager = false }: { span?: number; maxPx?: number; eager?: boolean } = {}): string {
+  const cap = (box: string) => (maxPx ? `min(${maxPx}px, ${box})` : box)
+  const wide = span >= 12 ? 'min(1280px, 100vw - 64px)' : `calc((min(1280px, 100vw - 64px) + 24px) * ${span} / 12 - 24px)`
+  const list = `(max-width: 639px) 1px, (max-width: 1023px) max(${rw}px, ${cap('100vw - 64px')}), max(${rw}px, ${cap(wide)})`
+  return eager ? list : `auto, ${list}`
+}
+
+export default function CaptureFrame({ asset, focus = asset.focus, frameRatio = 16 / 10, eager = false, span = 12, maxPx, children, className }: {
   asset: ProductEvidence
   /** Centre of the part of the capture to show, as fractions of its width and height. */
   focus?: Focus
   /** Width / height of the box from 640 px. */
   frameRatio?: number
   eager?: boolean
+  /** Grid columns (of 12) the frame spans from 1024 px, for the `sizes` fallback. */
+  span?: number
+  /** The frame's own maximum width in CSS px (phone frames), for the `sizes` fallback. */
+  maxPx?: number
   /** Replaces the default <picture>, e.g. a Film; it is positioned the same way. */
   children?: ReactNode
   className?: string
@@ -46,7 +65,7 @@ export default function CaptureFrame({ asset, focus = asset.focus, frameRatio = 
             </span>
           </div>
         )}
-        {children ?? <picture><source type="image/webp" srcSet={evidenceSrcSet(asset)} sizes={`(max-width: 639px) 1px, ${rw}px`} /><img src={asset.src} width={asset.width} height={asset.height} alt={asset.alt} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : 'auto'} decoding="async" /></picture>}
+        {children ?? <picture><source type="image/webp" srcSet={evidenceSrcSet(asset)} sizes={captureSizes(rw, { span, maxPx, eager })} /><img src={asset.src} width={asset.width} height={asset.height} alt={asset.alt} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : 'auto'} decoding="async" /></picture>}
       </div>
       <div className="cap-surface"><ProductSurface surface={asset.surface} decorative={false} /></div>
     </div>

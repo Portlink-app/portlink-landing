@@ -74,8 +74,8 @@ export default function WheelhousePage() {
           <p>Switch between board, table, calendar, timeline and backlog. The timeline places each task at its point in time.</p>
         </div>
         <div className="u-figures">
-          <ProductEvidence asset={UNIFIED_MEDIA.wheelhouseTimeline} />
-          <ProductEvidence asset={UNIFIED_MEDIA.wheelhouseCalendar} />
+          <ProductEvidence asset={UNIFIED_MEDIA.wheelhouseTimeline} span={6} />
+          <ProductEvidence asset={UNIFIED_MEDIA.wheelhouseCalendar} span={6} />
         </div>
       </div>
     </section>
@@ -86,7 +86,7 @@ export default function WheelhousePage() {
           <h2 id="pipeline-title">Follow commercial work.</h2>
           <p>Leads, quotes and confirmed work move through one pipeline, next to the operational tasks they turn into.</p>
         </div>
-        <ProductEvidence asset={UNIFIED_MEDIA.wheelhousePipeline} />
+        <ProductEvidence asset={UNIFIED_MEDIA.wheelhousePipeline} span={6} />
       </div>
     </section>
 
@@ -98,7 +98,7 @@ export default function WheelhousePage() {
           <p>A native app for daily work, notifications and offline drafts. Today Wheelhouse runs in the phone&apos;s browser, as shown here.</p>
         </div>
         <figure className="u-phone u-phone--scroll">
-          <CaptureFrame asset={mobile} frameRatio={10 / 16} />
+          <CaptureFrame asset={mobile} frameRatio={10 / 16} maxPx={320} />
           <figcaption>{mobile.caption}</figcaption>
         </figure>
       </div>

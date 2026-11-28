@@ -68,7 +68,7 @@ export default function Home() {
                 <p>{product.body}</p>
                 <p><Link href={PRODUCT_MARKS[product.product].href} className="interactive-link">{product.cta}</Link></p>
               </div>
-              <ProductEvidence asset={product.asset} />
+              <ProductEvidence asset={product.asset} span={7} />
             </article>
           ))}
         </div>
@@ -92,7 +92,7 @@ export default function Home() {
           <ul className="u-roles">
             {roles.map(([label, href, text]) => <li key={href}><Link href={href}>{label}</Link><p>{text}</p></li>)}
           </ul>
-          <ProductEvidence asset={UNIFIED_MEDIA.deployment} />
+          <ProductEvidence asset={UNIFIED_MEDIA.deployment} span={6} />
         </div>
       </div>
     </section>

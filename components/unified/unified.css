@@ -366,12 +366,8 @@ html[data-motion="off"] [data-unified] .u-loader { display: none !important; }
 [data-unified] .u-fragment-pair { display: grid; grid-template-columns: var(--u-tracks); column-gap: var(--u-gap); row-gap: 32px; }
 [data-unified] .u-fragment-pair > * { grid-column: 1 / -1; min-width: 0; }
 
-/* Seatrade: the campaign column on the tracks; Grieg Connect: the two-mark pairing line. */
+/* Seatrade: the campaign column on the tracks. */
 [data-unified] .u-event { margin-bottom: 32px; font-size: var(--type-small); font-weight: 600; color: var(--ds-text-2); }
-[data-unified] .u-pairing { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding-block: 16px; border-bottom: 1px solid var(--ds-border-1); }
-[data-unified] .u-pairing-marks { display: inline-flex; align-items: center; gap: 12px; }
-[data-unified] .u-pairing-port { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
-[data-unified] .u-pairing-port img { border-radius: var(--ds-radius-sm); }
 
 @media (min-width: 768px) and (max-width: 1023px) {
   [data-unified] :is(.u-people, .u-topic-index) > li { grid-column: span 4; }

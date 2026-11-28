@@ -1,4 +1,6 @@
+/* eslint-disable @next/next/no-img-element */
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
+import PortlinkWordmark from '@/components/brand/PortlinkWordmark'
 import styles from './havn.module.css'
 
 /**
@@ -14,8 +16,14 @@ export default function HavnHero() {
   return (
     <section className={styles.hero} aria-labelledby="havn-title">
       <div className={styles.heroIntro}>
+        {/* The co-brand line: both companies' marks, and the way to the questions. */}
         <div className={styles.heroStrip}>
-          <span>Portlink × Grieg Connect</span>
+          <span className={styles.heroMarks} aria-label="Portlink × Grieg Connect" role="img">
+            <PortlinkWordmark height={20} />
+            <span aria-hidden="true">×</span>
+            <span className={styles.heroPort}><img src="/havn/grieg-connect.png" alt="" width={20} height={20} />Grieg Connect</span>
+          </span>
+          <a href="#sporsmal" className="interactive-link">Til spørsmålene</a>
         </div>
         <div className={styles.heroGrid}>
           <h1 id="havn-title">Havna har Grieg Connect.<br />Resten av anløpet har <span style={{ whiteSpace: 'nowrap' }}>e-post</span>.</h1>
@@ -28,8 +36,8 @@ export default function HavnHero() {
               fra havnas side.
             </p>
             <div className={styles.heroActions}>
-              <a href="#sporsmal" className={styles.heroPrimary}>Svar på spørsmålene <ArrowUpRight size={17} aria-hidden="true" /></a>
-              <a href="#sammen" className={styles.heroSecondary}>Se hvordan vi ser det for oss <ArrowDown size={16} aria-hidden="true" /></a>
+              <a href="#sporsmal" className={`${styles.primary} ${styles.heroPrimary}`}>Svar på spørsmålene <ArrowUpRight size={17} aria-hidden="true" /></a>
+              <a href="#sammen" className={`interactive-link ${styles.heroSecondary}`}>Se hvordan vi ser det for oss <ArrowDown size={16} aria-hidden="true" /></a>
             </div>
           </div>
         </div>

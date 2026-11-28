@@ -657,7 +657,7 @@ The refined set (path A) replaces the Alphabet copies: `public/brand/marks/` fro
   - `check-rasters.mjs`: a figure's caption is no longer counted as empty image box; two new selftest cases (a captioned letterbox still fails, a captioned full image passes), 8 planted failures caught.
   - `check-grid.mjs`: SCOPE adds the rebuilt pages, the modal body and the two restyled shells; live routes add the 10 rebuilt routes.
 - Havn body raster fixes: the cross-fade frame is 1440 / 900 with its focal point (`data-focus="50% 0%"`), inline figures cap at 720 px (their 2x width).
-- Residual, outside the approved scope (shell only): 134 text nodes under 13 px inside the Grieg Connect body (its 11 and 12 px labels).
+- Residual at this commit (shell only, closed in step 5b below): 134 text nodes under 13 px inside the Grieg Connect body (its 11 and 12 px labels).
 - Results on build `6CGatjaZ3VW9V_AIc52au`:
   - route coverage: 24 routes crawled, 21 on the new design; 0 links from new-design pages land on old-design pages; one FAIL left, `/seatrade/report/` 500 (step 8, E1). The other two routes off the count are the 404 (on the new design, status 404) and the `/start/` redirect.
   - `--kept` (route snapshot from step 0): 0 FAIL. `wiring-snapshot.mjs --kept app components lib`: 0 FAIL, all 49 links and 1 form input preserved.
@@ -667,3 +667,15 @@ The refined set (path A) replaces the Alphabet copies: `public/brand/marks/` fro
   - `npm run verify` exit 0 (eslint 0 errors, 15 warnings, down from 19); every postbuild check passes, check:harbour-isolation built pass included.
 - Evidence `fixes/after/step5/` (92 stills: every rebuilt and reshelled page top and full at 1440x900 and 390x844, grid overlays at 3 widths, the demo modal).
 - Scope correction (coordinator, 28.11.2026, relaying David: every page on the new design): the Grieg Connect body joins the page work in the next commit (grid, type scale, buttons and labels, image rules; content, marks, trademark notice, links and fields unchanged).
+
+### Fix phase step 5b: the Grieg Connect body on the new design (28.11.2026)
+
+- Chose: restyle `components/havn/havn.module.css` in place onto the contract (container `min(var(--ds-container), 100% - 2 * var(--u-gutter))`, `var(--u-tracks)` spans, `var(--u-section)` rhythm, type 13 px or the `--type-*` scale, no uppercase or tracking, `--ds-radius-md`/`sm`, `.primary` drawn as the standard commit action, the secondary hero action an `interactive-link`).
+  - Over: rebuilding the page from unified components.
+  - Because: it is partner-facing; restyling keeps every sentence, both marks, the trademark notice, all links and all 23 question fields byte for byte while the look joins the site.
+  - Revisit-if: the questionnaire is retired or Grieg Connect asks for changes.
+- Layout from 1024 px: hero 1/span 7 and 8/-1; "To systemer" and greeting 1/span 6 and 7/-1; diagram parties, hub and port node 4 columns each; handshakes 3 columns (4 at 768 to 1023); story copy 1/span 5, sticky frame 7/-1 (keeps the 1 440 px captures at 2x density); port-side 1/span 5 and 6/-1; the questionnaire on columns 1 to 8 (all 8 at 768 to 1023). Below 1024 the question rows are one column from the first column line.
+- The co-brand line (Portlink wordmark × Grieg Connect mark, "Til spørsmålene") moved from `Shell.tsx` into the hero strip, replacing the plain-text strip, so the page opens with one pairing line instead of two; `.u-pairing` is gone from `unified.css`.
+- Checks: `check-grid.mjs` SCOPE takes the whole `components/havn` folder and its live routes add `/portlink+griegconnect/`; one allowlist line (`max-width: 720px`, the raster density cap on inline story figures, not a container).
+- Results on the final build: grid static 0 FAIL (2 659 declarations, 55 files, 3 allowlisted), live 0 FAIL on 122 section-level blocks on the route at 4 widths (124 static FAIL before); rasters 0 FAIL on 62 placements, Chromium and WebKit, 4 widths; text below 13 px 0 on all 14 probed routes (was 134 on this page); `--kept` 0 FAIL; wiring 0 FAIL (49 links, 1 input); `npm run verify` exit 0 (0 errors, 15 warnings).
+- Evidence `fixes/after/step5-griegconnect/` (top and full at 1440x900 and 390x844, form and greeting sections, grid overlays of hero, "To systemer", story and form at 3 widths).

@@ -1,3 +1,5 @@
+import { deriveVisitor, type VisitorDerived } from './customer-brand'
+
 /** Anonymous presentation preferences. Never workspace identity, permission or demo operations. */
 export type AcquisitionProduct = 'platform' | 'embark'
 export type AcquisitionAudience = 'cruise' | 'agent' | 'tour' | 'operator'
@@ -82,7 +84,15 @@ export function resetPreferences(product: AcquisitionProduct, storage: () => Pre
  * once as a fallback, and blanked there when the shared record is saved, so nothing is held twice.
  */
 export type BrandPreferences = { companyName: string; brandColor: string }
-export type BrandEnvelope = { version: 1; scope: 'brand'; savedAt: number; brand: BrandPreferences }
+/**
+ * Record v2 (brand contract, fix plan step 6): v1 plus `derived`, the colour set from
+ * lib/customer-brand.ts, so the pre-paint script can paint the visitor's colours before React
+ * without doing colour math. `derived` is a cache for that script only: every read here re-derives
+ * from `brandColor`, so a hand-edited record cannot inject values into React. v1 records still read
+ * and become v2 on the next save.
+ */
+export type BrandEnvelope = { version: 2; scope: 'brand'; savedAt: number; brand: BrandPreferences; derived: VisitorDerived | null }
+type BrandEnvelopeV1 = { version: 1; scope: 'brand'; savedAt: number; brand: BrandPreferences }
 export const BRAND_KEY = 'portlink:acquisition:v1:brand'
 const products: AcquisitionProduct[] = ['platform', 'embark']
 
@@ -100,14 +110,14 @@ export function validateBrand(input: unknown): BrandPreferences | null {
 export function encodeBrand(input: unknown, now: number): string | null {
   const brand = validateBrand(input)
   if (!brand || !Number.isSafeInteger(now) || now < 0) return null
-  return JSON.stringify({ version: 1, scope: 'brand', savedAt: now, brand } satisfies BrandEnvelope)
+  return JSON.stringify({ version: 2, scope: 'brand', savedAt: now, brand, derived: deriveVisitor(brand.brandColor) } satisfies BrandEnvelope)
 }
 
 export function decodeBrand(raw: string | null, now: number): BrandPreferences | null {
   if (!raw || raw.length > MAX_RECORD_LENGTH || !Number.isSafeInteger(now) || now < 0) return null
   try {
-    const envelope = JSON.parse(raw) as Partial<BrandEnvelope> | null
-    if (!envelope || envelope.version !== 1 || envelope.scope !== 'brand' ||
+    const envelope = JSON.parse(raw) as Partial<BrandEnvelope | BrandEnvelopeV1> | null
+    if (!envelope || (envelope.version !== 1 && envelope.version !== 2) || envelope.scope !== 'brand' ||
         !Number.isSafeInteger(envelope.savedAt) || typeof envelope.savedAt !== 'number' ||
         envelope.savedAt < 0 || envelope.savedAt > now || now - envelope.savedAt >= PREFERENCE_MAX_AGE_MS) return null
     return validateBrand(envelope.brand)

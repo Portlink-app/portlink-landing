@@ -6,6 +6,8 @@
  * The drawing buffer follows the canvas box, which never changes size while scrolling (the hero card
  * shrinks by clip, not by size), so there is no reallocation during the showreel.
  */
+import { SHADER_COLORS, tokenRgb } from './tokens'
+
 
 const SIMPLEX = /* glsl */ `
 vec3 permute(vec3 x) { return mod(((x * 34.0) + 1.0) * x, 289.0); }
@@ -35,6 +37,7 @@ float snoise(vec2 v) {
 export const HERO_LIGHT = /* glsl */ `
 precision mediump float;
 uniform vec2 u_res; uniform float u_time; uniform vec2 u_mouse;
+uniform vec3 u_deep; uniform vec3 u_navy; uniform vec3 u_raised; uniform vec3 u_cyan;
 ${SIMPLEX}
 void main() {
   vec2 st = gl_FragCoord.xy / u_res;
@@ -42,10 +45,7 @@ void main() {
   float t = u_time * 0.06;
   float n1 = snoise(p * 0.9 + vec2(t, -t * 0.7));
   float n2 = snoise(p * 1.8 + vec2(-t * 1.3, t) + n1 * 0.6);
-  vec3 deep = vec3(0.016, 0.051, 0.106);
-  vec3 navy = vec3(0.039, 0.137, 0.259);
-  vec3 raised = vec3(0.118, 0.227, 0.373);
-  vec3 cyan = vec3(0.373, 0.820, 0.878);
+  vec3 deep = u_deep, navy = u_navy, raised = u_raised, cyan = u_cyan;
   vec3 col = mix(navy, deep, smoothstep(0.1, 1.0, st.y + n1 * 0.12));
   float current = smoothstep(0.05, 0.9, n1 * 0.55 + n2 * 0.45 + (1.0 - st.y) * 0.7 - 0.3);
   col = mix(col, raised, current * 0.55);
@@ -62,6 +62,7 @@ void main() {
 export const EDGE_GLOW = /* glsl */ `
 precision mediump float;
 uniform vec2 u_res; uniform float u_time; uniform vec2 u_mouse;
+uniform vec3 u_teal; uniform vec3 u_cyan;
 ${SIMPLEX}
 void main() {
   vec2 st = gl_FragCoord.xy / u_res;
@@ -69,7 +70,7 @@ void main() {
   float corners = exp(-3.0 * distance(st, vec2(0.0, 1.0))) + exp(-3.0 * distance(st, vec2(1.0, 0.0)));
   float n = 0.5 + 0.5 * snoise(st * 2.2 + vec2(t, -t));
   float a = clamp(corners * (0.5 + 0.5 * n) * 0.6, 0.0, 0.6);
-  vec3 col = mix(vec3(0.09, 0.43, 0.48), vec3(0.373, 0.820, 0.878), n);
+  vec3 col = mix(u_teal, u_cyan, n);
   gl_FragColor = vec4(col * a, a);
 }`
 
@@ -101,6 +102,11 @@ export function createShaderCanvas(canvas: HTMLCanvasElement, fragment: string, 
   const uRes = gl.getUniformLocation(program, 'u_res')
   const uTime = gl.getUniformLocation(program, 'u_time')
   const uMouse = gl.getUniformLocation(program, 'u_mouse')
+  // Portlink's colours from the tokens, once (C6); a shader that does not declare one gets a null location.
+  for (const [uniform, [token, fallback]] of Object.entries(SHADER_COLORS)) {
+    const at = gl.getUniformLocation(program, uniform)
+    if (at) gl.uniform3f(at, ...tokenRgb(canvas, token, fallback))
+  }
 
   const mouse = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5 }
   let raf = 0

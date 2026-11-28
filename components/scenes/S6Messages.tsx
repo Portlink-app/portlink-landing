@@ -10,6 +10,7 @@
 
 import { AppFrame, Caps, Narrow, Num, Pill, Wide } from './ui'
 import { useBrand } from '@/components/brand/useBrand'
+import VisitorName from '@/components/brand/VisitorName'
 
 /** The visitor's own organisation in the sample thread: their company name from Your brand, or the sample line. */
 const useOwnOrg = () => useBrand().brand.companyName || 'Nordvik Line'
@@ -82,7 +83,7 @@ function ContextCard({ compact = false }: { compact?: boolean }) {
                 >
                   {p.slice(0, 2).toUpperCase()}
                 </span>
-                {p}
+                {p.startsWith(`${ownOrg} · `) ? <span style={{ minWidth: 0 }}><VisitorName fallback="Nordvik Line" /> · Marine Ops</span> : p}
               </span>
             ))}
           </div>
@@ -109,7 +110,7 @@ function Thread() {
         >
           <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
             <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--ds-text-1)' }}>
-              {m.org}
+              {m.own ? <VisitorName fallback="Nordvik Line" /> : m.org}
               <span style={{ fontWeight: 500, color: 'var(--ds-text-3)' }}> · {m.who}</span>
             </span>
             <Num style={{ fontSize: 13, color: 'var(--ds-text-3)' }}>{m.when}</Num>

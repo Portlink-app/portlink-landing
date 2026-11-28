@@ -3,7 +3,8 @@
  * "Your brand": the one place a visitor enters a company name and brand colour (David, 27.11.2026).
  * A small disclosure in the sticky header on every page, so it never floats over page text, a CTA
  * or the in-flow cookie notice. Opening it shows name, colour (presets and a custom picker) and reset.
- * Values re-theme the coded product samples live, persist for seven days in this browser only
+ * The name reaches every product example and screenshot; the colour re-themes the coded samples
+ * only (brand contract, fix plan step 6). Values persist for seven days in this browser only
  * (components/brand/useBrand.ts) and arrive filled in on the access form. Native <details>: the
  * summary is a real button for keyboard and screen readers; Escape and a click outside close it,
  * like the Products menu. DIRECTION.md, "Brand panel", holds Chose/Over/Because/Revisit-if.
@@ -12,6 +13,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { customerBrand } from '@/lib/customer-brand'
 import { clearBrand, setBrand, useBrand } from './useBrand'
+import VisitorName from './VisitorName'
 import './brand-panel.css'
 
 export const BRAND_PRESETS: readonly [string, string][] = [
@@ -33,7 +35,8 @@ export default function BrandPanel({ tone = 'light' }: { tone?: 'light' | 'dark'
   const [nameError, setNameError] = useState('')
   const [colourError, setColourError] = useState('')
   const chosen = brand.brandColor
-  const swatch = chosen ? customerBrand(chosen).surface : undefined
+  const derived = chosen ? customerBrand(chosen) : null
+  const swatch = derived?.fill
   const custom = !!chosen && !BRAND_PRESETS.some(([, value]) => value === chosen)
 
   useEffect(() => {
@@ -67,16 +70,17 @@ export default function BrandPanel({ tone = 'light' }: { tone?: 'light' | 'dark'
   return (
     <details className="bp" data-tone={tone} ref={panel} data-testid="brand-panel">
       <summary aria-describedby={`${id}-hint`}>
-        <span className="bp-dot" data-empty={chosen ? undefined : ''} style={swatch ? { background: swatch } : undefined} aria-hidden="true" />
+        {/* The dot reads --visitor-fill from <html>, so it is right from the first paint (pre-paint script). */}
+        <span className="bp-dot" aria-hidden="true" />
         <span className="bp-summary-text">
           <span className="bp-visually-hidden">Your brand: </span>
-          {brand.companyName || <>Your brand</>}
+          <VisitorName fallback="Your brand" />
         </span>
       </summary>
       <span id={`${id}-hint`} className="bp-visually-hidden">Show the product examples with your company name and colour.</span>
       <div className="bp-body" role="group" aria-labelledby={`${id}-title`}>
         <p className="bp-title" id={`${id}-title`}>See it with your brand</p>
-        <p className="bp-note">The product examples on this site take your name and colour. Screenshots stay as they are.</p>
+        <p className="bp-note">Every product example and screenshot shows your name. The coded examples also take your colour.</p>
 
         <label className="bp-field">
           <span className="bp-label">Company name</span>
@@ -125,6 +129,7 @@ export default function BrandPanel({ tone = 'light' }: { tone?: 'light' | 'dark'
             />
           </label>
           {colourError && <p className="bp-error" id={`${id}-colour-error`} role="alert">{colourError}</p>}
+          {derived?.adjusted && <p className="bp-note">Adjusted for legibility: text and lines use a deeper shade, fills keep your colour.</p>}
         </fieldset>
 
         <p className="bp-status" role="status">

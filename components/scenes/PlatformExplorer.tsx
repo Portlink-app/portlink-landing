@@ -4,8 +4,6 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { ArrowRight, LayoutDashboard, Anchor, GitBranch, Receipt, ListChecks, MessagesSquare, ShieldCheck } from 'lucide-react'
 import { chapters } from './chapters'
 import styles from './PlatformExplorer.module.css'
-import { useBrand } from '@/components/brand/useBrand'
-import { brandScope } from '@/lib/customer-brand'
 
 const icons = [LayoutDashboard, Anchor, GitBranch, Receipt, ListChecks, MessagesSquare, ShieldCheck]
 
@@ -15,7 +13,6 @@ export default function PlatformExplorer() {
   const tabs = useRef<(HTMLButtonElement | null)[]>([])
   const root = useRef<HTMLElement>(null)
   // Your brand re-themes the coded scenes only: the stage overrides the primary tokens they read.
-  const scope = brandScope(useBrand().brand.brandColor)
 
   useEffect(() => {
     const read = () => {
@@ -88,7 +85,7 @@ export default function PlatformExplorer() {
                 <div><h3>{chapter.title}</h3></div>
                 <p>{chapter.body}</p>
               </div>
-              <div className={styles.stage} data-brand={scope ? '' : undefined} style={scope as React.CSSProperties | undefined}><Scene /></div>
+              <div className={styles.stage} data-brand-scope=""><Scene /></div>
             </div>
           )
         })}

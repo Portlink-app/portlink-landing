@@ -3,6 +3,15 @@
 [data-unified] {
   --ds-brand: #0a2342;
   --ds-brand-raised: #1e3a5f;
+  /* Portlink's own motion colours (C6): the showreel shaders and the P sculpture read these once at
+     init (components/showreel/tokens.ts). Portlink surfaces: never the visitor brand. */
+  --pl-gl-deep: #040d1b;
+  --pl-gl-navy: var(--ds-brand);
+  --pl-gl-raised: var(--ds-brand-raised);
+  --pl-gl-cyan: #5fd1e0;
+  --pl-gl-teal: #176e7a;
+  --pl-metal: #a7b3c1;
+  --pl-metal-rim: #c9d6e6;
   --ds-on-brand: #f2f5f9;
   --ds-on-brand-muted: #a9b9ce;
 
@@ -277,3 +286,31 @@
 [data-unified] textarea {
   font: inherit;
 }
+
+/* ── Brand contract (fix plan step 6) ─────────────────────────────────────────
+   One mapping rule. The pre-paint script (components/brand/visitor-script.ts) and applyVisitorBrand
+   (components/brand/useBrand.ts) write --visitor-* on <html> only when the visitor chose a colour.
+   A coded sample opts in with data-brand-scope ("dark" on navy grounds); nothing else ever reads the
+   visitor colour, so Portlink's header, footer, loader, sculpture and shaders keep Portlink's tokens. */
+[data-visitor-brand] [data-brand-scope] {
+  --ds-primary: var(--visitor-ink);
+  --ds-on-primary: var(--visitor-on-ink);
+  --ds-primary-ink: var(--visitor-on-ink);
+  --ds-primary-hover: var(--visitor-ink);
+  --ds-primary-faint: var(--visitor-tint);
+  --ds-accent-subtle: var(--visitor-tint);
+}
+[data-visitor-brand] [data-brand-scope="dark"] {
+  --ds-primary: var(--visitor-ink-on-dark);
+  --ds-on-primary: var(--visitor-on-ink-on-dark);
+  --ds-primary-ink: var(--visitor-on-ink-on-dark);
+  --ds-primary-hover: var(--visitor-ink-on-dark);
+}
+/* VisitorName: one line with ellipsis and the full name in title (E6); data-clamp allows two lines. */
+/* VisitorName: the inline grid's minmax(0, max-content) track gives it no min-content width, so a long
+   name ellipsises inside any card instead of widening it; the inner span holds the text (E6). */
+.vn { display: inline-grid; grid-template-columns: minmax(0, max-content); max-width: 100%; vertical-align: bottom; }
+.vn > [data-visitor-name] { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vn[data-clamp] > [data-visitor-name] { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; overflow-wrap: anywhere; }
+/* Copy that only makes sense with or without a visitor name: both render, html[data-visitor-named] picks one before first paint. */
+html:not([data-visitor-named]) [data-if-named], html[data-visitor-named] [data-if-anonymous] { display: none !important; }

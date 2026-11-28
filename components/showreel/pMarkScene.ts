@@ -18,6 +18,7 @@ import {
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import { SVGLoader } from 'three/examples/jsm/loaders/SVGLoader.js'
 import { portlinkMark, markBoxTransform, MARK_BOX } from '@/lib/brand/portlink-mark'
+import { tokenHex } from './tokens'
 
 /** The P in its 64-unit box (y down), as SVGLoader shapes. */
 function markShapes(): Shape[] {
@@ -85,7 +86,7 @@ export function createPMarkScene(canvas: HTMLCanvasElement, { pixelRatio, onFirs
   geometry.translate(-centre.x, -centre.y, -centre.z)
 
   const brushed = brushedTexture()
-  const metal = new MeshPhysicalMaterial({ color: new Color('#a7b3c1'), metalness: 1, roughness: 0.34, roughnessMap: brushed, bumpMap: brushed, bumpScale: 0.25, anisotropy: 0.8, envMapIntensity: 0.8, clearcoat: 0.25, clearcoatRoughness: 0.3 })
+  const metal = new MeshPhysicalMaterial({ color: new Color(tokenHex(canvas, '--pl-metal', '#a7b3c1')), metalness: 1, roughness: 0.34, roughnessMap: brushed, bumpMap: brushed, bumpScale: 0.25, anisotropy: 0.8, envMapIntensity: 0.8, clearcoat: 0.25, clearcoatRoughness: 0.3 })
   const mark = new Mesh(geometry, metal)
   const root = new Group()
   root.add(mark)
@@ -94,7 +95,7 @@ export function createPMarkScene(canvas: HTMLCanvasElement, { pixelRatio, onFirs
 
   const key = new DirectionalLight('#ffffff', 1.15)
   key.position.set(50, 70, 90)
-  const rim = new DirectionalLight('#c9d6e6', 0.9)
+  const rim = new DirectionalLight(tokenHex(canvas, '--pl-metal-rim', '#c9d6e6'), 0.9)
   rim.position.set(-70, -30, 40)
   scene.add(key, rim)
 

@@ -7,9 +7,15 @@
  * and captures too soft to be shown sharp at 2x (the 1x Wheelhouse masters), get the same records
  * as a coded surface instead (components/product/ProductSurface.tsx). Pure CSS: the server HTML is
  * the final layout, so nothing shifts on hydration. CameraStage pans by moving --fx/--fy.
+ *
+ * BrandedCapture (brand contract, step 6): when the master is in lib/capture-names.ts, a name layer sits
+ * on the image in the same coordinate box and shows the visitor's name over the workspace label, only
+ * while html[data-visitor-named] is set. A Film passed as children gets no layer (the label moves).
  */
 import type { CSSProperties, ReactNode } from 'react'
 import ProductSurface from '@/components/product/ProductSurface'
+import VisitorName from '@/components/brand/VisitorName'
+import { captureName } from '@/lib/capture-names'
 import { evidenceSrcSet, readableWidth, isSharp, type ProductEvidence } from '@/lib/unified-media'
 import './capture-frame.css'
 
@@ -27,11 +33,19 @@ export default function CaptureFrame({ asset, focus = asset.focus, frameRatio = 
   className?: string
 }) {
   const rw = readableWidth(asset)
+  const name = captureName(asset.src)
   const style = { '--rw': `${rw}px`, '--ar': asset.width / asset.height, '--frame-ar': frameRatio, '--fx': focus.x, '--fy': focus.y } as CSSProperties
   return (
     // data-capture publishes the registry's capture spec so scripts/check-rasters.mjs measures against it (one source).
     <div className={className ? `cap ${className}` : 'cap'} data-soft={isSharp(asset) ? undefined : ''} data-capture={`${asset.capture.cssWidth} ${asset.capture.textPx}`} style={style}>
       <div className="cap-raster">
+        {!children && name && (
+          <div className="cap-names" aria-hidden="true">
+            <span className="cap-name" style={{ '--nx': name.x / asset.width, '--ny': name.y / asset.height, '--nw': name.w / asset.width, '--nh': name.h / asset.height, '--nfs': name.text / asset.width, '--npad': 6 / asset.width, background: name.bg, color: name.fg } as CSSProperties}>
+              <VisitorName fallback={name.sample} />
+            </span>
+          </div>
+        )}
         {children ?? <picture><source type="image/webp" srcSet={evidenceSrcSet(asset)} sizes={`(max-width: 639px) 1px, ${rw}px`} /><img src={asset.src} width={asset.width} height={asset.height} alt={asset.alt} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : 'auto'} decoding="async" /></picture>}
       </div>
       <div className="cap-surface"><ProductSurface surface={asset.surface} decorative={false} /></div>

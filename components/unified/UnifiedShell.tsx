@@ -7,6 +7,7 @@ import UnifiedMotion from './UnifiedMotion'
 import PortlinkP from '@/components/brand/PortlinkP'
 import ProductMark from '@/components/brand/ProductMark'
 import PortlinkWordmark from '@/components/brand/PortlinkWordmark'
+import { visitorScript } from '@/components/brand/visitor-script'
 import '@/app/master-palette.css'
 import './unified.css'
 
@@ -53,7 +54,7 @@ export function UnifiedFooter({ note }: { note?: ReactNode }) {
  * the sticky header sticky to the page, while every `[data-unified]` rule still applies.
  */
 export function UnifiedHeaderChrome({ access = '/#access' }: { access?: string }) {
-  return <div {...scope} className={`${scope.className} unified-chrome`}><SiteHeader access={access} /></div>
+  return <div {...scope} className={`${scope.className} unified-chrome`}><script dangerouslySetInnerHTML={{ __html: visitorScript }} /><SiteHeader access={access} /></div>
 }
 export function UnifiedFooterChrome() {
   return <div {...scope} className={`${scope.className} unified-chrome`}><UnifiedFooter /></div>
@@ -72,6 +73,8 @@ export default function UnifiedShell({ children, loader = false, access = '#acce
   return (
     <div {...scope}>
       <script dangerouslySetInnerHTML={{ __html: introScript(loader) }} />
+      {/* Brand contract: the visitor's stored colours and name, before first paint (visitor-script.ts). */}
+      <script dangerouslySetInnerHTML={{ __html: visitorScript }} />
       {loader && <div className="u-loader" aria-hidden="true">
         <PortlinkP height={96} className="u-loader-p" />
       </div>}

@@ -28,10 +28,11 @@ for (let n = 0; n <= 255; n += 5) {
   const brand = customerBrand(hex)
   assert.equal(brand.requested, hex)
   assert.equal(brand.effective, hex)
-  assert.ok(brand.contrast >= 4.5)
+  assert.ok(contrastRatio(brand.fill, brand.onFill) >= 4.5)
 }
 for (const hex of ['#ffffff', '#000000', '#00ff00', '#ff0000', '#0000ff', '#965a28', '#be4412', '#0f766e']) {
-  assert.ok(customerBrand(hex).contrast >= 4.5)
+  const b = customerBrand(hex)
+  assert.ok(contrastRatio(b.fill, b.onFill) >= 4.5)
 }
 
 // Derived visitor-brand colours hold their contrast for any colour (BrandPanel, 27.11.2026).
@@ -42,6 +43,8 @@ for (let r = 0; r < 256; r += 51) for (let g = 0; g < 256; g += 51) for (let b =
   assert.ok(contrastRatio(x.surface, x.onSurface) >= 4.5, `${hex}: fill text`)
   assert.ok(contrastRatio(x.ink, '#ffffff') >= 4.5 && contrastRatio(x.ink, x.tint) >= 4.5, `${hex}: accent on white and tint`)
   assert.ok(contrastRatio(x.surface, '#ffffff') >= 1.35, `${hex}: fill visible on white`)
+  assert.ok(contrastRatio(x.fill, x.onFill) >= 4.5, `${hex}: text on the exact requested colour`)
+  assert.ok(contrastRatio(x.inkOnDark, '#0b1f33') >= 4.5 && contrastRatio(x.inkOnDark, '#0e284a') >= 4.5, `${hex}: accent on navy grounds`)
 }
 assert.equal(brandScope(''), undefined, 'no chosen colour leaves every sample on its designed default')
 assert.equal(brandScope('url(x)'), undefined)
@@ -188,7 +191,10 @@ for (const token of ['<details', '<summary', 'autoComplete="organization"', 'typ
   assert.ok(panelSrc.includes(token), `BrandPanel missing ${token}`)
 }
 for (const rel of ['components/product/PortlinkLiveWorkspaceSample.tsx', 'components/product/EmbarkQuayCheckInSample.tsx', 'components/product/WheelhouseAutomationSample.tsx', 'components/scenes/PlatformExplorer.tsx', 'components/acquisition/ProductDemo.tsx']) {
-  assert.ok(/data-brand=\{[^}]*\}/.test(code(rel)) && code(rel).includes('brandScope('), `${rel} must scope the visitor brand on its sample root`)
+  // Brand contract (fix plan step 6): the root opts in with data-brand-scope; the one brandScope call
+  // lives in components/brand/useBrand.ts (scripts/check-visitor-brand.mjs) and writes <html>.
+  assert.ok(code(rel).includes('data-brand-scope=""') && !code(rel).includes('brandScope('), `${rel} must opt its sample root into the visitor brand with data-brand-scope, not an inline brandScope`)
+  if (rel !== 'components/scenes/PlatformExplorer.tsx') assert.ok(code(rel).includes('<VisitorName'), `${rel} must show the visitor's name through VisitorName (no flash, ellipsis)`)
 }
 const form = code('components/contact/ContactForm.tsx')
 assert.ok(form.includes('useBrand()') && form.includes('body: JSON.stringify(request)') && /brandColor: brand\.brandColor/.test(form), 'the access form must prefill the company and send the brand colour')

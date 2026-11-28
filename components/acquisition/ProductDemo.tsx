@@ -1,18 +1,17 @@
 'use client'
 import ProductFragment from './ProductFragment'
-import { brandScope, customerBrand } from '@/lib/customer-brand'
+import VisitorName from '@/components/brand/VisitorName'
 import { useProductSession } from './ProductSession'
 import { audienceLabels, demoRecord, topics } from './journey-content'
 import styles from './ProductJourney.module.css'
 export default function ProductDemo({ topic }: { topic: string }) {
   const session = useProductSession()
   const record = demoRecord(session.product, session.preferences.audience, topic, !!session.progress[topic])
-  const brand = customerBrand(session.preferences.brandColor)
   return <>
     <nav className={styles.demoNav} aria-label="Explore demo topics">{topics[session.product].map(t => <button key={t.id} aria-pressed={t.id === topic} onClick={() => session.open(t.id)}>{t.id}</button>)}</nav>
     <div className={styles.demoBody}>
-      <section className={styles.record} data-ui aria-label="Sample workspace" data-brand={brandScope(session.preferences.brandColor) ? '' : undefined} style={brandScope(session.preferences.brandColor) as React.CSSProperties | undefined}>
-        <p className={styles.customerBrand} style={{ background: brand.surface, color: brand.onSurface }}>{session.preferences.companyName || 'Your company'} · Sample workspace</p><h3>{record.title}</h3><p>Owner: {record.owner}</p>
+      <section className={styles.record} data-ui aria-label="Sample workspace" data-brand-scope="">
+        <p className={styles.customerBrand} style={{ background: 'var(--visitor-surface, #173b57)', color: 'var(--visitor-on-surface, #ffffff)' }}><VisitorName fallback="Your company" /> · Sample workspace</p><h3>{record.title}</h3><p>Owner: {record.owner}</p>
         <ProductFragment product={session.product} audience={session.preferences.audience} topic={topic} record={record} reviewed={!!session.progress[topic]} />
         {record.unavailable && <p id="topic-unavailable">{record.unavailable}</p>}<button disabled={!!record.unavailable} aria-describedby={record.unavailable ? 'topic-unavailable' : undefined} className={styles.primary} onClick={() => session.review(topic)}>{record.action}</button>
         {session.progress[topic] && <p role="status">{record.result}</p>}

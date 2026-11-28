@@ -14,7 +14,7 @@
  */
 
 import { AppFrame, Caps, Narrow, Num, Pill, Wide, type Tone } from './ui'
-import { useBrand } from '@/components/brand/useBrand'
+import VisitorName from '@/components/brand/VisitorName'
 
 type Call = {
   vessel: string
@@ -63,9 +63,8 @@ function Chips() {
 }
 
 export default function S2Calls() {
-  // The visitor's company (Your brand) stands in for the sample's own line, Nordvik Line.
-  const own = useBrand().brand.companyName
-  const lineOf = (c: Call) => (own && c.line === 'Nordvik Line' ? own : c.line)
+  // The visitor's company (Your brand) stands in for the sample's own line, Nordvik Line (VisitorName: no flash, ellipsis).
+  const lineOf = (c: Call) => (c.line === 'Nordvik Line' ? <VisitorName fallback="Nordvik Line" /> : c.line)
   return (
     <>
       {/* ── Wide: the ledger, as it is in the product ───────────────────── */}

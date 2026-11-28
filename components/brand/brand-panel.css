@@ -40,9 +40,9 @@
 .bp summary:hover { border-color: currentColor; }
 .bp summary:focus-visible { outline: 2px solid var(--ds-focus, #1d4ed8); outline-offset: 2px; }
 .bp-summary-text { overflow: hidden; text-overflow: ellipsis; }
-.bp-dot { flex: none; width: 14px; height: 14px; border-radius: 50%; }
-/* No colour chosen yet: an empty round chip, so the tab never pretends a colour is set. */
-.bp-dot[data-empty] { border: 2px solid currentColor; opacity: 0.6; }
+.bp-dot { flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--visitor-fill); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.16); }
+/* No colour chosen yet (no html[data-visitor-brand]): an empty round chip, so the tab never pretends a colour is set. */
+html:not([data-visitor-brand]) .bp-dot { background: none; box-shadow: none; border: 2px solid currentColor; opacity: 0.6; }
 .bp-visually-hidden {
   position: absolute !important;
   width: 1px !important; height: 1px !important; margin: -1px; padding: 0; overflow: hidden;

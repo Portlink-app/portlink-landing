@@ -5,7 +5,7 @@
 [data-unified] .cap { container-type: inline-size; position: relative; }
 [data-unified] .cap .cap-raster { --w: max(100cqw, var(--rw)); position: relative; aspect-ratio: var(--frame-ar); overflow: hidden; border-radius: var(--ds-radius-lg); background: var(--ds-surface-2); }
 [data-unified] .cap .cap-raster picture { display: contents; }
-[data-unified] .cap .cap-raster :is(img, video) {
+[data-unified] .cap .cap-raster :is(img, video, .cap-names) {
   position: absolute; left: 0; top: 0; max-width: none; width: var(--w); height: auto; aspect-ratio: var(--ar); object-fit: cover; border-radius: 0;
   /* translate, not left/top: CameraStage pans by changing --fx/--fy, and a transform is no layout shift. */
   translate: clamp(calc(100cqw - var(--w)), calc(50cqw - var(--fx) * var(--w)), 0px) clamp(calc(100cqw / var(--frame-ar) - var(--w) / var(--ar)), calc(50cqw / var(--frame-ar) - var(--fy) * var(--w) / var(--ar)), 0px);
@@ -21,3 +21,13 @@
   [data-unified] .cap .cap-surface { display: block; aspect-ratio: 4 / 5; }
 }
 [data-unified] .cap .cap-surface { overflow: hidden; border-radius: var(--ds-radius-lg); border: 1px solid var(--ds-surface-3); }
+
+/* BrandedCapture name layer (brand contract, step 6): same box and pan as the image, fractions of the
+   master. Hidden until html[data-visitor-named], so a visitor without a name sees the capture untouched. */
+[data-unified] .cap .cap-names { display: none; z-index: 1; pointer-events: none; container-type: inline-size; }
+html[data-visitor-named] [data-unified] .cap .cap-names { display: block; }
+[data-unified] .cap .cap-name {
+  position: absolute; left: calc(var(--nx) * 100%); top: calc(var(--ny) * 100%); width: calc(var(--nw) * 100%); height: calc(var(--nh) * 100%);
+  display: flex; align-items: center; box-sizing: border-box; padding-inline: calc(var(--npad) * 100cqw);
+  font-family: var(--acq-body, inherit); font-size: calc(var(--nfs) * 100cqw); font-weight: 400; line-height: 1; letter-spacing: 0;
+}

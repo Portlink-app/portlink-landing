@@ -76,7 +76,14 @@ assert.equal(decodeBrand(brandRaw, now + PREFERENCE_MAX_AGE_MS), null)
 assert.equal(decodeBrand(brandRaw, now - 1), null)
 assert.equal(decodeBrand(raw, now), null, 'a product envelope is not a brand record')
 assert.equal(decodePreferences('platform', brandRaw, now), null, 'a brand record is not a product envelope')
-for (const invalid of ['{', 'null', 'x'.repeat(1025), brandRaw.replace('"version":1', '"version":2'), brandRaw.replace('"scope":"brand"', '"scope":"other"')]) {
+// Record v2 (brand contract): derived colours ride along for the pre-paint script only.
+assert.equal(JSON.parse(brandRaw).version, 2)
+assert.equal(JSON.parse(brandRaw).derived.ink.length, 7, 'derived set stored with the record')
+const v1Raw = JSON.stringify({ version: 1, scope: 'brand', savedAt: now, brand: brandExpected })
+assert.deepEqual(decodeBrand(v1Raw, now), brandExpected, 'a v1 record still reads (migrated on the next save)')
+const tampered = JSON.parse(brandRaw); tampered.derived.ink = 'red;background:url(x)'
+assert.deepEqual(decodeBrand(JSON.stringify(tampered), now), brandExpected, 'a tampered derived set never reaches React: reads re-derive')
+for (const invalid of ['{', 'null', 'x'.repeat(1025), brandRaw.replace('"version":2', '"version":3'), brandRaw.replace('"scope":"brand"', '"scope":"other"')]) {
   assert.equal(decodeBrand(invalid, now), null)
 }
 {

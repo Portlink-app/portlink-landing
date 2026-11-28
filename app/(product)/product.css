@@ -1828,14 +1828,15 @@ html[data-motion="off"] .pp *::after {
 }
 
 /* ==========================================================================
-   Visitor brand (BrandPanel, 27.11.2026). A coded sample root carries data-brand plus the
-   --visitor-* values from lib/customer-brand.ts brandScope() only once the visitor picks a colour;
-   otherwise none of this applies and each sample keeps its designed colours. Fills use --visitor with
-   its measured foreground; accents and selected states use --visitor-ink (>= 4.5:1 on white and tint).
-   :is(.pp, [data-unified]) lifts these above the unified-route overrides in unified.css.
+   Visitor brand (brand contract, fix plan step 6). A coded sample root carries data-brand-scope; the
+   --visitor-* values live on <html> (components/brand/visitor-script.ts, useBrand.ts applyVisitorBrand)
+   only once the visitor picks a colour, flagged by html[data-visitor-brand]; otherwise none of this
+   applies and each sample keeps its designed colours. Small fills (the name badge) use the requested
+   colour (--visitor-fill) with its measured text colour; accents and selected states use --visitor-ink
+   (>= 4.5:1 on white and tint). :is(.pp, [data-unified]) lifts these above the unified-route overrides.
    ========================================================================== */
-:is(.pp, [data-unified]) [data-brand] :is(.pp-seg-btn.is-active, .pp-ui-tab.is-active) { background: var(--visitor-ink); color: var(--visitor-on-ink); }
-:is(.pp, [data-unified]) [data-brand] :is(.pp-ui-meter i.is-filled, .pp-role-dot) { background: var(--visitor-ink); }
-:is(.pp, [data-unified]) [data-brand] .pp-diff-card.is-active { border-color: var(--visitor-ink); }
-:is(.pp, [data-unified]) [data-brand] .pp-action-primary:not(:disabled) { background: var(--visitor-ink); border-color: var(--visitor-ink); color: var(--visitor-on-ink); }
-:is(.pp, [data-unified]) [data-brand] .pp-brand-badge { background: var(--visitor); color: var(--visitor-fg); }
+[data-visitor-brand] :is(.pp, [data-unified]) [data-brand-scope] :is(.pp-seg-btn.is-active, .pp-ui-tab.is-active) { background: var(--visitor-ink); color: var(--visitor-on-ink); }
+[data-visitor-brand] :is(.pp, [data-unified]) [data-brand-scope] :is(.pp-ui-meter i.is-filled, .pp-role-dot) { background: var(--visitor-ink); }
+[data-visitor-brand] :is(.pp, [data-unified]) [data-brand-scope] .pp-diff-card.is-active { border-color: var(--visitor-ink); }
+[data-visitor-brand] :is(.pp, [data-unified]) [data-brand-scope] .pp-action-primary:not(:disabled) { background: var(--visitor-ink); border-color: var(--visitor-ink); color: var(--visitor-on-ink); }
+[data-visitor-brand] :is(.pp, [data-unified]) [data-brand-scope] .pp-brand-badge { background: var(--visitor-fill); color: var(--visitor-on-fill); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12); }

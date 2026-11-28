@@ -57,7 +57,7 @@ export default function PlatformExplorer() {
     <section id="dashboard" ref={root} className={styles.explorer} aria-label="Explore the Portlink platform">
       {/* A stable first panel prevents hydration from collapsing a full page of previews. */}
       <noscript><style>{'#dashboard [data-platform-panel] { display: block; } #dashboard [role="tablist"], #dashboard [data-platform-next] { display: none; }'}</style></noscript>
-      <div className={styles.inner}>
+      <div className="unified-wrap">
         <div className={styles.labelRow}>
           <h2 className={styles.title}>Inside the platform</h2>
           <span className={styles.instruction}>Choose a surface. Previews use illustrative data.</span>

@@ -16,6 +16,41 @@
   --ds-radius-xl: 16px;
 }
 
+/* The grid contract (ASSESSMENT-2026-11-28.md F, DIRECTION.md:105), on the DS space scale.
+   One container, one gutter, one column set and one section rhythm per width band. Every new-design
+   layout places its blocks with .unified-wrap and .u-grid (or a layout that uses the same tracks);
+   scripts/check-grid.mjs fails on off-scale spacing, other container widths and other radii, and
+   --live measures every section-level block against these column lines at 4 widths. */
+[data-unified] {
+  --ds-container: 80rem;                 /* 1 280 */
+  --u-gutter: var(--pl-space-7);         /* 32 */
+  --u-cols: 12;
+  --u-gap: var(--pl-space-6);            /* 24 */
+  --u-section: var(--pl-space-12);       /* 96 */
+  --u-tracks: repeat(var(--u-cols), minmax(0, 1fr));
+}
+@media (max-width: 1023px) {
+  [data-unified] { --u-cols: 8; --u-gap: var(--pl-space-5); --u-section: var(--pl-space-10); }  /* 20, 64 */
+}
+@media (max-width: 767px) {
+  [data-unified] { --u-gutter: var(--pl-space-5); --u-cols: 4; --u-gap: var(--pl-space-4); --u-section: var(--pl-space-9); }  /* 20, 16, 48 */
+}
+[data-unified] .unified-wrap { width: min(var(--ds-container), 100% - 2 * var(--u-gutter)); margin-inline: auto; }
+[data-unified] .u-grid { display: grid; grid-template-columns: var(--u-tracks); column-gap: var(--u-gap); }
+[data-unified] .u-grid > * { min-width: 0; grid-column: 1 / -1; }
+@media (min-width: 1024px) {
+  [data-unified] .u-span-3 { grid-column: span 3; }
+  [data-unified] .u-span-4 { grid-column: span 4; }
+  [data-unified] .u-span-5 { grid-column: span 5; }
+  [data-unified] .u-span-6 { grid-column: span 6; }
+  [data-unified] .u-span-7 { grid-column: span 7; }
+  [data-unified] .u-span-8 { grid-column: span 8; }
+  [data-unified] .u-span-9 { grid-column: span 9; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  [data-unified] .u-span-t-4 { grid-column: span 4; }
+}
+
 [data-unified],
 [data-unified] [data-theme="light"] {
   color-scheme: light;

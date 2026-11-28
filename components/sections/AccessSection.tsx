@@ -53,7 +53,7 @@ export default function AccessSection({ walkthrough }: { walkthrough?: { heading
 
   return (
     <section ref={sectionRef} id="access" className={styles.section} data-walkthrough={walkthrough ? '' : undefined} aria-labelledby="access-title">
-      <div className={styles.layout}>
+      <div className={`unified-wrap ${styles.layout}`}>
         <div className={`reveal ${styles.intro}`}>
           <h2 id="access-title">{walkthrough?.heading ?? 'Book a 20-minute demo'}</h2>
           <p>{walkthrough?.description ?? 'Tell us how your port calls run today. Within 48 hours you get proposed times for a walkthrough on your own operation.'}</p>

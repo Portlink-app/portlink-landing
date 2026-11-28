@@ -121,8 +121,8 @@ const inputBase: React.CSSProperties = {
   background: 'var(--surface)',
   border: '1px solid var(--border)',
   color: 'var(--text-primary)',
-  borderRadius: '10px',
-  padding: '13px 16px',
+  borderRadius: 8,
+  padding: '12px 16px',
   /* 16 px, not 15. See the header: below 16 px iOS Safari zooms the viewport on focus. */
   fontSize: '16px',
   fontFamily: 'inherit',
@@ -135,7 +135,7 @@ const labelStyle: React.CSSProperties = {
   fontSize: 13,
   fontWeight: 500,
   color: 'var(--text-secondary)',
-  marginBottom: 6,
+  marginBottom: 8,
 }
 
 const stepHeading: React.CSSProperties = {
@@ -149,7 +149,7 @@ const stepHeading: React.CSSProperties = {
 const stepLede: React.CSSProperties = {
   fontSize: 15,
   color: 'var(--text-secondary)',
-  marginBottom: 28,
+  marginBottom: 24,
   lineHeight: 1.5,
 }
 
@@ -161,7 +161,7 @@ const primaryButton: React.CSSProperties = {
   gap: 8,
   background: 'var(--brand)',
   color: 'var(--ds-primary-ink)',
-  borderRadius: 9999,
+  borderRadius: 8,
   padding: '12px 24px',
   fontWeight: 600,
   fontSize: 15,
@@ -174,11 +174,11 @@ const primaryButton: React.CSSProperties = {
 const backButton: React.CSSProperties = {
   display: 'flex',
   alignItems: 'center',
-  gap: 6,
+  gap: 8,
   background: 'transparent',
   border: '1px solid var(--border)',
   color: 'var(--text-secondary)',
-  borderRadius: 9999,
+  borderRadius: 8,
   padding: '12px 20px',
   cursor: 'pointer',
   fontFamily: 'inherit',
@@ -260,7 +260,7 @@ function SelectField({
           backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E")`,
           backgroundRepeat: 'no-repeat',
           backgroundPosition: 'right 14px center',
-          paddingRight: '36px',
+          paddingRight: '40px',
           cursor: 'pointer',
         }}
       >
@@ -441,11 +441,11 @@ export default function ContactForm({ intent, lockIntent = false, walkthrough = 
                     {step === 'who' ? 'About you' : buildIntent ? 'What you need' : 'Your operation'}
                   </span>
                 </div>
-                <div style={{ height: 3, background: 'var(--border)', borderRadius: 9999, overflow: 'hidden' }}>
+                <div style={{ height: 3, background: 'var(--border)', borderRadius: 4, overflow: 'hidden' }}>
                   <motion.div
                     animate={{ width: `${((stepIndex + 1) / totalSteps) * 100}%` }}
                     transition={{ duration: 0.4, ease: 'easeOut' }}
-                    style={{ height: '100%', background: 'var(--brand)', borderRadius: 9999 }}
+                    style={{ height: '100%', background: 'var(--brand)', borderRadius: 4 }}
                   />
                 </div>
               </div>
@@ -472,12 +472,12 @@ export default function ContactForm({ intent, lockIntent = false, walkthrough = 
                       : 'Your contact details, then what you need.'}
                   </p>
 
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
                     {/* The intent question, asked only where it has not already been answered. */}
                     {!lockIntent && (
                       <fieldset style={{ border: 'none', padding: 0, margin: 0 }}>
-                        <legend style={{ ...labelStyle, marginBottom: 10 }}>What brings you here?</legend>
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                        <legend style={{ ...labelStyle, marginBottom: 8 }}>What brings you here?</legend>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                           {intentOptions.map((opt) => {
                             const Icon = opt.icon
                             const selected = data.intent === opt.value
@@ -487,9 +487,9 @@ export default function ContactForm({ intent, lockIntent = false, walkthrough = 
                                 style={{
                                   display: 'flex',
                                   alignItems: 'center',
-                                  gap: 14,
-                                  padding: '16px 18px',
-                                  borderRadius: 14,
+                                  gap: 12,
+                                  padding: '16px 20px',
+                                  borderRadius: 12,
                                   border: `1.5px solid ${selected ? 'var(--brand)' : 'var(--border)'}`,
                                   background: selected ? 'var(--brand-faint)' : 'var(--surface)',
                                   cursor: 'pointer',
@@ -553,7 +553,7 @@ export default function ContactForm({ intent, lockIntent = false, walkthrough = 
                         aria-describedby={emailHint ? fid('email-hint') : undefined}
                       />
                       {emailHint && (
-                        <p id={fid('email-hint')} role="alert" style={{ color: 'var(--alert)', fontSize: 13, margin: '6px 0 0', lineHeight: 1.5 }}>
+                        <p id={fid('email-hint')} role="alert" style={{ color: 'var(--alert)', fontSize: 13, margin: '8px 0 0', lineHeight: 1.5 }}>
                           {emailHint}
                         </p>
                       )}
@@ -581,7 +581,7 @@ export default function ContactForm({ intent, lockIntent = false, walkthrough = 
                     </label>
                   </div>
 
-                  <div style={{ display: 'flex', gap: 12, marginTop: 28 }}>
+                  <div style={{ display: 'flex', gap: 12, marginTop: 24 }}>
                     <button
                       type="submit"
                       style={primaryButton}
@@ -614,7 +614,7 @@ export default function ContactForm({ intent, lockIntent = false, walkthrough = 
                       : 'So the 20 minutes are spent on your kind of port call.'}
                   </p>
 
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
                     {buildIntent ? (
                       <>
                         <TextareaField
@@ -719,7 +719,7 @@ export default function ContactForm({ intent, lockIntent = false, walkthrough = 
                     </p>
                   )}
 
-                  <div style={{ display: 'flex', gap: 12, marginTop: 28 }}>
+                  <div style={{ display: 'flex', gap: 12, marginTop: 24 }}>
                     <button type="button" onClick={() => go('who', -1)} disabled={submitting}
                       style={{ ...backButton, opacity: submitting ? 0.5 : 1 }}>
                       <ChevronLeft size={15} /> Back

@@ -138,3 +138,8 @@
 /* Product composition reserves normal flow for every consent choice. */
 .banner.inline { position: relative; inset: auto; width: 100%; max-height: none; margin: 1rem 0 2rem; animation: none; font-family: var(--acq-body), sans-serif; }
 .banner.inline .actions { max-width: 400px; }
+
+/* Unified shell (grid contract, ASSESSMENT E8 and E9): the in-flow banner is a plain strip in .unified-wrap,
+   so its text and both equal choices start on column 1, and the choices use the 8 px control radius. */
+:global([data-unified]) .banner.inline { padding: 24px 0; border: 0; border-top: 1px solid var(--ds-border-1); border-radius: 0; background: transparent; }
+:global([data-unified]) .banner.inline .button { border-radius: var(--ds-radius-md); }

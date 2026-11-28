@@ -55,7 +55,7 @@
   z-index: 55;
   width: 344px;
   display: grid;
-  gap: 14px;
+  gap: 16px;
   padding: 20px;
   border-radius: 12px;
   background: var(--bp-surface);
@@ -84,7 +84,7 @@ html[data-motion="off"] .bp[open] .bp-body { animation: none; }
 .bp input[type="text"]::placeholder { color: #5b6472; }
 .bp input[type="text"]:focus-visible { outline: 2px solid var(--bp-focus); outline-offset: 2px; }
 .bp input[aria-invalid="true"] { outline: 2px solid var(--bp-danger); outline-offset: 2px; }
-.bp-swatches { display: flex; flex-wrap: wrap; gap: 5px; }
+.bp-swatches { display: flex; flex-wrap: wrap; gap: 4px; }
 .bp .bp-swatches .bp-swatch {
   position: relative;
   display: grid;
@@ -98,7 +98,7 @@ html[data-motion="off"] .bp[open] .bp-body { animation: none; }
   color: var(--bp-on);
   cursor: pointer;
 }
-.bp .bp-swatches .bp-swatch > span { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 5px; font-size: 18px; font-weight: 600; line-height: 1; }
+.bp .bp-swatches .bp-swatch > span { display: grid; place-items: center; width: 26px; height: 26px; border-radius: var(--ds-radius-sm); font-size: 18px; font-weight: 600; line-height: 1; }
 /* A faint light ring keeps dark presets (Night) visible on the ink panel. */
 .bp .bp-swatches .bp-swatch > span[aria-hidden] { outline: 1px solid rgb(255 255 255 / 0.3); outline-offset: -1px; }
 .bp .bp-swatches .bp-swatch[aria-pressed="true"], .bp .bp-swatches .bp-custom[data-active] { border-color: var(--bp-on); }
@@ -125,6 +125,6 @@ html[data-motion="off"] .bp[open] .bp-body { animation: none; }
 
 /* Phones: the panel spans the viewport inside the 16px gutters, under the sticky header. */
 @media (max-width: 640px) {
-  .bp summary { max-width: 16ch; padding: 0 10px; }
+  .bp summary { max-width: 16ch; padding: 0 12px; }
   .bp-body { position: fixed; top: 72px; left: 16px; right: 16px; width: auto; max-height: calc(100dvh - 88px); overflow: auto; }
 }

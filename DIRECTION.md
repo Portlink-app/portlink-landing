@@ -813,3 +813,10 @@ Each work package lands as its own commit on the branch, green before the next s
 - [ ] **WP7, reduced-motion arm.** Static composite plus captures as the server markup; no timeline when motion is not allowed. Gate: the page with JS disabled carries every claim.
 - [ ] **WP8, performance.** Frame-time trace (desktop and mid-range phone throttle), LCP, CLS, JS and SVG weight against 12.6. Gate: every budget met, trace attached to the PR.
 - [ ] **WP9, proof.** `capture.mjs` at 1440x900 and 390x844 on the preview, then `website-verify` 0 FAIL receipt at HEAD.
+
+## Intentional wiring removals (fix plan step 8, 28.11.2026)
+
+`wiring-snapshot.mjs --kept` reports one dropped literal against both baselines (`.taste-skill/wiring-before.json`, `.taste-skill/wiring-before-fixes-20261128.json`):
+
+- `#dashboard`: the in-page "See the platform" link of the old home hero (`components/film/FilmHero.tsx`), removed in commit `6839474` with the old home sections no route mounted (the showreel home replaced them, 27.11.2026). The destination is not lost: `#dashboard` is PlatformExplorer's section on `/`, linked from every page as `/#dashboard` ("Inside the platform", footer Overview column). The rendered crawl (`npm run check:routes -- --kept`) reports 0 dropped links.
+- Chose: document the removal. Over: restoring the unmounted component or adding a second home link only to carry the literal. Because: either would be code kept to satisfy a scanner, not a visitor. Revisit-if: the baseline is re-taken, or the scanner learns to resolve `/#id` against the page that declares it.

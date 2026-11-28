@@ -15,6 +15,7 @@
 import { Fragment, type CSSProperties } from 'react'
 import { portlinkMark, markBoxTransform } from '@/lib/brand/portlink-mark'
 import ProductMark from '@/components/brand/ProductMark'
+import PortlinkWordmark from '@/components/brand/PortlinkWordmark'
 import { UNIFIED_MEDIA, evidenceSrcSet, type ProductEvidence } from '@/lib/unified-media'
 import { TILES } from './timeline'
 import ShowreelDriver from './ShowreelDriver'
@@ -132,7 +133,7 @@ export default function Showreel() {
 
                 {/* The company card: who builds the three products. Its P is the mask the camera dives into. */}
                 <div className="sr-card sr-side sr-side-company" data-sr="side3" aria-hidden="true">
-                  <div className="sr-side-top"><ProductMark product="portlink" className="sr-side-mark" /><span>portlink.app</span></div>
+                  <div className="sr-side-top"><PortlinkWordmark height={22} className="sr-side-wordmark" /><span>portlink.app</span></div>
                   <p className="sr-side-lead">Portlink AS, built in Norway. <strong>One record for ship and shore.</strong></p>
                   <div className="sr-company-panel" data-sr="panel">
                     <svg className="sr-mask" data-sr="mask" width="100%" height="100%">

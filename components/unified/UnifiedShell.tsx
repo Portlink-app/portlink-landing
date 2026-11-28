@@ -6,6 +6,7 @@ import SiteHeader from './SiteHeader'
 import UnifiedMotion from './UnifiedMotion'
 import PortlinkP from '@/components/brand/PortlinkP'
 import ProductMark from '@/components/brand/ProductMark'
+import PortlinkWordmark from '@/components/brand/PortlinkWordmark'
 import '@/app/master-palette.css'
 import './unified.css'
 
@@ -37,7 +38,7 @@ export default function UnifiedShell({ children, loader = false }: { children: R
         <div className="unified-wrap unified-footer-grid">
           <div>
             <Link href="/" className="unified-wordmark unified-footer-lockup" aria-label="Portlink home">
-              <PortlinkP height={44} />Portlink
+              <PortlinkWordmark height={36} ground="navy" />
             </Link>
             <p>Connected software for maritime operations.</p>
             <p>Portlink AS, Oslo, Norway</p>

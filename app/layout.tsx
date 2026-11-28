@@ -8,6 +8,7 @@ import {
   twitterDefaults,
 } from '@/lib/metadata'
 import './globals.css'
+import { COMPANY } from '@/lib/brand/product-marks'
 import ConsentManager from '@/components/consent/ConsentManager'
 import VisitorTracker from '@/components/intel/VisitorTracker'
 
@@ -17,8 +18,9 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: '/' },
   icons: {
-    // app/favicon.ico is linked by Next itself; the SVG tile is offered beside it.
-    icon: [{ url: '/brand/portlink-icon.svg', type: 'image/svg+xml' }],
+    // app/favicon.ico is linked by Next itself. The SVG beside it is the company's bare P, cropped to
+    // the letter, which turns light in a dark tab strip (lib/brand/product-marks.ts, COMPANY.favicon).
+    icon: [{ url: COMPANY.favicon, type: 'image/svg+xml' }],
     apple: '/apple-touch-icon.png',
   },
   openGraph: { ...ogDefaults, url: '/', title, description },

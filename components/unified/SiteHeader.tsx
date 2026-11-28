@@ -7,6 +7,7 @@ import { useMotionAllowed, setManualMotion } from '@/components/film/useFilm'
 import { UNIFIED_MEDIA, type ProductEvidence } from '@/lib/unified-media'
 import BrandPanel from '@/components/brand/BrandPanel'
 import ProductMark from '@/components/brand/ProductMark'
+import PortlinkWordmark from '@/components/brand/PortlinkWordmark'
 import { PRODUCT_MARKS, type ProductKey } from '@/lib/brand/product-marks'
 
 /** Products menu rows: one line each and a small real screen (PLAN-2026-11-27.md, site map). */
@@ -73,9 +74,9 @@ export default function SiteHeader() {
   return (
     <header className="unified-header">
       <div className="unified-wrap unified-header-inner">
+        {/* The company signs with its traced wordmark, never a tile: a navy tile always means a product. */}
         <Link href="/" aria-label="Portlink home" className="unified-wordmark">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/portlink-icon.svg" width={32} height={32} alt="" />Portlink
+          <PortlinkWordmark height={24} />
         </Link>
         <nav className="unified-desktop-nav" aria-label="Main navigation">
           <details className="unified-products" ref={productsMenu}>
@@ -100,7 +101,7 @@ export default function SiteHeader() {
         <button className="unified-menu-trigger" ref={trigger} type="button" aria-expanded={open} aria-controls="unified-menu" onClick={() => setOpen(true)}>Menu</button>
       </div>
       <dialog ref={dialog} id="unified-menu" className="unified-menu" aria-label="Navigation" onCancel={() => setOpen(false)} onClose={() => setOpen(false)}>
-        <div className="unified-menu-top"><span className="unified-wordmark">Portlink</span><button type="button" onClick={() => setOpen(false)}>Close menu</button></div>
+        <div className="unified-menu-top"><span className="unified-wordmark"><PortlinkWordmark height={24} /></span><button type="button" onClick={() => setOpen(false)}>Close menu</button></div>
         <nav aria-label="Mobile navigation" onClick={event => { if ((event.target as HTMLElement).closest('a')) setOpen(false) }}>
           {productDestinations.map(([label, product]) => <Link href={PRODUCT_MARKS[product].href} key={product}><ProductMark product={product} size={28} label={label} /></Link>)}
           <Link href="/team/">Team</Link>

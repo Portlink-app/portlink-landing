@@ -195,19 +195,20 @@ console.log('journey contract: audience/topic authority, contrast, 6-chapter D14
   const walk = (dir) => fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true }).flatMap((e) => {
     const rel = path.join(dir, e.name)
     if (e.isDirectory()) return walk(rel)
-    return /\.(tsx?|mjs|css|svg|json)$/.test(e.name) ? [rel] : []
+    return /\.(tsx?|mjs|css|svg|json|html)$/.test(e.name) ? [rel] : []
   })
   const offenders = ['app', 'components', 'lib', 'public/brand'].flatMap(walk).filter((rel) => banned.test(read(rel)))
   assert.deepEqual(offenders, [], `Berth Link (or its assets) is still named in: ${offenders.join(', ')}`)
   assert.ok(!fs.existsSync(path.join(ROOT, 'lib/brand/portlink-symbol.ts')), 'the Berth Link geometry module is retired')
   for (const [rel, token] of [
     ['components/unified/SiteHeader.tsx', '<ProductMark product={p.product}'],
-    ['components/unified/SiteHeader.tsx', '/brand/portlink-icon.svg'],
+    ['components/unified/SiteHeader.tsx', '<PortlinkWordmark'],
     ['app/page.tsx', '<ProductMark product={product.product}'],
     ['components/showreel/Showreel.tsx', '<ProductMark product={side.product}'],
-    ['components/showreel/Showreel.tsx', '<ProductMark product="portlink"'],
+    ['components/showreel/Showreel.tsx', '<PortlinkWordmark'],
     ['components/unified/EmbarkChapters.tsx', '<ProductMark product="embark"'],
-    ['components/unified/UnifiedShell.tsx', '<PortlinkP'],
+    ['components/unified/UnifiedShell.tsx', '<PortlinkWordmark height={36} ground="navy"'],
+    ['app/layout.tsx', 'COMPANY.favicon'],
     ['components/showreel/ShowreelDriver.tsx', "import('./pMarkScene')"],
   ]) assert.ok(code(rel).includes(token), `${rel} must render the brand through the brand module (${token})`)
   // Brand family 1 "Alphabet" (David, 27.11.2026): every product entry shows its family mark.
@@ -220,8 +221,14 @@ console.log('journey contract: audience/topic authority, contrast, 6-chapter D14
     ['components/unified/UnifiedShell.tsx', '<ProductMark product="wheelhouse" ground="navy"'],
     ['components/showreel/Showreel.tsx', "ground={side.tone === 'dark' ? 'navy' : 'light'}"],
   ]) assert.ok(code(rel).includes(token), `${rel} must show the Alphabet product mark (${token})`)
+  // Refined Alphabet set (review 28.11.2026, adopted the same day): marks come from public/brand/marks/,
+  // a navy tile always means a product, and the company signs with its traced wordmark, never a tile.
   const marks = read('lib/brand/product-marks.ts')
-  assert.ok(/family\('embark'\)/.test(marks) && /family\('wheelhouse'\)/.test(marks) && /family\('platform'\)/.test(marks), 'Platform, Embark and Wheelhouse must use the Alphabet family files')
-  for (const key of ['portlink', 'platform', 'embark', 'wheelhouse']) assert.ok(new RegExp(`\\b${key}: \\{ name:`).test(marks), `product-marks.ts must define ${key}`)
+  assert.ok(marks.includes("const DIR = '/brand/marks'") && !/brand\/alphabet/.test(marks), 'product marks must read the refined set in public/brand/marks/')
+  assert.ok(/platform-icon-small\.svg/.test(marks) && /SMALL_MARK_PX = 24/.test(marks), 'Platform must switch to its small file under 24 px')
+  for (const key of ['platform', 'embark', 'wheelhouse']) assert.ok(new RegExp(`\\b${key}: \\{ name:`).test(marks), `product-marks.ts must define ${key}`)
+  assert.ok(!/\bportlink: \{ name:/.test(marks), 'the company is not a product: it has no tile entry in PRODUCT_MARKS')
+  const companyTile = ['app', 'components', 'lib', 'scripts/og'].flatMap(walk).filter((rel) => /portlink-icon\.svg|product="portlink"/.test(read(rel)))
+  assert.deepEqual(companyTile, [], `the company must never sit on a tile: ${companyTile.join(', ')}`)
 }
-console.log('brand: no Berth Link in source, P icons match the clean vector source, product marks read from lib/brand/product-marks.ts')
+console.log('brand: no Berth Link in source, refined marks from lib/brand/product-marks.ts, the company signs with its wordmark and never a tile')

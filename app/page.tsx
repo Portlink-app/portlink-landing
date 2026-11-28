@@ -9,11 +9,12 @@ import TeamProofSection from '@/components/sections/TeamProofSection'
 import { UNIFIED_MEDIA } from '@/lib/unified-media'
 import ProductMark from '@/components/brand/ProductMark'
 import { PRODUCT_MARKS } from '@/lib/brand/product-marks'
+import { robotsFor } from '@/lib/routes'
 
 export const metadata: Metadata = {
   title: 'Portlink | Maritime work, connected.',
   description: 'Portlink connects port calls, excursion operations and the work around them.',
-  robots: { index: false, follow: false },
+  robots: robotsFor('/'),
 }
 
 const suite = [

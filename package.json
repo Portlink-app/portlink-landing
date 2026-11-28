@@ -7,7 +7,7 @@
     "prebuild": "node scripts/check-ds-version.mjs && node scripts/lint-dashes.mjs && npm run check:copy-voice && node scripts/check-clip-modes.mjs --if-available && npm run check:leaderboard && npm run check:access && npm run check:eligibility && npm run check:anchors && npm run check:mail-routes && npm run check:viz-type && npm run check:contact-intent && npm run check:font-hosts && npm run check:provenance && npm run check:client-ip && npm run check:acquisition",
     "check:clips": "node scripts/check-clip-modes.mjs",
     "check:service-docs": "node scripts/check-service-docs.mjs --selftest && node scripts/check-service-docs.mjs",
-    "verify": "npm run lint:dashes && npm run lint:dashes-selftest && npm run check:grid && npm run check:service-docs && npm run check:clips && npm run check:copy-voice && npm run check:leaderboard && npm run check:access && npm run check:eligibility && npm run check:anchors && npm run check:mail-routes && npm run check:viz-type && npm run check:contact-intent && npm run check:scene-layouts && npm run check:film-motion && npm run check:font-hosts && npm run check:provenance && npm run check:client-ip && npm run lint && npm run check:acquisition && npm run check:harbour-isolation && npm run check:harbour-camera && npm run check:harbour-ship && npm run check:harbour-stops && npm run check:harbour-v4",
+    "verify": "npm run lint:dashes && npm run lint:dashes-selftest && npm run check:grid && npm run check:sitemap && npm run check:service-docs && npm run check:clips && npm run check:copy-voice && npm run check:leaderboard && npm run check:access && npm run check:eligibility && npm run check:anchors && npm run check:mail-routes && npm run check:viz-type && npm run check:contact-intent && npm run check:scene-layouts && npm run check:film-motion && npm run check:font-hosts && npm run check:provenance && npm run check:client-ip && npm run lint && npm run check:acquisition && npm run check:harbour-isolation && npm run check:harbour-camera && npm run check:harbour-ship && npm run check:harbour-stops && npm run check:harbour-v4",
     "lint:dashes": "node scripts/lint-dashes.mjs",
     "lint:dashes-selftest": "node scripts/lint-dashes.selftest.mjs",
     "build": "next build",
@@ -41,6 +41,8 @@
     "check:rasters": "node scripts/check-rasters.mjs --selftest && node scripts/check-rasters.mjs",
     "check:grid": "node scripts/check-grid.mjs --selftest && node scripts/check-grid.mjs",
     "check:grid-live": "node scripts/check-grid.mjs --selftest-live && node scripts/check-grid.mjs --live",
+    "check:sitemap": "tsx scripts/check-sitemap.mjs --selftest && tsx scripts/check-sitemap.mjs",
+    "check:routes": "tsx scripts/check-route-coverage.mjs",
     "check:copy-voice": "node scripts/check-copy-voice.mjs --selftest && node scripts/check-copy-voice.mjs"
   },
   "dependencies": {

@@ -1,6 +1,7 @@
 import { ogDefaults, twitterDefaults } from '@/lib/metadata'
 import UnifiedShell from '@/components/unified/UnifiedShell'
 import InnovasjonNorgeSection from '@/components/sections/InnovasjonNorgeSection'
+import { robotsFor } from '@/lib/routes'
 
 const title = 'Det unike ved løsningen · Portlink'
 const description =
@@ -13,6 +14,7 @@ export const metadata = {
   title,
   description,
   alternates: { canonical: '/innovasjon-norge/' },
+  robots: robotsFor('/innovasjon-norge/'),
   openGraph: { ...ogDefaults, title, description, url: '/innovasjon-norge/', locale: 'nb_NO' },
   twitter: { ...twitterDefaults, title, description },
 }

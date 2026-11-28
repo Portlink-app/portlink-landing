@@ -1,7 +1,8 @@
 import SeatradeShell from '@/components/seatrade/Shell'
 import { EVENT } from '@/lib/seatrade/config'
 import { BANDS, QUESTIONS } from '@/lib/seatrade/scorecard'
-import { getStats } from '@/lib/seatrade/store'
+import { readPublicStats } from '@/lib/seatrade/store'
+import { robotsFor } from '@/lib/routes'
 
 /**
  * portlink.app/seatrade/report/ — the live Port Call Friction Benchmark.
@@ -13,6 +14,7 @@ export const dynamic = 'force-dynamic'
 export const metadata = {
   title: 'Port Call Friction Benchmark · Seatrade Cruise Med 2026',
   description: 'How Seatrade Cruise Med 2026 scores on port call friction. Live, anonymous, updated as people answer.',
+  robots: robotsFor('/seatrade/report/'),
 }
 
 const BAND_TONE: Record<string, { fg: string; bg: string }> = {
@@ -44,7 +46,20 @@ function Bar({ label, count, total }: { label: string; count: number; total: num
 }
 
 export default async function ReportPage() {
-  const stats = await getStats({ fresh: true })
+  const stats = await readPublicStats({ fresh: true })
+  if (!stats) {
+    return (
+      <SeatradeShell wide>
+        <h1 style={{ fontSize: 'clamp(1.75rem, 6vw, 2.5rem)', fontWeight: 700, lineHeight: 1.1, letterSpacing: 'var(--ds-track-title)', margin: '0 0 var(--ds-gap-3)' }}>
+          The benchmark is not available right now
+        </h1>
+        <p style={{ color: 'var(--text-secondary)', lineHeight: 1.6, margin: '0 0 var(--ds-gap-7)', fontSize: 'var(--ds-text-body)' }}>
+          The live results could not be read. Your answers are safe; try this page again in a few minutes, or score your own port calls in the meantime.
+        </p>
+        <a href="/seatrade/" style={{ display: 'inline-block', background: 'var(--brand)', color: 'var(--ds-primary-ink)', padding: '14px 28px', borderRadius: 'var(--ds-radius-md)', fontWeight: 600, textDecoration: 'none' }}>Score your port calls</a>
+      </SeatradeShell>
+    )
+  }
   const { n } = stats
 
   return (

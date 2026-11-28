@@ -9,6 +9,7 @@ import {
 } from '@/lib/metadata'
 import './globals.css'
 import { COMPANY } from '@/lib/brand/product-marks'
+import { CONTACT_EMAIL } from '@/lib/site'
 import ConsentManager from '@/components/consent/ConsentManager'
 import VisitorTracker from '@/components/intel/VisitorTracker'
 
@@ -38,8 +39,8 @@ export const viewport: Viewport = {
  * Organization structured data.
  *
  * ⛔ EVERY FIELD IS ALREADY PUBLISHED ON THIS SITE, and nothing else is here. "Portlink AS, Oslo,
- * Norway" is the entity named on /seatrade/terms and in both footers; pilot@portlink.app is the
- * contact address those terms give. There is no `sameAs`: the site links to no public company
+ * Norway" is the entity named on /seatrade/terms and in both footers; CONTACT_EMAIL (lib/site.ts) is
+ * the contact address those terms give. There is no `sameAs`: the site links to no public company
  * profile anywhere, and a structured-data claim about a profile that may not exist is worse than
  * the absence it would paper over. Add it the day a real one is linked from the footer.
  */
@@ -52,7 +53,7 @@ const organizationJsonLd = {
   logo: `${siteUrl}/icon-512.png`,
   image: `${siteUrl}${ogImage}`,
   description,
-  email: 'pilot@portlink.app',
+  email: CONTACT_EMAIL,
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Oslo',

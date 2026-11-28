@@ -16,6 +16,13 @@
  *       lands on a page that is not on the new design, or when a route does not return its
  *       expected status.
  *
+ *   Every mode also reads /sitemap.xml: every listed URL must answer 200 on the new design, and
+ *   every page must answer with the robots rule lib/routes.ts gives this build (noindex, nofollow
+ *   on every non-production build; pass --production for a build made with CONTEXT=production).
+ *
+ * Run with tsx (`npm run check:routes -- --base ...`): the route list is lib/routes.ts, the same
+ * list the sitemap and every page's robots metadata read (fix plan step 8, E3).
+ *
  * The rendered crawl exists because the source scanner (wiring-snapshot.mjs) reads only literal
  * href attributes and misses links built from data and form fields rendered by components.
  */
@@ -28,18 +35,13 @@ const snapshotOut = opt('snapshot')
 const keptIn = opt('kept')
 const asJson = args.includes('--json')
 
-/** Every page a visitor can reach, with the status it must answer. */
-export const EXPECTED = {
-  '/': 200, '/platform/': 200, '/portlink/': 200, '/embark/': 200, '/wheelhouse/': 200,
-  '/team/': 200, '/contact/': 200, '/privacy/': 200,
-  '/portlink/planning/': 200, '/portlink/coordination/': 200, '/portlink/accounts/': 200,
-  '/embark/departures/': 200, '/embark/capacity/': 200, '/embark/bookings/': 200,
-  '/innovasjon-norge/': 200, '/seatrade/': 200, '/seatrade/terms/': 200, '/seatrade/me/': 200,
-  '/seatrade/unsubscribed/': 200, '/seatrade/report/': 200, '/portlink+griegconnect/': 200,
-  '/harbour/': 200, '/this-page-does-not-exist/': 404,
-}
+/** Every page a visitor can reach, with the status it must answer: lib/routes.ts, one list. */
+const { SITE_ROUTES, REDIRECT_ROUTES } = await import('../lib/routes.ts')
+const production = args.includes('--production')
+export const EXPECTED = Object.fromEntries(SITE_ROUTES.filter(r => !/^\/leads\//.test(r.path)).map(r => [r.path, r.status]))
+const ROBOTS = Object.fromEntries(SITE_ROUTES.map(r => [r.path, production ? r : { index: false, follow: false }]))
 /** Routes that answer with a redirect and are not pages (target is checked separately). */
-const REDIRECTS = new Set(['/start/'])
+const REDIRECTS = new Set(REDIRECT_ROUTES)
 /** Not part of the public site. */
 const SKIP = [/^\/api\//, /^\/leads\//, /^\/_next\//]
 
@@ -59,7 +61,9 @@ async function load(path) {
   const links = [...html.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)].map(m => decode(m[1]))
     .filter(h => !/^(mailto:|tel:|https?:\/\/(?!127\.0\.0\.1))/.test(h) || h.startsWith(base))
   const inputs = [...html.matchAll(/<(?:input|select|textarea)\b[^>]*\sname="([^"]+)"/g)].map(m => m[1])
-  return { status: res.status, location: res.headers.get('location'), unified, links: [...new Set(links)].sort(), inputs: [...new Set(inputs)].sort() }
+  // All robots metas: Next adds its own `noindex` on a 404 beside the page's; crawlers combine them.
+  const robots = [...html.matchAll(/<meta name="robots" content="([^"]*)"/g)].map(m => m[1])
+  return { status: res.status, location: res.headers.get('location'), unified, robots, links: [...new Set(links)].sort(), inputs: [...new Set(inputs)].sort() }
 }
 
 const pages = {}
@@ -76,6 +80,39 @@ while (queue.length) {
 }
 
 const problems = []
+// The sitemap and the robots rule hold in every mode (fix plan step 8 gate).
+const sitemapRes = await fetch(`${base}/sitemap.xml`)
+const listed = sitemapRes.ok ? [...(await sitemapRes.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => new URL(m[1]).pathname) : []
+if (!sitemapRes.ok) problems.push(`/sitemap.xml: status ${sitemapRes.status}`)
+for (const path of listed) {
+  const page = pages[path] ?? (pages[path] = await load(path))
+  if (page.status !== 200) problems.push(`sitemap ${path}: status ${page.status}`)
+  else if (!page.unified) problems.push(`sitemap ${path}: not on the new design`)
+}
+// Structured data on the home page: parses, names the contact mailbox, and its logo and image exist.
+{
+  const { CONTACT_EMAIL } = await import('../lib/site.ts')
+  const home = await (await fetch(`${base}/`)).text()
+  const raw = home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1]
+  let ld = null
+  try { ld = raw ? JSON.parse(raw) : null } catch { /* reported below */ }
+  if (!ld) problems.push('/: Organization JSON-LD missing or not valid JSON')
+  else {
+    if (ld.email !== CONTACT_EMAIL) problems.push(`/: JSON-LD email ${ld.email}, expected ${CONTACT_EMAIL}`)
+    for (const key of ['logo', 'image']) {
+      const res = await fetch(base + new URL(ld[key]).pathname, { method: 'HEAD' })
+      if (res.status !== 200) problems.push(`/: JSON-LD ${key} ${new URL(ld[key]).pathname} answers ${res.status}`)
+    }
+  }
+}
+for (const [path, want] of Object.entries(ROBOTS)) {
+  const page = pages[path]
+  if (!page || page.status >= 300 && page.status !== 404) continue
+  const expect = `${want.index ? 'index' : 'noindex'}, ${want.follow ? 'follow' : 'nofollow'}`
+  const words = page.robots.flatMap(r => r.split(/\s*,\s*/))
+  const contradicts = (!want.index && words.includes('index')) || (!want.follow && words.includes('follow')) || (want.index && words.includes('noindex')) || (want.follow && words.includes('nofollow'))
+  if (!page.robots.includes(expect) || contradicts) problems.push(`${path}: robots ${JSON.stringify(page.robots)}, expected "${expect}"`)
+}
 if (snapshotOut) {
   writeFileSync(snapshotOut, JSON.stringify({ base, takenAt: new Date().toISOString(), pages }, null, 1))
   console.log(`route coverage snapshot: ${Object.keys(pages).length} routes -> ${snapshotOut}`)
@@ -84,7 +121,10 @@ if (snapshotOut) {
   for (const [path, was] of Object.entries(before)) {
     const now = pages[path]
     if (!now) { problems.push(`route gone from the crawl: ${path}`); continue }
-    if (now.status !== was.status) problems.push(`${path}: status ${was.status} -> ${now.status}`)
+    // A route that answered 5xx in the snapshot and now answers its registry status was repaired
+    // (step 8: /seatrade/report/ 500 -> 200); any other status change is a regression.
+    const repaired = was.status >= 500 && now.status === EXPECTED[path]
+    if (now.status !== was.status && !repaired) problems.push(`${path}: status ${was.status} -> ${now.status}`)
     const nowLinks = new Set(now.links.map(h => pathOf(h) ?? h))
     for (const h of was.links) {
       const p = pathOf(h) ?? h
@@ -120,7 +160,7 @@ if (snapshotOut) {
 const unifiedCount = Object.values(pages).filter(p => p.unified && p.status === 200).length
 if (asJson) console.log(JSON.stringify({ routes: Object.keys(pages).length, unified: unifiedCount, problems, pages }, null, 1))
 else {
-  console.log(`route coverage: ${Object.keys(pages).length} routes crawled, ${unifiedCount} on the new design`)
+  console.log(`route coverage: ${Object.keys(pages).length} routes crawled, ${unifiedCount} on the new design; sitemap ${listed.length} URLs, robots checked on ${Object.keys(ROBOTS).filter(p => pages[p]).length} routes (${production ? 'production' : 'non-production'} rule)`)
   for (const p of problems) console.log(`  FAIL ${p}`)
   if (!problems.length) console.log('  0 FAIL')
 }

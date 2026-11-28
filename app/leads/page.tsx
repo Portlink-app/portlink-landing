@@ -13,9 +13,10 @@ import { buildCompanies, buildPeople, buildVisits, topPages, unresolvedNetworks,
 import { listEvents } from '@/lib/intel/store'
 import { isAdminCookie } from '@/lib/intel/token'
 import styles from './leads.module.css'
+import { robotsFor } from '@/lib/routes'
 
 export const dynamic = 'force-dynamic'
-export const metadata: Metadata = { title: 'Leads · Portlink', robots: { index: false, follow: false } }
+export const metadata: Metadata = { title: 'Leads · Portlink', robots: robotsFor('/leads/') }
 
 const RANGES = [1, 7, 30, 90] as const
 

@@ -25,10 +25,12 @@ import UnifiedShell from '@/components/unified/UnifiedShell'
 import { ADMIN_EMAIL, TERMS_PATH } from '@/lib/seatrade/config'
 import IntelObjection from '@/components/intel/IntelObjection'
 import ConsentControls from '@/components/consent/ConsentControls'
+import { robotsFor } from '@/lib/routes'
 
 export const metadata = {
   title: 'Privacy · Portlink',
   description: 'What the Portlink website collects, why, where it is stored, and how to have it deleted.',
+  robots: robotsFor('/privacy/'),
 }
 
 

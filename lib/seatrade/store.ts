@@ -264,6 +264,22 @@ export async function getStats(opts: { fresh?: boolean } = {}): Promise<Stats> {
   return value
 }
 
+/**
+ * The public benchmark's read: the stats, or null when the lead store cannot be read. Public pages
+ * and the booth poll degrade to "not available right now" instead of a 500. Measured 28.11.2026:
+ * `next start` outside Netlify has no Blobs context, so `/seatrade/report/` threw
+ * MissingBlobsEnvironmentError on every request; on Netlify the same path covers a Blobs outage.
+ * Writes (the scorecard POST, the CSV export) keep calling getStats and fail loudly.
+ */
+export async function readPublicStats(opts: { fresh?: boolean } = {}): Promise<Stats | null> {
+  try {
+    return await getStats(opts)
+  } catch (error) {
+    console.error('[seatrade] benchmark unavailable:', error instanceof Error ? error.message : error)
+    return null
+  }
+}
+
 export function invalidateStats(): void {
   statsCache = null
 }

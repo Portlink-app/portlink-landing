@@ -23,6 +23,15 @@ export const siteUrl =
   (process.env.CONTEXT === 'production' ? process.env.URL : process.env.DEPLOY_PRIME_URL) ||
   'https://portlink.app'
 
+/**
+ * The public contact mailbox: the one address the structured data (app/layout.tsx) and the
+ * Seatrade terms give for questions. Kept as `pilot@portlink.app` until David decides the role
+ * mailbox that replaces it (ASSESSMENT-2026-11-28.md decision 2, finding G24); the replacement is
+ * this one line, and it must be an address that exists. Mail senders (`from:`) are transport
+ * identities on the verified Resend domain and are not this constant.
+ */
+export const CONTACT_EMAIL = 'pilot@portlink.app'
+
 /** True only on the production deploy of the real domain. */
 export const isProduction = process.env.CONTEXT === 'production'
 

@@ -4,6 +4,7 @@ import ShareBox from '@/components/seatrade/ShareBox'
 import { DRAW, PRIZE_NAME, REFERRAL_CAP, SAME_DOMAIN_CAP, TERMS_PATH, drawIsOpen, referralUrl } from '@/lib/seatrade/config'
 import { bandFor } from '@/lib/seatrade/scorecard'
 import { getLead, getStats, listLeads, tallyEntries, tallyFor } from '@/lib/seatrade/store'
+import { robotsFor } from '@/lib/routes'
 
 /**
  * portlink.app/seatrade/me/?t=<lead id> — one person's page: score, confirmation status, entries,
@@ -11,7 +12,7 @@ import { getLead, getStats, listLeads, tallyEntries, tallyFor } from '@/lib/seat
  * Rendered per request; never indexed.
  */
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'My entries · Seatrade Med draw · Portlink', robots: { index: false, follow: false } }
+export const metadata = { title: 'My entries · Seatrade Med draw · Portlink', robots: robotsFor('/seatrade/me/') }
 
 const BAND_TONE: Record<string, { fg: string; bg: string }> = {
   smooth: { fg: 'var(--ds-success)', bg: 'var(--ds-success-bg)' },

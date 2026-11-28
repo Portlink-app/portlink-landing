@@ -3,8 +3,9 @@ import type { Metadata } from 'next'
 import UnifiedShell from '@/components/unified/UnifiedShell'
 import Hero from '@/components/unified/Hero'
 import ProductMark from '@/components/brand/ProductMark'
+import { NOT_FOUND_PATH, robotsFor } from '@/lib/routes'
 
-export const metadata: Metadata = { title: 'Page not found · Portlink', robots: { index: false, follow: true } }
+export const metadata: Metadata = { title: 'Page not found · Portlink', robots: robotsFor(NOT_FOUND_PATH) }
 
 /* Every unknown URL lands here, on the new design (finding E2): one way back to each product. */
 export default function NotFound() {

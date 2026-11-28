@@ -4,6 +4,7 @@ import UnifiedShell from '@/components/unified/UnifiedShell'
 import ContactForm from '@/components/contact/ContactForm'
 import { CONTACT_PROMISES } from '@/lib/contact/promises'
 import TeamProofSection from '@/components/sections/TeamProofSection'
+import { robotsFor } from '@/lib/routes'
 
 const title = 'Tell us what you need built · Portlink'
 const description =
@@ -17,6 +18,7 @@ export const metadata = {
   title,
   description,
   alternates: { canonical: '/contact/' },
+  robots: robotsFor('/contact/'),
   openGraph: { ...ogDefaults, title, description, url: '/contact/' },
   twitter: { ...twitterDefaults, title, description },
 }

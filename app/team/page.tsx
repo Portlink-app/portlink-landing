@@ -3,6 +3,7 @@ import { ogDefaults, twitterDefaults } from '@/lib/metadata'
 import UnifiedShell from '@/components/unified/UnifiedShell'
 import Hero from '@/components/unified/Hero'
 import { advisors, founders, type Member } from '@/components/sections/team-members'
+import { robotsFor } from '@/lib/routes'
 
 const title = 'Our team · Portlink'
 const description =
@@ -16,6 +17,7 @@ export const metadata = {
   title,
   description,
   alternates: { canonical: '/team/' },
+  robots: robotsFor('/team/'),
   openGraph: { ...ogDefaults, title, description, url: '/team/' },
   twitter: { ...twitterDefaults, title, description },
 }

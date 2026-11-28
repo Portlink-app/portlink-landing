@@ -725,14 +725,93 @@ The refined set (path A) replaces the Alphabet copies: `public/brand/marks/` fro
   - reduced motion: 0 canvases and 0 hidden text on all 5 routes.
   - `interact7.json`: the marquee stays still for 3 s without input and moves with scroll; the Motion toggle is reached by Tab with a visible focus ring, Enter turns it off (showreel torn down, 0 canvases) and on again; "Explore the products" is in the first screen and lands `#suite` (top 96 px at 1440, 88 px at 390).
 - Repo gates on the step 7 build: `npm run verify` exit 0 (0 errors, 15 warnings); grid live 0 FAIL on 1 697 blocks, 15 routes; rasters 0 FAIL (chromium, webkit); `--kept` 0 FAIL (24 routes crawled, 21 on the new design); wiring 0 FAIL (49 links, 1 input).
-- Watch: `/embark/` at 390 showed H1 at 390 ms once (default run); 121 to 241 ms on the three GPU runs. Re-measure in the final run.
+- Watch: `/embark/` at 390 showed H1 at 390 ms once (default run); 121 to 241 ms on the three GPU runs. Re-measured in the final run: 159 to 196 ms (closed).
 
-### Session handover, 28.11.2026 (context limit)
+### Fix phase step 8: housekeeping (E1, E3, E10, B12, G24; 28.11.2026)
 
-- Done and committed: steps 0 to 6 and 5b (`2e5f18b`, `6896143`, `25fc58b`, `afa3205`, `24a1715`, `b33d62b`, `8dbcf14`, `32e6b99`, `c789e23`), step 7 (next commit).
-- Still uncommitted on purpose: the design-system hold files (`app/_ds/*`, `scripts/check-ds-version.mjs`); never stage them.
-- Next, in order:
-  1. Step 8 housekeeping: sitemap from one route registry with a sitemap test (E3); `/seatrade/report/` 500 (E1); JSON-LD mailbox (E10, G24); `sizes` per column (B12); `/start/` 308.
-  2. Final: `npm run verify`, build, restart (`bash .serve-preview-logs/restart-4462.sh`), `website-verify --hero-only` then full (receipt at HEAD), Tailscale route checks on :4463, scroll recordings of home and the product pages into `fixes/after/final/`.
-  3. Final report to the coordinator: per-step done/deferred, findings closed by severity (of 14 / 39 / 21), check numbers, coverage table, commits, evidence paths, open gates and decisions, what was not verified.
-- Open decisions to list: redirect `/portlink/`, retire `/harbour/`, de-index `/innovasjon-norge/` (kept and restyled, not approved); recapture Wheelhouse; 3x phone captures; fjord master (download approval); 48-hour reply, security summary, DPA, mailbox; Platform colour honesty (decision 1, with Kris); Kris's agreement; trademark clearance; the Embark name-only challenge; the C6 DOT deferral; raster check stays standalone.
+Commits `f35b91b`, `b8139d7`, `6839474`, `e77dc1b`, `151524d` (local only).
+
+- E3, one route registry (`lib/routes.ts`): every page route with its index/follow rule and expected status, the `/start/` redirect and the 404 path. `app/sitemap.ts`, every page's `robots` (`robotsFor(path)`), `scripts/check-route-coverage.mjs` and the new `scripts/check-sitemap.mjs` read it.
+  - Found on the way: the new routes hard-coded `noindex`, so `/platform/`, `/wheelhouse/` and the topics would have shipped unindexable. They now follow the registry.
+  - The sitemap now has 16 URLs: `/platform/`, `/wheelhouse/` and the 6 topics are in, and `/portlink/` (canonical to `/platform/`) is out.
+  - Chose: `/portlink/` and `/seatrade/report/` stay reachable but hidden (`index: false, follow: true`). Over: redirecting `/portlink/`, which David has not approved. Because: no duplicate in search, and the route keeps working. Revisit-if: decision 3 is made.
+  - `app/harbour/page.tsx` is untouched (editing it makes this a harbour branch for `check:harbour-isolation`). Its literal robots value is held equal to the registry by `check:sitemap`.
+  - `check:sitemap` is in `npm run verify`. It checks:
+    - registry against page files, both ways;
+    - `robotsFor` used everywhere;
+    - sitemap equals the indexable set;
+    - no duplicates;
+    - nothing disallowed by `robots.ts`.
+  - Its selftest catches 9 planted violations.
+  - `check:routes` also fetches `/sitemap.xml` and requires 200 on the new design for every URL. It checks the robots meta per route and the JSON-LD on `/`: it must parse, its email must equal `CONTACT_EMAIL`, and its logo and image must return 200.
+- E1, `/seatrade/report/` 500 on the preview. Cause: `MissingBlobsEnvironmentError` (Netlify Blobs exists only in the Netlify context; seen in the server log).
+  - Chose: degrade. `readPublicStats()` returns null on a store failure, the page says the benchmark is unavailable and links to scoring, and `/api/seatrade/stats` answers 503 with `Retry-After: 60`.
+  - Over: giving the preview production Blobs credentials (Portlink stands alone, rule #34).
+  - Because: a live store failure now shows a page instead of a 500.
+- G24 / decision 2: the JSON-LD mailbox is one constant, `CONTACT_EMAIL` in `lib/site.ts`. It stays `pilot@portlink.app` until David names the role mailbox.
+- B12: `captureSizes()` in `CaptureFrame.tsx` derives `sizes` from the readable width and the column span (`span`, `maxPx` for phone frames). It uses `sizes="auto"` with a computed fallback.
+  - Probe on 45 images: 0 under-declared, 0 over-declared.
+  - Fine probe: the fallback parsed in Chromium and WebKit, within 50w on all but the 2 camera misses, which were fixed by keeping the camera at span 12.
+- E10, source findings: removed dead files (FilmHero, EcosystemSection, BentoSection, Nav and old module CSS), dead scrims, uppercase tracking (16) and pills (7).
+  - DrawSection and Leaderboard are kept: `globals.css` documents DrawSection as the Seatrade draw restore path.
+  - The `#dashboard` link went with FilmHero. That removal is recorded in DIRECTION.md (wiring `--kept` reports it as its one FAIL).
+- Inspector findings on the new routes (`151524d`):
+  - ProductSurface carries `data-ui`. It is a coded product replica, so its 12 px rows and row rules are the product's own.
+  - The window edge of a framed surface is drawn on the surface itself.
+  - The closed Products panel is `display:none`.
+  - The footer note, Team pillars and topic index lost their decorative top rules. The DIRECTION hairline waiver covers screenshot edges, forms and tables only.
+  - On home, small text went 60 to 0, hairlines 11 to 0, and outlined boxes 9 to 0.
+- `/start/` stays 307 (deferred with reason): it is a dynamic handoff (`no-store`, the destination depends on config and query), and `check-acquisition*.mjs` assert 307. A 308 would be cached permanently. The canonical 308 `/start` to `/start/` already exists.
+- Preview log moved out of the repo (`/Users/nyx/Projects/_evidence/portlink-unified-landing-20261128/preview-logs/`). The server appended to `.serve-preview-logs/next-4462.log` on every request, which website-verify reported as "Source, rules or HEAD changed during verification". The launchd preview on 4340 still logs into `.serve-preview-logs/`; it is not this lane's to change.
+
+### Final verification, 28.11.2026 (HEAD `151524d`, build `Akr45Vgc4SvkDB5jCoyLV`)
+
+- `npm run verify`: exit 0 (eslint 0 errors, 14 warnings; `check:sitemap` included). Build and postbuild 0.
+- Grid static 0 FAIL. Grid live 0 FAIL on 1 697 section-level blocks, 15 routes, 4 widths.
+- Routes: 0 FAIL (24 crawled, 22 on the new design, sitemap 16 URLs all 200, robots on 23). `--kept` 0 FAIL.
+- Rasters: 0 FAIL on 278 placements, 18 routes, Chromium and WebKit, 4 widths. WebKit 2395 is not installed, so it runs with `PLAYWRIGHT_MODULE` pointing at a playwright-core with WebKit 2388.
+- Wiring `--kept`: 1 FAIL, `#dashboard`, the intentional removal above.
+- Motion (`fixes/tools/motion7.mjs`, 3 runs, Chromium 4x): every route at 1440 and 390 has H1 115 to 241 ms, p95 16,7 to 16,8 ms, longest task at most 197 ms and CLS 0. `/embark/` at 390 has H1 182, 196 and 159 ms, which closes the step 7 watch.
+- website-verify hero-only and full: exit 1, no receipt. The full run has 68 FAIL lines:
+  - 53 taste-lint lines in the held `app/_ds` / `_fonts`;
+  - 10 taste-lint lines elsewhere: 3 hairline in the waived scope (task record, consent strip, product surface rows); 4 hairline in the Havn files and the access email; 3 mono in `master-palette.css` and the havn route. The source lint does not read DIRECTION `signature-ok` or `data-ui`.
+  - wiring 2 (the `#dashboard` removal);
+  - `inspect:icon-cards` 1: a false positive, the 16 px ProductMark inside each 893x720 `data-ui` slide of the showreel rail (`probe.mjs:391` has no `data-ui` exclusion). Left standing, not worked around.
+  - integrity: "Browser inspector exited 1", a consequence of that one inspect FAIL;
+  - `signature-design/lint-defaults` 1 (the same static list).
+  - A receipt needs the held design-system files resolved first.
+- Tailscale Serve `https://nyxs-mac-studio.tail79b0ec.ts.net:4463` (tailnet only, other Serve routes unchanged, no Funnel): all 25 registry routes return their expected status (20 x 200, `/leads/` and the unknown path 404, `/start/` 307). `sitemap.xml` and `robots.txt` return 200.
+- Evidence `/Users/nyx/Projects/_evidence/portlink-unified-landing-20261128/fixes/final/`:
+  - `recordings/`: home, platform, embark and wheelhouse at 1440x900 and 390x844, each reaching the bottom with 0 errors;
+  - 36 stills at both sizes:
+    - B1 Platform hero card, B2 carousel at g 0,24 and the Wheelhouse card at g 0,32;
+    - Team, Contact, two topics, the 404, the Products menu open, header, footer, Seatrade report;
+    - the Your brand panel with "Hurtigruten" `#d52b1e` on home and Embark, the Embark sample, and the access form;
+  - `favicon.png` (SVG on light and dark tab strips, `.ico`, touch icon);
+  - `final-overview.png`: six before/after pairs, 1 680 x 4 896, with "after" re-shot from the before jobs into `fixes/after/final/`;
+  - `motion/` (3 runs).
+- Seen in the evidence and recorded, not defects:
+  - full-page stills of `/team/` show the Mission intro blank, because its scroll reveal never fires in a full-page capture (it renders when scrolled to; the step 5 capture shows the same);
+  - the `.ico` fallback stays navy on a dark tab strip (the SVG favicon switches to light).
+
+### Findings closed (assessment: 14 high, 39 medium, 21 low)
+
+- High: 12 of 14. Open: A1 and A2, the Wheelhouse captures (older generation, founder name, alpha badge). They are mitigated because Wheelhouse is shown as coded surfaces at every width, but the recapture is open.
+- Medium: 36 of 39. Open:
+  - E10: no receipt while the held DS files carry findings;
+  - F7: legacy `product.css` is still outside the grid check's scope;
+  - G23: `/innovasjon-norge/` noindex, not approved.
+- Low: 20 of 21. Open: G24, the mailbox, undecided.
+- Closed with a recorded qualification:
+  - A6: Embark captures are name-only, challenged with evidence in step 6;
+  - B6 and B7: closed by the surface rule, not by 3x recaptures;
+  - C6: the DOT variant was deferred with reason;
+  - G2: the 48-hour reply is kept.
+
+## Next steps (28.11.2026)
+
+1. David: decision 2 (role mailbox for `CONTACT_EMAIL`), decision 3 (redirect `/portlink/`, retire `/harbour/`, noindex `/innovasjon-norge/`), and the design-system v4.1.3 hold. Resolving the hold is the path to a website-verify receipt.
+2. Recapture Wheelhouse (2x light, demo role user, Norwegian formats) and 3x phone captures, once a capture path without a founder login exists. Fjord master (download approval).
+3. Kris: written agreement on the marks (rule #33), Platform colour honesty (decision 1); trademark clearance for Wheelhouse and Embark.
+4. Starboard: independent acceptance; host owner: a persistent preview service in place of the `nohup` server on 4462 (`.serve-preview-logs/restart-4462.sh`).
+5. Not verified: the robots meta under `CONTEXT=production` in a real render (`check:routes --production` checks the rule against the registry), and the Netlify deploy preview (no deploy in this phase).

@@ -45,8 +45,8 @@ const roles: Role[] = [
     action: <>{roleAction('tour')}<a href="/embark/#trade" className="interactive-link">Running tours too? See Embark</a></>,
   },
   {
-    id: 'vessel', label: 'Vessel', title: 'The bridge side is in development.',
-    body: 'We are building vessel access with pilot partners. Tell us what the bridge needs from the call record and we will show you where it stands.',
+    id: 'vessel', label: 'Vessel', title: 'Vessel access is on the roadmap.',
+    body: 'On the roadmap: vessel access, built with pilot partners. Tell us what the bridge needs from the call record and we will show you where it stands.',
     action: roleAction('vessel'),
   },
 ]
@@ -145,7 +145,7 @@ export default function PlatformChapters() {
       <div className="unified-wrap u-pair">
         <div className="u-copy">
           <h2 id="cost-pilot-title">Build the cost picture.</h2>
-          <p>Founding Cruise Pilot. We are designing these with pilot customers now. None of them is in the product yet.</p>
+          <p>Roadmap, shaped with pilot partners. Not in the product today.</p>
           <div className="u-next">
             <a href="#access" className="interactive-link">Ask about the pilot</a>
             <Link href="/wheelhouse/#automation" className="interactive-link">Tasks around the call: Wheelhouse</Link>

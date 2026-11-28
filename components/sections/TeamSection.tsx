@@ -119,7 +119,7 @@ export default function TeamSection({ heading = true }: { heading?: boolean }) {
               }}
             >
               Portlink is built by people who have run port calls, not by people who have read about them.
-              We are a small team, and we are advised by operators who have grown a logistics business of their own.
+              Operating experience from cruise deployment, port operations and maritime finance, advised by operators who have grown a logistics business of their own.
             </p>
           </div>
         ) : null}

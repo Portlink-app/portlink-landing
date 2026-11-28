@@ -42,7 +42,7 @@ export default function OpenQuestions({ leadId }: { leadId: string }) {
       <div style={{ ...card, display: 'flex', gap: 12, alignItems: 'flex-start' }}>
         <span style={{ color: 'var(--ds-success)', flexShrink: 0, marginTop: 2 }}><Check size={20} /></span>
         <p style={{ margin: 0, fontSize: 'var(--ds-text-sm)', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
-          Thank you. That goes straight to David, and it is the kind of detail a score cannot carry.
+          Thank you. That goes straight to Portlink's leadership, and it is the kind of detail a score cannot carry.
         </p>
       </div>
     )
@@ -75,7 +75,7 @@ export default function OpenQuestions({ leadId }: { leadId: string }) {
 
       {state === 'error' && (
         <p role="alert" style={{ color: 'var(--danger)', fontSize: 'var(--ds-text-sm)', margin: '14px 0 0', lineHeight: 1.55 }}>
-          That did not save. Your entry is not affected. Try once more, or just reply to the email.
+          That did not save. Your entry is not affected. Try once more, or reply to the email.
         </p>
       )}
 

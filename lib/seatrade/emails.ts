@@ -6,7 +6,7 @@
  *   verify   +20 h         "Your entry is not active yet"            confirm button; cancelled when they confirm
  *   e2       +2 days       "How Seatrade Med scored"                  live benchmark + entries page
  *   e3       +6 days       "The three changes that remove the most friction"
- *   e4       +12 days      "Founding pilot seats for the Med"
+ *   e4       +12 days      "Pilot partner places for the Med"
  *   credited on demand     "One more entry"                           to a referrer when someone they invited confirms
  *
  * e2–e4 are booked with Resend `scheduledAt` at sign-up, so their HTML is frozen at that moment.
@@ -101,7 +101,7 @@ function h1(text: string): string {
 }
 
 function signoff(): string {
-  return p('Talk soon,<br>David Bakke, Portlink', 'margin-top:8px')
+  return p('Kind regards,<br>David Bakke, Co-Founder, Portlink AS', 'margin-top:8px')
 }
 
 function textify(lines: string[]): string {
@@ -169,7 +169,7 @@ export function renderE1(lead: LeadEmailInput, opts: { confirmed?: boolean } = {
     roleLine,
     `If you want to see this on one of your own port calls, reply to this email. We are in ${EVENT.city} this week and can do 15 minutes at the terminal, or a short call after the show.`,
     `How the show is scoring: ${reportUrl}`,
-    'Talk soon,\nDavid Bakke, Portlink',
+    'Kind regards,\nDavid Bakke, Co-Founder, Portlink AS',
     `Unsubscribe: ${unsubscribeUrl(lead.id)}`,
   ])
 
@@ -194,7 +194,7 @@ export function renderVerifyReminder(lead: LeadEmailInput): RenderedEmail {
     `You scored ${lead.result.score}/100 at ${EVENT.name}, but your entry in the draw for ${PRIZE_NAME} is still waiting for one click: the one that confirms your work email.`,
     ...drawText(lead, { confirmed: false }),
     'If you did not sign up, ignore this email and nothing happens.',
-    'Talk soon,\nDavid Bakke, Portlink',
+    'Kind regards,\nDavid Bakke, Co-Founder, Portlink AS',
     `Unsubscribe: ${unsubscribeUrl(lead.id)}`,
   ])
 
@@ -220,7 +220,7 @@ export function renderReferralCredited(referrer: LeadEmailInput, entries: number
     `Someone you invited just confirmed their work email. You now hold ${entries} ${entries === 1 ? 'entry' : 'entries'} in the draw for ${PRIZE_NAME} (${countedReferrals} from invitations, up to ${REFERRAL_CAP} count).`,
     `Your invitation link: ${referralUrl(referrer.referralCode)}`,
     `See my entries: ${me}`,
-    'Talk soon,\nDavid Bakke, Portlink',
+    'Kind regards,\nDavid Bakke, Co-Founder, Portlink AS',
     `Unsubscribe: ${unsubscribeUrl(referrer.id)}`,
   ])
 
@@ -256,7 +256,7 @@ export function renderE2(lead: LeadEmailInput): RenderedEmail {
     `Entries in the draw for ${PRIZE_NAME} close ${DRAW.closesLabel}. Your entries and your invitation link: ${me}`,
     roleLine,
     'If you would like to see it on your own port calls, reply to this email and we will set up 20 minutes.',
-    'Talk soon,\nDavid Bakke, Portlink',
+    'Kind regards,\nDavid Bakke, Co-Founder, Portlink AS',
     `Unsubscribe: ${unsubscribeUrl(lead.id)}`,
   ])
 
@@ -303,7 +303,7 @@ export function renderE3(lead: LeadEmailInput): RenderedEmail {
     ...FIXES.map((f, i) => `${i + 1}. ${f.title}\n   ${f.body}`),
     `You told us your port calls live in ${systemLabel.toLowerCase()} and that changes reach the other parties when ${changeLabel.toLowerCase()}. That is the gap the first two fixes close.`,
     `Portlink is built around these three: ${SITE_URL}/`,
-    'Talk soon,\nDavid Bakke, Portlink',
+    'Kind regards,\nDavid Bakke, Co-Founder, Portlink AS',
     `Unsubscribe: ${unsubscribeUrl(lead.id)}`,
   ])
 
@@ -314,35 +314,35 @@ export function renderE3(lead: LeadEmailInput): RenderedEmail {
 
 const PERKS: Finding[] = [
   { title: 'Shape what gets built.', body: 'Pilot teams work directly with us. Your operational reality drives the roadmap.' },
-  { title: 'Founding pricing, permanent.', body: 'Rates that will not be available after public launch. No promotional asterisk.' },
-  { title: 'Onboarding that actually works.', body: 'We set you up, migrate your existing data, and stay until your team is running. Not a help article.' },
+  { title: 'Pricing agreed up front.', body: 'Commercial terms for the pilot are agreed before work starts.' },
+  { title: 'Onboarding led by Portlink.', body: 'We set your team up, bring in your existing data and stay with you until the team is running.' },
 ]
 
 export function renderE4(lead: LeadEmailInput): RenderedEmail {
   const html = wrap(`
-    ${h1('Founding pilot seats for the Med')}
+    ${h1('Pilot partner places for the Med')}
     ${p(`Hi ${esc(firstName(lead.name))},`)}
-    ${p(`Two weeks after ${esc(EVENT.city)}, one last note. We are onboarding a small number of teams into the Portlink founding cohort, and we are holding seats for Mediterranean operations we met at the show.`)}
-    ${p('Best fit: complex operations, a low tolerance for manual work, and strong opinions about what is broken. What the cohort gets:')}
+    ${p(`Two weeks after ${esc(EVENT.city)}, one last note. We are taking on a limited number of pilot partners, and we are holding places for Mediterranean operations we met at the show.`)}
+    ${p('Best fit: complex operations, a low tolerance for manual work, and strong opinions about what is broken. What a pilot partner gets:')}
     ${findingsBlock(PERKS)}
     ${p(`Your scorecard put <strong>${esc(lead.company)}</strong> at <strong>${lead.result.score}/100</strong>. If that number bothers you, the request takes two minutes and we reply within 48 hours.`, 'margin-top:20px')}
     ${ctaButton(PILOT_URL, 'Request pilot access')}
-    ${p('Or just reply to this email. Either way, thank you for scanning the code in Las Palmas.', 'margin-top:24px')}
+    ${p('Or reply to this email. Either way, thank you for scanning the code in Las Palmas.', 'margin-top:24px')}
     ${signoff()}
-  `, { preheader: 'A small number of teams. Seats held for the Med.', footerNote: unsubFooter(lead.id) })
+  `, { preheader: 'A limited number of pilot partners. Places held for the Med.', footerNote: unsubFooter(lead.id) })
 
   const text = textify([
-    'Founding pilot seats for the Med',
+    'Pilot partner places for the Med',
     `Hi ${firstName(lead.name)},`,
-    `Two weeks after ${EVENT.city}, one last note. We are onboarding a small number of teams into the Portlink founding cohort, and we are holding seats for Mediterranean operations we met at the show.`,
+    `Two weeks after ${EVENT.city}, one last note. We are taking on a limited number of pilot partners, and we are holding places for Mediterranean operations we met at the show.`,
     ...PERKS.map((f, i) => `${i + 1}. ${f.title} ${f.body}`),
     `Your scorecard put ${lead.company} at ${lead.result.score}/100. If that number bothers you, the request takes two minutes: ${PILOT_URL}`,
-    'Or just reply to this email.',
-    'Talk soon,\nDavid Bakke, Portlink',
+    'Or reply to this email.',
+    'Kind regards,\nDavid Bakke, Co-Founder, Portlink AS',
     `Unsubscribe: ${unsubscribeUrl(lead.id)}`,
   ])
 
-  return { subject: 'Founding pilot seats for the Med', html, text }
+  return { subject: 'Pilot partner places for the Med', html, text }
 }
 
 // ── admin notification ────────────────────────────────────────────────────────

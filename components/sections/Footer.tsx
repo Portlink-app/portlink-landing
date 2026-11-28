@@ -9,7 +9,7 @@ const navLinks = {
     { label: 'Portlink (Port Calls)', href: '/portlink/' },
     { label: 'Embark (Shorex & Tours)', href: '/embark/', icon: '/brand/embark-symbol.svg' },
     { label: 'How it connects', href: '/#ecosystem' },
-    { label: 'Pilot program', href: '/#pilot' },
+    { label: 'Pilot partnerships', href: '/#pilot' },
     { label: 'Book a 20-minute demo', href: '/#access' },
   ],
   Company: [

@@ -92,9 +92,9 @@ export default function WheelhousePage() {
     <section id="iphone" className="u-chapter" data-tone="surface" aria-labelledby="iphone-title">
       <div className="unified-wrap u-pair">
         <div className="u-copy">
-          <h2 id="iphone-title">Coming soon on iPhone.</h2>
-          <p className="u-status">Roadmap. Not available yet.</p>
-          <p>A native companion is in development for daily work, notifications and offline drafts. Until it ships, Wheelhouse runs in the phone&apos;s browser, as shown here.</p>
+          <h2 id="iphone-title">Wheelhouse on your phone.</h2>
+          <p className="u-status">On the roadmap: iPhone app.</p>
+          <p>A native app for daily work, notifications and offline drafts. Today Wheelhouse runs in the phone&apos;s browser, as shown here.</p>
         </div>
         <figure className="u-phone u-phone--scroll">
           <picture>

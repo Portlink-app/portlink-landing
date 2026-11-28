@@ -8,7 +8,7 @@ import Footer from '@/components/sections/Footer'
 
 const title = 'Tell us what you need built · Portlink'
 const description =
-  'Portlink is a software company for the cruise and port industry. Tell us what your port, terminal, agency, line or tour operation needs built, and one of the two founders replies within 48 hours.'
+  'Portlink is a software company for the cruise and port industry. Tell us what your port, terminal, agency, line or tour operation needs built, and get a written reply within 48 hours.'
 
 /* Spread, not declared fresh. Next REPLACES openGraph and twitter rather than merging them, so a
    fresh declaration silently drops og:image, og:site_name and summary_large_image, which is what
@@ -97,7 +97,7 @@ export default function ContactPage() {
             >
               Portlink is a software company for the cruise and port industry. If you run a port, a
               terminal, an agency, a line or a tour operation, and part of your week still runs on
-              email and spreadsheets, describe it here. We read every one of these ourselves.
+              email and spreadsheets, describe it here. Every request is answered by Portlink's product and operations leads.
             </p>
 
             <div className="contact-stack" style={{ display: 'flex', flexDirection: 'column', gap: 'clamp(32px, 5vw, 48px)', marginTop: 'clamp(28px, 4vw, 40px)' }}>
@@ -173,7 +173,7 @@ export default function ContactPage() {
               {[
                 'We do not take work we cannot do well. If what you need sits outside what we know, we say so in the first reply rather than the third meeting.',
                 'We do not put you into a sequence. One reply from a person, and nothing after that unless you answer.',
-                'We do not claim customers we do not have. Everything on this site is either our own product or our own people’s history, and all of it is checkable.',
+                'We name customers only with their permission. Everything on this site is our own product or our own people’s history, and all of it is checkable.',
               ].map((text) => (
                 <p
                   key={text}

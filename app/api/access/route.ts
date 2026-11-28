@@ -111,23 +111,23 @@ function refuse(error: string, status = 400) {
 const roleConfirmation: Record<PilotRole, { heading: string; context: string }> = {
   'Cruise Line': {
     heading: 'We got your request.',
-    context: 'We are building Portlink so cruise lines can see every port call across their deployment in one place. Status, agents, PDA, shore programmes, all of it. No more chasing people for updates. The pilot is how we make sure it actually fits the way your fleet operates before we open it up.',
+    context: 'Portlink gives a cruise line one view of every port call across its deployment: status, agents, PDA and shore programmes on the same record, so nobody has to chase people for updates. A pilot is scoped on your own operation, and commercial terms are agreed before work starts.',
   },
   'Port or Terminal': {
     heading: 'We got your request.',
-    context: 'We are building Portlink so a port or a terminal has one view of who is arriving, what they need and who is handling it, with the documents on the call record instead of attached to a message somebody has to forward. The pilot is how we make sure it fits the way your terminal actually runs a season.',
+    context: 'Portlink gives a port or a terminal one view of who is arriving, what they need and who is handling it, with the documents on the call record instead of in a message somebody has to forward. A pilot is scoped on your own operation, and commercial terms are agreed before work starts.',
   },
   'Port Agent': {
     heading: 'We got your request.',
-    context: 'We are building Portlink to get rid of the copy-paste, the conflicting spreadsheets, and the emails nobody can find. One workspace per port call, one login, full history across every cruise line you serve. The pilot is how we make sure it fits the way you actually work.',
+    context: 'Portlink replaces the copy-paste, the conflicting spreadsheets and the emails nobody can find: one workspace per port call, one login and the full history across every cruise line you serve. A pilot is scoped on your own operation, and commercial terms are agreed before work starts.',
   },
   'Tour Operator': {
     heading: 'We got your request.',
-    context: 'We are building Portlink to handle booking deadlines automatically, sync your tour data once across every cruise line format, and make sure nobody edits your programme without your sign-off. The pilot is how we make sure it works with your real volume.',
+    context: 'For tour operators, the work in progress is automatic booking deadlines, one copy of your tour data for every cruise line format, and your sign-off before anyone edits your programme. A pilot is scoped on your own operation, and commercial terms are agreed before work starts.',
   },
   'Something else': {
     heading: 'We got your request.',
-    context: 'We are building Portlink so every side of a port call works from the same record rather than from its own copy of it. You told us your operation does not fit the four boxes on the form, which is useful on its own: the pilot is how we find out what it does need.',
+    context: 'Portlink lets every side of a port call work from the same record rather than its own copy. You told us your operation does not fit the four options on the form, so the first conversation is about what it does need. A pilot is scoped on your own operation, and commercial terms are agreed before work starts.',
   },
 }
 
@@ -139,7 +139,7 @@ const roleConfirmation: Record<PilotRole, { heading: string; context: string }> 
  * the reader can go and check what we say, and the first checkable thing is the reply itself.
  */
 const buildConfirmation = {
-  heading: 'We got it, and one of us will read it.',
+  heading: 'Request received. Your contact will reply within 48 hours.',
   context: 'Thanks for writing. We build software for the cruise and port industry, so the useful part of your message is the part about how your operation actually runs, and that is the part we will answer.',
 }
 
@@ -148,9 +148,9 @@ const nextSteps: Record<ContactIntent, string[]> = {
   /* Since conversion Batch 1 (01.11.2026) the only `pilot` mount is the homepage's "Book a
      20-minute demo" section, so this mail answers a demo request, and the pilot is what follows. */
   pilot: [
-    'David or Kris replies within 48 hours with times for a 20-minute demo.',
+    'Within 48 hours you get proposed times for a walkthrough on your own operation.',
     'We spend the 20 minutes on your kind of port call, using what you told us about your operation.',
-    'If it fits, the pilot follows and we onboard you personally. No help articles, no self-serve.',
+    'If it fits, onboarding is led by Portlink with your team, on your own port calls.',
   ],
   /* Read from `lib/contact/promises.ts`, the same list `/contact/` and door B of TwoDoorsSection
      render. The page promising one thing and the mail promising another is the single most
@@ -179,7 +179,7 @@ function buildConfirmationEmail(data: AccessRequest): string {
       ${conf.heading}
     </h1>
     <p style="margin:0 0 20px;font-size:15px;color:#374151;line-height:1.7">
-      Hi ${firstName},
+      Hello ${firstName},
     </p>
     <p style="margin:0 0 20px;font-size:15px;color:#374151;line-height:1.7">
       ${opening}
@@ -196,10 +196,10 @@ function buildConfirmationEmail(data: AccessRequest): string {
     </div>
 
     <p style="margin:0 0 4px;font-size:15px;color:#374151;line-height:1.7">
-      If you have any questions in the meantime, just reply to this email.
+      Reply to this email to reach your contact directly.
     </p>
     <p style="margin:20px 0 0;font-size:15px;color:#374151;line-height:1.7">
-      Talk soon,<br>The Portlink team
+      Kind regards,<br>Portlink AS, product and operations
     </p>
   `)
 }

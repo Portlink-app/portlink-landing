@@ -14,10 +14,10 @@ export default function Hilsen() {
         <div className={styles.hilsenCopy}>
           <h2 id="hilsen-title">Takk for at dere tar dere tid.</h2>
           <p>
-            Denne siden er oppfølgingen etter Seatrade. Svarene går rett til oss to og er med på å
+            Denne siden er oppfølgingen etter Seatrade. Svarene leses av Portlinks produkt- og driftsledelse og er med på å
             bestemme hva vi bygger videre. Vi setter stor pris på at dere deler erfaringene deres.
           </p>
-          <p className={styles.hilsenSign}>Kris og David, Portlink</p>
+          <p className={styles.hilsenSign}>Portlink AS</p>
         </div>
         <ul className={styles.founders}>
           {founders.map((f) => (

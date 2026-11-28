@@ -74,10 +74,11 @@ export default function EmbarkChapters() {
           <h2 id="payments-title">Built for Nordic payments.</h2>
           <p>Take payment the way local guests and business customers expect, wherever your account is set up for it.</p>
           <ul className="u-points">
-            <li><strong>Vipps MobilePay.</strong><span>Offered at checkout when it is configured for your account and the booking&apos;s currency.</span></li>
-            <li><strong>Card payments.</strong><span>Through your connected payment account. Until one is connected, Embark takes no live payments.</span></li>
-            <li><strong>Accounting.</strong><span>Connections for Fiken, Tripletex and e-conomic, active once each one is configured.</span></li>
+            <li><strong>Vipps MobilePay.</strong><span>Offered at checkout in the booking&apos;s currency.</span></li>
+            <li><strong>Card payments.</strong><span>Through your own connected payment account.</span></li>
+            <li><strong>Accounting.</strong><span>Connections for Fiken, Tripletex and e-conomic.</span></li>
           </ul>
+          <p className="u-status">Each method is active once it is configured for your account.</p>
         </div>
         <ProductEvidence asset={UNIFIED_MEDIA.operator} />
       </div>

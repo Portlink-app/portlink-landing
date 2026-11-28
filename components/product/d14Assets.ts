@@ -14,7 +14,7 @@ export const PORTLINK_D14_ASSETS = {
     desktop: `${D14_BASE}/portlink-ch1-hero-readiness-2880x1800.webp`,
     width: 2880,
     height: 1800,
-    alt: 'Portlink D14 Port-Call Readiness workspace for MS Aster Brisa at Bergen Skolten North Berth 3 on 06.08.2026',
+    alt: 'Portlink port-call Readiness workspace for MS Aster Brisa at Bergen Skolten North Berth 3 on 06.08.2026',
   },
   ch3VoyageAis: {
     desktop: `${D14_BASE}/portlink-ch3-voyage-ais-2880x1800.webp`,
@@ -42,7 +42,7 @@ export const EMBARK_D14_ASSETS = {
     desktop: `${D14_BASE}/embark-ch1-hero-departures-2880x1800.webp`,
     width: 2880,
     height: 1800,
-    alt: 'Embark D14 daily departures board for Fjordland Adventures AS showing RIB Havørn and MS Fjordsyn capacity',
+    alt: 'Embark daily departures board for Fjordland Adventures AS showing RIB Havørn and MS Fjordsyn capacity',
   },
   ch3DispatchRoster: {
     desktop: `${D14_BASE}/embark-ch3-dispatch-roster-2880x1800.webp`,

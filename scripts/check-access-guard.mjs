@@ -264,7 +264,8 @@ console.log('accept: the build enquiry')
   await check('the visitor is promised the same 48 hours the page promises', () => {
     const visitor = bodies.find(b => String(b.to).includes('nordicportagency'))
     assert.match(visitor.html, /within 48 hours/)
-    assert.match(visitor.html, /David or Kris reads it/)
+    assert.match(visitor.html, /One named contact from the first reply/)
+    assert.doesNotMatch(visitor.html, /David or Kris|one of us/)
     /* The pilot's cohort language must not reach somebody who asked for a bespoke build. */
     assert.doesNotMatch(visitor.html, /current cohort/)
   })
@@ -299,7 +300,7 @@ console.log('accept: ports and terminals, the fourth audience')
   await check('it gets confirmation copy of its own, not the cruise line default', () => {
     const visitor = bodies.find(b => String(b.to).includes('lasp.example.com'))
     assert.match(visitor.html, /port or a terminal/)
-    assert.doesNotMatch(visitor.html, /across their deployment/)
+    assert.doesNotMatch(visitor.html, /across its deployment/)
   })
   delete process.env.RESEND_API_KEY
 }

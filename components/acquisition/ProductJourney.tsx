@@ -142,7 +142,7 @@ export default function ProductJourney({ topicId }: { topicId?: string }) {
                   <strong>All 6 {isEmbark ? 'Embark' : 'Portlink'} Chapters</strong>
                   <p style={{ marginTop: '6px' }}>
                     <span>
-                      Return to the complete 6-chapter D14 product overview and live samples.
+                      Return to the complete product overview and live samples.
                     </span>
                   </p>
                 </div>

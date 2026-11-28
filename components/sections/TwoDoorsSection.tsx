@@ -40,7 +40,7 @@ const pilotTerms = [
     body: 'Pilot participants work directly with our team. Your operational reality drives the roadmap, not a feature backlog written by people who have never done a port call.',
   },
   {
-    title: 'Founding pricing, permanent',
+    title: 'Pricing agreed up front',
     body: 'Pilot participants lock in pricing that will not be available at public launch. No promotional asterisk.',
   },
   {
@@ -121,9 +121,9 @@ export default function TwoDoorsSection() {
           <div className="reveal" style={cardStyle}>
             <h3 style={doorHeading}>Use Portlink.</h3>
             <p style={doorBody}>
-              The platform is in pilot with a small number of operators. Founding pricing that we do
-              not withdraw later, onboarding we do ourselves including your existing data, and direct
-              influence on what gets built next.
+              The platform runs with pilot partners. Commercial terms agreed before work starts,
+              onboarding led by Portlink including your existing data, and direct influence on what
+              gets built next.
             </p>
             <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 12 }}>
               {pilotTerms.map((term) => (

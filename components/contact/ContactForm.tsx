@@ -422,8 +422,8 @@ export default function ContactForm({ intent, lockIntent = false, walkthrough = 
               We have sent a confirmation to{' '}
               <strong style={{ color: 'var(--text-primary)' }}>{data.email}</strong>.{' '}
               {walkthrough ? 'The team will follow up to arrange a walkthrough.' : buildIntent
-                ? 'David or Kris will read it and reply within 48 hours.'
-                : 'David or Kris will reply within 48 hours to set a time.'}
+                ? 'You will get a written reply within 48 hours from the person who will be your contact.'
+                : 'Within 48 hours you get proposed times for a walkthrough on your own operation.'}
             </p>
             <p style={{ fontSize: 14, color: 'var(--text-muted)', lineHeight: 1.55 }}>
               Check your spam folder if you do not see it.

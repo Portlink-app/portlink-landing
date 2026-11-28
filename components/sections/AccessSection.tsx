@@ -39,12 +39,12 @@ const pilotTerms = [
     body: 'Pilot participants work directly with our team. Your operational reality drives the roadmap, not a feature backlog written by people who have never done a port call.',
   },
   {
-    title: 'Founding pricing, permanent',
-    body: 'Pilot participants lock in pricing that will not be available at public launch. No promotional asterisk.',
+    title: 'Pricing agreed up front',
+    body: 'Commercial terms for the pilot are agreed before work starts.',
   },
   {
     title: 'Onboarding that actually works',
-    body: 'We set you up, migrate your existing data, and stay until your team is running. Not a help article.',
+    body: 'Portlink sets your team up, brings in your existing data and stays with you until the team is running.',
   },
 ]
 
@@ -56,7 +56,7 @@ export default function AccessSection({ walkthrough }: { walkthrough?: { heading
       <div className={styles.layout}>
         <div className={`reveal ${styles.intro}`}>
           <h2 id="access-title">{walkthrough?.heading ?? 'Book a 20-minute demo'}</h2>
-          <p>{walkthrough?.description ?? 'Tell us how your port calls run today. David or Kris replies within 48 hours to set a time.'}</p>
+          <p>{walkthrough?.description ?? 'Tell us how your port calls run today. Within 48 hours you get proposed times for a walkthrough on your own operation.'}</p>
         </div>
 
         <div className={`reveal ${styles.form}`}>
@@ -66,7 +66,7 @@ export default function AccessSection({ walkthrough }: { walkthrough?: { heading
         <div className={`reveal ${styles.aside}`}>
           <div id="pilot" className={styles.pilot}>
             <h3>{walkthrough ? 'Shape the next step.' : 'After the demo, the pilot'}</h3>
-            {walkthrough ? <p>Explore a founding pilot with the team. Scope and commercial terms are agreed together.</p> : <ol>
+            {walkthrough ? <p>Scope a pilot on your own operation. Commercial terms are agreed before work starts.</p> : <ol>
               {pilotTerms.map((term) => (
                 <li key={term.title}><strong>{term.title}.</strong> {term.body}</li>
               ))}

@@ -48,7 +48,8 @@ html[data-motion="off"] [data-unified] .unified-products[open] .unified-products
 [data-unified] .unified-footer { padding-block: 80px; }
 [data-unified] .unified-footer-grid { display: grid; grid-template-columns: var(--u-tracks); column-gap: var(--u-gap); row-gap: 32px; }
 [data-unified] .unified-footer-grid > * { grid-column: span calc(var(--u-cols) / 4); }
-[data-unified] .unified-footer-grid > :first-child { grid-column: span calc(var(--u-cols) / 2); }
+[data-unified] .unified-footer-grid > .unified-footer-note { grid-column: 1 / -1; padding-top: 24px; border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent); font-size: 14px; }
+[data-unified].unified-chrome { display: contents; }
 [data-unified] .unified-footer p { margin-top: 20px; }
 [data-unified] .unified-footer-lockup { gap: 12px; font-size: 32px; color: inherit; }
 [data-unified] .unified-footer nav { display: flex; flex-direction: column; align-items: start; gap: 16px; }
@@ -210,7 +211,7 @@ html[data-motion="off"] [data-unified] .unified-products[open] .unified-products
   [data-unified] .unified-evidence img { border-radius: var(--ds-radius-md); }
   [data-unified] .unified-footer { padding-block: 48px; }
   [data-unified] .unified-footer-grid > * { grid-column: span 2; }
-  [data-unified] .unified-footer-grid > :first-child { grid-column: 1 / -1; }
+  [data-unified] .unified-footer-grid > :is(:first-child, .unified-footer-note) { grid-column: 1 / -1; }
 }
 
 /* ---------------------------------------------------------------------------------------------
@@ -307,3 +308,88 @@ html[data-intro] [data-unified] .u-marquee-track { animation: u-marquee 38s line
 html[data-motion="off"] [data-unified] * { animation: none !important; }
 html[data-motion="off"] [data-unified] .u-loader { display: none !important; }
 
+
+/* ---- Fix plan step 5: the pages rebuilt on the shell (team, contact, privacy, topic pages, 404) and
+   the shells restyled around their own bodies (Seatrade, Grieg Connect). Everything sits on the grid
+   contract's tracks; no container of its own. ---- */
+[data-unified] .u-chapter--first { padding-block-start: 64px; }
+[data-unified] .u-intro > .u-points { margin-top: 0; }
+
+/* Privacy: one reading column starting on column 1. */
+[data-unified] .u-prose { max-width: 68ch; }
+[data-unified] .u-prose .lead { margin-top: 24px; color: var(--ds-text-1); }
+[data-unified] .u-prose h2 { margin: 48px 0 12px; font-size: var(--type-h3); }
+[data-unified] .u-prose p { margin: 0 0 16px; color: var(--ds-text-1); }
+[data-unified] .u-prose-note { margin-top: 40px; color: var(--ds-text-2); }
+
+/* Contact: head and promises on 1 to 5, the form on 7 to 12; source order (head, form, promises) is the phone order. */
+[data-unified] .u-contact { display: grid; grid-template-columns: var(--u-tracks); column-gap: var(--u-gap); row-gap: 40px; }
+[data-unified] .u-contact > * { grid-column: 1 / -1; min-width: 0; }
+[data-unified] .u-contact-head .lead { margin-top: 24px; color: var(--ds-text-1); }
+[data-unified] .u-contact-promises { display: grid; gap: 24px; margin: 0; padding: 0; list-style: none; }
+[data-unified] .u-contact-promises li { display: flex; gap: 16px; }
+[data-unified] .u-contact-promises li > span:last-child { flex: 1; min-width: 0; }
+[data-unified] .u-step { flex: none; }
+[data-unified] .u-contact-promises strong { display: block; font-weight: 600; }
+[data-unified] .u-contact-promises li > span > span { color: var(--ds-text-2); }
+[data-unified] .u-step { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--ds-surface-1); border: 1px solid var(--ds-border-1); font-size: var(--type-small); font-weight: 700; }
+
+/* Team: four people on 3-column spans, 2x2 on tablets, a stack on phones; the ethos on 4-column spans. */
+[data-unified] .u-people, [data-unified] .u-pillars, [data-unified] .u-topic-index { display: grid; grid-template-columns: var(--u-tracks); column-gap: var(--u-gap); row-gap: 48px; margin: 0; padding: 0; list-style: none; }
+[data-unified] :is(.u-people, .u-pillars, .u-topic-index) > li { grid-column: 1 / -1; min-width: 0; }
+[data-unified] .u-person img { display: block; width: 128px; height: 128px; object-fit: cover; border-radius: 50%; background: var(--ds-surface-1); }
+[data-unified] .u-person h3 { margin-top: 24px; }
+[data-unified] .u-person p { margin-top: 8px; color: var(--ds-text-2); }
+[data-unified] .u-person .u-person-role { margin-top: 4px; color: var(--ds-text-1); font-weight: 600; }
+[data-unified] .u-person .u-person-affiliation { margin-top: 4px; font-size: var(--type-small); }
+[data-unified] .u-pillars > li { padding-top: 24px; border-top: 1px solid var(--ds-border-1); }
+[data-unified] .u-pillars p { margin-top: 12px; color: var(--ds-text-2); }
+
+/* Topic pages: the task beside its record; the topic index as rows of links. */
+[data-unified] .u-task { display: grid; grid-template-columns: var(--u-tracks); column-gap: var(--u-gap); row-gap: 32px; align-items: start; }
+[data-unified] .u-task > * { grid-column: 1 / -1; min-width: 0; }
+[data-unified] .u-task-record { padding: 32px; border-radius: var(--ds-radius-lg); background: var(--ds-canvas); }
+[data-unified] .u-task-record h3 { margin-top: 8px; }
+[data-unified] .u-task-owner { margin-top: 8px; color: var(--ds-text-2); }
+[data-unified] .u-task-record dl { margin: 24px 0 0; }
+[data-unified] .u-task-record dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding-block: 12px; border-top: 1px solid var(--ds-border-1); }
+[data-unified] .u-task-record dd { margin: 0; font-weight: 700; }
+[data-unified] .u-task-copy [role="status"] { font-size: var(--type-lead); }
+[data-unified] .u-task-copy button { font: inherit; cursor: pointer; }
+[data-unified] .u-task-copy button:disabled { cursor: default; opacity: 0.6; }
+[data-unified] .u-topic-index a { display: grid; gap: 8px; padding-top: 24px; border-top: 1px solid var(--ds-border-1); color: inherit; text-decoration: none; }
+[data-unified] .u-topic-index strong { font: 600 var(--type-h3)/1.2 var(--ds-font-display); letter-spacing: -0.015em; }
+[data-unified] .u-topic-index a:hover strong { text-decoration: underline; text-underline-offset: .22em; }
+[data-unified] .u-topic-index span { color: var(--ds-text-2); }
+[data-unified] .u-topic-anchors { margin-top: 48px; color: var(--ds-text-2); max-width: 68ch; }
+[data-unified] .u-fragment { display: grid; gap: 32px; }
+[data-unified] .u-fragment-pair { display: grid; grid-template-columns: var(--u-tracks); column-gap: var(--u-gap); row-gap: 32px; }
+[data-unified] .u-fragment-pair > * { grid-column: 1 / -1; min-width: 0; }
+
+/* Seatrade: the campaign column on the tracks; Grieg Connect: the two-mark pairing line. */
+[data-unified] .u-event { margin-bottom: 32px; font-size: var(--type-small); font-weight: 600; color: var(--ds-text-2); }
+[data-unified] .u-pairing { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding-block: 16px; border-bottom: 1px solid var(--ds-border-1); }
+[data-unified] .u-pairing-marks { display: inline-flex; align-items: center; gap: 12px; }
+[data-unified] .u-pairing-port { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+[data-unified] .u-pairing-port img { border-radius: var(--ds-radius-sm); }
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  [data-unified] :is(.u-people, .u-topic-index) > li { grid-column: span 4; }
+}
+@media (min-width: 1024px) {
+  [data-unified] .u-contact-head { grid-column: 1 / span 5; grid-row: 1; }
+  [data-unified] .u-contact-form { grid-column: 7 / -1; grid-row: 1 / span 2; }
+  [data-unified] .u-contact-promises { grid-column: 1 / span 5; grid-row: 2; }
+  [data-unified] :is(.u-people, .u-topic-index) > li { grid-column: span 3; }
+  [data-unified] .u-pillars > li { grid-column: span 4; }
+  [data-unified] .u-task > :first-child { grid-column: 1 / span 7; }
+  [data-unified] .u-task > :nth-child(2) { grid-column: 8 / -1; }
+  [data-unified] .u-fragment-pair > :first-child { grid-column: 1 / span 6; }
+  [data-unified] .u-fragment-pair > :nth-child(2) { grid-column: 7 / -1; }
+  [data-unified] .u-column { width: calc((100% - 11 * var(--u-gap)) / 12 * 7 + 6 * var(--u-gap)); }
+  [data-unified] .u-column--wide { width: calc((100% - 11 * var(--u-gap)) / 12 * 9 + 8 * var(--u-gap)); }
+}
+@media (max-width: 767px) {
+  [data-unified] .u-chapter--first { padding-block-start: 40px; }
+  [data-unified] .u-task-record { padding: 24px; }
+}

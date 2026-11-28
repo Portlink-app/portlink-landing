@@ -74,9 +74,12 @@ const measure = async (captures) => {
     const sx = r.width / nw, sy = r.height / nh
     const scale = fit === 'cover' ? Math.max(sx, sy) : fit === 'contain' || fit === 'scale-down' ? Math.min(sx, sy) : sx
     const contentW = nw * (fit === 'fill' ? sx : scale), contentH = nh * (fit === 'fill' ? sy : scale)
-    // Letterbox: against the image box for `contain`, and against a framing parent that is larger.
-    const frame = img.parentElement?.matches('[class*="frame"], figure, picture') ? img.parentElement.getBoundingClientRect() : r
-    const box = { w: Math.max(r.width, frame.width), h: Math.max(r.height, frame.height) }
+    // Letterbox: against the image box for `contain`, and against a framing parent that is larger. A
+    // figure's caption is not part of the image's box, so its height is taken off the frame.
+    const parent = img.parentElement?.matches('[class*="frame"], figure, picture') ? img.parentElement : null
+    const frame = parent ? parent.getBoundingClientRect() : r
+    const caption = parent?.matches('figure') ? [...parent.children].filter(c => c.matches('figcaption')).reduce((h, c) => h + c.getBoundingClientRect().height + parseFloat(getComputedStyle(c).marginTop || '0'), 0) : 0
+    const box = { w: Math.max(r.width, frame.width), h: Math.max(r.height, frame.height - caption) }
     const shownW = Math.min(contentW, r.width), shownH = Math.min(contentH, r.height)
     const empty = 1 - (shownW * shownH) / (box.w * box.h)
     const cropped = fit === 'cover' && Math.abs(sx - sy) / Math.max(sx, sy) > 0.02
@@ -152,19 +155,22 @@ if (process.argv.includes('--selftest')) {
   const server = http.createServer((req, res) => {
     if (req.url.startsWith('/img/')) { res.setHeader('content-type', 'image/png'); return res.end(png) }
     if (req.url.startsWith('/product-pages/')) { res.setHeader('content-type', 'image/png'); return res.end(big) }
+    if (req.url.startsWith('/big/')) { res.setHeader('content-type', 'image/png'); return res.end(big) }
     res.setHeader('content-type', 'text/html')
     res.end(`<!doctype html><body style="margin:0">
       <img id="soft" src="/img/a.png" style="width:200px;height:200px">
       <div class="frame" style="width:400px;height:200px"><img id="box" src="/img/b.png" style="width:400px;height:200px;object-fit:contain"></div>
       <img id="cover" src="/img/c.png" style="width:300px;height:100px;object-fit:cover">
       <img id="cap" src="/product-pages/d14/x.png" style="width:100px;height:100px">
+      <figure style="margin:0;width:400px"><img src="/img/e.png" style="display:block;width:400px;height:100px;object-fit:contain"><figcaption style="height:80px">a caption does not hide a letterbox</figcaption></figure>
+      <figure style="margin:0;width:200px"><img src="/big/f.png" style="display:block;width:200px;height:200px"><figcaption style="height:120px">a caption is not empty image box</figcaption></figure>
     </body>`)
   })
   await new Promise(r => server.listen(0, '127.0.0.1', r))
   const { problems } = await run({ routes: ['/'], engines: ['chromium'], widths: [1440], json: null, base: `http://127.0.0.1:${server.address().port}` }).catch(e => ({ problems: [String(e)] }))
   server.close()
-  const want = [/#?soft|a\.png.*density/, /b\.png.*letterbox/, /c\.png.*without a focal point/, /x\.png.*capture text/]
-  const ok = want.every(re => problems.some(p => re.test(p)))
+  const want = [/#?soft|a\.png.*density/, /b\.png.*letterbox/, /c\.png.*without a focal point/, /x\.png.*capture text/, /e\.png.*letterbox/]
+  const ok = want.every(re => problems.some(p => re.test(p))) && !problems.some(p => /f\.png/.test(p))
   console.log(ok ? `check-rasters selftest: ok (${problems.length} planted failures caught)` : `check-rasters selftest: FAIL\n${problems.join('\n')}`)
   process.exit(ok ? 0 : 1)
 }

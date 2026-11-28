@@ -1,10 +1,9 @@
 import MotionProvider from '@/components/MotionProvider'
 import { ogDefaults, twitterDefaults } from '@/lib/metadata'
-import PageNav from '@/components/PageNav'
+import UnifiedShell from '@/components/unified/UnifiedShell'
 import ContactForm from '@/components/contact/ContactForm'
 import { CONTACT_PROMISES } from '@/lib/contact/promises'
 import TeamProofSection from '@/components/sections/TeamProofSection'
-import Footer from '@/components/sections/Footer'
 
 const title = 'Tell us what you need built · Portlink'
 const description =
@@ -61,137 +60,55 @@ export const metadata = {
  *   gets the brief's reading order.
  * Revisit-if: the promises are ever shortened to one line each, at which point both can be true
  *   without the override.
+ *
+ * Since fix plan step 5 (findings H7, F6, E5) the page is on the new shell and the grid contract:
+ * head and promises on columns 1 to 5, the form on 7 to 12 (the AccessSection pattern), and the
+ * promises placed by grid rows rather than `order`, so the source order above still holds.
  */
 export default function ContactPage() {
   return (
-    <>
-      <PageNav />
-      <main id="main" tabIndex={-1}>
-        <section
-          style={{
-            background: 'var(--ds-canvas)',
-            padding: 'clamp(40px, 6vw, 72px) clamp(16px, 4vw, 24px) clamp(56px, 8vw, 96px)',
-          }}
-        >
-          <div style={{ maxWidth: 720, margin: '0 auto' }}>
-            <h1
-              style={{
-                fontSize: 'clamp(2rem, 5vw, 3.25rem)',
-                fontWeight: 700,
-                color: 'var(--ds-text-1)',
-                lineHeight: 1.08,
-                letterSpacing: '-0.03em',
-                margin: 0,
-              }}
-            >
-              Tell us what you need built.
-            </h1>
-            <p
-              style={{
-                fontSize: 'clamp(1rem, 1.5vw, 1.125rem)',
-                color: 'var(--ds-text-2)',
-                lineHeight: 1.6,
-                maxWidth: 620,
-                margin: '16px 0 0',
-              }}
-            >
+    <UnifiedShell access="/#access">
+      <section id="contact" className="u-chapter u-chapter--first" aria-labelledby="contact-title">
+        <div className="unified-wrap u-contact">
+          <div className="u-contact-head">
+            <h1 id="contact-title">Tell us what you need built.</h1>
+            <p className="lead">
               Portlink is a software company for the cruise and port industry. If you run a port, a
               terminal, an agency, a line or a tour operation, and part of your week still runs on
               email and spreadsheets, describe it here. Every request is answered by Portlink&rsquo;s product and operations leads.
             </p>
-
-            <div className="contact-stack" style={{ display: 'flex', flexDirection: 'column', gap: 'clamp(32px, 5vw, 48px)', marginTop: 'clamp(28px, 4vw, 40px)' }}>
-              <div className="contact-form-slot">
-                {/* `build` selected on arrival: this route is the build door in the site's own
-                    navigation. `TwoDoorsSection` sends "Tell us what you need" here and
-                    "Request pilot access" to `#access`, and the H1 above says so. The question is
-                    still asked, and the pilot option sits directly under it for anyone who wants
-                    the other door. */}
-                <MotionProvider><ContactForm intent="build" /></MotionProvider>
-              </div>
-
-              <ol className="contact-promises" style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 18 }}>
-                {CONTACT_PROMISES.map((item, i) => (
-                  <li key={item.lead} style={{ display: 'flex', gap: 14 }}>
-                    <span
-                      aria-hidden="true"
-                      style={{
-                        flexShrink: 0,
-                        width: 26,
-                        height: 26,
-                        borderRadius: '50%',
-                        background: 'var(--ds-primary-faint)',
-                        border: '1px solid var(--ds-border-1)',
-                        color: 'var(--ds-primary)',
-                        fontSize: 13,
-                        fontWeight: 700,
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                      }}
-                    >
-                      {i + 1}
-                    </span>
-                    <span>
-                      <span style={{ display: 'block', fontSize: 16, fontWeight: 600, color: 'var(--ds-text-1)', lineHeight: 1.4 }}>
-                        {item.lead}
-                      </span>
-                      <span style={{ fontSize: 14.5, color: 'var(--ds-text-2)', lineHeight: 1.6 }}>
-                        {item.body}
-                      </span>
-                    </span>
-                  </li>
-                ))}
-              </ol>
-            </div>
           </div>
-        </section>
-
-        <TeamProofSection kicker />
-
-        <section
-          style={{
-            background: 'var(--ds-surface-2)',
-            borderTop: '1px solid var(--ds-border-1)',
-            padding: 'clamp(56px, 8vw, 96px) clamp(16px, 4vw, 24px)',
-          }}
-        >
-          <div style={{ maxWidth: 680, margin: '0 auto' }}>
-            <h2
-              style={{
-                fontSize: 'clamp(1.5rem, 3.2vw, 2.25rem)',
-                fontWeight: 700,
-                color: 'var(--ds-text-1)',
-                letterSpacing: '-0.02em',
-                lineHeight: 1.18,
-                margin: 0,
-              }}
-            >
-              What we will not do
-            </h2>
-            <div style={{ display: 'grid', gap: 16, marginTop: 'clamp(18px, 3vw, 24px)' }}>
-              {[
-                'We do not take work we cannot do well. If what you need sits outside what we know, we say so in the first reply rather than the third meeting.',
-                'We do not put you into a sequence. One reply from a person, and nothing after that unless you answer.',
-                'We name customers only with their permission. Everything on this site is our own product or our own people’s history, and all of it is checkable.',
-              ].map((text) => (
-                <p
-                  key={text}
-                  style={{
-                    margin: 0,
-                    fontSize: 'clamp(0.95rem, 1.4vw, 1.0625rem)',
-                    color: 'var(--ds-text-2)',
-                    lineHeight: 1.65,
-                  }}
-                >
-                  {text}
-                </p>
-              ))}
-            </div>
+          <div className="u-contact-form">
+            {/* `build` selected on arrival: this route is the build door in the site's own
+                navigation. The question is still asked, and the pilot option sits directly under it
+                for anyone who wants the other door. */}
+            <MotionProvider><ContactForm intent="build" /></MotionProvider>
           </div>
-        </section>
-      </main>
-      <Footer />
-    </>
+          <ol className="u-contact-promises">
+            {CONTACT_PROMISES.map((item, i) => (
+              <li key={item.lead}>
+                <span className="u-step" aria-hidden="true">{i + 1}</span>
+                <span><strong>{item.lead}</strong><span>{item.body}</span></span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <TeamProofSection />
+
+      <section id="not-do" className="u-chapter" data-tone="surface" aria-labelledby="not-do-title">
+        <div className="unified-wrap">
+          <div className="u-intro">
+            <h2 id="not-do-title">What we will not do.</h2>
+            <ul className="u-points">
+              <li><span>We do not take work we cannot do well. If what you need sits outside what we know, we say so in the first reply rather than the third meeting.</span></li>
+              <li><span>We do not put you into a sequence. One reply from a person, and nothing after that unless you answer.</span></li>
+              <li><span>We name customers only with their permission. Everything on this site is our own product or our own people&rsquo;s history, and all of it is checkable.</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </UnifiedShell>
   )
 }

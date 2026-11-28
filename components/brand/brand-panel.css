@@ -2,8 +2,8 @@
  * Brand panel (components/brand/BrandPanel.tsx). The open panel is an ink surface defined by its
  * fill, not an outline or a shadow (DIRECTION.md: surfaces by fill; the taste inspector's
  * outlined-box rule), so it reads as an overlay over any section. Tokens come from the master palette
- * where the page has them ([data-unified]) and fall back to the same values on the product topic
- * pages, which use ProductHeader. Flat colours only; 13px minimum text.
+ * ([data-unified]: every page since fix plan step 5), with the same values as fallbacks. Flat
+ * colours only; 13px minimum text.
  */
 .bp {
   --bp-surface: var(--ds-text-1, #14181d);

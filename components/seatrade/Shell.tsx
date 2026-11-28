@@ -1,48 +1,24 @@
-import Link from 'next/link'
 import { EVENT } from '@/lib/seatrade/config'
+import UnifiedShell from '@/components/unified/UnifiedShell'
 
 /**
- * The one-column page frame shared by /seatrade/, /seatrade/report/ and /seatrade/unsubscribed/.
- * Server component. Tokens only; no hex, no px that the DS already names.
+ * The one-column page frame shared by the Seatrade pages (/seatrade/, /seatrade/me/,
+ * /seatrade/report/, /seatrade/terms/ and /seatrade/unsubscribed/). Server component. Since fix plan
+ * step 5 (H16, H17) it is the new design's shell with motion left out (no Lenis or GSAP on a page
+ * scanned from a badge at the stand), the event line on column 1 and the campaign's own column
+ * width kept: 560 px, or 760 px for `wide` pages, both on the spacing scale's container rule.
  */
 export default function SeatradeShell({ children, wide = false }: { children: React.ReactNode; wide?: boolean }) {
   return (
-    <div
-      style={{
-        minHeight: '100vh',
-        background: 'var(--bg)',
-        color: 'var(--text-primary)',
-        paddingTop: 'max(env(safe-area-inset-top, 0px), var(--ds-gap-5))',
-        paddingBottom: 'max(env(safe-area-inset-bottom, 0px), var(--ds-gap-10))',
-        paddingLeft: 'var(--ds-gap-5)',
-        paddingRight: 'var(--ds-gap-5)',
-      }}
-    >
-      <div style={{ maxWidth: wide ? 760 : 560, margin: '0 auto' }}>
-        <header style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--ds-gap-3)', marginBottom: 'var(--ds-gap-7)' }}>
-          <Link href="/" aria-label="Portlink home" style={{ display: 'inline-flex' }}>
-            <img src="/portlink-logo.png" alt="Portlink" className="logo-img" style={{ height: 26, width: 'auto' }} />
-          </Link>
-          <span
-            style={{
-              fontSize: 'var(--ds-text-xs)',
-              color: 'var(--text-muted)',
-              letterSpacing: 'var(--ds-track-caps)',
-              textTransform: 'uppercase',
-              fontWeight: 600,
-              textAlign: 'right',
-              lineHeight: 1.3,
-            }}
-          >
-            {EVENT.name.replace('Cruise ', '')}<br />
-            <span style={{ fontWeight: 500, textTransform: 'none', letterSpacing: 0 }}>{EVENT.city.split(' de ')[0]} · {EVENT.dates}</span>
-          </span>
-        </header>
-        <main id="main" tabIndex={-1}>{children}</main>
-        <footer style={{ marginTop: 'var(--ds-gap-12)', paddingTop: 'var(--ds-gap-5)', borderTop: '1px solid var(--border)', fontSize: 'var(--ds-text-xs)', color: 'var(--text-muted)', lineHeight: 1.6 }}>
-          © {new Date().getFullYear()} Portlink AS · The port call platform · <Link href="/" style={{ color: 'var(--text-muted)' }}>portlink.app</Link>
-        </footer>
-      </div>
-    </div>
+    <UnifiedShell access="/#access" motion={false}>
+      <section className="u-chapter u-chapter--first">
+        <div className="unified-wrap">
+          <div className={`u-column${wide ? ' u-column--wide' : ''}`}>
+            <p className="u-event">{EVENT.name.replace('Cruise ', '')} · {EVENT.city.split(' de ')[0]} · {EVENT.dates}</p>
+            {children}
+          </div>
+        </div>
+      </section>
+    </UnifiedShell>
   )
 }

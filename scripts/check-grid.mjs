@@ -30,7 +30,10 @@ const RADII = new Set([0, 4, 8, 12, 16])
 
 /** What the new-design pages load. The coded scene replicas inside PlatformExplorer (components/scenes/*
  *  except PlatformExplorer itself) copy the product's own UI density, like the product captures do, and
- *  are not page layout; legacy and topic pages join when step 5 rebuilds them on the shell. */
+ *  are not page layout. Step 5 added the pages rebuilt on the shell (team, contact, privacy, 404),
+ *  the topic page modal body and the restyled shells (Seatrade, Grieg Connect). The bodies those
+ *  shells keep (components/seatrade/*, components/havn/* sections, InnovasjonNorgeSection and the
+ *  /harbour/ film) are not rebuilt: they stay out until a step rebuilds them. */
 export const SCOPE = [
   'app/master-palette.css',
   'components/unified', 'components/showreel', 'components/product', 'components/brand',
@@ -38,6 +41,9 @@ export const SCOPE = [
   'components/sections/TeamProofSection.tsx', 'components/sections/TeamProofSection.module.css',
   'components/scenes/PlatformExplorer.tsx', 'components/scenes/PlatformExplorer.module.css',
   'components/contact/ContactForm.tsx',
+  'app/team/page.tsx', 'app/contact/page.tsx', 'app/privacy/page.tsx', 'app/not-found.tsx',
+  'components/acquisition/ProductFragment.tsx',
+  'components/seatrade/Shell.tsx', 'components/havn/Shell.tsx',
 ]
 
 const files = () => SCOPE.flatMap(p => {
@@ -127,7 +133,7 @@ if (process.argv.includes('--live') || plant) {
   if (process.env.PLAYWRIGHT_MODULE) pw = require(process.env.PLAYWRIGHT_MODULE)
   else try { pw = require('playwright') } catch { pw = require('/Users/nyx/.hermes/node/lib/node_modules/@playwright/cli/node_modules/playwright') }
   const BASE = process.env.BASE ?? 'http://127.0.0.1:4462'
-  const routes = plant ? ['/'] : (process.argv.includes('--routes') ? process.argv[process.argv.indexOf('--routes') + 1] : '/,/platform/,/embark/,/wheelhouse/').split(',')
+  const routes = plant ? ['/'] : (process.argv.includes('--routes') ? process.argv[process.argv.indexOf('--routes') + 1] : '/,/platform/,/embark/,/wheelhouse/,/team/,/contact/,/privacy/,/portlink/planning/,/portlink/coordination/,/portlink/accounts/,/embark/departures/,/embark/capacity/,/embark/bookings/,/no-such-page/').split(',')
   const widths = plant ? [[1440, 900]] : [[1440, 900], [1280, 800], [768, 1024], [390, 844]]
   const browser = await pw.chromium.launch()
   const problems = []

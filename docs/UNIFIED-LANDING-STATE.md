@@ -639,3 +639,31 @@ The refined set (path A) replaces the Alphabet copies: `public/brand/marks/` fro
 - Results on build `O5tLCzKqN_xUJ6qBYVlZc`: static 82 FAIL before, **0** after (1 811 declarations, 38 files); live **0 FAIL** on 744 section-level blocks on `/`, `/platform/`, `/embark/`, `/wheelhouse/`. Camera probe 0 FAIL in Chromium and WebKit, CLS 0 on the three product routes.
 - Scope note: legacy stylesheets (`app/(product)/product.css`, the Havn styles, EcosystemSection, AcquisitionOpening) are outside the check until step 5 rebuilds or reshells their pages; F7's whole-repo counts are not claimed closed for them.
 - Evidence `fixes/after/step4/` (grid overlays at 4 widths, consent strip, camera probe).
+
+### Step 5, every kept page on the new design (H, E2, E4, E5, F5, F6)
+- Chose: a topic page is its product page's own chapter for that job (`components/unified/TopicPage.tsx`): hero, the chapter (`PlanningChapter`, `MemoryChapter`, `FinanceChapter`, `DispatchChapter`, `QuayCheckinChapter`, `BookingsChapter`, now named exports with `bar={false}` so it never links to itself), one task on the sample record (`TopicTask.tsx`), an index of the other topics and the product anchors, and AccessSection.
+  - Over: restyling the old `ProductJourney` / `ProductHeader` D14 page and its `ProductFragment` stage.
+  - Because: copy, captures and samples now have one source, so a topic page and its product page cannot disagree; the old fragment carried pre-truth copy ("Cryptographic Sign-Off", "zero OTA commission", "Stripe · Apple Pay") and raw rasters. `ProductJourney.tsx`, `ProductHeader.tsx` and `TeamSection.tsx` are retired.
+  - Revisit-if: a topic needs content the product page does not carry.
+- The demo modal (`ProductFragment`, opened from every topic bar) renders through CaptureFrame; `DemoShell`'s dialog is a `[data-unified]` scope so the engine's rules apply inside it.
+- Rebuilt on UnifiedShell and the grid: `/team/` (people on 3-column spans, ethos on 4, `#mission` kept), `/contact/` (head and promises 1 to 5, form 7 to 12, form before promises in the DOM), `/privacy/` (one 68ch column on column 1, `#objection` and the terms link kept), and a new `app/not-found.tsx` (E2).
+- Shell restyled, body kept: `/innovasjon-norge/`, the five Seatrade pages (`components/seatrade/Shell.tsx`, `motion={false}`: no Lenis or GSAP; column on 7 or 9 tracks), `/portlink+griegconnect/` (`components/havn/Shell.tsx`: two-mark pairing line with `#sporsmal`, trademark notice as the footer note) and `/harbour/` (through `PageNav` and `Footer`, now `UnifiedHeaderChrome` / `UnifiedFooterChrome`, so `app/harbour` and `components/harbour` are untouched and check:harbour-isolation stays not applicable).
+  - Not approved and therefore not done: redirect `/portlink/`, retire `/harbour/`, noindex `/innovasjon-norge/` (assessment decision 3, open).
+- Shell: `access` prop on UnifiedShell, SiteHeader and Hero (`/#access` on pages without their own form); the footer is four equal columns with a new Overview column (`/#pain`, `/#ecosystem`, `/#dashboard`, `/#access`) and LinkedIn, which carry every link the old Footer had.
+- E4: "Own the call end to end." (was 40 characters), topic H1s "Keep the right people in view" and "A clear plan for every departure"; every topic H1 is 32 characters or fewer.
+- Checks changed with the structure, never loosened:
+  - `check-journey-contract.mjs`: asserts each `[topic]` route mounts `TopicPage` inside UnifiedShell and that `ProductJourney.tsx` is gone (replaces the ProductHeader assertion).
+  - `check-route-coverage.mjs --kept`: a React `useId` token in a field name (`intent-_R_epbsnlb_` vs `intent-_R_15lbsnlb_`, the same radio group) is normalised on both sides; a removed field still fails.
+  - `check-rasters.mjs`: a figure's caption is no longer counted as empty image box; two new selftest cases (a captioned letterbox still fails, a captioned full image passes), 8 planted failures caught.
+  - `check-grid.mjs`: SCOPE adds the rebuilt pages, the modal body and the two restyled shells; live routes add the 10 rebuilt routes.
+- Havn body raster fixes: the cross-fade frame is 1440 / 900 with its focal point (`data-focus="50% 0%"`), inline figures cap at 720 px (their 2x width).
+- Residual, outside the approved scope (shell only): 134 text nodes under 13 px inside the Grieg Connect body (its 11 and 12 px labels).
+- Results on build `6CGatjaZ3VW9V_AIc52au`:
+  - route coverage: 24 routes crawled, 21 on the new design; 0 links from new-design pages land on old-design pages; one FAIL left, `/seatrade/report/` 500 (step 8, E1). The other two routes off the count are the 404 (on the new design, status 404) and the `/start/` redirect.
+  - `--kept` (route snapshot from step 0): 0 FAIL. `wiring-snapshot.mjs --kept app components lib`: 0 FAIL, all 49 links and 1 form input preserved.
+  - grid: static 0 FAIL (1 965 declarations, 46 files, 2 allowlisted); live 0 FAIL on 1 566 section-level blocks on 14 routes at 1440 / 1280 / 768 / 390.
+  - rasters: 278 placements on 18 routes, Chromium and WebKit, 4 widths, **0 FAIL** (was 35 after step 3). It needs a running server, so it stays a standalone `npm run check:rasters` rather than part of `verify`.
+  - text below 13 px (E5, probe `fixes/tools/small-text.mjs`): 0 on team, contact, privacy, the topic pages, the 404, Innovasjon Norge, Seatrade and `/harbour/`; 134 inside the Grieg Connect body (next commit).
+  - `npm run verify` exit 0 (eslint 0 errors, 15 warnings, down from 19); every postbuild check passes, check:harbour-isolation built pass included.
+- Evidence `fixes/after/step5/` (92 stills: every rebuilt and reshelled page top and full at 1440x900 and 390x844, grid overlays at 3 widths, the demo modal).
+- Scope correction (coordinator, 28.11.2026, relaying David: every page on the new design): the Grieg Connect body joins the page work in the next commit (grid, type scale, buttons and labels, image rules; content, marks, trademark notice, links and fields unchanged).

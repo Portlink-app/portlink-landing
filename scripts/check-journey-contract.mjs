@@ -167,15 +167,20 @@ for (const token of [
 
 // The Your brand panel replaces the "Make it yours" page section everywhere (David, 27.11.2026):
 // one header disclosure on every route, no section mount left, and every coded sample re-themes.
-for (const rel of ['components/unified/PlatformChapters.tsx', 'components/unified/EmbarkChapters.tsx', 'components/acquisition/ProductJourney.tsx', 'components/unified/WheelhousePage.tsx', 'app/page.tsx']) {
+for (const rel of ['components/unified/PlatformChapters.tsx', 'components/unified/EmbarkChapters.tsx', 'components/unified/TopicPage.tsx', 'components/unified/WheelhousePage.tsx', 'app/page.tsx']) {
   const src = code(rel)
   assert.ok(!src.includes('ProductPersonalisationBar') && !/Make it yours/i.test(src), `${rel} must not mount the old personalisation section`)
 }
 assert.ok(!fs.existsSync(path.join(ROOT, 'components/product/ProductPersonalisationBar.tsx')), 'the personalisation section component is retired')
 assert.ok(code('components/unified/SiteHeader.tsx').includes('<BrandPanel />'), 'SiteHeader must mount the Your brand panel (home, Platform, Embark, Wheelhouse)')
-assert.ok(code('components/unified/UnifiedShell.tsx').includes('<SiteHeader />'), 'UnifiedShell must mount SiteHeader')
-assert.ok(code('components/product/ProductHeader.tsx').includes('<BrandPanel'), 'ProductHeader must mount the Your brand panel (topic pages)')
-for (const page of ['app/page.tsx', 'components/unified/PlatformPage.tsx', 'components/unified/EmbarkPage.tsx', 'components/unified/WheelhousePage.tsx']) {
+assert.ok(/<SiteHeader access=\{access\} \/>/.test(code('components/unified/UnifiedShell.tsx')), 'UnifiedShell must mount SiteHeader')
+// Topic pages are the product chapter for one job, on the new shell (fix plan step 5): each route
+// mounts TopicPage, which renders inside UnifiedShell and so carries the header panel.
+for (const [route, product] of [['portlink', 'platform'], ['embark', 'embark']]) {
+  assert.ok(code(`app/(product)/${route}/[topic]/page.tsx`).includes(`<TopicPage product="${product}" topicId={topic} />`), `app/(product)/${route}/[topic]/page.tsx must mount TopicPage`)
+}
+assert.ok(!fs.existsSync(path.join(ROOT, 'components/acquisition/ProductJourney.tsx')), 'the old topic page component is retired')
+for (const page of ['app/page.tsx', 'components/unified/PlatformPage.tsx', 'components/unified/EmbarkPage.tsx', 'components/unified/WheelhousePage.tsx', 'components/unified/TopicPage.tsx']) {
   assert.ok(code(page).includes('<UnifiedShell'), `${page} must render inside UnifiedShell, so it carries the header panel`)
 }
 const panelSrc = code('components/brand/BrandPanel.tsx')

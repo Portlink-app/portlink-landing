@@ -20,30 +20,15 @@ import { useReveal } from '@/hooks/useReveal'
 import { everyone } from './team-members'
 import styles from './TeamProofSection.module.css'
 
-/** `kicker` adds the label above the heading: /contact keeps it, the unified home has none. */
-export default function TeamProofSection({ kicker = false }: { kicker?: boolean }) {
+/** The condensed team strip on the home page and /contact/ (no eyebrow label: a Reflex default). */
+export default function TeamProofSection() {
   const sectionRef = useReveal()
 
   return (
     <section ref={sectionRef} id="team-proof" className={styles.section}>
       <div className={styles.wrap}>
         <div className={styles.head}>
-          {kicker && (
-            <span
-              className="reveal"
-              style={{
-                display: 'inline-block',
-                fontSize: '13px',
-                textTransform: 'uppercase',
-                letterSpacing: '0.1em',
-                color: 'var(--ds-text-3)',
-                fontWeight: 600,
-              }}
-            >
-              Who is building it
-            </span>
-          )}
-          <h2 className={`reveal ${styles.title}${kicker ? ` ${styles.kicked}` : ''}`}>Built by people who know the work.</h2>
+          <h2 className={`reveal ${styles.title}`}>Built by people who know the work.</h2>
         </div>
 
         <ul className={`${styles.grid} reveal`}>

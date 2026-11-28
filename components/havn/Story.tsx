@@ -119,7 +119,7 @@ export default function Story() {
             ))}
           </div>
           <div className={styles.storySticky} aria-hidden="true">
-            <div className={styles.frame}>
+            <div className={styles.frame} data-focus="50% 0%">
               {CHAPTERS.map((c, i) => (
                 <img key={c.id} src={c.src} alt="" data-active={active === i} loading={i === 0 ? 'eager' : 'lazy'} />
               ))}

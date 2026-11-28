@@ -92,7 +92,12 @@ if (snapshotOut) {
       const same = now.links.some(n => (pathOf(n) ?? n) === p && (!hash || n.endsWith(hash)))
       if (!same && !nowLinks.has(p + hash)) problems.push(`${path}: link dropped ${h}`)
     }
-    for (const i of was.inputs) if (!now.inputs.includes(i)) problems.push(`${path}: form field dropped ${i}`)
+    // A React useId token (`_R_15lbsnlb_`) is regenerated whenever the component tree above the field
+    // changes, so it is not part of a field's identity: `intent-_R_epbsnlb_` and `intent-_R_15lbsnlb_`
+    // are the same radio group. Normalised on both sides; a field whose name is gone still fails.
+    const field = (n) => n.replace(/_R_[A-Za-z0-9]+_/g, '_R_(useId)_')
+    const nowFields = new Set(now.inputs.map(field))
+    for (const i of was.inputs) if (!nowFields.has(field(i))) problems.push(`${path}: form field dropped ${i}`)
   }
 } else {
   for (const [path, want] of Object.entries(EXPECTED)) {

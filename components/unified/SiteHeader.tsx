@@ -21,7 +21,7 @@ const products: readonly { product: ProductKey; href: string; line: string; surf
 
 const productDestinations = [['Platform', 'platform'], ['Embark', 'embark'], ['Wheelhouse', 'wheelhouse']] as const
 
-export default function SiteHeader() {
+export default function SiteHeader({ access = '#access' }: { access?: string }) {
   const pathname = usePathname()
   const dialog = useRef<HTMLDialogElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
@@ -96,7 +96,7 @@ export default function SiteHeader() {
           {motionControl}
         </nav>
         <BrandPanel />
-        <a className={`unified-header-action ${primaryVisible ? '' : 'commit-action'}`} href="#access">Book a walkthrough</a>
+        <a className={`unified-header-action ${primaryVisible ? '' : 'commit-action'}`} href={access}>Book a walkthrough</a>
         <button className="unified-menu-trigger" ref={trigger} type="button" aria-expanded={open} aria-controls="unified-menu" onClick={() => setOpen(true)}>Menu</button>
       </div>
       <dialog ref={dialog} id="unified-menu" className="unified-menu" aria-label="Navigation" onCancel={() => setOpen(false)} onClose={() => setOpen(false)}>
@@ -105,7 +105,7 @@ export default function SiteHeader() {
           {productDestinations.map(([label, product]) => <Link href={PRODUCT_MARKS[product].href} key={product}><ProductMark product={product} size={28} label={label} /></Link>)}
           <Link href="/team/">Team</Link>
           <Link href="/contact/">Contact</Link>
-          <a href="#access">Book a walkthrough</a>
+          <a href={access}>Book a walkthrough</a>
         </nav>
         {motionControl}
       </dialog>

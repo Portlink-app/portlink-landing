@@ -20,7 +20,9 @@
   [data-unified] .cap .cap-raster { display: none; }
   [data-unified] .cap .cap-surface { display: block; aspect-ratio: 4 / 5; }
 }
-[data-unified] .cap .cap-surface { overflow: hidden; border-radius: var(--ds-radius-lg); border: 1px solid var(--ds-surface-3); }
+[data-unified] .cap .cap-surface { overflow: hidden; border-radius: var(--ds-radius-lg); }
+/* The window edge belongs to the product fragment (ProductSurface carries data-ui), so it is drawn on the surface itself. */
+[data-unified] .cap .cap-surface > .ps { outline: 1px solid var(--ds-surface-3); outline-offset: -1px; }
 
 /* BrandedCapture name layer (brand contract, step 6): same box and pan as the image, fractions of the
    master. Hidden until html[data-visitor-named], so a visitor without a name sees the capture untouched. */

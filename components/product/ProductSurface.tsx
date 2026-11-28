@@ -4,7 +4,8 @@
  *
  * It is always the light product, also inside navy brand scopes (data-theme="light"). It fills its box, sets its type from the box width (container units) and never below 12 px, and
  * cuts rows that do not fit behind a short fade instead of shrinking them. Decorative copies pass
- * `decorative` so assistive technology reads the page's own text once.
+ * `decorative` so assistive technology reads the page's own text once. `data-ui` marks it as a product
+ * interface fragment (design-taste-frontend imagery §7): the product's own 12 px rows and 1px rules apply inside.
  */
 import ProductMark from '@/components/brand/ProductMark'
 import { PRODUCT_SURFACES, type SurfaceKey } from '@/lib/product-surfaces'
@@ -15,7 +16,7 @@ export default function ProductSurface({ surface, decorative = true, compact = f
 }) {
   const s = PRODUCT_SURFACES[surface]
   return (
-    <div className={['ps', className].filter(Boolean).join(' ')} data-surface={surface} data-product={s.product} data-theme="light" data-compact={compact ? '' : undefined} data-phone={phone ? '' : undefined} aria-hidden={decorative ? true : undefined}>
+    <div className={['ps', className].filter(Boolean).join(' ')} data-ui="" data-surface={surface} data-product={s.product} data-theme="light" data-compact={compact ? '' : undefined} data-phone={phone ? '' : undefined} aria-hidden={decorative ? true : undefined}>
       <div className="ps-in">
         <p className="ps-context"><ProductMark product={s.product} size={16} showName={false} />{s.context}</p>
         <p className="ps-title">{s.title}</p>

@@ -19,10 +19,14 @@
 [data-unified] .unified-products[open] summary::after { rotate: 225deg; translate: 0 2px; }
 [data-unified] .unified-products summary[data-current], [data-unified] .unified-products summary:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 [data-unified] .unified-products-panel { position: absolute; top: calc(100% + 12px); left: 50%; translate: -50% 0; z-index: 50; display: grid; grid-template-columns: repeat(3, 248px); gap: 8px; padding: 12px; border-radius: var(--ds-radius-lg); background: var(--ds-surface-1); border: 1px solid var(--ds-surface-3); }
+/* A closed menu renders nothing: explicit, so no layout box of the hidden panel exists. */
+[data-unified] .unified-products:not([open]) .unified-products-panel { display: none; }
 [data-unified] .unified-products[open] .unified-products-panel { animation: u-fade-up 0.22s cubic-bezier(0.16, 1, 0.3, 1) both; }
 [data-unified] .unified-products-panel a { display: grid; gap: 12px; padding: 8px; border-radius: var(--ds-radius-md); color: var(--ds-text-1); text-decoration: none; }
 [data-unified] .unified-products-panel a:hover, [data-unified] .unified-products-panel a[aria-current="page"] { background: var(--ds-surface-2); }
-[data-unified] .unified-products-preview { display: block; height: 200px; overflow: hidden; border-radius: 8px; border: 1px solid var(--ds-surface-3); }
+[data-unified] .unified-products-preview { display: block; height: 200px; overflow: hidden; border-radius: 8px; }
+/* The window edge belongs to the product fragment it frames (ProductSurface carries data-ui), so it is drawn on the surface itself. */
+[data-unified] .unified-products-preview > .ps { outline: 1px solid var(--ds-surface-3); outline-offset: -1px; }
 [data-unified] .unified-products-panel .unified-products-name { display: flex; font-weight: 600; }
 [data-unified] .unified-products-panel .unified-products-name img { width: 20px; height: 20px; background: none; }
 [data-unified] .unified-products-panel .unified-products-line { display: block; margin-top: 4px; font-size: var(--type-small); color: var(--ds-text-2); }
@@ -48,7 +52,7 @@ html[data-motion="off"] [data-unified] .unified-products[open] .unified-products
 [data-unified] .unified-footer { padding-block: 80px; }
 [data-unified] .unified-footer-grid { display: grid; grid-template-columns: var(--u-tracks); column-gap: var(--u-gap); row-gap: 32px; }
 [data-unified] .unified-footer-grid > * { grid-column: span calc(var(--u-cols) / 4); }
-[data-unified] .unified-footer-grid > .unified-footer-note { grid-column: 1 / -1; padding-top: 24px; border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent); font-size: 14px; }
+[data-unified] .unified-footer-grid > .unified-footer-note { grid-column: 1 / -1; padding-top: 32px; font-size: 14px; }
 [data-unified].unified-chrome { display: contents; }
 [data-unified] .unified-footer p { margin-top: 20px; }
 [data-unified] .unified-footer-lockup { gap: 12px; font-size: 32px; color: inherit; }
@@ -323,7 +327,6 @@ html[data-motion="off"] [data-unified] * { animation: none !important; }
 [data-unified] .u-person p { margin-top: 8px; color: var(--ds-text-2); }
 [data-unified] .u-person .u-person-role { margin-top: 4px; color: var(--ds-text-1); font-weight: 600; }
 [data-unified] .u-person .u-person-affiliation { margin-top: 4px; font-size: var(--type-small); }
-[data-unified] .u-pillars > li { padding-top: 24px; border-top: 1px solid var(--ds-border-1); }
 [data-unified] .u-pillars p { margin-top: 12px; color: var(--ds-text-2); }
 
 /* Topic pages: the task beside its record; the topic index as rows of links. */
@@ -338,7 +341,7 @@ html[data-motion="off"] [data-unified] * { animation: none !important; }
 [data-unified] .u-task-copy [role="status"] { font-size: var(--type-lead); }
 [data-unified] .u-task-copy button { font: inherit; cursor: pointer; }
 [data-unified] .u-task-copy button:disabled { cursor: default; opacity: 0.6; }
-[data-unified] .u-topic-index a { display: grid; gap: 8px; padding-top: 24px; border-top: 1px solid var(--ds-border-1); color: inherit; text-decoration: none; }
+[data-unified] .u-topic-index a { display: grid; gap: 8px; color: inherit; text-decoration: none; }
 [data-unified] .u-topic-index strong { font: 600 var(--type-h3)/1.2 var(--ds-font-display); letter-spacing: -0.015em; }
 [data-unified] .u-topic-index a:hover strong { text-decoration: underline; text-underline-offset: .22em; }
 [data-unified] .u-topic-index span { color: var(--ds-text-2); }

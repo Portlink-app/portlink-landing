@@ -4,19 +4,20 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { useMotionAllowed, setManualMotion } from '@/components/film/useFilm'
-import { UNIFIED_MEDIA, type ProductEvidence } from '@/lib/unified-media'
+import ProductSurface from '@/components/product/ProductSurface'
+import type { SurfaceKey } from '@/lib/product-surfaces'
 import BrandPanel from '@/components/brand/BrandPanel'
 import ProductMark from '@/components/brand/ProductMark'
 import PortlinkWordmark from '@/components/brand/PortlinkWordmark'
 import { PRODUCT_MARKS, type ProductKey } from '@/lib/brand/product-marks'
 
 /** Products menu rows: one line each and a small real screen (PLAN-2026-11-27.md, site map). */
-const products: readonly { product: ProductKey; href: string; line: string; asset: ProductEvidence }[] = ([
-  { product: 'platform', line: 'One record for every port call.', asset: UNIFIED_MEDIA.readiness },
-  { product: 'embark', line: 'Bookings and departures for tour operators.', asset: UNIFIED_MEDIA.departures },
-  { product: 'wheelhouse', line: 'Tasks tied to the work they belong to.', asset: UNIFIED_MEDIA.wheelhouseBoard },
+/* Each row previews its product as a readable surface, never a desktop screen shrunk to a thumbnail. */
+const products: readonly { product: ProductKey; href: string; line: string; surface: SurfaceKey }[] = ([
+  { product: 'platform', line: 'One record for every port call.', surface: 'readiness' },
+  { product: 'embark', line: 'Bookings and departures for tour operators.', surface: 'departures' },
+  { product: 'wheelhouse', line: 'Tasks tied to the work they belong to.', surface: 'board' },
 ] as const).map(p => ({ ...p, href: PRODUCT_MARKS[p.product].href }))
-const thumb = (asset: ProductEvidence) => [...asset.derivatives].sort((a, b) => Math.abs(a.width - 640) - Math.abs(b.width - 640))[0] ?? asset
 
 const productDestinations = [['Platform', 'platform'], ['Embark', 'embark'], ['Wheelhouse', 'wheelhouse']] as const
 
@@ -82,14 +83,12 @@ export default function SiteHeader() {
           <details className="unified-products" ref={productsMenu}>
             <summary data-current={products.some(p => current(p.href)) ? '' : undefined}>Products</summary>
             <div className="unified-products-panel">
-              {products.map(p => {
-                const t = thumb(p.asset)
-                return <Link key={p.href} href={p.href} aria-current={current(p.href) ? 'page' : undefined}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={t.src} width={t.width} height={t.height} alt="" loading="lazy" decoding="async" />
+              {products.map(p => (
+                <Link key={p.href} href={p.href} aria-current={current(p.href) ? 'page' : undefined}>
+                  <span className="unified-products-preview"><ProductSurface surface={p.surface} compact /></span>
                   <span><ProductMark product={p.product} size={20} className="unified-products-name" /><span className="unified-products-line">{p.line}</span></span>
                 </Link>
-              })}
+              ))}
             </div>
           </details>
           <Link href="/team/" aria-current={current('/team/') ? 'page' : undefined}>Team</Link>

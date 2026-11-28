@@ -564,3 +564,38 @@ Where the marks appear (commit `7e45573`, local only): desktop Products menu (20
 Verification, 27.11.2026: `npm run prebuild` 0 (`check:brand` now also checks the 19 Alphabet copies against the design source; negative-tested with an edited file), build 0, postbuild 0, tsc and eslint clean. website-verify hero-only and full on the four routes: 0 browser FAILs, the same 64 static findings in files this change did not write, no receipt. Preview 4462 restarted; Serve https://nyxs-mac-studio.tail79b0ec.ts.net:4463 four routes and the Alphabet assets 200, Serve routes kept. Rendered sizes measured in the browser at 1440x900 and 390x844: no visible mark under 16px. True-pixel size board: all three read at 16px on light and navy.
 Evidence: `/Users/nyx/Projects/_evidence/portlink-unified-landing-20261127/alphabet/` (`stills/`: products menu, phone menu, home product cards, carousel Embark/Wheelhouse/company, the three product heroes, footer, `size-board-dpr1.png`; `sheets/`).
 Not done: Kris's written agreement (rule #33); trademark clearance for Wheelhouse and Embark (TRADEMARK-CHECK-2026-11-27.md); legacy routes outside the four still carry their older marks; website-verify receipt; no push, PR or deploy.
+
+## Fix phase, 28.11.2026 (David: "start fixes" on ASSESSMENT-2026-11-28.md; local commits only)
+
+Plan: `/Users/nyx/Projects/portlink/design/unified-landing/ASSESSMENT-2026-11-28.md`, steps 0 to 8 in order. Evidence: `/Users/nyx/Projects/_evidence/portlink-unified-landing-20261128/fixes/`. The design-system files under hold (`app/_ds/*`, `scripts/check-ds-version.mjs`, the v4.1.3 bump) stay uncommitted and unmodified in every commit below.
+
+### Step 1, marks (commit `25fc58b`)
+The refined set (path A) replaces the Alphabet copies: `public/brand/marks/` from `scripts/import-brand-family.mjs`; `lib/brand/product-marks.ts` is the only map (a navy tile always means a product; no `portlink` product entry; `SMALL_MARK_PX = 24` switches Platform to its small cut). The company signs with the traced wordmark (`PortlinkWordmark`: header 24px, footer 36px on navy, showreel company card), favicon is the bare P, touch icons from `portlink-touch-icon.svg`, retired company tiles deleted and refused by `generate-brand-icons.mjs --check` and `check-journey-contract.mjs` (proven on a planted violation). OG card re-rendered as `/og/portlink-2026-11-28.png`. Evidence `fixes/after/marks/`.
+
+### Step 2, the surface rule and crops (this commit)
+- Chose: a coded product surface (`components/product/ProductSurface.tsx`, data in `lib/product-surfaces.ts`, every figure copied from the captures) wherever a product is shown in a portrait or small box: showreel hero window, phone pan, carousel side cards, every rail card at every width, and the desktop Products menu.
+- Over: shrinking the 2x desktop captures (on a 3x phone, density × text scale is at most 2/3, so 11px text at 0,9 density is impossible) and new 3x phone captures (they need a signed-in product session, which this brief forbids).
+- Because: the record stays readable at its real size (container-unit type, 12px floor) and costs no download.
+- Revisit-if: a documented capture path produces 3x phone captures without a login.
+- Other changes:
+  - side cards hide their mirrored back faces;
+  - the phone hero window is 48 % of the stage (`--sr-h0f`, read by the driver), so the lead never covers the caption;
+  - the phone rail stops at whole cards, and a neighbour peeks in without its text;
+  - phones skip the flight tiles;
+  - the fjord gets a focal point, a 800/1600 srcset, real alt text and a full-bleed phone crop;
+  - the product-page gangway figure gets a full-bleed phone crop.
+- David's two phone examples are visibly fixed (`fixes/after/step2/B1-home-hero-390x844.png`, `B2-carousel-g24-390x844.png`).
+- New check `npm run check:rasters` (`scripts/check-rasters.mjs`). It needs a running server, so it is not part of prebuild.
+  - Rules: upscaled (density under 1, or under 0,9 at 3x), letterboxed over 8 %, cover-cropped without a focal point, and capture text under 11px.
+  - It measures the true file pixels, never the `srcset`-corrected `naturalWidth`. The selftest catches 6 planted failures.
+  - Chromium run on build `hcMYzQwlNE7U75H2OCz0R`: 311 placements on 18 routes at 1440/1280/768/390, **262 FAIL**, none from the new surfaces.
+  - Assigned:
+    - 33 showreel flight tiles (step 3, B10/B11);
+    - 49 home product chapters (step 3: crops at readable scale);
+    - 160 product and topic pages `/platform/`, `/embark/*`, `/wheelhouse/`, `/portlink/*` (steps 3 and 5);
+    - 20 on `/portlink+griegconnect/` (step 5 shell; its Havn stills are letterboxed and have no focal point).
+  - It joins `npm run verify` once it passes.
+- Open items:
+  - **Recapture Wheelhouse**: 2x light, demo role user, Norwegian formats, no alpha badge. This needs a signed-in demo tenant outside the documented capture path, so it was not improvised.
+  - **3x phone captures** for Platform and Embark: same reason.
+  - **Fjord master**: desktop density is capped by the 1 600 px source. A larger master is a download that needs David's approval.

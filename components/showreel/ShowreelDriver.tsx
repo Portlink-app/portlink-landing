@@ -74,13 +74,15 @@ function boot(root: HTMLElement): () => void {
   }
 
   // Geometry, read from the stage (CSS owns the numbers per layout).
-  const geo = { W: 0, H: 0, u: 0, cw: 42, ch: 62, r: 27, fb: 40, cardW: 0, cardH: 0, boxW: 0, boxH: 0, maxPan: 0 }
+  const geo = { W: 0, H: 0, u: 0, cw: 42, ch: 62, r: 27, fb: 40, cardW: 0, cardH: 0, boxW: 0, boxH: 0, maxPan: 0, railStops: [] as number[], h0f: 0.62 }
+  const railCards = [...el.railTrack.children] as HTMLElement[]
   const measure = () => {
     const cs = getComputedStyle(el.stage)
     const num = (name: string, fallback: number) => parseFloat(cs.getPropertyValue(name)) || fallback
     geo.W = el.stage.clientWidth
     geo.H = el.stage.clientHeight
     geo.u = Math.min(geo.W, geo.H) / 100
+    geo.h0f = num('--sr-h0f', 0.62)
     geo.cw = num('--sr-cw', 42); geo.ch = num('--sr-ch', 62); geo.r = num('--sr-r', 27); geo.fb = num('--sr-fb', 40)
     geo.cardW = el.hero.offsetWidth
     geo.cardH = el.hero.offsetHeight
@@ -88,6 +90,9 @@ function boot(root: HTMLElement): () => void {
     geo.boxH = el.slider.offsetHeight
     const vp = el.rail.clientWidth
     geo.maxPan = Math.max(0, el.railTrack.scrollWidth - vp + 3 * geo.u)
+    // Phones (--sr-rail-snap: 1): the rail rests on one whole, centred card at a time, so a
+    // neighbour only ever peeks in without its text (ASSESSMENT B9).
+    geo.railStops = num('--sr-rail-snap', 0) ? railCards.map(card => Math.max(0, card.offsetLeft - (vp - card.offsetWidth) / 2)) : []
     cache.clear()
   }
   measure()
@@ -184,7 +189,7 @@ function boot(root: HTMLElement): () => void {
     // Slider: from the portrait hero window to just past the carousel face (card plus 4 units, as the
     // reference does on desktop), by clip; tilt fades as it turns.
     const sw = Math.min(0.9 * W, 0.46 * H) * (1 - f.turn) + (geo.ch + 4) * u * f.turn
-    const sh = 0.62 * H * (1 - f.turn) + (geo.cw + 4) * u * f.turn
+    const sh = geo.h0f * H * (1 - f.turn) + (geo.cw + 4) * u * f.turn
     const sx = Math.max(0, (geo.boxW - sw) / 2)
     const sy = Math.max(0, (geo.boxH - sh) / 2)
     w(el.slider, 'clip-path', `inset(${sy.toFixed(1)}px ${sx.toFixed(1)}px round ${(1.6 * u).toFixed(1)}px)`)
@@ -231,12 +236,21 @@ function boot(root: HTMLElement): () => void {
     // Products rail.
     w(el.rail, 'visibility', f.railActive ? 'visible' : 'hidden')
     w(el.rail, 'transform', `translate(${(f.railX * W / 100).toFixed(1)}px, ${f.railY.toFixed(2)}%) scale(${f.railScale.toFixed(4)})`)
-    w(el.railTrack, 'transform', `translateX(${(-f.railPan * geo.maxPan).toFixed(1)}px)`)
+    let railX = f.railPan * geo.maxPan
+    if (geo.railStops.length > 1) {
+      const t = f.railPan * (geo.railStops.length - 1)
+      const i = Math.min(geo.railStops.length - 2, Math.floor(t))
+      const e = smoothstep(Math.min(1, Math.max(0, (t - i - 0.3) / 0.4)))
+      railX = geo.railStops[i] + (geo.railStops[i + 1] - geo.railStops[i]) * e
+      const active = String(i + Math.round(e))
+      railCards.forEach((card, n) => { const on = String(n) === active; if (card.hasAttribute('data-active') !== on) card.toggleAttribute('data-active', on) })
+    }
+    w(el.railTrack, 'transform', `translateX(${(-railX).toFixed(1)}px)`)
 
     // Flight and finale.
     if (f.live.tiles && !srcSet) {
       srcSet = true
-      tiles.forEach(tile => { const img = tile.querySelector('img'); if (img?.dataset.src) img.src = img.dataset.src })
+      tiles.forEach(tile => { const img = tile.querySelector('img'); if (img?.dataset.src && getComputedStyle(tile).display !== 'none') img.src = img.dataset.src })
     }
     const go = f.grid.toFixed(3)
     tiles.forEach(tile => w(tile, 'opacity', go))

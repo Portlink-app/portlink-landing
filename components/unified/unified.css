@@ -23,7 +23,7 @@
 [data-unified] .unified-products[open] .unified-products-panel { animation: u-fade-up 0.22s cubic-bezier(0.16, 1, 0.3, 1) both; }
 [data-unified] .unified-products-panel a { display: grid; gap: 12px; padding: 10px; border-radius: var(--ds-radius-md); color: var(--ds-text-1); text-decoration: none; }
 [data-unified] .unified-products-panel a:hover, [data-unified] .unified-products-panel a[aria-current="page"] { background: var(--ds-surface-2); }
-[data-unified] .unified-products-panel img { display: block; width: 100%; height: 140px; object-fit: contain; border-radius: 8px; background: var(--ds-surface-2); }
+[data-unified] .unified-products-preview { display: block; height: 200px; overflow: hidden; border-radius: 8px; border: 1px solid var(--ds-surface-3); }
 [data-unified] .unified-products-panel .unified-products-name { display: flex; font-weight: 600; }
 [data-unified] .unified-products-panel .unified-products-name img { width: 20px; height: 20px; background: none; }
 [data-unified] .unified-products-panel .unified-products-line { display: block; margin-top: 4px; font-size: var(--type-small); color: var(--ds-text-2); }

@@ -32,7 +32,9 @@
 [data-unified] .sr-chip { align-self: flex-start; padding: 6px 12px; border-radius: var(--ds-radius-md); background: var(--ds-brand-raised); color: var(--ds-on-brand); font-size: var(--type-small); font-weight: 600; }
 [data-unified] .sr-chip-soft { font-weight: 400; color: var(--ds-on-brand-muted); background: none; padding-inline: 0; }
 [data-unified] .sr-frame { min-width: 0; min-height: 0; overflow: hidden; border-radius: 12px; background: var(--ds-surface-1); }
-[data-unified] .sr-frame img, [data-unified] .sr-phone img { display: block; width: 100%; height: auto; object-fit: contain; }
+/* Readable surfaces (components/product/ProductSurface.tsx) in portrait boxes: 4:5 when the box has no height of its own. */
+[data-unified] .sr-frame-surface { aspect-ratio: 4 / 5; max-height: 72vh; }
+[data-unified] .sr-frame > img, [data-unified] .sr-phone > img { display: block; width: 100%; height: auto; object-fit: contain; }
 
 @media (max-width: 1023px) {
   [data-unified] .sr-hero { grid-template-columns: minmax(0, 1fr); padding: 40px 32px; gap: 32px; }
@@ -78,6 +80,8 @@ html[data-showreel] [data-unified] .sr-rig, html[data-showreel] [data-unified] .
 html[data-showreel] [data-unified] .sr-rig { --rz: 0px; }
 html[data-showreel] [data-unified] .sr-carousel { display: flex; align-items: center; justify-content: center; }
 html[data-showreel] [data-unified] .sr-card { position: absolute; }
+/* A card turned past 90 degrees shows nothing, never its mirrored back (ASSESSMENT B3). */
+html[data-showreel] [data-unified] :is(.sr-card, .sr-card *) { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 
 /* Hero card: the whole stage less 4cqmin; it shrinks by clip, never by size. */
 html[data-showreel] [data-unified] .sr-hero { display: block; inset: 4cqmin; padding: 0; gap: 0; border-radius: 2.2cqmin; background: var(--ds-brand); }
@@ -94,19 +98,21 @@ html[data-showreel] [data-unified] .sr-actions { margin-top: 20px; }
 
 html[data-showreel] [data-unified] .sr-slider-wrap { position: absolute; inset: 0; z-index: 2; perspective: 1400px; pointer-events: none; }
 html[data-showreel] [data-unified] .sr-slider {
-  --sr-w0: min(90cqw, 46cqh); --sr-h0: 62cqh; --sr-bw: max(var(--sr-w0), calc((var(--sr-ch) + 4) * 1cqmin)); --sr-bh: max(var(--sr-h0), calc((var(--sr-cw) + 4) * 1cqmin));
+  --sr-w0: min(90cqw, 46cqh); --sr-h0: calc(var(--sr-h0f, 0.62) * 100cqh); --sr-bw: max(var(--sr-w0), calc((var(--sr-ch) + 4) * 1cqmin)); --sr-bh: max(var(--sr-h0), calc((var(--sr-cw) + 4) * 1cqmin));
   position: absolute; left: 50%; top: 50%; width: var(--sr-bw); height: var(--sr-bh); overflow: hidden; transform: translate(-50%, -50%);
   clip-path: inset(calc((var(--sr-bh) - var(--sr-h0)) / 2) calc((var(--sr-bw) - var(--sr-w0)) / 2) round 1.6cqmin);
 }
 html[data-showreel] [data-unified] .sr-panel { position: absolute; inset: 0; justify-content: center; gap: 1.6cqmin; background: var(--ds-brand-raised); padding-block: calc((var(--sr-bh) - var(--sr-h0)) / 2 + 2.4cqmin); padding-inline: calc((var(--sr-bw) - var(--sr-w0)) / 2 + 2.4cqmin); }
 html[data-showreel] [data-unified] .sr-panel .sr-chip { font-size: clamp(13px, 1.3cqmin, 15px); }
 html[data-showreel] [data-unified] .sr-panel .sr-frame { border-radius: 1.1cqmin; }
+html[data-showreel] [data-unified] :is(.sr-panel, .sr-side) .sr-frame-surface { flex: 1; aspect-ratio: auto; max-height: none; min-height: 0; }
 html[data-showreel] [data-unified] .sr-panel.sr-panel-turned { display: block; left: 100%; right: auto; width: 100%; padding: 0; }
 html[data-showreel] [data-unified] .sr-panel-upright { position: absolute; left: 50%; top: 50%; width: calc((var(--sr-cw) + 4) * 1cqmin); height: calc((var(--sr-ch) + 4) * 1cqmin); translate: -50% -50%; rotate: -90deg; display: flex; flex-direction: column; align-items: center; gap: 1.4cqmin; padding: 2.4cqmin; }
 html[data-showreel] [data-unified] .sr-panel-upright .sr-chip { align-self: center; }
 html[data-showreel] [data-unified] .sr-label { font-size: clamp(13px, 1.6cqmin, 16px); }
 html[data-showreel] [data-unified] .sr-phone { position: relative; flex: 1; align-self: stretch; min-height: 0; }
-html[data-showreel] [data-unified] .sr-phone img { position: absolute; inset: 0; margin: auto; width: auto; height: 100%; max-width: 100%; object-fit: contain; border-radius: 1.4cqmin; }
+html[data-showreel] [data-unified] .sr-phone .ps { position: absolute; inset: 0; margin: auto; width: auto; height: 100%; max-width: 100%; aspect-ratio: 10 / 16; }
+html[data-showreel] [data-unified] .sr-phone > img { position: absolute; inset: 0; margin: auto; width: auto; height: 100%; max-width: 100%; object-fit: contain; border-radius: 1.4cqmin; }
 
 /* Side cards. */
 html[data-showreel] [data-unified] .sr-side { display: flex; flex-direction: column; gap: 1.8cqmin; width: calc(var(--sr-cw) * 1cqmin); height: calc(var(--sr-ch) * 1cqmin); padding: 3cqmin; border-radius: 2.2cqmin; visibility: hidden; overflow: hidden; }
@@ -139,7 +145,7 @@ html[data-showreel] [data-unified] .sr-rail-card { flex: 0 0 62cqw; display: fle
 html[data-showreel] [data-unified] .sr-rail-tags { display: flex; gap: 1.4cqmin; font-size: clamp(13px, 1.7cqmin, 17px); font-weight: 600; }
 html[data-showreel] [data-unified] .sr-rail-tags span + span { color: var(--ds-on-brand-muted); font-weight: 400; }
 html[data-showreel] [data-unified] .sr-rail .sr-frame { flex: 1; display: flex; align-items: center; justify-content: center; background: #0d2440; border-radius: 1.4cqmin; }
-html[data-showreel] [data-unified] .sr-rail .sr-frame img { width: 100%; height: 100%; }
+html[data-showreel] [data-unified] .sr-rail .sr-rail-surface { display: block; padding: 0; background: none; aspect-ratio: auto; max-height: none; }
 html[data-showreel] [data-unified] .sr-rail-title { font: 600 clamp(28px, 4.6cqw, 84px)/0.95 var(--ds-font-display); letter-spacing: -0.03em; }
 
 /* Camera flight tiles: real screens, complete, on navy. */
@@ -170,14 +176,20 @@ html[data-showreel] [data-unified] .sr-finale-frame { position: absolute; inset:
 @media (orientation: portrait) and (max-width: 639px) {
   html[data-showreel] [data-unified] .sr-hero h1 { font-size: clamp(28px, 8.4cqw, 40px); max-width: 90cqw; }
   html[data-showreel] [data-unified] .sr-hero-foot { max-width: none; }
-  html[data-showreel] [data-unified] .sr-lead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  html[data-showreel] [data-unified] .sr-lead { font-size: 15px; line-height: 1.4; }
   html[data-showreel] [data-unified] .sr-actions { margin-top: 0; gap: 10px 16px; }
   html[data-showreel] [data-unified] .sr-rail { align-items: center; }
   html[data-showreel] [data-unified] .sr-rail-track { height: auto; align-items: center; }
   html[data-showreel] [data-unified] .sr-rail-card { flex-basis: 84cqw; }
-  html[data-showreel] [data-unified] .sr-rail .sr-frame { flex: none; }
-  html[data-showreel] [data-unified] .sr-rail .sr-frame img { height: auto; }
-  html[data-showreel] [data-unified] .sr-tile { width: calc(var(--tw) * 1.7cqw); }
+  /* The hero window is shorter on phones so the lead fits under it (ASSESSMENT B13); ShowreelDriver reads --sr-h0f. */
+  html[data-showreel] [data-unified] .sr-stage { --sr-rail-snap: 1; --sr-h0f: 0.48; }
+  html[data-showreel] [data-unified] .sr-rail-track { position: relative; }
+  html[data-showreel] [data-unified] .sr-rail .sr-rail-surface { flex: none; aspect-ratio: 4 / 5; max-height: 54cqh; }
+  /* One whole card at a time; a neighbour peeks in without its text (ASSESSMENT B9). */
+  html[data-showreel] [data-unified] .sr-rail-card :is(.sr-rail-tags, .sr-rail-title, .ps-in) { transition: opacity 0.25s ease; }
+  html[data-showreel] [data-unified] .sr-rail-card:not([data-active]) :is(.sr-rail-tags, .sr-rail-title, .ps-in) { opacity: 0; }
+  /* The flight's tiles cannot be read at phone width, so phones skip them (ASSESSMENT B10). */
+  html[data-showreel] [data-unified] .sr-tile { display: none; }
   html[data-showreel] [data-unified] .sr-rail-title { font-size: 8cqw; }
   html[data-showreel] [data-unified] .sr-finale { grid-template-columns: minmax(0, 1fr); align-content: center; padding: 7cqmin; gap: 3cqmin; }
   html[data-showreel] [data-unified] .sr-finale-copy { order: 0; }

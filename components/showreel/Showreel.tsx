@@ -16,7 +16,9 @@ import { Fragment, type CSSProperties } from 'react'
 import { portlinkMark, markBoxTransform } from '@/lib/brand/portlink-mark'
 import ProductMark from '@/components/brand/ProductMark'
 import PortlinkWordmark from '@/components/brand/PortlinkWordmark'
-import { UNIFIED_MEDIA, evidenceSrcSet, type ProductEvidence } from '@/lib/unified-media'
+import { UNIFIED_MEDIA, type ProductEvidence } from '@/lib/unified-media'
+import ProductSurface from '@/components/product/ProductSurface'
+import type { SurfaceKey } from '@/lib/product-surfaces'
 import { TILES } from './timeline'
 import ShowreelDriver from './ShowreelDriver'
 import './showreel.css'
@@ -51,28 +53,17 @@ function Letters({ text, kind }: { text: string; kind: string }) {
   ))
 }
 
-/**
- * A complete product screen. The hero's own screen loads with the page. Every decorative copy is
- * deferred (data-srcset): ShowreelDriver gives it a source only when the showreel boots, so the
- * static view (no JavaScript, reduced motion, Motion off) never downloads screens it does not show.
- */
-function Screen({ asset, width, sizes, eager = false }: { asset: ProductEvidence; width: number; sizes: string; eager?: boolean }) {
-  const d = near(asset, width)
-  if (eager) return <img src={d.src} srcSet={evidenceSrcSet(asset)} sizes={sizes} width={d.width} height={d.height} alt="" decoding="async" fetchPriority="high" />
-  return <img data-srcset={evidenceSrcSet(asset)} data-sizes={sizes} width={d.width} height={d.height} alt="" decoding="async" />
-}
-
 const sides = [
-  { key: 'side1', tone: 'dark', product: 'embark', path: '/embark', asset: UNIFIED_MEDIA.departures, lead: 'Bookings and departures ', strong: 'for tour operators.' },
-  { key: 'side2', tone: 'light', product: 'wheelhouse', path: '/wheelhouse', asset: UNIFIED_MEDIA.wheelhouseBoard, lead: 'Tasks tied to ', strong: 'the work they belong to.' },
+  { key: 'side1', tone: 'dark', product: 'embark', path: '/embark', surface: 'departures', lead: 'Bookings and departures ', strong: 'for tour operators.' },
+  { key: 'side2', tone: 'light', product: 'wheelhouse', path: '/wheelhouse', surface: 'board', lead: 'Tasks tied to ', strong: 'the work they belong to.' },
 ] as const
 
 const rail = [
-  { product: 'Portlink Platform', area: 'Port calls', title: 'Readiness on the call', asset: UNIFIED_MEDIA.readiness },
-  { product: 'Portlink Platform', area: 'Planning', title: 'The whole voyage', asset: UNIFIED_MEDIA.voyage },
-  { product: 'Embark', area: 'Operations', title: 'Departures and guides', asset: UNIFIED_MEDIA.dispatch },
-  { product: 'Wheelhouse', area: 'Work', title: 'Boards and timelines', asset: UNIFIED_MEDIA.wheelhouseTimeline },
-] as const
+  { product: 'Portlink Platform', area: 'Port calls', title: 'Readiness on the call', surface: 'readiness' },
+  { product: 'Portlink Platform', area: 'Planning', title: 'The whole voyage', surface: 'voyage' },
+  { product: 'Embark', area: 'Operations', title: 'Departures and guides', surface: 'dispatch' },
+  { product: 'Wheelhouse', area: 'Work', title: 'Boards and timelines', surface: 'timeline' },
+] as const satisfies readonly { product: string; area: string; title: string; surface: SurfaceKey }[]
 
 const tileAssets = [
   UNIFIED_MEDIA.readiness, UNIFIED_MEDIA.voyage, UNIFIED_MEDIA.departures, UNIFIED_MEDIA.wheelhouseBoard,
@@ -109,13 +100,14 @@ export default function Showreel() {
                     <div className="sr-slider" data-sr="slider">
                       <div className="sr-panel" data-sr="pan1">
                         <span className="sr-chip">Portlink Platform</span>
-                        <div className="sr-frame"><Screen asset={hero} width={1440} sizes="(max-width: 1023px) calc(100vw - 104px), 560px" eager /></div>
+                        {/* A portrait panel: the readiness record in live type, never the 16:10 screen shrunk (surface rule). */}
+                        <div className="sr-frame sr-frame-surface"><ProductSurface surface="readiness" /></div>
                         <span className="sr-chip sr-chip-soft">{hero.caption}</span>
                       </div>
                       <div className="sr-panel sr-panel-turned" data-sr="pan2">
                         <div className="sr-panel-upright">
                           <span className="sr-chip sr-label"><Letters text={LABEL} kind="label" /></span>
-                          <div className="sr-phone"><Screen asset={UNIFIED_MEDIA.gangway} width={640} sizes="320px" /></div>
+                          <div className="sr-phone"><ProductSurface surface="gangway" phone /></div>
                           <span className="sr-chip sr-chip-soft">Platform on the quay: departure sign-off</span>
                         </div>
                       </div>
@@ -126,7 +118,7 @@ export default function Showreel() {
                 {sides.map(side => (
                   <div key={side.key} className={`sr-card sr-side sr-side-${side.tone}`} data-sr={side.key} aria-hidden="true">
                     <div className="sr-side-top"><ProductMark product={side.product} ground={side.tone === 'dark' ? 'navy' : 'light'} className="sr-side-mark" /><span>{side.path}</span></div>
-                    <div className="sr-frame"><Screen asset={side.asset} width={960} sizes="(orientation: portrait) 60vw, 38vh" /></div>
+                    <div className="sr-frame sr-frame-surface"><ProductSurface surface={side.surface} /></div>
                     <p className="sr-side-lead">{side.lead}<strong>{side.strong}</strong></p>
                   </div>
                 ))}
@@ -175,7 +167,9 @@ export default function Showreel() {
               {rail.map(item => (
                 <div key={item.title} className="sr-rail-card">
                   <p className="sr-rail-tags"><span>{item.product}</span><span>{item.area}</span></p>
-                  <div className="sr-frame"><Screen asset={item.asset} width={1440} sizes="(orientation: portrait) 80vw, 58vw" /></div>
+                  {/* The rail's frame is a wide, short box at every width, so it shows the record in live type
+                      (surface rule); a 16:10 screen there was letterboxed and its text rendered at about 7 px. */}
+                  <div className="sr-frame sr-frame-surface sr-rail-surface"><ProductSurface surface={item.surface} /></div>
                   <p className="sr-rail-title">{item.title}</p>
                 </div>
               ))}

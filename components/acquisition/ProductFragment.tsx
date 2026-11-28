@@ -82,12 +82,18 @@ export default function ProductFragment({
       {product === 'platform' && topic === 'coordination' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
           <div className="pp-gangway-stage">
+            {/* Focal point: the bow and the fjord ahead of it. Below 768 px the photo is a 3:2 band at
+                its own resolution, never a 19 % sliver behind the stack (ASSESSMENT B8). */}
             <img
               src="/product/fjord-cruise-1600.webp"
-              alt="Cruise vessel alongside a Norwegian fjord quay"
+              srcSet="/product/fjord-cruise-800.webp 800w, /product/fjord-cruise-1600.webp 1600w"
+              sizes="(max-width: 767px) 100vw, 1280px"
+              alt="Bow of a ship entering a narrow fjord between snow-covered mountains"
               width={1600}
-              height={1067}
+              height={1000}
               loading="lazy"
+              data-focus="72% 58%"
+              style={{ objectPosition: '72% 58%' }}
               className="pp-gangway-back-img"
             />
             <div className="pp-gangway-back-scrim" aria-hidden="true" />

@@ -176,9 +176,6 @@ html[data-motion="off"] [data-unified] .unified-products[open] .unified-products
 [data-unified] [data-ds-scope="brand"] .pp-topic-link { background: var(--ds-brand); color: var(--ds-on-brand); }
 [data-unified] .pp-topic-modal-btn { background: var(--ds-primary); color: var(--ds-on-primary); font-size: 14px; min-height: 44px; }
 [data-unified] .pp-topic-link:hover, [data-unified] .pp-topic-modal-btn:hover { text-decoration: underline; }
-/* Flat fill for the retained gangway stage, unified routes only. product.css keeps
-   its gradient for the topic pages and demo that share .pp-gangway-back-scrim. */
-[data-unified] .pp-gangway-back-scrim { background: rgba(8, 19, 31, 0.88); }
 /* Tiller values, unified routes only (topic pages and demo keep product.css):
    surfaces separate by fill, no 1px box; readable text outside data-ui is 13px or more. */
 [data-unified] :is(.pp-sample-controls, .pp-callout-pill, .pp-stage-frame, .pp-gangway-stage,

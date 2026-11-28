@@ -12,7 +12,7 @@ const p: React.CSSProperties = { margin: '0 0 10px', color: 'var(--text-secondar
 export default function TermsPage() {
   return (
     <SeatradeShell>
-      <p style={{ fontSize: 'var(--ds-text-xs)', textTransform: 'uppercase', letterSpacing: 'var(--ds-track-caps)', color: 'var(--text-muted)', fontWeight: 600, margin: '0 0 8px' }}>Draw terms</p>
+      <p style={{ fontSize: 'var(--ds-text-xs)', color: 'var(--text-muted)', fontWeight: 600, margin: '0 0 8px' }}>Draw terms</p>
       <h1 style={{ fontSize: 'clamp(1.6rem, 6vw, 2.2rem)', fontWeight: 700, lineHeight: 1.15, margin: '0 0 var(--ds-gap-4)' }}>The Portlink draw at {EVENT.name}</h1>
       <p style={p}>Short version: score your port calls, confirm your work email, invite colleagues, and you may win {PRIZE_NAME}. The details, in plain language:</p>
 

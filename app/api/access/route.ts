@@ -294,10 +294,10 @@ function buildAdminEmail(data: AccessRequest): string {
       <h1 style="margin:0 0 8px;font-size:22px;font-weight:700;color:#111827;line-height:1.3">
         ${data.intent === 'build' ? 'New build enquiry' : 'New pilot access request'}
       </h1>
-      <span style="display:inline-block;background:${intentBadge.color};color:#ffffff;font-size:12px;font-weight:600;padding:4px 12px;border-radius:9999px;letter-spacing:0.02em;margin-right:6px">
+      <span style="display:inline-block;background:${intentBadge.color};color:#ffffff;font-size:12px;font-weight:600;padding:4px 12px;border-radius:4px;letter-spacing:0.02em;margin-right:6px">
         ${intentBadge.label}
       </span>
-      <span style="display:inline-block;background:${badgeColor};color:#ffffff;font-size:12px;font-weight:600;padding:4px 12px;border-radius:9999px;letter-spacing:0.02em">
+      <span style="display:inline-block;background:${badgeColor};color:#ffffff;font-size:12px;font-weight:600;padding:4px 12px;border-radius:4px;letter-spacing:0.02em">
         ${data.role}
       </span>
     </div>
@@ -328,7 +328,7 @@ function buildAdminEmail(data: AccessRequest): string {
 
     <!-- Quick reply CTA -->
     <div style="margin:28px 0 0;text-align:center">
-      <a href="${mailto}?subject=${data.intent === 'build' ? 'Portlink%20-%20' : 'Portlink%20pilot%20-%20'}${esc(encodeURIComponent(data.company))}" style="display:inline-block;background:#3d7daf;color:#ffffff;padding:12px 28px;border-radius:9999px;font-size:14px;font-weight:600;text-decoration:none">
+      <a href="${mailto}?subject=${data.intent === 'build' ? 'Portlink%20-%20' : 'Portlink%20pilot%20-%20'}${esc(encodeURIComponent(data.company))}" style="display:inline-block;background:#3d7daf;color:#ffffff;padding:12px 28px;border-radius:4px;font-size:14px;font-weight:600;text-decoration:none">
         Reply to ${esc(data.name.split(' ')[0])}
       </a>
     </div>

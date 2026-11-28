@@ -64,7 +64,7 @@ export default async function ReportPage() {
 
   return (
     <SeatradeShell wide>
-      <p style={{ fontSize: 'var(--ds-text-xs)', textTransform: 'uppercase', letterSpacing: 'var(--ds-track-caps)', color: 'var(--text-muted)', fontWeight: 600, margin: '0 0 8px' }}>Live benchmark</p>
+      <p style={{ fontSize: 'var(--ds-text-xs)', color: 'var(--text-muted)', fontWeight: 600, margin: '0 0 8px' }}>Live benchmark</p>
       <h1 style={{ fontSize: 'clamp(1.75rem, 6vw, 2.5rem)', fontWeight: 700, lineHeight: 1.1, letterSpacing: 'var(--ds-track-title)', margin: '0 0 var(--ds-gap-3)' }}>
         How {EVENT.name.replace('Cruise ', '')} scores on port call friction
       </h1>
@@ -81,19 +81,19 @@ export default async function ReportPage() {
         <>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 12, marginBottom: 'var(--ds-gap-7)' }}>
             <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 'var(--ds-radius-lg)', padding: '18px 16px' }}>
-              <span style={{ display: 'block', fontSize: 'var(--ds-text-xs)', color: 'var(--text-muted)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: 'var(--ds-track-caps)' }}>Scorecards</span>
+              <span style={{ display: 'block', fontSize: 'var(--ds-text-xs)', color: 'var(--text-muted)', fontWeight: 600 }}>Scorecards</span>
               <span style={{ display: 'block', fontSize: '2.25rem', fontWeight: 800, lineHeight: 1.1 }}>{n}</span>
             </div>
             <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 'var(--ds-radius-lg)', padding: '18px 16px' }}>
-              <span style={{ display: 'block', fontSize: 'var(--ds-text-xs)', color: 'var(--text-muted)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: 'var(--ds-track-caps)' }}>Average score</span>
+              <span style={{ display: 'block', fontSize: 'var(--ds-text-xs)', color: 'var(--text-muted)', fontWeight: 600 }}>Average score</span>
               <span style={{ display: 'block', fontSize: '2.25rem', fontWeight: 800, lineHeight: 1.1 }}>{stats.avg}<span style={{ fontSize: '1rem', color: 'var(--text-muted)', fontWeight: 500 }}> /100</span></span>
             </div>
             <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 'var(--ds-radius-lg)', padding: '18px 16px' }}>
-              <span style={{ display: 'block', fontSize: 'var(--ds-text-xs)', color: 'var(--text-muted)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: 'var(--ds-track-caps)' }}>Port calls on email</span>
+              <span style={{ display: 'block', fontSize: 'var(--ds-text-xs)', color: 'var(--text-muted)', fontWeight: 600 }}>Port calls on email</span>
               <span style={{ display: 'block', fontSize: '2.25rem', fontWeight: 800, lineHeight: 1.1 }}>{Math.round((stats.emailShare ?? 0) * 100)}<span style={{ fontSize: '1rem', color: 'var(--text-muted)', fontWeight: 500 }}> %</span></span>
             </div>
             <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 'var(--ds-radius-lg)', padding: '18px 16px' }}>
-              <span style={{ display: 'block', fontSize: 'var(--ds-text-xs)', color: 'var(--text-muted)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: 'var(--ds-track-caps)' }}>Entries in the draw</span>
+              <span style={{ display: 'block', fontSize: 'var(--ds-text-xs)', color: 'var(--text-muted)', fontWeight: 600 }}>Entries in the draw</span>
               <span style={{ display: 'block', fontSize: '2.25rem', fontWeight: 800, lineHeight: 1.1 }}>{stats.entries}</span>
               <span style={{ fontSize: 'var(--ds-text-xs)', color: 'var(--text-muted)' }}>{stats.verified} confirmed · leader holds {stats.topEntries}</span>
             </div>
@@ -106,7 +106,7 @@ export default async function ReportPage() {
               const count = stats.bands[b.id] ?? 0
               return (
                 <div key={b.id} style={{ background: tone.bg, borderRadius: 'var(--ds-radius-lg)', padding: '14px 12px' }}>
-                  <span style={{ display: 'block', fontSize: 'var(--ds-text-xs)', color: tone.fg, fontWeight: 700, textTransform: 'uppercase', letterSpacing: 'var(--ds-track-caps)' }}>{b.label}</span>
+                  <span style={{ display: 'block', fontSize: 'var(--ds-text-xs)', color: tone.fg, fontWeight: 700 }}>{b.label}</span>
                   <span style={{ display: 'block', fontSize: '1.75rem', fontWeight: 800, lineHeight: 1.1, color: 'var(--text-primary)' }}>{pct(count, n)}%</span>
                   <span style={{ fontSize: 'var(--ds-text-xs)', color: 'var(--text-muted)' }}>{count} of {n}</span>
                 </div>

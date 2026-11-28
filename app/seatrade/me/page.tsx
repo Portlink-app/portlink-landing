@@ -21,7 +21,7 @@ const BAND_TONE: Record<string, { fg: string; bg: string }> = {
 }
 
 const card: React.CSSProperties = { background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 'var(--ds-radius-xl)', padding: 'var(--ds-gap-6)' }
-const label: React.CSSProperties = { display: 'block', fontSize: 'var(--ds-text-xs)', color: 'var(--text-muted)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: 'var(--ds-track-caps)' }
+const label: React.CSSProperties = { display: 'block', fontSize: 'var(--ds-text-xs)', color: 'var(--text-muted)', fontWeight: 600 }
 
 export default async function MePage({ searchParams }: { searchParams: Promise<{ t?: string; confirmed?: string }> }) {
   const { t = '', confirmed } = await searchParams

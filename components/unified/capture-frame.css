@@ -1,0 +1,23 @@
+/* CaptureFrame: a capture at readable scale, cropped to its box around --fx/--fy (fractions).
+   --rw   width at which the capture's own text is 11 px (lib/unified-media.ts readableWidth)
+   --ar   capture width / height; --frame-ar box width / height.
+   The image is max(box, --rw) wide; left/top centre the focus and clamp so no empty edge shows. */
+[data-unified] .cap { container-type: inline-size; position: relative; }
+[data-unified] .cap .cap-raster { --w: max(100cqw, var(--rw)); position: relative; aspect-ratio: var(--frame-ar); overflow: hidden; border-radius: var(--ds-radius-lg); background: var(--ds-surface-2); }
+[data-unified] .cap .cap-raster picture { display: contents; }
+[data-unified] .cap .cap-raster :is(img, video) {
+  position: absolute; left: 0; top: 0; max-width: none; width: var(--w); height: auto; aspect-ratio: var(--ar); object-fit: cover; border-radius: 0;
+  /* translate, not left/top: CameraStage pans by changing --fx/--fy, and a transform is no layout shift. */
+  translate: clamp(calc(100cqw - var(--w)), calc(50cqw - var(--fx) * var(--w)), 0px) clamp(calc(100cqw / var(--frame-ar) - var(--w) / var(--ar)), calc(50cqw / var(--frame-ar) - var(--fy) * var(--w) / var(--ar)), 0px);
+}
+[data-unified] .cap .cap-surface { display: none; aspect-ratio: var(--frame-ar); }
+[data-unified] .cap .cap-surface > .ps { height: 100%; }
+/* Too soft to show sharp at 2x: the coded surface at every width (open item: recapture at 2x). */
+[data-unified] .cap[data-soft] .cap-raster { display: none; }
+[data-unified] .cap[data-soft] .cap-surface { display: block; }
+/* Phones: no crop of a 2x master is both sharp and legible on a 3x screen (fix plan step 2). */
+@media (max-width: 639px) {
+  [data-unified] .cap .cap-raster { display: none; }
+  [data-unified] .cap .cap-surface { display: block; aspect-ratio: 4 / 5; }
+}
+[data-unified] .cap .cap-surface { overflow: hidden; border-radius: var(--ds-radius-lg); border: 1px solid var(--ds-surface-3); }

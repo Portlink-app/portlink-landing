@@ -14,7 +14,7 @@ export default function ProductMark({ product, size = 24, className, showName = 
   const px = Math.max(16, size)
   return (
     <span className={['product-mark', className].filter(Boolean).join(' ')} data-product={product} data-ground={ground} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5em' }}>
-      <img src={markFile(product, ground, px)} width={px} height={px} alt={showName ? '' : spec.name} style={{ flex: 'none' }} />
+      <img src={markFile(product, ground, px)} width={px} height={px} alt={showName ? '' : spec.name} style={{ flex: 'none', width: px, height: px, maxWidth: 'none' }} />
       {showName && <span className="product-mark-name">{label ?? spec.name}</span>}
     </span>
   )

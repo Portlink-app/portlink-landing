@@ -10,7 +10,7 @@
 /* ---------- Static layout ---------- */
 [data-unified] .sr { width: min(1280px, calc(100% - 64px)); margin-inline: auto; padding-top: 24px; }
 [data-unified] .sr-track, [data-unified] .sr-stage, [data-unified] .sr-scene, [data-unified] .sr-rig, [data-unified] .sr-carousel { position: relative; }
-[data-unified] .sr-backdrop, [data-unified] .sr-glow, [data-unified] .sr-marquee, [data-unified] .sr-side, [data-unified] .sr-tile,
+[data-unified] .sr-backdrop, [data-unified] .sr-glow, [data-unified] .sr-marquee, [data-unified] .sr-side,
 [data-unified] .sr-finale, [data-unified] .sr-carousel-cta, [data-unified] .sr-rail, [data-unified] .sr-panel-turned, [data-unified] .sr-hero-light { display: none; }
 
 [data-unified] .sr-hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; align-items: center; padding: 64px 56px; border-radius: var(--ds-radius-lg); background: var(--ds-brand); color: var(--ds-on-brand); overflow: hidden; }
@@ -48,7 +48,7 @@
 /* ---------- Showreel layout ---------- */
 html[data-showreel] [data-unified] .u-marquee { display: none; }
 html[data-showreel] [data-unified] .sr { width: auto; margin: 0; padding: 0; }
-html[data-showreel] [data-unified] .sr-track { height: 1300vh; }
+html[data-showreel] [data-unified] .sr-track { height: 1110vh; }
 html[data-showreel] [data-unified] .sr-stage {
   --sr-light: var(--ds-canvas); /* resolved here, outside the brand scope, for frames drawn inside it */
   --sr-top: 72px; --sr-cw: 37; --sr-ch: 54; --sr-r: 23; --sr-fb: 40;
@@ -57,7 +57,7 @@ html[data-showreel] [data-unified] .sr-stage {
 @media (max-width: 1023px) { html[data-showreel] [data-unified] .sr-stage { --sr-top: 64px; } }
 @media (orientation: portrait) and (max-width: 1024px) { html[data-showreel] [data-unified] .sr-stage { --sr-cw: 48; --sr-ch: 72; --sr-r: 31; --sr-fb: 48; } }
 @media (orientation: portrait) and (max-width: 639px) {
-  html[data-showreel] [data-unified] .sr-track { height: 1100vh; }
+  html[data-showreel] [data-unified] .sr-track { height: 942vh; }
   html[data-showreel] [data-unified] .sr-stage { --sr-cw: 64; --sr-ch: 94; --sr-r: 41; --sr-fb: 60; }
 }
 
@@ -148,14 +148,6 @@ html[data-showreel] [data-unified] .sr-rail .sr-frame { flex: 1; display: flex; 
 html[data-showreel] [data-unified] .sr-rail .sr-rail-surface { display: block; padding: 0; background: none; aspect-ratio: auto; max-height: none; }
 html[data-showreel] [data-unified] .sr-rail-title { font: 600 clamp(28px, 4.6cqw, 84px)/0.95 var(--ds-font-display); letter-spacing: -0.03em; }
 
-/* Camera flight tiles: real screens, complete, on navy. */
-html[data-showreel] [data-unified] .sr-tile {
-  display: flex; align-items: center; justify-content: center; position: absolute; left: 50%; top: 50%;
-  width: calc(var(--tw) * 1cqw); padding: 1.2cqmin; overflow: hidden; opacity: 0;
-  border-radius: calc(12px / var(--s)); background: var(--ds-brand-raised);
-  transform: translate(calc(-50% + var(--x) * 1cqw), calc(-50% + var(--y) * 1cqh)) translateZ(calc(var(--z) + var(--rz))) scale(var(--s));
-}
-html[data-showreel] [data-unified] .sr-tile img { display: block; width: 100%; height: auto; border-radius: 6px; }
 
 /* Finale: the frame the camera arrives in. */
 html[data-showreel] [data-unified] .sr-finale {
@@ -188,8 +180,6 @@ html[data-showreel] [data-unified] .sr-finale-frame { position: absolute; inset:
   /* One whole card at a time; a neighbour peeks in without its text (ASSESSMENT B9). */
   html[data-showreel] [data-unified] .sr-rail-card :is(.sr-rail-tags, .sr-rail-title, .ps-in) { transition: opacity 0.25s ease; }
   html[data-showreel] [data-unified] .sr-rail-card:not([data-active]) :is(.sr-rail-tags, .sr-rail-title, .ps-in) { opacity: 0; }
-  /* The flight's tiles cannot be read at phone width, so phones skip them (ASSESSMENT B10). */
-  html[data-showreel] [data-unified] .sr-tile { display: none; }
   html[data-showreel] [data-unified] .sr-rail-title { font-size: 8cqw; }
   html[data-showreel] [data-unified] .sr-finale { grid-template-columns: minmax(0, 1fr); align-content: center; padding: 7cqmin; gap: 3cqmin; }
   html[data-showreel] [data-unified] .sr-finale-copy { order: 0; }

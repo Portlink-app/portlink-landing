@@ -49,7 +49,6 @@ function boot(root: HTMLElement): () => void {
   const heroLetters = letters('hero')
   const labelLetters = letters('label')
   const recordLetters = [...letters('record'), ...letters('record2')]
-  const tiles = [...root.querySelectorAll<HTMLElement>('[data-sr-tile]')]
   const sideLeads = [{ e: el.side1, base: 90 }, { e: el.side2, base: 180 }, { e: el.side3, base: 270 }].map(({ e, base }) => ({ e: e.querySelector<HTMLElement>('.sr-side-lead')!, base, company: e === el.side3 }))
 
   // Write cache: one DOM write per changed property; originals restored on teardown.
@@ -97,11 +96,6 @@ function boot(root: HTMLElement): () => void {
   }
   measure()
 
-  // Decorative screens get their sources now (see Screen in Showreel.tsx); tiles wait for the flight.
-  root.querySelectorAll<HTMLImageElement>('img[data-srcset]').forEach(img => {
-    if (img.dataset.sizes) img.sizes = img.dataset.sizes
-    img.srcset = img.dataset.srcset!
-  })
   const reflow = () => { measure(); dirty = true }
   root.querySelectorAll('img').forEach(img => { if (!img.complete) img.addEventListener('load', reflow, { once: true }) })
 
@@ -163,7 +157,6 @@ function boot(root: HTMLElement): () => void {
   let onScreen = false
   let docVisible = document.visibilityState === 'visible'
   const run = (scene: { start(): void; stop(): void } | null, on: boolean) => { if (!scene) return; if (on && onScreen && docVisible) scene.start(); else scene.stop() }
-  let srcSet = false
 
   function apply() {
     const f = sample(p)
@@ -248,12 +241,6 @@ function boot(root: HTMLElement): () => void {
     w(el.railTrack, 'transform', `translateX(${(-railX).toFixed(1)}px)`)
 
     // Flight and finale.
-    if (f.live.tiles && !srcSet) {
-      srcSet = true
-      tiles.forEach(tile => { const img = tile.querySelector('img'); if (img?.dataset.src && getComputedStyle(tile).display !== 'none') img.src = img.dataset.src })
-    }
-    const go = f.grid.toFixed(3)
-    tiles.forEach(tile => w(tile, 'opacity', go))
     fade(el.finale, f.finaleVisible ? 1 : 0)
     w(el.finale, 'border-radius', `${f.finaleRadius.toFixed(1)}px`)
     fade(el.finaleCopy, f.finaleCopy)

@@ -13,6 +13,7 @@ import { ProductTopicBar } from '@/components/product/ProductTopicBar'
 import { UNIFIED_MEDIA } from '@/lib/unified-media'
 import ProductEvidence from './ProductEvidence'
 import ProductMark from '@/components/brand/ProductMark'
+import CaptureFrame from '@/components/unified/CaptureFrame'
 
 export default function EmbarkChapters() {
   return <>
@@ -40,14 +41,16 @@ export default function EmbarkChapters() {
           <p>Departures, boats, guides and check-in in one operational view. <a href="#quay-checkin" className="interactive-link">Try quay check-in</a></p>
         </div>
         <figure className="unified-evidence">
-          <Film
-            src={EMBARK_D14_ASSETS.ch3DispatchRoster.filmBase}
-            poster={EMBARK_D14_ASSETS.ch3DispatchRoster.desktop}
-            alt={UNIFIED_MEDIA.dispatch.alt}
-            width={EMBARK_D14_ASSETS.ch3DispatchRoster.width}
-            height={EMBARK_D14_ASSETS.ch3DispatchRoster.height}
-            className="u-film"
-          />
+          <CaptureFrame asset={UNIFIED_MEDIA.dispatch}>
+            <Film
+              src={EMBARK_D14_ASSETS.ch3DispatchRoster.filmBase}
+              poster={EMBARK_D14_ASSETS.ch3DispatchRoster.desktop}
+              alt={UNIFIED_MEDIA.dispatch.alt}
+              width={EMBARK_D14_ASSETS.ch3DispatchRoster.width}
+              height={EMBARK_D14_ASSETS.ch3DispatchRoster.height}
+              className="u-film-media"
+            />
+          </CaptureFrame>
           <figcaption>Embark dispatch. Historical demonstration data.</figcaption>
         </figure>
         <ProductTopicBar topicId="departures" title="Departures and guides" summary="Bring booked guests, boats and guide assignments together." />

@@ -44,7 +44,6 @@ html[data-motion="off"] [data-unified] .unified-products[open] .unified-products
 [data-unified] .unified-hero-company .unified-hero-evidence { margin: 0; }
 [data-unified] .unified-evidence img { display: block; width: 100%; height: auto; object-fit: contain; border-radius: var(--ds-radius-lg); }
 [data-unified] .unified-evidence figcaption { margin-top: 12px; font-size: var(--type-small); color: var(--ds-text-2); }
-[data-unified] .unified-detail { display: none; }
 [data-unified] .unified-footer { padding-block: 80px; }
 [data-unified] .unified-footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; }
 [data-unified] .unified-footer p { margin-top: 20px; }
@@ -111,7 +110,6 @@ html[data-motion="off"] [data-unified] .unified-products[open] .unified-products
 [data-unified] .u-pilot-list { columns: 2; column-gap: 64px; padding-left: 1.2em; }
 [data-unified] .u-pilot-list li { break-inside: avoid; padding-block: 8px; font-size: var(--type-body); line-height: 1.5; }
 [data-unified] .u-status { font-size: var(--type-small); font-weight: 700; }
-[data-unified] .u-film { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: contain; border-radius: var(--ds-radius-lg); background: var(--ds-surface-3); }
 [data-unified] .u-figures-single { margin-top: 64px; }
 [data-unified] .u-next--row { margin-top: 48px; }
 [data-unified] .u-next { display: flex; flex-wrap: wrap; gap: 16px 32px; margin-top: 32px; }
@@ -190,10 +188,6 @@ html[data-motion="off"] [data-unified] .unified-products[open] .unified-products
   [data-unified] .unified-actions { gap: 16px; margin-top: 24px; }
   [data-unified] .unified-hero-evidence { margin-top: 32px; }
   [data-unified] .unified-evidence img { border-radius: var(--ds-radius-md); }
-  [data-unified] .unified-detail { display: block; margin-top: 24px; }
-  [data-unified] .unified-detail p { margin-bottom: 8px; font-size: var(--type-small); font-weight: 600; }
-  [data-unified] .unified-detail-frame { position: relative; overflow: hidden; border-radius: var(--ds-radius-md); }
-  [data-unified] .unified-detail-frame img { position: absolute; max-width: none; border-radius: 0; }
   [data-unified] .unified-footer { padding-block: 48px; }
   [data-unified] .unified-footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
   [data-unified] .unified-footer-grid > :first-child { grid-column: 1 / -1; }
@@ -244,7 +238,7 @@ html[data-intro-loader] [data-unified] .u-loader-p { animation: u-loader-p 0.42s
 [data-unified] .unified-evidence picture { display: block; overflow: hidden; border-radius: inherit; }
 /* The hover lift uses the independent `scale` property, so it composes with the scroll reveal's transform. */
 [data-unified] .unified-evidence picture img { transition: scale 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
-@media (hover: hover) { [data-unified] .unified-evidence:hover picture img { scale: 1.015; } [data-unified] .u-camera[data-live] .unified-evidence:hover picture img { scale: none; } }
+@media (hover: hover) { [data-unified] .unified-evidence:hover picture img { scale: 1.015; } [data-unified] .u-camera .unified-evidence:hover picture img { scale: none; } }
 [data-unified] .u-roles a { transition: color 0.18s ease, text-decoration-thickness 0.18s ease; }
 
 /* Product marquee (company page). Static row of the same names without motion. */
@@ -255,24 +249,32 @@ html[data-intro-loader] [data-unified] .u-loader-p { animation: u-loader-p 0.42s
 html[data-intro] [data-unified] .u-marquee-track { animation: u-marquee 38s linear infinite; }
 [data-unified] .u-marquee[data-paused] .u-marquee-track { animation-play-state: paused; }
 
-/* Camera stage (product heroes). Static: the capture with its three steps listed below. */
-[data-unified] .u-camera-viewport { position: relative; overflow: hidden; border-radius: var(--ds-radius-lg, 12px); background: var(--ds-surface-1); }
-[data-unified] .u-camera-viewport img { display: block; width: 100%; height: auto; transform-origin: 0 0; will-change: transform; }
+/* Camera stage (product heroes). Static: the capture at readable scale (CaptureFrame) on step 1's
+   region, with the three steps listed below; phones get the coded surface. */
 [data-unified] .u-camera-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 24px 0 0; padding: 0; list-style: none; }
 [data-unified] .u-camera-steps li { display: grid; gap: 6px; align-content: start; }
 [data-unified] .u-camera-steps .u-step-count { font-size: var(--type-small); color: var(--ds-text-2); font-variant-numeric: tabular-nums; }
 [data-unified] .u-camera-steps strong { font: 600 var(--type-h3)/1.2 var(--ds-font-display); letter-spacing: -0.015em; }
 [data-unified] .u-camera-steps p { margin: 0; color: var(--ds-text-1); }
 [data-unified] .u-camera-bar { display: none; }
-/* Live (desktop, motion allowed): the stage holds while the steps scroll past. */
-[data-unified] .u-camera[data-live] { height: calc(100vh + var(--steps, 3) * 75vh); }
-[data-unified] .u-camera[data-live] .u-camera-sticky { position: sticky; top: 88px; }
-[data-unified] .u-camera[data-live] .unified-evidence { max-width: calc((100vh - 168px) * 1.6); margin-inline: auto; }
-[data-unified] .u-camera[data-live] .u-camera-frame { position: relative; }
-[data-unified] .u-camera[data-live] .u-camera-steps { display: block; position: absolute; left: 24px; bottom: 24px; width: min(380px, 42%); margin: 0; }
-[data-unified] .u-camera[data-live] .u-camera-steps li { position: absolute; left: 0; bottom: 0; width: 100%; padding: 20px 24px; background: var(--ds-surface-1); color: var(--ds-text-1); border-radius: var(--ds-radius-lg, 12px); opacity: 0; visibility: hidden; }
-[data-unified] .u-camera[data-live] .u-camera-bar { display: block; position: absolute; left: 0; right: 0; top: 0; height: 3px; z-index: 2; }
-[data-unified] .u-camera[data-live] .u-camera-bar span { display: block; height: 100%; background: var(--ds-accent); transform: scaleX(0); transform-origin: 0 50%; }
+/* Live (fine pointer, 1024px and up, motion allowed): decided before paint by html[data-intro] (set
+   only when motion is allowed) so the reserved height is in the first layout (no shift on hydration).
+   The camera pans at a fixed readable scale; the note docks beside it (1200px and up) or below it. */
+@media (pointer: fine) and (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  html[data-intro]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] { height: calc(100vh + var(--steps, 3) * 75vh); }
+  html[data-intro]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-sticky { position: sticky; top: 88px; }
+  html[data-intro]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-frame { position: relative; max-width: calc((100vh - 200px) * 1.6); margin-inline: auto; }
+  html[data-intro]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-steps { grid-template-columns: minmax(0, 1fr); }
+  html[data-intro]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-steps li { grid-area: 1 / 1; align-self: center; opacity: 0; visibility: hidden; }
+  html[data-intro]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-steps li:first-child { opacity: 1; visibility: visible; }
+  html[data-intro]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-bar { display: block; position: absolute; left: 0; right: 0; top: -12px; height: 3px; z-index: 2; border-radius: 2px; overflow: hidden; background: var(--ds-surface-3); }
+  html[data-intro]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-bar span { display: block; height: 100%; background: var(--ds-accent); transform: scaleX(0); transform-origin: 0 50%; }
+}
+@media (pointer: fine) and (min-width: 1200px) and (prefers-reduced-motion: no-preference) {
+  html[data-intro]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-frame { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 24px; align-items: center; max-width: calc((100vh - 200px) * 1.6 * 12 / 9); }
+  html[data-intro]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-frame > .cap { grid-column: 2; grid-row: 1; }
+  html[data-intro]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-steps { grid-column: 1; grid-row: 1; margin: 0; }
+}
 @media (max-width: 767px) { [data-unified] .u-camera-steps { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
 
 /* Safety net: no CSS motion for reduced motion or Motion off, whatever the attributes say. */

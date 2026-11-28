@@ -1,4 +1,4 @@
-/* eslint-disable @next/next/no-img-element, @next/next/no-html-link-for-pages */
+/* eslint-disable @next/next/no-html-link-for-pages */
 /**
  * /platform/ (and /portlink/) chapters, visual contract 3.4. Copy is bounded by
  * docs/UNIFIED-LANDING-TRUTH.md and DIRECTION.md: no pilot item reads as shipped, planning is not
@@ -15,6 +15,7 @@ import { selfServeUrl } from '@/lib/site'
 import { UNIFIED_MEDIA } from '@/lib/unified-media'
 import PlatformRoles, { type Role } from './PlatformRoles'
 import ProductEvidence from './ProductEvidence'
+import CaptureFrame from '@/components/unified/CaptureFrame'
 
 const trial = (audience: 'cruise' | 'agent' | 'tour') =>
   resolveAcquisitionEntry(new URLSearchParams({ product: 'platform', audience }), selfServeUrl).kind === 'trial'
@@ -85,14 +86,16 @@ export default function PlatformChapters() {
           <p>Draw the route on charts made for planning, check typical conditions for your dates and move the plan in and out as RTZ, GPX or CSV.</p>
         </div>
         <figure className="unified-evidence">
-          <Film
-            src={PORTLINK_D14_ASSETS.ch3VoyageAis.filmBase}
-            poster={PORTLINK_D14_ASSETS.ch3VoyageAis.desktop}
-            alt={UNIFIED_MEDIA.voyage.alt}
-            width={PORTLINK_D14_ASSETS.ch3VoyageAis.width}
-            height={PORTLINK_D14_ASSETS.ch3VoyageAis.height}
-            className="u-film"
-          />
+          <CaptureFrame asset={UNIFIED_MEDIA.voyage}>
+            <Film
+              src={PORTLINK_D14_ASSETS.ch3VoyageAis.filmBase}
+              poster={PORTLINK_D14_ASSETS.ch3VoyageAis.desktop}
+              alt={UNIFIED_MEDIA.voyage.alt}
+              width={PORTLINK_D14_ASSETS.ch3VoyageAis.width}
+              height={PORTLINK_D14_ASSETS.ch3VoyageAis.height}
+              className="u-film-media"
+            />
+          </CaptureFrame>
           <figcaption>Portlink Platform voyage planning. Historical demonstration data.</figcaption>
         </figure>
         <ul className="u-points u-points--cols">
@@ -115,7 +118,7 @@ export default function PlatformChapters() {
             <p>Across the season, every call sits in one deployment view, so the next visit starts from what the last one recorded.</p>
           </div>
           <figure className="u-phone">
-            <img src={PORTLINK_D14_ASSETS.ch4GangwaySignoff.mobile} alt={UNIFIED_MEDIA.gangway.alt} width={PORTLINK_D14_ASSETS.ch4GangwaySignoff.mobileWidth} height={PORTLINK_D14_ASSETS.ch4GangwaySignoff.mobileHeight} loading="lazy" decoding="async" />
+            <CaptureFrame asset={UNIFIED_MEDIA.gangway} frameRatio={UNIFIED_MEDIA.gangway.width / UNIFIED_MEDIA.gangway.height} />
           </figure>
         </div>
         <div className="u-figures-single">

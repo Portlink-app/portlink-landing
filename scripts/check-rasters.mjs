@@ -24,7 +24,9 @@ import http from 'node:http'
 
 const require = createRequire(import.meta.url)
 let pw
-try { pw = require('playwright') } catch { pw = require('/Users/nyx/.hermes/node/lib/node_modules/@playwright/cli/node_modules/playwright') }
+// PLAYWRIGHT_MODULE points at another installed playwright(-core) whose browser builds are on disk (e.g. a WebKit revision).
+if (process.env.PLAYWRIGHT_MODULE) pw = require(process.env.PLAYWRIGHT_MODULE)
+else try { pw = require('playwright') } catch { pw = require('/Users/nyx/.hermes/node/lib/node_modules/@playwright/cli/node_modules/playwright') }
 
 const arg = (name, fallback) => { const i = process.argv.indexOf(name); return i > -1 ? process.argv[i + 1] : fallback }
 const BASE = process.env.BASE ?? 'http://127.0.0.1:4462'
@@ -35,6 +37,8 @@ const WIDTHS = { 1440: { width: 1440, height: 900, dpr: 2 }, 1280: { width: 1280
 /**
  * Product captures: smallest body text in the product (CSS px) and the CSS width of the screen that
  * was captured. Rendered text = textPx x displayed width / cssWidth, whichever derivative is served.
+ * Inside a CaptureFrame the spec comes from lib/unified-media.ts via its data-capture attribute; this
+ * table is only the fallback for rasters placed outside CaptureFrame (legacy and topic pages).
  */
 export const CAPTURES = [
   { match: /portlink-ch4-gangway-signoff-mobile/, textPx: 12, cssWidth: 390 },
@@ -77,7 +81,9 @@ const measure = async (captures) => {
     const empty = 1 - (shownW * shownH) / (box.w * box.h)
     const cropped = fit === 'cover' && Math.abs(sx - sy) / Math.max(sx, sy) > 0.02
     const focus = [img, img.parentElement, img.parentElement?.parentElement].some(e => e && (e.hasAttribute('data-focus') || /object-position/.test(e.getAttribute('style') || '')))
-    const cap = captures.find(c => new RegExp(c.match).test(s))
+    // The registry's own spec, published by CaptureFrame, wins; the pattern table covers rasters outside it.
+    const pub = img.closest('[data-capture]')?.getAttribute('data-capture')?.split(' ').map(Number)
+    const cap = pub ? { cssWidth: pub[0], textPx: pub[1] } : captures.find(c => new RegExp(c.match).test(s))
     out.push({ src: s.replace(location.origin, ''), css: [Math.round(r.width), Math.round(r.height)], natural: [nw, nh], fit, scale, empty, cropped, focus, textPx: cap ? cap.textPx * contentW / cap.cssWidth : null })
   }
   return out
@@ -100,7 +106,7 @@ async function run({ routes, engines, widths, json, base = BASE }) {
         const states = []
         const sr = await page.$('[data-sr-track]')
         if (sr) for (const g of SHOWREEL_G) states.push(async () => {
-          await page.evaluate(g => { const t = document.querySelector('[data-sr-track]'); const stage = document.querySelector('[data-sr="stage"]'); const top = t.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(stage).top) || 0); const len = t.offsetHeight - stage.offsetHeight; scrollTo(0, top + Math.min(1, g * 2000 / 4750) * len) }, g)
+          await page.evaluate(g => { const t = document.querySelector('[data-sr-track]'); const stage = document.querySelector('[data-sr="stage"]'); const top = t.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(stage).top) || 0); const len = t.offsetHeight - stage.offsetHeight; scrollTo(0, top + Math.min(1, g * 2000 / (+t.dataset.srVmax || 4750)) * len) }, g)
           return `g ${g}`
         })
         const H = await page.evaluate(() => document.documentElement.scrollHeight)

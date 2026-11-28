@@ -97,7 +97,7 @@ export default function ContactPage() {
             >
               Portlink is a software company for the cruise and port industry. If you run a port, a
               terminal, an agency, a line or a tour operation, and part of your week still runs on
-              email and spreadsheets, describe it here. Every request is answered by Portlink's product and operations leads.
+              email and spreadsheets, describe it here. Every request is answered by Portlink&rsquo;s product and operations leads.
             </p>
 
             <div className="contact-stack" style={{ display: 'flex', flexDirection: 'column', gap: 'clamp(32px, 5vw, 48px)', marginTop: 'clamp(28px, 4vw, 40px)' }}>

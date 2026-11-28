@@ -1,4 +1,3 @@
-/* eslint-disable @next/next/no-img-element */
 /**
  * Company home showreel (DIRECTION.md, "Company home: the showreel"). Server component: all of it is
  * in the server HTML.
@@ -16,11 +15,11 @@ import { Fragment, type CSSProperties } from 'react'
 import { portlinkMark, markBoxTransform } from '@/lib/brand/portlink-mark'
 import ProductMark from '@/components/brand/ProductMark'
 import PortlinkWordmark from '@/components/brand/PortlinkWordmark'
-import { UNIFIED_MEDIA, type ProductEvidence } from '@/lib/unified-media'
+import { UNIFIED_MEDIA } from '@/lib/unified-media'
 import ProductSurface from '@/components/product/ProductSurface'
 import type { SurfaceKey } from '@/lib/product-surfaces'
-import { TILES } from './timeline'
 import ShowreelDriver from './ShowreelDriver'
+import { V_MAX } from './timeline'
 import './showreel.css'
 
 const TITLE = 'Maritime work, connected.'
@@ -32,12 +31,6 @@ const CAPABILITIES = ['Port calls', 'Voyage planning', 'PDA to FDA', 'Departures
 /** The clean P in the 64-unit mask box (lib/brand/portlink-mark.ts), for the dive mask and the finale fallback. */
 function PMark({ className }: { className: string }) {
   return <g transform={markBoxTransform}><g transform={portlinkMark.transform}><path d={portlinkMark.path} className={className} /></g></g>
-}
-
-/** The derivative nearest a target width, never the full master for a decorative copy. */
-function near(asset: ProductEvidence, width: number) {
-  const list = [...asset.derivatives].sort((a, b) => Math.abs(a.width - width) - Math.abs(b.width - width))
-  return list[0] ?? { src: asset.src, width: asset.width, height: asset.height }
 }
 
 function Letters({ text, kind }: { text: string; kind: string }) {
@@ -65,18 +58,12 @@ const rail = [
   { product: 'Wheelhouse', area: 'Work', title: 'Boards and timelines', surface: 'timeline' },
 ] as const satisfies readonly { product: string; area: string; title: string; surface: SurfaceKey }[]
 
-const tileAssets = [
-  UNIFIED_MEDIA.readiness, UNIFIED_MEDIA.voyage, UNIFIED_MEDIA.departures, UNIFIED_MEDIA.wheelhouseBoard,
-  UNIFIED_MEDIA.deployment, UNIFIED_MEDIA.dispatch, UNIFIED_MEDIA.wheelhouseTimeline, UNIFIED_MEDIA.bookings,
-  UNIFIED_MEDIA.gangway, UNIFIED_MEDIA.wheelhousePipeline, UNIFIED_MEDIA.operator, UNIFIED_MEDIA.wheelhouseCalendar,
-  UNIFIED_MEDIA.wheelhouseMobile, UNIFIED_MEDIA.readiness,
-]
 
 export default function Showreel() {
   const hero = UNIFIED_MEDIA.readiness
   return (
     <section id="hero" className="sr" data-sr-root aria-labelledby="hero-title">
-      <div className="sr-track" data-sr-track>
+      <div className="sr-track" data-sr-track data-sr-vmax={V_MAX}>
         <div className="sr-stage" data-sr="stage">
           <div className="sr-backdrop" data-sr="backdrop" aria-hidden="true" />
           <div className="sr-glow" data-sr="glow" aria-hidden="true" data-sr-slot="glow" />
@@ -139,12 +126,7 @@ export default function Showreel() {
                 </div>
               </div>
 
-              {TILES.map((tile, i) => {
-                const d = near(tileAssets[i], 960)
-                return <div key={i} className="sr-tile" aria-hidden="true" data-sr-tile style={{ '--x': tile.x, '--y': tile.y, '--tw': tile.w, '--z': `${tile.z}px`, '--s': tile.scale } as CSSProperties}>
-                  <img data-src={d.src} width={d.width} height={d.height} alt="" decoding="async" />
-                </div>
-              })}
+              {/* No flight tiles (ASSESSMENT B10): at their depth no tile can be both on screen and legible. */}
 
               <div className="sr-finale" data-sr="finale" data-ds-scope="brand" aria-hidden="true">
                 <div className="sr-sculpture" data-sr-slot="sculpture">

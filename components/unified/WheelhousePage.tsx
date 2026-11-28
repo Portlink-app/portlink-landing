@@ -12,6 +12,7 @@ import CameraStage from './CameraStage'
 import ProductEvidence from './ProductEvidence'
 import { WheelhouseAutomationSample } from '@/components/product/WheelhouseAutomationSample'
 import { UNIFIED_MEDIA } from '@/lib/unified-media'
+import CaptureFrame from '@/components/unified/CaptureFrame'
 
 const mobile = UNIFIED_MEDIA.wheelhouseMobile
 
@@ -97,10 +98,7 @@ export default function WheelhousePage() {
           <p>A native app for daily work, notifications and offline drafts. Today Wheelhouse runs in the phone&apos;s browser, as shown here.</p>
         </div>
         <figure className="u-phone u-phone--scroll">
-          <picture>
-            <source type="image/webp" srcSet={mobile.derivatives.map(d => `${d.src} ${d.width}w`).join(', ')} sizes="390px" />
-            <img src={mobile.src} width={mobile.width} height={mobile.height} alt={mobile.alt} loading="lazy" decoding="async" />
-          </picture>
+          <CaptureFrame asset={mobile} frameRatio={10 / 16} />
           <figcaption>{mobile.caption}</figcaption>
         </figure>
       </div>

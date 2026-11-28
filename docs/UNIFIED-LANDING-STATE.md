@@ -569,10 +569,13 @@ Not done: Kris's written agreement (rule #33); trademark clearance for Wheelhous
 
 Plan: `/Users/nyx/Projects/portlink/design/unified-landing/ASSESSMENT-2026-11-28.md`, steps 0 to 8 in order. Evidence: `/Users/nyx/Projects/_evidence/portlink-unified-landing-20261128/fixes/`. The design-system files under hold (`app/_ds/*`, `scripts/check-ds-version.mjs`, the v4.1.3 bump) stay uncommitted and unmodified in every commit below.
 
-### Step 1, marks (commit `25fc58b`)
+### Steps 0 and 1 (commits `2e5f18b`, `6896143`)
+Step 0: rendered route coverage crawler and before snapshots. Step 1: commitment-and-process copy rewrites with the copy voice gate (`npm run check:copy-voice`).
+
+### Marks, path A (commit `25fc58b`)
 The refined set (path A) replaces the Alphabet copies: `public/brand/marks/` from `scripts/import-brand-family.mjs`; `lib/brand/product-marks.ts` is the only map (a navy tile always means a product; no `portlink` product entry; `SMALL_MARK_PX = 24` switches Platform to its small cut). The company signs with the traced wordmark (`PortlinkWordmark`: header 24px, footer 36px on navy, showreel company card), favicon is the bare P, touch icons from `portlink-touch-icon.svg`, retired company tiles deleted and refused by `generate-brand-icons.mjs --check` and `check-journey-contract.mjs` (proven on a planted violation). OG card re-rendered as `/og/portlink-2026-11-28.png`. Evidence `fixes/after/marks/`.
 
-### Step 2, the surface rule and crops (this commit)
+### Step 2, the surface rule and crops (commit `afa3205`)
 - Chose: a coded product surface (`components/product/ProductSurface.tsx`, data in `lib/product-surfaces.ts`, every figure copied from the captures) wherever a product is shown in a portrait or small box: showreel hero window, phone pan, carousel side cards, every rail card at every width, and the desktop Products menu.
 - Over: shrinking the 2x desktop captures (on a 3x phone, density × text scale is at most 2/3, so 11px text at 0,9 density is impossible) and new 3x phone captures (they need a signed-in product session, which this brief forbids).
 - Because: the record stays readable at its real size (container-unit type, 12px floor) and costs no download.
@@ -599,3 +602,24 @@ The refined set (path A) replaces the Alphabet copies: `public/brand/marks/` fro
   - **Recapture Wheelhouse**: 2x light, demo role user, Norwegian formats, no alpha badge. This needs a signed-in demo tenant outside the documented capture path, so it was not improvised.
   - **3x phone captures** for Platform and Embark: same reason.
   - **Fjord master**: desktop density is capped by the 1 600 px source. A larger master is a download that needs David's approval.
+
+### Step 3, product-page crops, camera and showreel flight (B6, B7, B10, B11, B12)
+- Chose: one engine for every product capture, `components/unified/CaptureFrame.tsx`. From 640 px it shows the capture at its readable width (`readableWidth()` in `lib/unified-media.ts`: the width at which the capture's own smallest text renders at 11 px) and crops it to the box around a focus point (`--fx/--fy`, positioned with the CSS `translate` property). Below 640 px, and for any capture `isSharp()` rejects, it shows the same record as a coded surface.
+  - Over: per-component `<img>` crops (the old `unified-detail` blocks, `u-film`, the camera viewport), which each did their own scaling and shrank 2880 px screens into 700 px boxes.
+  - Because: a wide box now shows more of the screen and a narrow one less of it, never a shrunk copy; one place decides, and the registry carries each capture's `capture{cssWidth,textPx}` and `focus`.
+  - Revisit-if: a 3x or vector capture path exists, then phones can show rasters again.
+- Chose: the camera on `/platform/` and `/embark/` pans only (GSAP tweens `--fx/--fy` to each region's centre); no zoom and no pull-back. From 1200 px the note docks in a 3fr column beside a 9fr frame.
+  - Over: the earlier zoom-and-pull-back camera, whose wide frames rendered capture text at 6 to 7 px and whose left/top panning caused CLS 0,12 to 0,14.
+  - Because: every step stays at density 1,18 and 11,02 px text (camera probe, 0 FAIL in Chromium and WebKit, region inside the frame, no note overlap), and CLS is 0 on `/platform/`, `/embark/`, `/wheelhouse/`.
+  - Revisit-if: a sharper master allows a zoom that keeps 11 px text.
+- Wheelhouse masters are 1x, so `isSharp()` is false and its camera and views are static coded surfaces at every width (open item: recapture Wheelhouse).
+- Chose: remove the showreel flight tiles (B10, decision). Over: re-timing them. Because: measured at their depth they were 25 to 62 % of their legible size and off screen from g 1,4 to 1,9; no tile could be both on screen and legible. The arrival and finale copy were re-timed (`V_MAX` 4000, published as `data-sr-vmax`; flight and arrive start at 2575, 600 long; finale copy at arrive 0,3 to 0,7); the track is 1110vh desktop, 942vh phone.
+  - Empty showreel frames (no product, no copy visible): 52 sampled frames, 0 empty (was 16).
+  - Carousel back faces: 48 frames, 24 facing away, 0 FAIL in both engines after the re-time.
+- Five new coded surfaces (deployment, bookings, operator, pipeline, calendar), every figure copied from the captures; the pipeline shows stage totals only, never cruise lines as deals.
+- Root fix: `ProductMark` sets its own width and height inline, so host rules such as `.unified-evidence img { width: 100% }` can no longer stretch a mark.
+- `scripts/check-rasters.mjs` reads the capture spec from `data-capture` on CaptureFrame (published from `lib/unified-media.ts`, one source); its pattern table remains only as the fallback for rasters outside CaptureFrame (legacy and topic pages).
+- `scripts/check-journey-contract.mjs` follows the moved code with the same guarantees, plus a new assertion that the gangway figure stays the `ch4GangwaySignoff` mobile capture.
+- Raster check, Chromium, build `q8qMy19mtShPEcn9RNlIo`: 146 placements, **35 FAIL** (was 262). 0 on `/`, `/platform/`, `/embark/`, `/wheelhouse/`, `/portlink/`. Remaining: 15 on topic pages (`/portlink/coordination/` 7, `/embark/departures/` 4, `/embark/bookings/` 3, `/portlink/planning/` 1) and 20 on `/portlink+griegconnect/`, all step 5 (rebuild and shell).
+- Also fixed: two unescaped apostrophes from the step 1 copy (eslint `react/no-unescaped-entities` in `app/contact/page.tsx` and `components/seatrade/OpenQuestions.tsx`).
+- Evidence `fixes/after/step3/`, probes in `fixes/tools/` (`camera-probe.mjs`, `empty-frames.mjs`, `carousel-faces.mjs`).

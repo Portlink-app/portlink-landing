@@ -79,10 +79,14 @@ function composed(routes, name) {
 // registry entry -> d14() takes the desktop master -> page renders it -> evidence uses that src.
 const media = code('lib/unified-media.ts')
 assert.ok(/function d14\([\s\S]*?src: asset\.desktop,/.test(media), 'd14() must publish the desktop master')
-assert.ok(code('components/unified/ProductEvidence.tsx').includes('src={asset.src}'), 'ProductEvidence must render the registry source')
+// Every capture box renders through CaptureFrame (fix step 3, one engine), which renders the registry source.
+assert.ok(code('components/unified/CaptureFrame.tsx').includes('src={asset.src}'), 'CaptureFrame must render the registry source')
+assert.ok(code('components/unified/ProductEvidence.tsx').includes('<CaptureFrame asset={asset}'), 'ProductEvidence must render through CaptureFrame')
+assert.ok(code('components/unified/CameraStage.tsx').includes('<CaptureFrame asset={asset}'), 'CameraStage must render through CaptureFrame')
 
 const portlinkPage = composed(['portlink', 'platform'], 'Platform')
-assert.ok(/readiness: \{ \.\.\.d14\(\{ \.\.\.PORTLINK_D14_ASSETS\.ch1Hero,/.test(media), 'readiness must stay the Platform ch1Hero asset')
+assert.ok(/const gangway = PORTLINK_D14_ASSETS\.ch4GangwaySignoff\b/.test(media) && /gangway: d14\(\{ desktop: gangway\.mobile,/.test(media), 'gangway must stay the ch4 gangway phone capture')
+assert.ok(/readiness: d14\(\{ \.\.\.PORTLINK_D14_ASSETS\.ch1Hero,/.test(media), 'readiness must stay the Platform ch1Hero asset')
 for (const token of [
   'id="overview"',
   'id="live-record"',
@@ -93,7 +97,7 @@ for (const token of [
   '<PortlinkLiveWorkspaceSample />',
   'asset={UNIFIED_MEDIA.readiness}',
   'PORTLINK_D14_ASSETS.ch3VoyageAis.filmBase',
-  'PORTLINK_D14_ASSETS.ch4GangwaySignoff.mobile',
+  'asset={UNIFIED_MEDIA.gangway}',
   '<PortlinkPdaFdaDiffSample />',
   'asset={UNIFIED_MEDIA.deployment}',
   'id="roles"',
@@ -114,7 +118,7 @@ for (const token of [
 }
 
 const embarkPage = composed(['embark'], 'Embark') + code('components/unified/Hero.tsx')
-assert.ok(/departures: \{ \.\.\.d14\(\{ \.\.\.EMBARK_D14_ASSETS\.ch1Hero,/.test(media), 'departures must stay the Embark ch1Hero asset')
+assert.ok(/departures: d14\(\{ \.\.\.EMBARK_D14_ASSETS\.ch1Hero,/.test(media), 'departures must stay the Embark ch1Hero asset')
 for (const token of [
   'id="hero"',
   'id="quay-checkin"',

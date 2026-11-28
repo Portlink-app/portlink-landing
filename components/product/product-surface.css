@@ -39,3 +39,10 @@
 .ps[data-compact] .ps-rows li:nth-child(n + 3) { display: none; }
 /* Phone: a portrait record in a phone-shaped frame (the turned hero panel). */
 .ps[data-phone] { border-radius: 16px; }
+/* Wide boxes (the soft Wheelhouse captures on desktop): the record beside its rows, not a sparse list. */
+@container (min-width: 720px) {
+  .ps-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-auto-flow: row dense; column-gap: 40px; align-content: start; padding: 32px; }
+  .ps-in > :is(.ps-context, .ps-title, .ps-meta, .ps-kpi) { grid-column: 1; }
+  .ps-in > .ps-list-title { grid-column: 2; grid-row: 1; margin-top: 0; }
+  .ps-in > .ps-rows { grid-column: 2; grid-row: 2 / span 5; }
+}

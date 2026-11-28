@@ -1,4 +1,5 @@
 import { EMBARK_D14_ASSETS, PORTLINK_D14_ASSETS } from '../components/product/d14Assets'
+import type { SurfaceKey } from './product-surfaces'
 
 export type ProductEvidence = {
   src: string
@@ -14,20 +15,36 @@ export type ProductEvidence = {
   status: 'historical-product-example'
   caption: string
   derivatives: readonly { src: string; width: number; height: number }[]
-  /** Region of the same capture, as fractions of its size, shown enlarged on phones. */
-  detail?: { x: number; y: number; width: number; height: number }
+  /** The screen as captured: its layout width in CSS px and its body text size (for readableWidth). */
+  capture: { cssWidth: number; textPx: number }
+  /** Centre of the part a cropped box shows by default, as fractions of the capture. */
+  focus: { x: number; y: number }
+  /** The same records as a coded surface, for phones and for captures too soft at 2x. */
+  surface: SurfaceKey
+}
+
+/** Displayed width (CSS px) at which the capture's own text renders at 11 px (scripts/check-rasters.mjs). */
+export function readableWidth(asset: ProductEvidence): number {
+  return Math.ceil(asset.capture.cssWidth * 11 / asset.capture.textPx) + 2
+}
+
+/** Sharp at 2x: the file has enough pixels to fill readableWidth on a 2x screen. */
+export function isSharp(asset: ProductEvidence): boolean {
+  return asset.width >= readableWidth(asset) * 2
 }
 
 export const EVIDENCE_WIDTHS = [640, 960, 1440, 1920, 2880] as const
 
 function evidence(
-  asset: Omit<ProductEvidence, 'status' | 'derivatives' | 'aspectRatio'>,
+  asset: Omit<ProductEvidence, 'status' | 'derivatives' | 'aspectRatio' | 'capture' | 'focus' | 'surface'> & Partial<Pick<ProductEvidence, 'capture' | 'focus'>> & { surface: SurfaceKey },
   derivativeDirectory: string,
 ): ProductEvidence {
   const filename = asset.src.slice(asset.src.lastIndexOf('/') + 1).replace(/\.[^.]+$/, '')
   const widths = [...EVIDENCE_WIDTHS.filter(width => width < asset.width), asset.width]
   return {
     ...asset,
+    capture: asset.capture ?? { cssWidth: 1440, textPx: 13 },
+    focus: asset.focus ?? { x: 0.5, y: 0.5 },
     aspectRatio: asset.width / asset.height,
     status: 'historical-product-example',
     derivatives: widths.map(width => ({
@@ -41,8 +58,12 @@ function evidence(
 function d14(
   asset: { desktop: string; width: number; height: number; alt: string },
   product: 'platform' | 'embark',
+  surface: SurfaceKey,
+  focus?: ProductEvidence['focus'],
+  capture?: ProductEvidence['capture'],
 ): ProductEvidence {
   return evidence({
+    surface, focus, capture,
     src: asset.desktop,
     width: asset.width,
     height: asset.height,
@@ -64,9 +85,13 @@ export const WHEELHOUSE_ORIGINALS = {
   mobile: { filename: 'A09-cl-cl-wheelhouse-390-dark.jpg', width: 390, height: 1307, sha256: '1089277d14a6a5e56400120ee94085317119fc052fd6ca6ebf9501f6842bcd8d', alt: 'Historical Wheelhouse mobile web board, shown at its complete portrait aspect ratio' },
 } as const
 
+const WHEELHOUSE_SURFACE = { board: 'board', timeline: 'timeline', pipeline: 'pipeline', calendar: 'calendar', mobile: 'board' } as const satisfies Record<keyof typeof WHEELHOUSE_ORIGINALS, SurfaceKey>
+
 function wheelhouse(key: keyof typeof WHEELHOUSE_ORIGINALS): ProductEvidence {
   const original = WHEELHOUSE_ORIGINALS[key]
   return evidence({
+    surface: WHEELHOUSE_SURFACE[key],
+    capture: key === 'mobile' ? { cssWidth: 390, textPx: 13 } : { cssWidth: 1440, textPx: 13 },
     src: `/wheelhouse/${original.filename.replace('.jpg', '-portlink.jpg')}`,
     width: original.width,
     height: original.height,
@@ -97,15 +122,16 @@ const ALT = {
 } as const
 
 export const UNIFIED_MEDIA = {
-  readiness: { ...d14({ ...PORTLINK_D14_ASSETS.ch1Hero, alt: ALT.readiness }, 'platform'), detail: { x: 285 / 1600, y: 139 / 1000, width: 505 / 1600, height: 206 / 1000 } },
-  voyage: d14({ ...PORTLINK_D14_ASSETS.ch3VoyageAis, alt: ALT.voyage }, 'platform'),
-  gangway: d14({ desktop: gangway.mobile, width: gangway.mobileWidth, height: gangway.mobileHeight, alt: ALT.gangway }, 'platform'),
-  deployment: d14({ ...PORTLINK_D14_ASSETS.ch6Deployment, alt: ALT.deployment }, 'platform'),
-  departures: { ...d14({ ...EMBARK_D14_ASSETS.ch1Hero, alt: ALT.departures }, 'embark'), detail: { x: 285 / 1600, y: 206 / 1000, width: 505 / 1600, height: 205 / 1000 } },
-  dispatch: d14({ ...EMBARK_D14_ASSETS.ch3DispatchRoster, alt: ALT.dispatch }, 'embark'),
-  bookings: d14({ ...EMBARK_D14_ASSETS.ch4WidgetInvoicing, alt: ALT.bookings }, 'embark'),
-  operator: d14({ ...EMBARK_D14_ASSETS.ch6OperatorOverview, alt: ALT.operator }, 'embark'),
-  wheelhouseBoard: { ...wheelhouse('board'), detail: { x: 300 / 1600, y: 404 / 1344, width: 324 / 1600, height: 344 / 1344 } },
+  // Focus points are the centre of the components a cropped box should keep whole (fix step 3).
+  readiness: d14({ ...PORTLINK_D14_ASSETS.ch1Hero, alt: ALT.readiness }, 'platform', 'readiness', { x: 0.42, y: 0.45 }),
+  voyage: d14({ ...PORTLINK_D14_ASSETS.ch3VoyageAis, alt: ALT.voyage }, 'platform', 'voyage', { x: 0.55, y: 0.5 }),
+  gangway: d14({ desktop: gangway.mobile, width: gangway.mobileWidth, height: gangway.mobileHeight, alt: ALT.gangway }, 'platform', 'gangway', { x: 0.5, y: 0.3 }, { cssWidth: 390, textPx: 12 }),
+  deployment: d14({ ...PORTLINK_D14_ASSETS.ch6Deployment, alt: ALT.deployment }, 'platform', 'deployment', { x: 0.5, y: 0.4 }),
+  departures: d14({ ...EMBARK_D14_ASSETS.ch1Hero, alt: ALT.departures }, 'embark', 'departures', { x: 0.45, y: 0.45 }),
+  dispatch: d14({ ...EMBARK_D14_ASSETS.ch3DispatchRoster, alt: ALT.dispatch }, 'embark', 'dispatch', { x: 0.5, y: 0.45 }),
+  bookings: d14({ ...EMBARK_D14_ASSETS.ch4WidgetInvoicing, alt: ALT.bookings }, 'embark', 'bookings', { x: 0.4, y: 0.35 }),
+  operator: d14({ ...EMBARK_D14_ASSETS.ch6OperatorOverview, alt: ALT.operator }, 'embark', 'operator', { x: 0.5, y: 0.4 }),
+  wheelhouseBoard: wheelhouse('board'),
   wheelhouseTimeline: wheelhouse('timeline'),
   wheelhousePipeline: wheelhouse('pipeline'),
   wheelhouseCalendar: wheelhouse('calendar'),

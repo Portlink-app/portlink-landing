@@ -26,7 +26,7 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
       photoKey: 'rib-boat-tours-hero',
       surface: {
         product: 'embark',
-        source: '/embark-verticals/responsive/rib-boat-tours-hero-1264.webp',
+        source: '/embark-verticals/responsive/rib-boat-tours-hero-1440.webp',
         context: 'Fjordland RIB AS · Operations',
         title: "Today's departures",
         meta: 'Thu 06.08.2026 · 3 RIB hulls · 0 double-bookings',
@@ -210,7 +210,7 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
       lead: 'Accept Vipps MobilePay and card payments via Stripe, invoice corporate or cruise partners and export to Fiken, Tripletex or e-conomic once configured for your account.',
       surface: {
         product: 'embark',
-        source: '/embark-verticals/responsive/rib-boat-tours-experience-1264.webp',
+        source: '/embark-verticals/responsive/rib-boat-tours-experience-1440.webp',
         context: 'Fjordland RIB AS · Settlement',
         title: 'Bookings & payout ledger',
         meta: 'Thu 06.08.2026 · Vipps, Stripe & EHF invoices',
@@ -303,7 +303,7 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
       photoKey: 'boat-sightseeing-hero',
       surface: {
         product: 'embark',
-        source: '/embark-verticals/responsive/boat-sightseeing-hero-1264.webp',
+        source: '/embark-verticals/responsive/boat-sightseeing-hero-1440.webp',
         context: 'Hardanger Fjord Cruises AS · Operations',
         title: "Today's sailings",
         meta: 'Fri 07.08.2026 · 2 electric catamarans · 0 overbookings',
@@ -486,7 +486,7 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
       lead: 'Take Stripe cards and Vipps MobilePay online, invoice cruise agents and hotel partners, and export to Fiken, Tripletex or e-conomic once configured.',
       surface: {
         product: 'embark',
-        source: '/embark-verticals/responsive/boat-sightseeing-experience-1264.webp',
+        source: '/embark-verticals/responsive/boat-sightseeing-experience-1440.webp',
         context: 'Hardanger Fjord Cruises AS · Settlement',
         title: 'Sailings & trade ledger',
         meta: 'Fri 07.08.2026 · Vipps, Stripe & EHF billing',
@@ -579,7 +579,7 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
       photoKey: 'whale-watching-hero',
       surface: {
         product: 'embark',
-        source: '/embark-verticals/responsive/whale-watching-hero-1264.webp',
+        source: '/embark-verticals/responsive/whale-watching-hero-1440.webp',
         context: 'Skjervøy Marine Safaris · Operations',
         title: "Today's marine departures",
         meta: 'Tue 17.11.2026 · 2 Arctic boats · Sea state 1.2 m',
@@ -761,7 +761,7 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
       lead: 'Accept international cards through Stripe, offer Vipps MobilePay for local travellers and export to Fiken, Tripletex or e-conomic once configured.',
       surface: {
         product: 'embark',
-        source: '/embark-verticals/responsive/whale-watching-experience-1264.webp',
+        source: '/embark-verticals/responsive/whale-watching-experience-1440.webp',
         context: 'Skjervøy Marine Safaris · Settlement',
         title: 'Safaris & trade payouts',
         meta: 'Tue 17.11.2026 · Stripe, Vipps & EHF invoices',
@@ -854,7 +854,7 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
       photoKey: 'kayak-tours-hero',
       surface: {
         product: 'embark',
-        source: '/embark-verticals/responsive/kayak-tours-hero-1264.webp',
+        source: '/embark-verticals/responsive/kayak-tours-hero-1440.webp',
         context: 'Aurland Fjord Kayaking · Operations',
         title: "Today's paddle departures",
         meta: 'Thu 06.08.2026 · 14 double kayaks · Ratio 1:8 max',
@@ -1037,7 +1037,7 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
       lead: 'Accept Stripe cards and Vipps MobilePay, invoice active shorex partners and export to Fiken, Tripletex or e-conomic once configured.',
       surface: {
         product: 'embark',
-        source: '/embark-verticals/responsive/kayak-tours-experience-1264.webp',
+        source: '/embark-verticals/responsive/kayak-tours-experience-1440.webp',
         context: 'Aurland Fjord Kayaking · Settlement',
         title: 'Paddles & partner ledger',
         meta: 'Thu 06.08.2026 · Vipps, Stripe & B2B invoicing',
@@ -1130,7 +1130,7 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
       photoKey: 'fishing-charters-hero',
       surface: {
         product: 'embark',
-        source: '/embark-verticals/responsive/fishing-charters-hero-1264.webp',
+        source: '/embark-verticals/responsive/fishing-charters-hero-1440.webp',
         context: 'Lofoten Havfiske AS · Operations',
         title: "Today's fishing departures",
         meta: 'Wed 12.08.2026 · 2 sport-fishing vessels · Shared & Private',
@@ -1312,7 +1312,7 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
       lead: 'Take Vipps MobilePay and card payments via Stripe online, bill rorbu lodges and cruise partners and export to Fiken, Tripletex or e-conomic once configured.',
       surface: {
         product: 'embark',
-        source: '/embark-verticals/responsive/fishing-charters-experience-1264.webp',
+        source: '/embark-verticals/responsive/fishing-charters-experience-1440.webp',
         context: 'Lofoten Havfiske AS · Settlement',
         title: 'Charters & rorbu ledger',
         meta: 'Wed 12.08.2026 · Stripe, Vipps & B2B invoices',
@@ -1405,7 +1405,7 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
       photoKey: 'sailing-charters-hero',
       surface: {
         product: 'embark',
-        source: '/embark-verticals/responsive/sailing-charters-hero-1264.webp',
+        source: '/embark-verticals/responsive/sailing-charters-hero-1440.webp',
         context: 'Skagerrak Yacht Charters · Operations',
         title: "Today's sails",
         meta: 'Sat 15.08.2026 · 2 cruising yachts · Shared & Private',
@@ -1587,7 +1587,7 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
       lead: 'Take Vipps MobilePay and Stripe cards for day sails, invoice companies for private charters and export to Fiken, Tripletex or e-conomic once configured.',
       surface: {
         product: 'embark',
-        source: '/embark-verticals/responsive/sailing-charters-experience-1264.webp',
+        source: '/embark-verticals/responsive/sailing-charters-experience-1440.webp',
         context: 'Skagerrak Yacht Charters · Settlement',
         title: 'Sails, charters & gift cards',
         meta: 'Sat 15.08.2026 · Vipps, Stripe & B2B invoicing',
@@ -1678,7 +1678,7 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
       photoKey: 'floating-saunas-hero',
       surface: {
         product: 'embark',
-        source: '/embark-verticals/responsive/floating-saunas-hero-1264.webp',
+        source: '/embark-verticals/responsive/floating-saunas-hero-1440.webp',
         context: 'Fjordbad Sauna AS · Sessions',
         title: "Today's sauna sessions",
         meta: 'Fri 07.08.2026 · 3 floating decks · Drop-in & Private',
@@ -1862,7 +1862,7 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
       lead: 'Take instant mobile payments for morning drop-ins, invoice companies for Friday evening buyouts and export clean accounting rows once configured.',
       surface: {
         product: 'embark',
-        source: '/embark-verticals/responsive/floating-saunas-experience-1264.webp',
+        source: '/embark-verticals/responsive/floating-saunas-experience-1440.webp',
         context: 'Fjordbad Sauna AS · Settlement',
         title: 'Sessions, gift cards & invoices',
         meta: 'Fri 07.08.2026 · Vipps, Stripe & corporate billing',

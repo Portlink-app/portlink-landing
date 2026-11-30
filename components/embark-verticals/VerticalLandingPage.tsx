@@ -31,7 +31,7 @@ function VerticalPhoto({ photoKey }: { photoKey: string }) {
             width={photo.width}
             height={photo.height}
             data-focus={focusAttribute(photo.focus)}
-            style={{ objectPosition: focusObjectPosition(photo.focus) }}
+            style={{ objectPosition: focusObjectPosition(photo) }}
           />
         </picture>
       </span>

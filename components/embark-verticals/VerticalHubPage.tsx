@@ -78,7 +78,7 @@ export default function VerticalHubPage() {
                                 height={photo.height}
                                 loading="lazy"
                                 data-focus={focusAttribute(photo.focus)}
-                                style={{ objectPosition: focusObjectPosition(photo.focus) }}
+                                style={{ objectPosition: focusObjectPosition(photo) }}
                               />
                             </picture>
                           </span>

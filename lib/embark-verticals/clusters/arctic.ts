@@ -26,7 +26,7 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
       photoKey: 'northern-lights-tours-hero',
       surface: {
         product: 'embark',
-        source: '/embark-verticals/responsive/northern-lights-tours-hero-1264.webp',
+        source: '/embark-verticals/responsive/northern-lights-tours-hero-1440.webp',
         context: 'Ishav Aurora Expeditions · Operations',
         title: "Tonight's aurora chases",
         meta: 'Thu 19.11.2026 · 3 expedition vans · KP 4 forecast',
@@ -209,7 +209,7 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
       lead: 'Accept international Stripe cards and Vipps MobilePay, invoice hotel reception desks and export to Fiken, Tripletex or e-conomic once configured.',
       surface: {
         product: 'embark',
-        source: '/embark-verticals/responsive/northern-lights-tours-experience-1264.webp',
+        source: '/embark-verticals/responsive/northern-lights-tours-experience-1440.webp',
         context: 'Ishav Aurora Expeditions · Settlement',
         title: 'Evening chases & partner ledger',
         meta: 'Thu 19.11.2026 · Stripe, Vipps & hotel invoices',
@@ -302,7 +302,7 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
       photoKey: 'dog-sledding-hero',
       surface: {
         product: 'embark',
-        source: '/embark-verticals/responsive/dog-sledding-hero-1264.webp',
+        source: '/embark-verticals/responsive/dog-sledding-hero-1440.webp',
         context: 'Alta Valley Huskies · Kennel Ops',
         title: "Today's sled runs",
         meta: 'Fri 20.11.2026 · 8 sled teams · 2 guests per sled',
@@ -485,7 +485,7 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
       lead: 'Take Stripe cards and Vipps MobilePay online, invoice partner hotels and cruise DMCs, and export to Fiken, Tripletex or e-conomic once configured.',
       surface: {
         product: 'embark',
-        source: '/embark-verticals/responsive/dog-sledding-experience-1264.webp',
+        source: '/embark-verticals/responsive/dog-sledding-experience-1440.webp',
         context: 'Alta Valley Huskies · Settlement',
         title: 'Sled runs & partner ledger',
         meta: 'Fri 20.11.2026 · Stripe, Vipps & EHF billing',
@@ -578,7 +578,7 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
       photoKey: 'snowmobile-tours-hero',
       surface: {
         product: 'embark',
-        source: '/embark-verticals/responsive/snowmobile-tours-hero-1264.webp',
+        source: '/embark-verticals/responsive/snowmobile-tours-hero-1440.webp',
         context: 'Vidda Snowmobile AS · Fleet Ops',
         title: "Today's snowmobile runs",
         meta: 'Sat 21.11.2026 · 12 touring sleds · Trail open',
@@ -760,7 +760,7 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
       lead: 'Take Stripe cards and Vipps MobilePay upfront, invoice partner resorts and cruise DMCs, and export to Fiken, Tripletex or e-conomic once configured.',
       surface: {
         product: 'embark',
-        source: '/embark-verticals/responsive/snowmobile-tours-experience-1264.webp',
+        source: '/embark-verticals/responsive/snowmobile-tours-experience-1440.webp',
         context: 'Vidda Snowmobile AS · Settlement',
         title: 'Expeditions & fleet ledger',
         meta: 'Sat 21.11.2026 · Stripe, Vipps & EHF billing',
@@ -853,7 +853,7 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
       photoKey: 'glacier-hiking-tours-hero',
       surface: {
         product: 'embark',
-        source: '/embark-verticals/responsive/glacier-hiking-tours-hero-1264.webp',
+        source: '/embark-verticals/responsive/glacier-hiking-tours-hero-1440.webp',
         context: 'Jostedal Glacier Guides · Operations',
         title: "Today's glacier teams",
         meta: 'Thu 13.08.2026 · 3 rope teams · Ratio 1:8 max',
@@ -1035,7 +1035,7 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
       lead: 'Take Stripe cards and Vipps MobilePay online, invoice school or active shorex groups and export to Fiken, Tripletex or e-conomic once configured.',
       surface: {
         product: 'embark',
-        source: '/embark-verticals/responsive/glacier-hiking-tours-experience-1264.webp',
+        source: '/embark-verticals/responsive/glacier-hiking-tours-experience-1440.webp',
         context: 'Jostedal Glacier Guides · Settlement',
         title: 'Glacier walks & rental ledger',
         meta: 'Thu 13.08.2026 · Vipps, Stripe & B2B billing',
@@ -1128,7 +1128,7 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
       photoKey: 'rafting-tours-hero',
       surface: {
         product: 'embark',
-        source: '/embark-verticals/responsive/rafting-tours-hero-1264.webp',
+        source: '/embark-verticals/responsive/rafting-tours-hero-1440.webp',
         context: 'Sjoa River Rafting AS · Operations',
         title: "Today's river launches",
         meta: 'Sat 15.08.2026 · 4 rafts + safety kayak · Grade III-IV',
@@ -1311,7 +1311,7 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
       lead: 'Take Vipps MobilePay and Stripe cards for weekend paddlers, invoice corporate and school outings and export to Fiken, Tripletex or e-conomic once configured.',
       surface: {
         product: 'embark',
-        source: '/embark-verticals/responsive/rafting-tours-experience-1264.webp',
+        source: '/embark-verticals/responsive/rafting-tours-experience-1440.webp',
         context: 'Sjoa River Rafting AS · Settlement',
         title: 'River trips & group ledger',
         meta: 'Sat 15.08.2026 · Vipps, Stripe & B2B invoicing',
@@ -1402,7 +1402,7 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
       photoKey: 'ski-touring-hero',
       surface: {
         product: 'embark',
-        source: '/embark-verticals/responsive/ski-touring-hero-1264.webp',
+        source: '/embark-verticals/responsive/ski-touring-hero-1440.webp',
         context: 'Lyngen Alpine Guiding · Operations',
         title: "Today's ski teams",
         meta: 'Thu 02.04.2026 · 3 IFMGA guides · Ratio 1:6 max',
@@ -1584,7 +1584,7 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
       lead: 'Take international Stripe cards and Vipps MobilePay, invoice private mountain weeks and export to Fiken, Tripletex or e-conomic once configured.',
       surface: {
         product: 'embark',
-        source: '/embark-verticals/responsive/ski-touring-experience-1264.webp',
+        source: '/embark-verticals/responsive/ski-touring-experience-1440.webp',
         context: 'Lyngen Alpine Guiding · Settlement',
         title: 'Guided days & private weeks',
         meta: 'Thu 02.04.2026 · Stripe, Vipps & group billing',

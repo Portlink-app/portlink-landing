@@ -1,0 +1,136 @@
+---
+title: What a RIB or boat tour booking system needs
+description: A buyer's checklist for RIB, fjord cruise, kayak and boat tour operators choosing a booking system, written from the quay rather than the sales page: seats per hull, shared boats, crew, weather, check-in, cruise days, local payments, languages, direct bookings and accounting.
+keyword: boat tour booking system
+status: approved
+updated: 2026-11-30
+related: [/embark/guides/avoid-overbooking-boat-tours/, /embark/guides/weather-cancellation-policy-for-boat-tours/]
+---
+
+Most booking systems for tours were designed around a walking tour or a museum ticket: a time slot, a price and a number of tickets. A boat is different. It has a fixed number of seats on a certificate, it is shared between trips, it cannot leave without a skipper, and the weather can cancel the whole day at seven in the morning. A system that does not know any of that leaves the gaps for you to fill with spreadsheets and phone calls.
+
+This is a checklist to take into a demo. It is written from operations, not from features: each point says why it matters on the quay, and what to ask the vendor to show you.
+
+## 1. Seat capacity that comes from the boat
+
+A departure should never be able to sell more seats than the boat that runs it can legally carry.
+
+Ask to see:
+
+- Where you set the number of seats on a boat, and whether a departure takes its seats from it.
+- What happens when you swap a 24-seat boat for a 12-seater on a departure that already has 16 guests. The right answer is that the system stops you, or tells you exactly who no longer fits.
+- That a booking from every channel, including phone bookings your staff enter, is taken from the same live count.
+
+Our guide on [how to stop overbooking a boat with fixed seats](/embark/guides/avoid-overbooking-boat-tours/) goes into why this goes wrong.
+
+## 2. Boats as shared resources across tours
+
+If the same RIB runs the morning sightseeing trip and the afternoon safari, the system needs to know it is the same boat.
+
+Ask to see:
+
+- What happens when you put a boat on two departures that overlap in time.
+- Whether private charters, maintenance and other jobs can block a boat the same way a public departure does.
+- Whether departures have an end time, so overlaps can be checked at all.
+
+## 3. Skipper, guide and crew on each departure
+
+A trip without a certified skipper does not leave. You need to see, days ahead, which departures have nobody assigned.
+
+Ask to see:
+
+- How you set what each tour needs (for example one skipper and one guide).
+- How the system warns you about a departure that is missing crew, or crew who are on holiday that day.
+- What the skipper gets before the trip: a guest list, allergies, notes from the office.
+
+## 4. Weather call-offs that reach every guest
+
+On a bad day you will cancel several departures before breakfast. That should be a few clicks, not an hour of emails.
+
+Ask to see:
+
+- Cancelling a departure: does it refund paid guests and email all of them in one step, in their language?
+- Moving a booking to another day at the same price.
+- Whether there is a forecast in the system, and whether a guide on the quay can record that a trip was called off.
+
+Our [weather cancellation policy guide](/embark/guides/weather-cancellation-policy-for-boat-tours/) covers the policy side.
+
+## 5. Check-in on a phone, on the quay
+
+Your crew will check guests in on a phone in the wind, possibly with gloves on. A desktop screen squeezed onto a phone is not enough.
+
+Ask to see, on an actual phone:
+
+- The guest list for today's departure, with checked in, not yet arrived and no-show.
+- Scanning a QR ticket from the guest's confirmation.
+- Adding a walk-up guest and taking their payment.
+- What happens with a weak signal. Many quays have poor coverage: ask the vendor plainly whether check-in works offline, and test it.
+
+## 6. Cruise ship days
+
+If your harbour gets cruise calls, those days need their own handling: departures timed around arrival and all aboard, seats held for the cruise line or a ground handler, and a clear warning when a tour is planned back too late.
+
+Ask to see how a ship call is set up and how held seats are released. Our guide on [selling shore excursions to cruise passengers](/embark/guides/sell-shore-excursions-to-cruise-passengers/) explains why this matters.
+
+## 7. Payments guests in your country actually use
+
+Card payment at booking is the baseline. In the Nordics it is not enough on its own: in Norway many guests expect to pay with Vipps, and in Denmark and Finland with MobilePay.
+
+Ask:
+
+- Which payment methods the guest sees at checkout, and who the money goes to. You want it paid out to your own account, not collected by the vendor and paid on later.
+- How refunds work for each method, including partial refunds.
+- How deposits work for groups and charters booked far ahead.
+- What the vendor's fee is per booking or per payment, on top of the payment provider's own fee.
+
+## 8. Languages
+
+Your guests are often foreign tourists. The booking page, the confirmation and the cancellation email should reach them in their own language, and your own tour descriptions should be translatable too.
+
+Ask which languages the booking flow and the guest emails come in, and how you add your own translations.
+
+## 9. Direct booking on your own website
+
+Every booking taken on your own site is one you do not pay an agency commission on. The system should make that easy.
+
+Ask:
+
+- How the booking flow goes on your existing website (WordPress, Wix, Squarespace or your own), and whether the guest stays on your site.
+- Whether it looks like your brand.
+- Whether it works well on a phone, where most guests book.
+
+## 10. Agency channels, if you use them
+
+Online travel agencies bring guests you would not otherwise reach. If you sell through them, availability has to flow both ways in real time, or you will overbook. Ask which channels are connected today, and which are planned. Planned is not the same as live.
+
+## 11. Invoicing and accounting
+
+Groups, schools, companies and partners want invoices. Your accountant wants clean numbers.
+
+Ask:
+
+- Whether the system can invoice a group or a partner, including deposits and credit notes.
+- Which accounting systems it connects to, and what flows across: invoices, payments, customers.
+- What you can export, and in which format, when your accountant asks for the year.
+
+## 12. Things that are easy to forget
+
+- **Who owns the customer data,** and can you export it if you leave?
+- **Roles:** can a seasonal guide check guests in without seeing your revenue?
+- **Support in season:** who answers on a Saturday in July?
+
+## How Embark handles it
+
+Embark is the booking and operations system we build at Portlink for tour and boat operators. Here is how it answers the checklist, including where it does not yet.
+
+1. **Seats from the boat.** Each departure has one seat count that every booking is taken from. Put a boat from **Equipment** on a departure and the departure's seats drop to the boat's; Embark refuses if more guests are already booked than the boat holds.
+2. **Shared boats.** The same boat cannot be on two scheduled departures whose times overlap: Embark refuses it. Two tours cannot yet share the seats of one boat on the same trip. See [Assign guides, crew and equipment](/embark/help/departures/assign-guides-and-equipment/).
+3. **Crew.** You set what each tour needs, assign people per departure, and Embark flags a guide who is not available. Assigned guides get the guest manifest as a PDF by email 12 hours before departure.
+4. **Weather.** A forecast from Yr (met.no) shows on the dashboard and in On Tour, with wind warnings on departures. **Cancel departure** refunds paid bookings and emails every guest; **Move** takes a booking to another departure. See [Call off a tour for weather](/embark/help/departures/call-off-a-tour-for-weather/).
+5. **Check-in on a phone.** **On Tour** is built for the phone: guest list, check-in, no-shows, walk-ins and **Scan a ticket** for the QR code in the guest's confirmation. It needs a network connection; it does not work offline. See [Check in guests with QR tickets](/embark/help/on-tour/check-in-guests-with-qr-tickets/).
+6. **Cruise days.** **Ship calls** tie departures to a ship, hold seats for the cruise line and release them before the start, and mark tours that are back too late for all aboard. DMCs can send requests through Portlink: see [Answer shore excursion requests from DMCs](/embark/help/cruise/answer-dmc-requests-from-portlink/).
+7. **Payments.** Card payments through your own Stripe account ([Accept card payments with Stripe](/embark/help/payments/accept-card-payments-with-stripe/)), and Vipps and MobilePay through your own Vipps MobilePay agreement in Norway, Denmark and Finland ([Accept Vipps MobilePay](/embark/help/payments/accept-vipps-mobilepay/)). Embark takes a fee on each card payment, set by your plan.
+8. **Languages.** The booking widget and guest emails come in twelve languages.
+9. **Direct booking.** The [booking widget](/embark/help/selling-online/add-the-booking-widget-to-your-website/) goes on your own site with one line of code, including [WordPress, Wix and Squarespace](/embark/help/selling-online/embed-on-wordpress-wix-squarespace/). No agency commission on these bookings.
+10. **Agency channels.** Not live. Under **Channels**, GetYourGuide, Viator and Google Things to do are listed as **Coming**. If you depend on an agency channel today, keep that in mind.
+11. **Invoicing and accounting.** Invoices, deposits and credit notes from Embark, with connections to Fiken, Tripletex and e-conomic, and an export to Excel or CSV for your accountant. See [Invoice groups and export to accounting](/embark/help/invoicing/invoice-groups-and-export-to-accounting/).

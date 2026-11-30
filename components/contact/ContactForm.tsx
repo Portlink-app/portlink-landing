@@ -611,7 +611,7 @@ export default function ContactForm({ intent, lockIntent = false, walkthrough = 
                   <p style={stepLede}>
                     {walkthrough ? 'Tell us about the work you would like to explore.' : buildIntent
                       ? 'The more concrete this is, the more useful our first reply will be.'
-                      : 'So the 20 minutes are spent on your kind of port call.'}
+                      : 'So we can spend the walkthrough on your kind of port call.'}
                   </p>
 
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
@@ -735,7 +735,7 @@ export default function ContactForm({ intent, lockIntent = false, walkthrough = 
                       onMouseEnter={(e) => { if (!submitting) e.currentTarget.style.background = 'var(--brand-bright)' }}
                       onMouseLeave={(e) => { if (!submitting) e.currentTarget.style.background = 'var(--brand)' }}
                     >
-                      {submitting ? 'Sending' : walkthrough ? 'Request a walkthrough' : buildIntent ? 'Send it' : 'Request the demo'}
+                      {submitting ? 'Sending' : walkthrough ? 'Request a walkthrough' : buildIntent ? 'Send it' : 'Request a walkthrough'}
                       {!submitting && <ChevronRight size={15} />}
                     </button>
                   </div>

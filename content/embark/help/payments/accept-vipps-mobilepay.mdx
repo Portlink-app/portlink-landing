@@ -1,0 +1,69 @@
+---
+title: Accept Vipps MobilePay
+description: Connect your own Vipps MobilePay agreement to Embark so guests pay with Vipps in Norway, or MobilePay in Denmark and Finland, in the booking widget and on invoices.
+keyword: vipps booking system
+status: approved
+updated: 2026-11-30
+related: [/embark/help/payments/accept-card-payments-with-stripe/, /embark/help/selling-online/add-the-booking-widget-to-your-website/, /embark/help/selling-online/embed-on-wordpress-wix-squarespace/]
+---
+
+Many guests in Norway would rather pay with Vipps than type a card number, and in Denmark and Finland the same goes for MobilePay. Embark connects to your own Vipps MobilePay agreement: guests get the Vipps or MobilePay button next to card payment, the money goes to your Vipps MobilePay account, and the payment lands on the booking or invoice by itself. It comes with your Embark plan; Vipps MobilePay charges its own fee.
+
+## Before you start
+
+- You need your own agreement with Vipps MobilePay for online payments (ePayment). Embark does not sell or arrange it: you sign it with Vipps MobilePay, and it gives you access to their merchant portal at portal.vippsmobilepay.com.
+- You need to be an admin in Embark. Only admins see **Integrations**.
+- Which button guests see follows your company's currency: **Vipps** for NOK, **MobilePay** for DKK and EUR. A company that sells in another currency gets no button.
+- Keep card payments too. Vipps MobilePay sits next to Stripe, not instead of it. See [Accept card payments with Stripe](/embark/help/payments/accept-card-payments-with-stripe/).
+
+## 1. Open Vipps MobilePay in Embark
+
+Go to **Settings** and open **Integrations**. Find **Vipps MobilePay** under **Payments** (it is marked for Norway, Denmark and Finland) and open it. The page shows three steps: **Choose**, **Keys** and **Test payment**. Under **You need** it repeats the agreement requirement. Click **Connect Vipps MobilePay**.
+
+## 2. Get the keys from Vipps MobilePay
+
+In another tab:
+
+1. Log in at portal.vippsmobilepay.com and open **For developers**, then **API keys**.
+2. Pick the sales unit guests should pay to.
+3. Choose test keys while you try it out, and production keys when it is real.
+
+You need four values from the portal.
+
+## 3. Paste the keys into Embark
+
+Under **Keys for**, choose **Test** or **Production** to match the keys you copied. Then paste:
+
+- **Merchant serial number**
+- **Client ID**
+- **Client secret**
+- **Subscription key**
+
+Click **Connect Vipps MobilePay**. Embark checks the keys with Vipps MobilePay straight away and registers itself to hear about payments on your sales unit. The keys stay with Embark and are never shown again. If Vipps MobilePay refuses them, check them in the portal, and check that **Test** or **Production** matches the keys.
+
+<Shot src="/embark-help/accept-vipps-mobilepay-keys.webp" alt="The Keys step for Vipps MobilePay in Embark, with three instructions, a Test or Production choice, and fields for Merchant serial number, Client ID, Client secret and Subscription key." caption="Settings, Integrations, Vipps MobilePay. The four values come from the API keys page of your sales unit in the Vipps MobilePay portal." width="1580" height="1220" />
+
+## 4. Send a test payment
+
+On **Test payment**, click **Send a test payment**. Embark asks for a payment of 1 in your currency. Approve it in the Vipps or MobilePay app. Embark cancels it at once, so nothing is charged. With test keys, use the test app and a test user from the portal.
+
+When it works, Embark says the test payment went through and was cancelled again. If you see that the payment is not approved yet, approve it in the app or start a new one.
+
+## 5. Turn it on
+
+Click **Turn on for guests**. The button only works after a test payment has gone through. From now on, the Vipps or MobilePay button shows wherever guests pay.
+
+## What guests see
+
+- **In the booking widget**: when there is something to pay, the Vipps or MobilePay button shows above **Pay by card**. The guest fills in their details, taps the button and approves in the app. The button follows Vipps MobilePay's own design and speaks Norwegian, Danish, Swedish, Finnish (MobilePay only) or English.
+- **On invoices**: the pay page an invoice links to has the same button next to card payment. Embark's standard invoice message tells the customer they can pay online by card, Vipps or MobilePay.
+
+Embark captures the payment as soon as the guest approves it, so the guest is charged when the booking is confirmed and the ticket is sent, as with a card. Refunds go back the same way. A tour sold on request has no pay button at booking: the guest sends a request first.
+
+<Note title="Settings, Invoicing still says Coming soon">
+On **Settings**, **Invoicing**, the **Getting paid** card lists **Vipps and MobilePay** as **Coming soon**. That card has not caught up: once Vipps MobilePay is turned on under **Integrations**, the button shows on the invoice pay page.
+</Note>
+
+## Changing or removing it
+
+Open **Vipps MobilePay** under **Integrations** again to see its status and what has happened lately. **Pause** stops the button without removing the keys, and **Disconnect** removes the connection. What has already been paid stays paid.

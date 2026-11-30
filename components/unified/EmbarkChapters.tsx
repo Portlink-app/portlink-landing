@@ -132,6 +132,23 @@ export function TasksPricingChapter() {
   </section>
 }
 
+export function HelpGuidesChapter() {
+  return <section id="help-and-guides" className="u-chapter" aria-labelledby="help-guides-title">
+    <div className="unified-wrap u-intro">
+      <div>
+        <h2 id="help-guides-title">Guides and step-by-step help.</h2>
+      </div>
+      <div className="u-copy">
+        <p>Read how to set up tours, accept Vipps and Stripe, check guests in on the quay and handle cruise ship calls.</p>
+        <div className="u-next">
+          <Link href="/embark/help/" className="interactive-link">Embark help center</Link>
+          <Link href="/embark/guides/" className="interactive-link">Operator guides</Link>
+        </div>
+      </div>
+    </div>
+  </section>
+}
+
 export default function EmbarkChapters() {
   return <>
     <BookingsChapter />
@@ -140,5 +157,6 @@ export default function EmbarkChapters() {
     <PaymentsChapter />
     <TradeChapter />
     <TasksPricingChapter />
+    <HelpGuidesChapter />
   </>
 }

@@ -26,12 +26,18 @@ process.env.CONTEXT = 'production'
 const root = new URL('..', import.meta.url).pathname
 const { SITE_ROUTES, NOT_FOUND_PATH } = await import('../lib/routes.ts')
 const { topics } = await import('../components/acquisition/journey-content.ts')
+const { guideDocs, helpDocs } = await import('../lib/embark-docs.ts')
 const { siteUrl } = await import('../lib/site.ts')
 const sitemap = (await import('../app/sitemap.ts')).default
 const robots = (await import('../app/robots.ts')).default
 
 const ISOLATED = { 'app/harbour/page.tsx': '/harbour/' }
-const DYNAMIC = { 'app/(product)/portlink/[topic]': topics.platform.map(t => t.id), 'app/(product)/embark/[topic]': topics.embark.map(t => t.id) }
+const DYNAMIC = {
+  'app/(product)/portlink/[topic]': topics.platform.map(t => `/portlink/${t.id}/`),
+  'app/(product)/embark/[topic]': topics.embark.map(t => `/embark/${t.id}/`),
+  'app/(product)/embark/help/[category]/[slug]': helpDocs().map(d => d.href),
+  'app/(product)/embark/guides/[slug]': guideDocs().map(d => d.href),
+}
 
 function pageFiles(dir) {
   const out = []
@@ -47,9 +53,8 @@ function pageFiles(dir) {
 /** app/(group)/a/[topic]/page.tsx -> ['/a/x/', '/a/y/'] */
 function pathsOf(file) {
   const folder = file.replace(/\/page\.tsx$/, '')
-  const ids = DYNAMIC[folder]
+  if (DYNAMIC[folder]) return DYNAMIC[folder]
   const clean = folder.replace(/^app/, '').split('/').filter(s => s && !/^\(.*\)$/.test(s))
-  if (ids) return ids.map(id => '/' + clean.map(s => (s === '[topic]' ? id : s)).join('/') + '/')
   if (clean.some(s => s.startsWith('['))) return [`<unexpanded ${folder}>`]
   return [clean.length ? '/' + clean.join('/') + '/' : '/']
 }

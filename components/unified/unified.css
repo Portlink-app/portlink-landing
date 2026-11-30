@@ -22,8 +22,12 @@
 /* A closed menu renders nothing: explicit, so no layout box of the hidden panel exists. */
 [data-unified] .unified-products:not([open]) .unified-products-panel { display: none; }
 [data-unified] .unified-products[open] .unified-products-panel { animation: u-fade-up 0.22s cubic-bezier(0.16, 1, 0.3, 1) both; }
-[data-unified] .unified-products-panel a { display: grid; gap: 12px; padding: 8px; border-radius: var(--ds-radius-md); color: var(--ds-text-1); text-decoration: none; }
-[data-unified] .unified-products-panel a:hover, [data-unified] .unified-products-panel a[aria-current="page"] { background: var(--ds-surface-2); }
+[data-unified] .unified-products-panel .unified-products-item { display: flex; flex-direction: column; }
+[data-unified] .unified-products-panel a.unified-products-main { display: grid; gap: 12px; padding: 8px; border-radius: var(--ds-radius-md); color: var(--ds-text-1); text-decoration: none; }
+[data-unified] .unified-products-panel a.unified-products-main:hover, [data-unified] .unified-products-panel a.unified-products-main[aria-current="page"] { background: var(--ds-surface-2); }
+[data-unified] .unified-products-sub { display: flex; flex-wrap: wrap; gap: 12px; padding: 4px 8px 8px; font-size: var(--type-small); }
+[data-unified] .unified-products-sub a { color: var(--ds-accent); text-decoration: none; padding-block: 0; }
+[data-unified] .unified-products-sub a:hover, [data-unified] .unified-products-sub a[aria-current="page"] { text-decoration: underline; }
 [data-unified] .unified-products-preview { display: block; height: 200px; overflow: hidden; border-radius: 8px; }
 /* The window edge belongs to the product fragment it frames (ProductSurface carries data-ui), so it is drawn on the surface itself. */
 [data-unified] .unified-products-preview > .ps { outline: 1px solid var(--ds-surface-3); outline-offset: -1px; }

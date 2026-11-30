@@ -333,7 +333,7 @@ export function EmbarkQuayCheckInSample() {
 
           <div className="pp-ui-footer-bar">
             <span className="pp-ui-footer-note">
-              Offline-ready on the quay: changes sync immediately to the dispatch board and Portlink DMC record.
+              Check-ins update the departure manifest and Portlink DMC record in real time.
             </span>
             <div className="pp-ui-footer-actions">
               <button
@@ -362,7 +362,7 @@ export function EmbarkQuayCheckInSample() {
             <div className="pp-phone-notch" aria-hidden="true" />
             <div className="pp-phone-screen" data-ui>
               <div className="pp-phone-top">
-                <span className="pp-mono pp-phone-time">kl. 09.54 · Offline Sync Ready</span>
+                <span className="pp-mono pp-phone-time">kl. 09.54 · Live manifest</span>
                 <span className="pp-phone-guide">Guide: {guide.shortName}</span>
               </div>
               <div className="pp-phone-title-block">

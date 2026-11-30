@@ -11,4 +11,4 @@ export const PRODUCT_PAGE_ROBOTS = { index: true, follow: true } as const
 
 /** The site's one primary action, worded and routed as everywhere else (Nav.tsx, conversion Batch 1). */
 export const DEMO_HREF = '/#access'
-export const DEMO_LABEL = 'Book a 20-minute demo'
+export const DEMO_LABEL = 'Book a walkthrough'

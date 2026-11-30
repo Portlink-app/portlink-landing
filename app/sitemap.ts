@@ -17,6 +17,7 @@ import { SITE_ROUTES } from '@/lib/routes'
 export default function sitemap(): MetadataRoute.Sitemap {
   return SITE_ROUTES.filter(r => r.index).map(r => ({
     url: `${siteUrl}${r.path}`,
+    ...(r.lastModified ? { lastModified: r.lastModified } : {}),
     changeFrequency: r.changeFrequency,
     priority: r.priority,
   }))

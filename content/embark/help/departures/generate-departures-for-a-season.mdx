@@ -1,0 +1,67 @@
+---
+title: Generate departures for a season
+description: Put a whole season of departures on sale with a rule on the tour or a one-off batch, then close dates, edit, cancel or delete single departures without breaking the plan.
+keyword: tour schedule seasons
+status: approved
+updated: 2026-11-30
+related: [/embark/help/departures/call-off-a-tour-for-weather/, /embark/help/bookings/cancel-and-refund-a-booking/, /embark/help/selling-online/add-the-booking-widget-to-your-website/]
+---
+
+A departure is one date and time a tour runs, with its own seats. Guests can only book a departure that exists, so before a season you need one for every trip you plan to run. Embark gives you two ways to make them: a **rule** on the tour that keeps making departures for as long as the season lasts, and **Generate departures**, which makes a fixed batch once. For a season that repeats week after week, use a rule.
+
+## Before you start
+
+- The tour should exist and have a price on its **Prices** tab. Departures made by a rule carry that price.
+- Making, cancelling and deleting departures needs an admin in Embark.
+
+## 1. Make a season with a rule
+
+Go to **Tours**, open the tour and choose the **Availability** tab. Under **Rules**, click **New rule** and fill in:
+
+- **Name (optional)**, for example "Summer".
+- **From** and **To (optional)**, the first and last day of the season. Leave **To (optional)** empty for a rule that keeps running.
+- **Weekdays**: click the days the tour runs.
+- **Times**: one or more start times. Click **Add** for each extra time, for example 10:00 and 14:00.
+- **Seats per departure**, and if you like **Sale closes, minutes before** to stop online sale shortly before the start, and the **Equipment** the trip uses.
+
+Click **Save rule**. Embark makes the departures at once and says how many. It makes them half a year ahead and tops them up every night, so a long season fills in as it gets closer. The calendar beside the rules shows what is on sale; click a day in a rule and it jumps there.
+
+Make one rule per pattern. A season with more trips in July is two rules: "Summer" for the whole season and "July extra" for the extra times.
+
+<Shot src="/embark-help/generate-departures-for-a-season-rule.webp" alt="The Availability tab of a tour with a Winter season rule on Tuesday, Thursday and Saturday at 11:00 and 13:30, a closed date over Christmas, and a calendar of the departures on sale." caption="Tours, a tour, Availability. The rule makes the departures; the closed dates take three days out of sale." width="2166" height="1154" />
+
+### Changing a rule later
+
+Edit the rule and save. Departures the rule no longer wants are removed, but only if nobody has booked them. Booked departures never move by themselves: Embark lists them as outside the rules so you can move the guests or keep the departure. **Remove rule** works the same way.
+
+## 2. Or generate a one-off batch
+
+For a short series, or a tour without a fixed pattern, go to **Departures** (or the **Calendar**) and choose **Generate departures**. Select the tour, then:
+
+- **Period**: **From date** and **To date**.
+- **Pattern**: the **Weekdays** to use. The buttons **Weekdays** (Monday to Friday), **Weekend** and **All days** pick a set in one click, and **Clear** empties the selection so you can click single days. A day is on when it is highlighted.
+- **Details**: **Time**, **Capacity** and **Price**. Each batch has one start time, so run it again for a second time of day.
+
+Click **Preview** to see every departure month by month. Dates that already have a departure of this tour are marked **Exists**; if you go ahead, they get an extra one. Click **Back** to change something, or the create button, which names the count, for example **Create 24 departures**.
+
+<Shot src="/embark-help/generate-departures-for-a-season-dialog.webp" alt="The Generate departures dialog with a period, the buttons Weekdays, Weekend and All days, a Clear button, the single weekdays with Sat and Sun on, and time, capacity and price fields. A summary says 36 departures." caption="Departures, Generate departures. Weekend picks Saturday and Sunday; the summary counts the departures before you preview." width="1791" height="1240" />
+
+A batch is not a rule: Embark does not top it up or change it later, and there is no undo for the whole batch. Delete departures you made by mistake one at a time while they have no bookings.
+
+## Take a single date out of sale
+
+To stop selling one day, or a week, without losing the plan, use **Close dates** on the **Availability** tab. Choose whether it closes **This tour**, **Every tour** or a piece of **Equipment**, set **From** and **To**, and add a reason if you like. Departures without bookings leave sale; booked ones stay with their guests and are listed. Click **Open again** to undo.
+
+This is the safe choice for a date made by a rule. A deleted or cancelled rule departure is a free slot as far as the rule is concerned, and the rule can make a new departure there on its next run. A closed date stays closed.
+
+## Change, cancel or delete one departure
+
+Open the departure from **Departures**.
+
+- **Edit departure** changes the capacity, the price, the equipment and the brief for the guide. It cannot change the date or time; to change the day for booked guests, move their bookings to another departure.
+- **Cancel departure** is for a departure with guests: it refunds the paid bookings and emails every guest. See [Call off a tour for weather](/embark/help/departures/call-off-a-tour-for-weather/).
+- **Delete departure** removes it completely. It only works when the departure has no bookings, and it cannot be undone. Use it for test departures and mistakes.
+
+<Note title="On request is not a departure without a time">
+Every departure has a date and a start time. On the **Availability** tab, **Sale** sets how the tour is sold: **Fixed departures** (the guest books and pays), **On request** (the guest asks for a departure and the seats are held until you accept), or **Contact form only** (no departures on sale, guests send an inquiry).
+</Note>

@@ -1,0 +1,49 @@
+---
+title: Accept card payments with Stripe
+description: Connect your own Stripe account to Embark so guests pay by card when they book, the money goes straight to you, and refunds are made from the booking.
+keyword: accept online payments for tours
+status: approved
+updated: 2026-11-30
+related: [/embark/help/selling-online/add-the-booking-widget-to-your-website/, /embark/help/selling-online/sell-gift-cards/]
+---
+
+Embark takes card payments through Stripe. You connect a Stripe account that belongs to your company: you stay the seller, payouts go to your bank account on Stripe's schedule, and Embark never holds your keys. Until you connect, guests can still book, and you settle by cash or invoice from the booking.
+
+## Before you start
+
+- Have your company details and bank account ready. Stripe asks for them, not Embark.
+- You need to be an admin in Embark to change payment settings.
+
+## 1. Open the payment settings
+
+Go to **Settings** and open **Payments**. The **Card payments** card says **Not set up** until a Stripe account is connected.
+
+<Shot src="/embark-help/payments-connect-stripe.webp" alt="The Payments settings page in Embark with a Card payments card marked Not set up and a Stripe Connect card with a country selector and a Connect Stripe button." caption="Settings, Payments. Pick the country your company is registered in, then Connect Stripe." width="2880" height="1150" />
+
+## 2. Connect Stripe
+
+In the **Stripe Connect** card, choose the **Country your company is registered in** and click **Connect Stripe**. Stripe opens its own form. Sign in if your company already has a Stripe account, or create one there.
+
+When you finish, Stripe sends you back to Embark. If Stripe needs more from you, the card says **Finish connecting Stripe** and how many things are missing. If it says **Stripe is checking your details**, wait: it usually takes a few minutes, and the status updates by itself.
+
+## 3. Check that it is on
+
+When the card says **Your Stripe account is connected**, Stripe has approved the account for card payments. From then on:
+
+- Guests pay by card in the [booking widget](/embark/help/selling-online/add-the-booking-widget-to-your-website/) and on invoices you send.
+- The money goes to your connected Stripe account. Payouts and card fees follow your settings in your own Stripe Dashboard.
+- You can switch on [gift card sales on your site](/embark/help/selling-online/sell-gift-cards/), which needs card payments.
+
+Which payment methods guests see at checkout, for example cards and wallets such as Apple Pay, is decided by what is switched on in your Stripe Dashboard.
+
+## Embark's fee
+
+Embark's fee is taken from each card payment and shows in Stripe as an application fee. When you refund a payment, the fee is given back in proportion. The link **Embark's own fee is under Billing** on the Payments page shows your plan and the fee that applies to it.
+
+## Refunding a booking
+
+Open the booking and choose **Refund booking**. Embark suggests the amount from the cancellation terms the booking was made on, and you can change it. Click **Confirm refund**: the money goes back to the guest's card, the booking is marked refunded and the guest gets a confirmation email. A refund cannot be undone.
+
+<Note title="If Stripe Connect does not serve your company">
+Under **Advanced: your own payment keys** you can paste keys from your own Stripe account instead. This is only for companies Stripe Connect cannot take on, and you also need to add Embark's webhook address in Stripe. Embark's fee is then billed monthly rather than taken from each payment.
+</Note>

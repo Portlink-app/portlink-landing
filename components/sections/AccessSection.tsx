@@ -55,7 +55,7 @@ export default function AccessSection({ walkthrough }: { walkthrough?: { heading
     <section ref={sectionRef} id="access" className={styles.section} data-walkthrough={walkthrough ? '' : undefined} aria-labelledby="access-title">
       <div className={`unified-wrap ${styles.layout}`}>
         <div className={`reveal ${styles.intro}`}>
-          <h2 id="access-title">{walkthrough?.heading ?? 'Book a 20-minute demo'}</h2>
+          <h2 id="access-title">{walkthrough?.heading ?? 'Book a walkthrough'}</h2>
           <p>{walkthrough?.description ?? 'Tell us how your port calls run today. Within 48 hours you get proposed times for a walkthrough on your own operation.'}</p>
         </div>
 
@@ -65,7 +65,7 @@ export default function AccessSection({ walkthrough }: { walkthrough?: { heading
 
         <div className={`reveal ${styles.aside}`}>
           <div id="pilot" className={styles.pilot}>
-            <h3>{walkthrough ? 'Shape the next step.' : 'After the demo, the pilot'}</h3>
+            <h3>{walkthrough ? 'Shape the next step.' : 'After the walkthrough, the pilot'}</h3>
             {walkthrough ? <p>Scope a pilot on your own operation. Commercial terms are agreed before work starts.</p> : <ol>
               {pilotTerms.map((term) => (
                 <li key={term.title}><strong>{term.title}.</strong> {term.body}</li>

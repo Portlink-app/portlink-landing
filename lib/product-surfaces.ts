@@ -121,8 +121,8 @@ export const PRODUCT_SURFACES = {
       { lead: 'Terminal slot confirmation · Longyearbyen', sub: '26.08.2026', status: 'High', tone: 'warn' },
       { lead: 'Renew P&I certificate · Bergen', sub: '15.08.2026', status: 'Open', tone: 'neutral' },
       { lead: 'Renew P&I certificate · Bergen', sub: '27.08.2026', status: 'High', tone: 'warn' },
-      { lead: 'Crew change logistics · Alesund', sub: '31.08.2026', status: 'Open', tone: 'neutral' },
-      { lead: 'Crew change logistics · Alesund', sub: '22.08.2026', status: 'Urgent', tone: 'alert' },
+      { lead: 'Crew change logistics · Ålesund', sub: '31.08.2026', status: 'Open', tone: 'neutral' },
+      { lead: 'Crew change logistics · Ålesund', sub: '22.08.2026', status: 'Urgent', tone: 'alert' },
     ],
   },
   timeline: {
@@ -133,9 +133,9 @@ export const PRODUCT_SURFACES = {
     meta: "Cards sit on their linked port call's week",
     listTitle: 'What is due, by lane',
     rows: [
-      { lead: 'Confirm berth allocation · Tromso', sub: 'Backlog', status: 'Due', tone: 'alert' },
+      { lead: 'Confirm berth allocation · Tromsø', sub: 'Backlog', status: 'Due', tone: 'alert' },
       { lead: 'Bunker contract renewal', sub: 'Backlog', status: 'Due', tone: 'warn' },
-      { lead: 'Crew change logistics · Alesund', sub: 'In progress', status: 'Due', tone: 'alert' },
+      { lead: 'Crew change logistics · Ålesund', sub: 'In progress', status: 'Due', tone: 'alert' },
       { lead: 'Agent appointment letter', sub: 'Review', status: 'Review', tone: 'info' },
       { lead: 'Shorex capacity review · Longyearbyen', sub: 'Done', status: 'Done', tone: 'ok' },
     ],
@@ -163,7 +163,7 @@ export const PRODUCT_SURFACES = {
     context: 'Fjordland Adventures AS · Booking widget',
     title: 'Icefjord & Fjord RIB Safari (2,5 h)',
     meta: 'Thu 06.08.2026 kl. 10.00 · 2 adults (1 490,00 kr / ea)',
-    kpi: { label: 'Total incl. 12% passenger VAT', value: '2 980,00 kr', note: 'Pay with Vipps, or card / Apple Pay' },
+    kpi: { label: 'Total incl. 12% passenger VAT', value: '2 980,00 kr', note: 'Pay with Vipps or card via Stripe' },
     listTitle: 'Invoices, Vipps & Stripe settlement ledger',
     rows: [
       { lead: 'INV #2026-2048 · Fjordhaven Shorex DMC', sub: 'Bank / EHF · 57 600,00 kr', status: 'Paid 14 d prior', tone: 'ok' },
@@ -212,12 +212,12 @@ export const PRODUCT_SURFACES = {
     meta: "The board's cards by due date, in a month view",
     listTitle: 'Week of 31.08',
     rows: [
-      { lead: 'Crew change logistics · Alesund', sub: 'Mon 31.08', status: 'Due', tone: 'neutral' },
-      { lead: 'Agent appointment letter · Honningsvag', sub: 'Mon 31.08', status: 'Due', tone: 'neutral' },
+      { lead: 'Crew change logistics · Ålesund', sub: 'Mon 31.08', status: 'Due', tone: 'neutral' },
+      { lead: 'Agent appointment letter · Honningsvåg', sub: 'Mon 31.08', status: 'Due', tone: 'neutral' },
       { lead: 'Shorex capacity review · Longyearbyen', sub: 'Tue 01.09', status: 'Due', tone: 'neutral' },
-      { lead: 'Port cost benchmark · Tromso', sub: 'Tue 01.09', status: 'Due', tone: 'neutral' },
+      { lead: 'Port cost benchmark · Tromsø', sub: 'Tue 01.09', status: 'Due', tone: 'neutral' },
       { lead: 'Bunker contract renewal · Reykjavik', sub: 'Wed 02.09', status: 'Due', tone: 'neutral' },
-      { lead: 'Pilot exemption renewal · Honningsvag', sub: 'Thu 03.09', status: 'Today', tone: 'info' },
+      { lead: 'Pilot exemption renewal · Honningsvåg', sub: 'Thu 03.09', status: 'Today', tone: 'info' },
     ],
   },
 } satisfies Record<string, ProductSurfaceData>

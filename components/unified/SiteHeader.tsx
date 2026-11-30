@@ -71,6 +71,7 @@ export default function SiteHeader({ access = '#access' }: { access?: string }) 
   }, [open])
 
   const current = (href: string) => pathname.replace(/\/$/, '') === href.slice(0, -1)
+  const docsCurrent = pathname.startsWith('/embark/help') || pathname.startsWith('/embark/guides')
   const motionControl = <button type="button" aria-pressed={motion} onClick={() => setManualMotion(!motion)}>Motion {motion ? 'on' : 'off'}</button>
   return (
     <header className="unified-header">
@@ -84,13 +85,22 @@ export default function SiteHeader({ access = '#access' }: { access?: string }) 
             <summary data-current={products.some(p => current(p.href)) ? '' : undefined}>Products</summary>
             <div className="unified-products-panel">
               {products.map(p => (
-                <Link key={p.href} href={p.href} aria-current={current(p.href) ? 'page' : undefined}>
-                  <span className="unified-products-preview"><ProductSurface surface={p.surface} compact /></span>
-                  <span><ProductMark product={p.product} size={20} className="unified-products-name" /><span className="unified-products-line">{p.line}</span></span>
-                </Link>
+                <div key={p.href} className="unified-products-item">
+                  <Link href={p.href} className="unified-products-main" aria-current={current(p.href) ? 'page' : undefined}>
+                    <span className="unified-products-preview"><ProductSurface surface={p.surface} compact /></span>
+                    <span><ProductMark product={p.product} size={20} className="unified-products-name" /><span className="unified-products-line">{p.line}</span></span>
+                  </Link>
+                  {p.product === 'embark' && (
+                    <div className="unified-products-sub">
+                      <Link href="/embark/help/" aria-current={pathname.startsWith('/embark/help') ? 'page' : undefined}>Help center</Link>
+                      <Link href="/embark/guides/" aria-current={pathname.startsWith('/embark/guides') ? 'page' : undefined}>Guides</Link>
+                    </div>
+                  )}
+                </div>
               ))}
             </div>
           </details>
+          <Link href="/embark/help/" aria-current={docsCurrent ? 'page' : undefined}>Help</Link>
           <Link href="/team/" aria-current={current('/team/') ? 'page' : undefined}>Team</Link>
           <Link href="/contact/" aria-current={current('/contact/') ? 'page' : undefined}>Contact</Link>
           {motionControl}
@@ -103,6 +113,7 @@ export default function SiteHeader({ access = '#access' }: { access?: string }) 
         <div className="unified-menu-top"><span className="unified-wordmark"><PortlinkWordmark height={24} /></span><button type="button" onClick={() => setOpen(false)}>Close menu</button></div>
         <nav aria-label="Mobile navigation" onClick={event => { if ((event.target as HTMLElement).closest('a')) setOpen(false) }}>
           {productDestinations.map(([label, product]) => <Link href={PRODUCT_MARKS[product].href} key={product}><ProductMark product={product} size={28} label={label} /></Link>)}
+          <Link href="/embark/help/">Help</Link>
           <Link href="/team/">Team</Link>
           <Link href="/contact/">Contact</Link>
           <a href={access}>Book a walkthrough</a>

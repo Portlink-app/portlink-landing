@@ -44,6 +44,7 @@ export const SCOPE = [
   'app/team/page.tsx', 'app/contact/page.tsx', 'app/privacy/page.tsx', 'app/not-found.tsx',
   'components/acquisition/ProductFragment.tsx',
   'components/seatrade/Shell.tsx', 'components/havn',
+  'components/embark-docs/docs.css',
 ]
 
 const files = () => SCOPE.flatMap(p => {
@@ -133,7 +134,7 @@ if (process.argv.includes('--live') || plant) {
   if (process.env.PLAYWRIGHT_MODULE) pw = require(process.env.PLAYWRIGHT_MODULE)
   else try { pw = require('playwright') } catch { pw = require('/Users/nyx/.hermes/node/lib/node_modules/@playwright/cli/node_modules/playwright') }
   const BASE = process.env.BASE ?? 'http://127.0.0.1:4462'
-  const routes = plant ? ['/'] : (process.argv.includes('--routes') ? process.argv[process.argv.indexOf('--routes') + 1] : '/,/platform/,/embark/,/wheelhouse/,/team/,/contact/,/privacy/,/portlink/planning/,/portlink/coordination/,/portlink/accounts/,/embark/departures/,/embark/capacity/,/embark/bookings/,/no-such-page/,/portlink+griegconnect/').split(',')
+  const routes = plant ? ['/'] : (process.argv.includes('--routes') ? process.argv[process.argv.indexOf('--routes') + 1] : '/,/platform/,/embark/,/wheelhouse/,/team/,/contact/,/privacy/,/portlink/planning/,/portlink/coordination/,/portlink/accounts/,/embark/departures/,/embark/capacity/,/embark/bookings/,/embark/help/,/embark/guides/,/embark/help/getting-started/create-your-first-tour/,/embark/guides/avoid-overbooking-boat-tours/,/no-such-page/,/portlink+griegconnect/').split(',')
   const widths = plant ? [[1440, 900]] : [[1440, 900], [1280, 800], [768, 1024], [390, 844]]
   const browser = await pw.chromium.launch()
   const problems = []

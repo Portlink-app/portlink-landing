@@ -1,0 +1,63 @@
+---
+title: Let guests cancel or move their own booking
+description: Switch on self-service so guests can cancel, move to another time or take a guest off their booking from their receipt, within your cancellation terms and deadline.
+keyword: self service rebooking tours
+status: approved
+updated: 2026-11-30
+related: [/embark/help/bookings/cancel-and-refund-a-booking/, /embark/help/selling-online/add-the-booking-widget-to-your-website/, /embark/help/payments/accept-card-payments-with-stripe/]
+---
+
+Every booking has a receipt page for the guest. When you switch on self-service, the guest can cancel there, move to another time of the same tour, or take one guest off the booking, without writing to you. What comes back follows your cancellation terms, and you get a notice each time. Both switches are off until you turn them on.
+
+## Before you start
+
+- Set your cancellation terms first, because they decide what a guest gets back: see [Cancel and refund a booking](/embark/help/bookings/cancel-and-refund-a-booking/).
+- Refunds to a card need card payments [through Stripe](/embark/help/payments/accept-card-payments-with-stripe/).
+- You need to be an admin in Embark.
+
+## 1. Switch it on
+
+Go to **Tours**, open any tour and choose the **Booking** tab. At the bottom of the **Cancellation** card are two switches. Each one applies to every tour, even though you set it from one tour.
+
+- **Guests cancel themselves**: the guest cancels from the receipt and gets back what your terms give.
+- **Guests change themselves**: the guest moves to another departure at the same price, or takes a guest off the booking.
+
+When **Guests change themselves** is on, choose **They may change until**: **The start**, or 12, 24, 48, 72 or 168 hours before the start. It is 48 hours unless you change it.
+
+<Shot src="/embark-help/let-guests-cancel-or-move-settings.webp" alt="The switches Guests cancel themselves and Guests change themselves turned on, and They may change until set to 48 hours before the start." caption="Tours, a tour, Booking, at the bottom of the Cancellation card. The switches apply to every tour." width="1300" height="464" />
+
+## 2. What the guest sees
+
+The guest reaches the receipt from the **See or change your booking** button in the confirmation email of a booking paid online, and from the confirmation page in the [booking widget](/embark/help/selling-online/add-the-booking-widget-to-your-website/). With self-service on, the receipt shows **Cancel booking** and **Change booking**.
+
+**Cancel booking** asks "Cancel this booking?" and says what comes back, for example "You get NOK 895 back, 50 % by the cancellation terms." The guest confirms with **Yes, cancel** or goes back with **Keep my booking**.
+
+**Change booking** offers:
+
+- **Move to another time**: the other departures the guest can move to. They pick one and confirm with **Yes, move**.
+- **Fewer guests**: one button per guest type, for example **Remove one Adult**, confirmed with **Yes, remove**.
+
+<Shot src="/embark-help/let-guests-cancel-or-move-receipt.webp" alt="The guest's receipt after choosing Change booking: Move to another time, Same price. Pick a new time, a list of departure times, Keep my booking and Cancel booking." caption="The guest's receipt after Change booking. Only times at the same price are offered." width="1200" height="640" />
+
+## The limits
+
+Embark checks every request on its own side; the guest cannot get around these.
+
+- **Cancelling** is possible until the departure starts. The amount follows the terms the booking was made on, so close to the start it may be nothing, and the guest is told that before confirming.
+- **Changing** is possible until your **They may change until** deadline.
+- A move only offers departures of the same tour, in the future, that are open for sale, have room for the whole booking and cost the same. If other times exist at another price, the receipt says to contact you to move there.
+- Taking a guest off gives back that guest's share of the price, by the same terms. A booking with one guest cannot be made smaller; the guest cancels instead.
+- Only bookings that are paid or awaiting payment, on a departure that is still scheduled, can be changed or cancelled.
+- Bookings made by a partner such as a DMC or a cruise line are not changed from a guest's receipt. The partner handles those with you.
+
+<Note title="Cash and invoice payments come back by hand">
+When the guest paid outside Embark, no money moves by itself. Embark records what is owed, your notice says to send the amount back by hand, and the guest's email asks them to reply with their bank account details.
+</Note>
+
+## What you and the guest are told
+
+Each cancellation or change gives you a notice in Embark with the booking number, what changed and where the money went, with a link to the booking. A refund that fails is flagged as critical so you can follow it up.
+
+The guest gets an email: "Your booking is cancelled" with what comes back and how, or "Your booking is changed" with the new time or the new number of guests and a link back to the receipt. A copy goes to your company's email address.
+
+The seats follow the booking: a cancellation frees them, a move takes them to the new departure.

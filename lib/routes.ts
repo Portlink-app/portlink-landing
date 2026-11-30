@@ -25,6 +25,7 @@
  */
 import type { MetadataRoute } from 'next'
 import { topics } from '@/components/acquisition/journey-content'
+import { loadAll } from '@/lib/embark-docs'
 import { isProduction } from '@/lib/site'
 
 type Frequency = NonNullable<MetadataRoute.Sitemap[number]['changeFrequency']>
@@ -39,12 +40,17 @@ export interface SiteRoute {
   status: 200 | 404
   changeFrequency?: Frequency
   priority?: number
+  lastModified?: string
 }
 
-const page = (path: string, changeFrequency: Frequency, priority: number): SiteRoute =>
-  ({ path, index: true, follow: true, status: 200, changeFrequency, priority })
+const page = (path: string, changeFrequency: Frequency, priority: number, lastModified?: string): SiteRoute =>
+  ({ path, index: true, follow: true, status: 200, changeFrequency, priority, ...(lastModified ? { lastModified } : {}) })
 const hidden = (path: string, follow: boolean, status: 200 | 404 = 200): SiteRoute =>
   ({ path, index: false, follow, status })
+
+const docs = loadAll()
+const approvedHelp = docs.some(d => d.kind === 'help' && d.status === 'approved')
+const approvedGuides = docs.some(d => d.kind === 'guides' && d.status === 'approved')
 
 export const SITE_ROUTES: readonly SiteRoute[] = [
   page('/', 'weekly', 1),
@@ -53,6 +59,17 @@ export const SITE_ROUTES: readonly SiteRoute[] = [
   page('/wheelhouse/', 'weekly', 0.9),
   ...topics.platform.map(t => page(`/portlink/${t.id}/`, 'monthly', 0.7)),
   ...topics.embark.map(t => page(`/embark/${t.id}/`, 'monthly', 0.7)),
+  { path: '/embark/help/', index: approvedHelp, follow: approvedHelp, status: 200, changeFrequency: 'weekly', priority: 0.7 },
+  { path: '/embark/guides/', index: approvedGuides, follow: approvedGuides, status: 200, changeFrequency: 'weekly', priority: 0.7 },
+  ...docs.map(d => ({
+    path: d.href,
+    index: d.status === 'approved',
+    follow: d.status === 'approved',
+    status: 200 as const,
+    changeFrequency: 'monthly' as Frequency,
+    priority: 0.6,
+    lastModified: d.updated,
+  })),
   page('/contact/', 'monthly', 0.8),
   page('/team/', 'monthly', 0.7),
   page('/privacy/', 'yearly', 0.3),

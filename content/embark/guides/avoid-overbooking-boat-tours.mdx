@@ -1,0 +1,95 @@
+---
+title: How to stop overbooking a boat with fixed seats
+description: Why boat and tour operators end up with more guests than seats, and how to stop it: one count of seats per departure, boats treated as shared resources, held seats for partners that are released on time, and a plan for the guests you already have when capacity drops.
+keyword: avoid overbooking tours
+status: approved
+updated: 2026-11-30
+related: [/embark/help/departures/assign-guides-and-equipment/, /embark/help/departures/generate-departures-for-a-season/]
+---
+
+A RIB has twelve seats because it has twelve seats, twelve life jackets and a passenger certificate that says twelve. A hotel can upgrade a guest and an airline can rebook one, but there is no thirteenth seat on your boat. When the fourteenth guest walks down the pier with a confirmation in hand, the only choices are to send someone home or to break the rules you sail under.
+
+Overbooking on small boats is almost never a pricing strategy. It is an accident, and it happens in a handful of predictable ways.
+
+## Why it happens
+
+**Several places sell the same seats.** The website takes a booking, the phone takes another, a hotel desk sells two more, and an online travel agency sells the last three. Each of them believed there were seats left, because each was looking at its own count.
+
+**The count lives in a spreadsheet.** A spreadsheet is fine for one person in the office. It fails the moment two people book at the same time, or the skipper takes a booking on the quay and means to write it down later.
+
+**One boat runs several tours.** The same RIB does the 10.00 sightseeing trip and the 11.30 bird safari. If the first trip runs long, or someone schedules a private charter on the same hull, two departures promise the same seats.
+
+**The boat changes, the bookings do not.** A crew member is ill, an engine needs a part, or you swap the 24-seat boat for the 12-seater for the day. The departure still shows 24 seats on the website and keeps selling.
+
+**Holds that are never released, or released too late.** You promise a partner eight seats and forget to take them back. Or you take them back at the last minute and sell them twice.
+
+## One count of seats per departure
+
+The fix is simple to say and hard to keep: **every seat on a departure is sold from one number, and every channel books against that number at the moment of sale.**
+
+That rules out a few habits:
+
+- Allocating fixed blocks to each channel on paper ("the website has 6, the hotel has 4"). It strands seats and still drifts.
+- Writing phone bookings on a pad to type in later. The gap between the call and the typing is exactly when the website sells the seat.
+- Letting a partner keep their own availability. If they cannot see your live count, they will sell a seat you no longer have.
+
+In practice this means one booking system that every sale goes through, including phone bookings, walk-ups and partner bookings. If an online agency cannot read your live availability, close it on that departure a day ahead or give it a held allocation (below) rather than letting it sell freely.
+
+## Set capacity from the boat, not from the tour
+
+Capacity is a property of the hull and its certificate, not of the tour. Set each departure's seats from the boat that will run it, and keep a small margin if you need it for crew, a guide or a wheelchair space.
+
+When you swap boats, the departure's seats must change with it, and that should be the moment you find out whether the new boat can carry the guests already booked. Finding out on the pier is too late.
+
+## Treat boats as shared resources
+
+If you run more than one tour from the same boat, the boat needs a timetable of its own. Before you add a departure or a charter, check that the boat is not already out at that time, including the time it takes to get back, refuel and clean.
+
+Things that help:
+
+- Give every departure an end time, not just a start time.
+- Leave a turnaround gap between trips on the same hull.
+- Put private charters and maintenance on the same calendar as public departures, so they block the boat in the same way.
+
+## Hold seats for partners, with a release time
+
+Cruise lines, hotels and destination companies often want seats held for them. That is fine, and often good business, as long as the hold has two numbers: **how many seats**, and **when they go back on general sale**.
+
+- Agree the release time in the contract: for example 48 hours before departure, or 24 hours for a cruise ship call.
+- Make the release automatic if you can. A hold that someone has to remember to release will not be released on a busy day.
+- After the release, the partner can still book, but only from the seats that are left like everyone else.
+
+Held seats come from the same count as every other seat. They are not extra seats.
+
+## Plan for the guests you have when capacity drops
+
+Sometimes capacity drops after the booking: a smaller boat, a crew member short, or a skipper who will only take ten in that sea. Decide in advance what you do, so the person on the quay is not inventing it under pressure.
+
+1. **Stop selling first.** Lower the seats on the departure, so no new bookings come in while you sort out the rest.
+2. **Find the guests who no longer fit.** The latest bookings are the fairest to move, unless a group would be split.
+3. **Offer a move before a refund.** Another departure the same day or the next, at the same price. Most guests take it if you ask early.
+4. **Refund those who cannot move,** in full, and say so plainly.
+5. **Tell them as soon as you know,** by phone if the trip is the same day.
+
+Keep a record of what you did, so you can see whether it is the same boat or the same channel that causes it every time.
+
+## A short checklist
+
+- Every channel books against one live seat count per departure.
+- Departure seats come from the boat, and change when the boat changes.
+- A boat cannot be on two departures at the same time.
+- Partner holds have a size and a release time, and release by themselves.
+- When capacity drops, you stop sales first, then move, then refund.
+
+## How Embark handles it
+
+Embark is the booking and operations system we build at Portlink for tour and boat operators. Here is what it does for overbooking, and where its limits are.
+
+- **One seat count per departure.** Each departure has a number of seats, and every booking, from the [booking widget](/embark/help/selling-online/add-the-booking-widget-to-your-website/), your team or a partner, is taken from that same count. The database refuses a booking that would take the departure over its seats, and refuses to lower the seats below what is already sold. The one exception is a tour you put on free sale, which has no seat limit by design.
+- **Boats as equipment.** Under **Crew & equipment** you add your boats, vehicles and gear under **Equipment**, each with its number of seats. Put a boat on a departure and the departure's seats are lowered to the boat's. If more guests are booked than the boat holds, Embark refuses with "More guests are booked than that equipment has seats." The same boat cannot be on two scheduled departures whose times overlap: Embark refuses with "That equipment is on another departure at the same time." See [Assign guides, crew and equipment](/embark/help/departures/assign-guides-and-equipment/).
+- **Held seats with a release time.** **Held seats** let you hold seats for a partner or a channel on one departure, one tour or every tour, and release unused seats a set number of hours before the start. Ship calls hold seats for the cruise line on every departure tied to the call and release them the hours before you choose: see the guide on [selling shore excursions to cruise passengers](/embark/guides/sell-shore-excursions-to-cruise-passengers/).
+- **Moving and refunding guests.** From a booking, **Move** takes it to another departure of the same tour at the same price, with an option to email the guest the new time. **Refund booking** refunds a card payment: see [Cancel and refund a booking](/embark/help/bookings/cancel-and-refund-a-booking/).
+
+<Note title="What Embark does not do yet">
+Two tours cannot share seats on the same boat departure at the same time: a boat sits on one departure at a time. And when you need fewer seats than are already sold, Embark does not pick the guests to move for you. You move or cancel bookings first, then lower the seats.
+</Note>

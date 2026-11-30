@@ -26,7 +26,7 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
       photoKey: 'walking-tours-hero',
       surface: {
         product: 'embark',
-        source: '/embark-verticals/responsive/walking-tours-hero-1264.webp',
+        source: '/embark-verticals/responsive/walking-tours-hero-1440.webp',
         context: 'Bryggen Heritage Walks · Operations',
         title: "Today's city walks",
         meta: 'Fri 07.08.2026 · 4 language departures · 0 clashes',
@@ -209,7 +209,7 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
       lead: 'Take Stripe cards and Vipps MobilePay online, invoice cruise DMCs and hotel concierges, and export to Fiken, Tripletex or e-conomic once configured.',
       surface: {
         product: 'embark',
-        source: '/embark-verticals/responsive/walking-tours-experience-1264.webp',
+        source: '/embark-verticals/responsive/walking-tours-experience-1440.webp',
         context: 'Bryggen Heritage Walks · Settlement',
         title: 'City walks & trade ledger',
         meta: 'Fri 07.08.2026 · Stripe, Vipps & B2B invoicing',
@@ -302,7 +302,7 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
       photoKey: 'food-tours-hero',
       surface: {
         product: 'embark',
-        source: '/embark-verticals/responsive/food-tours-hero-1264.webp',
+        source: '/embark-verticals/responsive/food-tours-hero-1440.webp',
         context: 'Nordic Table Walks · Operations',
         title: "Today's tasting tours",
         meta: 'Sat 08.08.2026 · 4 departures · 4 tasting stops',
@@ -485,7 +485,7 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
       lead: 'Collect card payments via Stripe, offer Vipps MobilePay for local guests and send corporate invoices with Fiken, Tripletex or e-conomic export once configured.',
       surface: {
         product: 'embark',
-        source: '/embark-verticals/responsive/food-tours-experience-1264.webp',
+        source: '/embark-verticals/responsive/food-tours-experience-1440.webp',
         context: 'Nordic Table Walks · Settlement',
         title: 'Tastings, pairings & corporate invoices',
         meta: 'Sat 08.08.2026 · Stripe, Vipps & B2B invoicing',
@@ -576,7 +576,7 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
       photoKey: 'bike-tours-hero',
       surface: {
         product: 'embark',
-        source: '/embark-verticals/responsive/bike-tours-hero-1264.webp',
+        source: '/embark-verticals/responsive/bike-tours-hero-1440.webp',
         context: 'Fjord & Harbour E-Bike · Fleet Ops',
         title: "Today's cycling tours",
         meta: 'Sun 09.08.2026 · 20 e-bikes · 100% charged',
@@ -759,7 +759,7 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
       lead: 'Take Vipps MobilePay and Stripe cards online, invoice local firms for summer rides and export to Fiken, Tripletex or e-conomic once configured.',
       surface: {
         product: 'embark',
-        source: '/embark-verticals/responsive/bike-tours-experience-1264.webp',
+        source: '/embark-verticals/responsive/bike-tours-experience-1440.webp',
         context: 'Fjord & Harbour E-Bike · Settlement',
         title: 'Rides, upgrades & group bills',
         meta: 'Sun 09.08.2026 · Vipps, Stripe & B2B invoicing',
@@ -850,7 +850,7 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
       photoKey: 'bus-day-tours-hero',
       surface: {
         product: 'embark',
-        source: '/embark-verticals/responsive/bus-day-tours-hero-1264.webp',
+        source: '/embark-verticals/responsive/bus-day-tours-hero-1440.webp',
         context: 'Vestland Scenic Coaches · Dispatch',
         title: "Today's coach departures",
         meta: 'Mon 10.08.2026 · 3 coaches + 1 minibus · 0 overbookings',
@@ -1033,7 +1033,7 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
       lead: 'Accept Stripe cards and Vipps MobilePay online, invoice cruise DMCs and hotel chains, and export to Fiken, Tripletex or e-conomic once configured.',
       surface: {
         product: 'embark',
-        source: '/embark-verticals/responsive/bus-day-tours-experience-1264.webp',
+        source: '/embark-verticals/responsive/bus-day-tours-experience-1440.webp',
         context: 'Vestland Scenic Coaches · Settlement',
         title: 'Coaches & shorex ledger',
         meta: 'Mon 10.08.2026 · Stripe, Vipps & EHF invoices',
@@ -1126,7 +1126,7 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
       photoKey: 'wildlife-photography-tours-hero',
       surface: {
         product: 'embark',
-        source: '/embark-verticals/responsive/wildlife-photography-tours-hero-1264.webp',
+        source: '/embark-verticals/responsive/wildlife-photography-tours-hero-1440.webp',
         context: 'Dovrefjell Wildlife Photo · Operations',
         title: "Today's field safaris",
         meta: 'Tue 18.08.2026 · 3 small groups · Max 6 photographers',
@@ -1308,7 +1308,7 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
       lead: 'Take Stripe cards from international photographers, offer Vipps MobilePay locally and export to Fiken, Tripletex or e-conomic once configured.',
       surface: {
         product: 'embark',
-        source: '/embark-verticals/responsive/wildlife-photography-tours-experience-1264.webp',
+        source: '/embark-verticals/responsive/wildlife-photography-tours-experience-1440.webp',
         context: 'Dovrefjell Wildlife Photo · Settlement',
         title: 'Safaris, rentals & workshops',
         meta: 'Tue 18.08.2026 · Stripe, Vipps & B2B invoicing',

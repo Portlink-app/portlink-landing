@@ -1,43 +1,45 @@
 {
-  "version": 1,
+  "version": 2,
   "quality": 82,
   "assets": {
     "rib-boat-tours-hero": {
       "id": "rib-boat-tours-hero",
       "vertical": "rib-boat-tours",
       "slot": "hero",
-      "src": "/embark-verticals/responsive/rib-boat-tours-hero-1264.webp",
+      "src": "/embark-verticals/responsive/rib-boat-tours-hero-1440.webp",
       "originalSrc": "/embark-verticals/originals/rib-boat-tours-hero.jpg",
-      "width": 1264,
-      "height": 848,
-      "sha256": "54d449639e45c1f82b729d07bcfa31251ae08ea2f238665629e85c87ba891f14",
-      "alt": "Rigid inflatable boat cutting through deep blue Norwegian fjord water beneath steep misty granite cliffs",
-      "caption": "RIB safari crossing a Norwegian fjord.",
+      "width": 2048,
+      "height": 1494,
+      "sha256": "54d454d7c3cf3aa75603de3e3a5455d3d8513008a2d339489426e3017b75e4c2",
+      "alt": "Aerial view of a fast motorboat cutting a white wake across deep turquoise coastal water beside rocky shallows",
+      "caption": "Fast excursion boat cutting a crisp wake across deep coastal water.",
       "focus": {
-        "x": 0.58,
-        "y": 0.56
+        "x": 0.4,
+        "y": 0.25
       },
       "provenance": {
-        "source": "Bespoke editorial photography generated for Portlink Embark (Wave 1 pilot)",
-        "creator": "Portlink AS (generated editorial asset)",
-        "license": "Owned by Portlink AS for commercial publication",
-        "generatedAt": "2026-11-30"
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:On_a_motorboat_near_a_reef_(Unsplash).jpg",
+        "creator": "Dawid Zawiła",
+        "camera": "Canon EOS 450D · 50mm · f/7.1 · ISO 100",
+        "license": "CC0 1.0 Universal",
+        "verifiedAt": "2026-11-30"
       },
       "derivatives": [
         {
           "src": "/embark-verticals/responsive/rib-boat-tours-hero-640.webp",
           "width": 640,
-          "height": 429
+          "height": 467
         },
         {
           "src": "/embark-verticals/responsive/rib-boat-tours-hero-960.webp",
           "width": 960,
-          "height": 644
+          "height": 700
         },
         {
-          "src": "/embark-verticals/responsive/rib-boat-tours-hero-1264.webp",
-          "width": 1264,
-          "height": 848
+          "src": "/embark-verticals/responsive/rib-boat-tours-hero-1440.webp",
+          "width": 1440,
+          "height": 1050
         }
       ]
     },
@@ -45,38 +47,40 @@
       "id": "rib-boat-tours-experience",
       "vertical": "rib-boat-tours",
       "slot": "experience",
-      "src": "/embark-verticals/responsive/rib-boat-tours-experience-1264.webp",
+      "src": "/embark-verticals/responsive/rib-boat-tours-experience-1440.webp",
       "originalSrc": "/embark-verticals/originals/rib-boat-tours-experience.jpg",
-      "width": 1264,
-      "height": 848,
-      "sha256": "a9e6ce93a758a1e249b9d365962faab0a05bb6a2a283f36b78684b3f3640c476",
-      "alt": "Passengers in flotation suits boarding a rigid inflatable boat at a timber harbour pontoon with a skipper checking the manifest",
-      "caption": "Skipper checking guests aboard at the pontoon.",
+      "width": 2048,
+      "height": 1365,
+      "sha256": "6bce367ebf6f1290d1939e4ae04dca359c06387d170e3d4b49262e2b827cf457",
+      "alt": "Rigid inflatable boat carrying passengers in expedition gear across misty Arctic water beside floating glacial ice",
+      "caption": "Passengers aboard an inflatable expedition boat passing coastal glacial ice.",
       "focus": {
-        "x": 0.5,
-        "y": 0.48
+        "x": 0.62,
+        "y": 0.56
       },
       "provenance": {
-        "source": "Bespoke editorial photography generated for Portlink Embark (Wave 1 pilot)",
-        "creator": "Portlink AS (generated editorial asset)",
-        "license": "Owned by Portlink AS for commercial publication",
-        "generatedAt": "2026-11-30"
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zodiac_passing_by_a_small_piece_of_an_iceberg_(Unsplash).jpg",
+        "creator": "Yuriy Rzhemovskiy",
+        "camera": "Canon EOS 5D Mark II · 40mm · f/8 · ISO 400",
+        "license": "CC0 1.0 Universal",
+        "verifiedAt": "2026-11-30"
       },
       "derivatives": [
         {
           "src": "/embark-verticals/responsive/rib-boat-tours-experience-640.webp",
           "width": 640,
-          "height": 429
+          "height": 426
         },
         {
           "src": "/embark-verticals/responsive/rib-boat-tours-experience-960.webp",
           "width": 960,
-          "height": 644
+          "height": 640
         },
         {
-          "src": "/embark-verticals/responsive/rib-boat-tours-experience-1264.webp",
-          "width": 1264,
-          "height": 848
+          "src": "/embark-verticals/responsive/rib-boat-tours-experience-1440.webp",
+          "width": 1440,
+          "height": 960
         }
       ]
     },
@@ -84,38 +88,40 @@
       "id": "boat-sightseeing-hero",
       "vertical": "boat-sightseeing",
       "slot": "hero",
-      "src": "/embark-verticals/responsive/boat-sightseeing-hero-1264.webp",
+      "src": "/embark-verticals/responsive/boat-sightseeing-hero-1440.webp",
       "originalSrc": "/embark-verticals/originals/boat-sightseeing-hero.jpg",
-      "width": 1264,
-      "height": 848,
-      "sha256": "31af414b7c819e2181b8e6a98a35b2dd114b4cefd2b60bcb124f001cbd94f16f",
-      "alt": "Modern Nordic sightseeing catamaran cruising through a deep-blue Norwegian fjord flanked by waterfalls and pine cliffs in morning sunlight",
-      "caption": "Sightseeing catamaran cruising a Norwegian fjord.",
+      "width": 2048,
+      "height": 1365,
+      "sha256": "a41c5baf40756991f6b89d1da026688e1fec1eb843edd4fbda2151e4c9c92629",
+      "alt": "White passenger sightseeing vessel cruising calmly across glassy alpine lake water in soft morning mist",
+      "caption": "Passenger sightseeing vessel gliding across calm morning water.",
       "focus": {
-        "x": 0.52,
-        "y": 0.56
+        "x": 0.44,
+        "y": 0.58
       },
       "provenance": {
-        "source": "Bespoke editorial photography generated for Portlink Embark (Wave 2 catalog)",
-        "creator": "Portlink AS (generated editorial asset)",
-        "license": "Owned by Portlink AS for commercial publication",
-        "generatedAt": "2026-11-30"
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ocean_Vessels_in_Vevey_(Unsplash).jpg",
+        "creator": "Samuel Zeller",
+        "camera": "FUJIFILM X-Pro2 · 35mm · f/8 · ISO 400",
+        "license": "CC0 1.0 Universal",
+        "verifiedAt": "2026-11-30"
       },
       "derivatives": [
         {
           "src": "/embark-verticals/responsive/boat-sightseeing-hero-640.webp",
           "width": 640,
-          "height": 429
+          "height": 426
         },
         {
           "src": "/embark-verticals/responsive/boat-sightseeing-hero-960.webp",
           "width": 960,
-          "height": 644
+          "height": 640
         },
         {
-          "src": "/embark-verticals/responsive/boat-sightseeing-hero-1264.webp",
-          "width": 1264,
-          "height": 848
+          "src": "/embark-verticals/responsive/boat-sightseeing-hero-1440.webp",
+          "width": 1440,
+          "height": 960
         }
       ]
     },
@@ -123,38 +129,40 @@
       "id": "boat-sightseeing-experience",
       "vertical": "boat-sightseeing",
       "slot": "experience",
-      "src": "/embark-verticals/responsive/boat-sightseeing-experience-1264.webp",
+      "src": "/embark-verticals/responsive/boat-sightseeing-experience-1440.webp",
       "originalSrc": "/embark-verticals/originals/boat-sightseeing-experience.jpg",
-      "width": 1264,
-      "height": 848,
-      "sha256": "1f41fede1983834bac39dc19fbe3a4ad5911c14ee569beceabc5debd7029d30f",
-      "alt": "Passengers in wool coats and rain jackets standing on the upper open deck of a fjord sightseeing boat looking out across sunlit mountains",
-      "caption": "Guests watching the fjord from the open upper deck.",
+      "width": 2048,
+      "height": 1536,
+      "sha256": "5a1940f82985d6691e725fbb2d1cf43a15f651e36765ee4ca367e3a39ca3857a",
+      "alt": "Passengers standing along the open bow deck of a sightseeing vessel watching a tidewater glacier across a calm fjord",
+      "caption": "Guests watching a tidewater glacier from the open observation bow deck.",
       "focus": {
         "x": 0.5,
         "y": 0.46
       },
       "provenance": {
-        "source": "Bespoke editorial photography generated for Portlink Embark (Wave 2 catalog)",
-        "creator": "Portlink AS (generated editorial asset)",
-        "license": "Owned by Portlink AS for commercial publication",
-        "generatedAt": "2026-11-30"
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:GLBA_beautiful_views_from_a_cruise_ship_(35353597870).jpg",
+        "creator": "National Park Service, Alaska Region",
+        "camera": "Canon PowerShot SD450 · 5.8mm · f/5.6",
+        "license": "Public Domain (PDM)",
+        "verifiedAt": "2026-11-30"
       },
       "derivatives": [
         {
           "src": "/embark-verticals/responsive/boat-sightseeing-experience-640.webp",
           "width": 640,
-          "height": 429
+          "height": 480
         },
         {
           "src": "/embark-verticals/responsive/boat-sightseeing-experience-960.webp",
           "width": 960,
-          "height": 644
+          "height": 720
         },
         {
-          "src": "/embark-verticals/responsive/boat-sightseeing-experience-1264.webp",
-          "width": 1264,
-          "height": 848
+          "src": "/embark-verticals/responsive/boat-sightseeing-experience-1440.webp",
+          "width": 1440,
+          "height": 1080
         }
       ]
     },
@@ -162,38 +170,40 @@
       "id": "whale-watching-hero",
       "vertical": "whale-watching",
       "slot": "hero",
-      "src": "/embark-verticals/responsive/whale-watching-hero-1264.webp",
+      "src": "/embark-verticals/responsive/whale-watching-hero-1440.webp",
       "originalSrc": "/embark-verticals/originals/whale-watching-hero.jpg",
-      "width": 1264,
-      "height": 848,
-      "sha256": "b566ed312c665fb814e114913f8b0d879431306d6ad15f9285325cbdfeb153e1",
-      "alt": "Dark whale-watching excursion vessel on steel-blue Arctic Norwegian waters with a humpback whale fluke rising against snow-dusted coastal peaks",
-      "caption": "Arctic whale-watching boat with humpback fluke on the surface.",
+      "width": 2048,
+      "height": 1367,
+      "sha256": "2aa490875ee8fa99bd3b64b8eac662c79818117880a47a40e256aaa128239e66",
+      "alt": "Humpback whale tail fluke rising above dark steel-blue coastal waters during a deep dive",
+      "caption": "Humpback whale fluke rising above deep coastal waters.",
       "focus": {
-        "x": 0.52,
-        "y": 0.54
+        "x": 0.5,
+        "y": 0.56
       },
       "provenance": {
-        "source": "Bespoke editorial photography generated for Portlink Embark (Wave 2 catalog)",
-        "creator": "Portlink AS (generated editorial asset)",
-        "license": "Owned by Portlink AS for commercial publication",
-        "generatedAt": "2026-11-30"
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Humpback_Whale_Tail_Dive_Tongass_HEH_19b_(52502029662).jpg",
+        "creator": "Forest Service Alaska Region, USDA",
+        "camera": "NIKON D750 · 80mm · f/9 · ISO 1250",
+        "license": "Public Domain (PDM)",
+        "verifiedAt": "2026-11-30"
       },
       "derivatives": [
         {
           "src": "/embark-verticals/responsive/whale-watching-hero-640.webp",
           "width": 640,
-          "height": 429
+          "height": 427
         },
         {
           "src": "/embark-verticals/responsive/whale-watching-hero-960.webp",
           "width": 960,
-          "height": 644
+          "height": 641
         },
         {
-          "src": "/embark-verticals/responsive/whale-watching-hero-1264.webp",
-          "width": 1264,
-          "height": 848
+          "src": "/embark-verticals/responsive/whale-watching-hero-1440.webp",
+          "width": 1440,
+          "height": 961
         }
       ]
     },
@@ -201,38 +211,40 @@
       "id": "whale-watching-experience",
       "vertical": "whale-watching",
       "slot": "experience",
-      "src": "/embark-verticals/responsive/whale-watching-experience-1264.webp",
+      "src": "/embark-verticals/responsive/whale-watching-experience-1440.webp",
       "originalSrc": "/embark-verticals/originals/whale-watching-experience.jpg",
-      "width": 1264,
-      "height": 848,
-      "sha256": "ec7a49c4e0e1de92457b0fbe93cd16eed47d474a3eea3a513db2e5a2e2e43577",
-      "alt": "Travellers in insulated marine suits holding binoculars on the bow deck of a whale-watching boat while a marine guide points toward the Arctic horizon",
-      "caption": "Marine guide spotting whales with guests on the bow deck.",
+      "width": 2048,
+      "height": 1367,
+      "sha256": "7dadcd76860b1b3fe2e513febdc23ba696908fbc6cd5df06e05aca358757a0aa",
+      "alt": "Traditional wooden whale-watching vessel carrying passengers across open North Atlantic waters off Husavik, Iceland",
+      "caption": "Whale-watching vessel sailing open North Atlantic waters off Husavik.",
       "focus": {
-        "x": 0.5,
-        "y": 0.44
+        "x": 0.54,
+        "y": 0.52
       },
       "provenance": {
-        "source": "Bespoke editorial photography generated for Portlink Embark (Wave 2 catalog)",
-        "creator": "Portlink AS (generated editorial asset)",
-        "license": "Owned by Portlink AS for commercial publication",
-        "generatedAt": "2026-11-30"
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:North_Sailing_-_H%C3%BAsav%C3%ADk_Whale_Watching,_H%C3%BAsav%C3%ADk,_Iceland_(Unsplash).jpg",
+        "creator": "Davide Cantelli",
+        "camera": "Panasonic DMC-GM1 · 32mm · f/9 · ISO 200",
+        "license": "CC0 1.0 Universal",
+        "verifiedAt": "2026-11-30"
       },
       "derivatives": [
         {
           "src": "/embark-verticals/responsive/whale-watching-experience-640.webp",
           "width": 640,
-          "height": 429
+          "height": 427
         },
         {
           "src": "/embark-verticals/responsive/whale-watching-experience-960.webp",
           "width": 960,
-          "height": 644
+          "height": 641
         },
         {
-          "src": "/embark-verticals/responsive/whale-watching-experience-1264.webp",
-          "width": 1264,
-          "height": 848
+          "src": "/embark-verticals/responsive/whale-watching-experience-1440.webp",
+          "width": 1440,
+          "height": 961
         }
       ]
     },
@@ -240,38 +252,40 @@
       "id": "kayak-tours-hero",
       "vertical": "kayak-tours",
       "slot": "hero",
-      "src": "/embark-verticals/responsive/kayak-tours-hero-1264.webp",
+      "src": "/embark-verticals/responsive/kayak-tours-hero-1440.webp",
       "originalSrc": "/embark-verticals/originals/kayak-tours-hero.jpg",
-      "width": 1264,
-      "height": 848,
-      "sha256": "9aa8887fdb90c62902558097006fc5f088d96092ecc77b5761f3ce2b15b4fc19",
-      "alt": "Four sea kayaks gliding across glassy Norwegian fjord water reflecting steep granite cliffs and snow patches in soft morning light",
-      "caption": "Small sea-kayak pod gliding across still fjord water.",
+      "width": 2048,
+      "height": 1357,
+      "sha256": "59a25e29d903744fc46159f304b700b05ba1e88ae50d746aa937b6d0c280ba42",
+      "alt": "Touring kayaks lined up along the water edge of a glassy mountain lake beneath forested slopes",
+      "caption": "Touring kayaks staged at the launch edge of a mountain lake.",
       "focus": {
         "x": 0.5,
         "y": 0.58
       },
       "provenance": {
-        "source": "Bespoke editorial photography generated for Portlink Embark (Wave 2 catalog)",
-        "creator": "Portlink AS (generated editorial asset)",
-        "license": "Owned by Portlink AS for commercial publication",
-        "generatedAt": "2026-11-30"
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kayaks_on_a_mountain_lake_(Unsplash).jpg",
+        "creator": "Matheus Bandoch",
+        "camera": "NIKON D5100 · 18mm · f/11 · ISO 100",
+        "license": "CC0 1.0 Universal",
+        "verifiedAt": "2026-11-30"
       },
       "derivatives": [
         {
           "src": "/embark-verticals/responsive/kayak-tours-hero-640.webp",
           "width": 640,
-          "height": 429
+          "height": 424
         },
         {
           "src": "/embark-verticals/responsive/kayak-tours-hero-960.webp",
           "width": 960,
-          "height": 644
+          "height": 636
         },
         {
-          "src": "/embark-verticals/responsive/kayak-tours-hero-1264.webp",
-          "width": 1264,
-          "height": 848
+          "src": "/embark-verticals/responsive/kayak-tours-hero-1440.webp",
+          "width": 1440,
+          "height": 954
         }
       ]
     },
@@ -279,38 +293,40 @@
       "id": "kayak-tours-experience",
       "vertical": "kayak-tours",
       "slot": "experience",
-      "src": "/embark-verticals/responsive/kayak-tours-experience-1264.webp",
+      "src": "/embark-verticals/responsive/kayak-tours-experience-1440.webp",
       "originalSrc": "/embark-verticals/originals/kayak-tours-experience.jpg",
-      "width": 1264,
-      "height": 848,
-      "sha256": "2c3aa62a694dfc9b2576204ee5d13df2bfe2e917c020c7c868277de2b79380ce",
-      "alt": "Sea kayak guide in a drysuit helping two guests adjust spray skirts and paddles beside sea kayaks on a timber fjord pontoon",
-      "caption": "Kayak guide fitting spray skirts before launching from the pontoon.",
+      "width": 2048,
+      "height": 1357,
+      "sha256": "39f7be63a7e40138aa2a20d03fdc30e9396b20c3b711e195b025b81665f00df8",
+      "alt": "Red touring kayaks resting on a mountain lake shore looking out toward calm water and steep coastal hills",
+      "caption": "Small-group kayak pod ready to launch across still mountain water.",
       "focus": {
-        "x": 0.5,
-        "y": 0.46
+        "x": 0.42,
+        "y": 0.58
       },
       "provenance": {
-        "source": "Bespoke editorial photography generated for Portlink Embark (Wave 2 catalog)",
-        "creator": "Portlink AS (generated editorial asset)",
-        "license": "Owned by Portlink AS for commercial publication",
-        "generatedAt": "2026-11-30"
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Red_kayaks_on_a_mountain_lake_(Unsplash).jpg",
+        "creator": "Faye Cornish",
+        "camera": "NIKON D7000 · 48mm · f/11 · ISO 100",
+        "license": "CC0 1.0 Universal",
+        "verifiedAt": "2026-11-30"
       },
       "derivatives": [
         {
           "src": "/embark-verticals/responsive/kayak-tours-experience-640.webp",
           "width": 640,
-          "height": 429
+          "height": 424
         },
         {
           "src": "/embark-verticals/responsive/kayak-tours-experience-960.webp",
           "width": 960,
-          "height": 644
+          "height": 636
         },
         {
-          "src": "/embark-verticals/responsive/kayak-tours-experience-1264.webp",
-          "width": 1264,
-          "height": 848
+          "src": "/embark-verticals/responsive/kayak-tours-experience-1440.webp",
+          "width": 1440,
+          "height": 954
         }
       ]
     },
@@ -318,38 +334,40 @@
       "id": "fishing-charters-hero",
       "vertical": "fishing-charters",
       "slot": "hero",
-      "src": "/embark-verticals/responsive/fishing-charters-hero-1264.webp",
+      "src": "/embark-verticals/responsive/fishing-charters-hero-1440.webp",
       "originalSrc": "/embark-verticals/originals/fishing-charters-hero.jpg",
-      "width": 1264,
-      "height": 848,
-      "sha256": "208ce46dcbd4f5311b3589022264a569bc1f8f3958a30ff31035de831cea6d3a",
-      "alt": "Rugged Nordic aluminium sport-fishing charter boat leaving a Lofoten harbour past red wooden rorbuer cabins and jagged coastal peaks",
-      "caption": "Sport-fishing charter boat leaving a Lofoten harbour.",
+      "width": 2048,
+      "height": 1346,
+      "sha256": "5e9a55646a9dc6618e77be1147378bbca7bba86056f25edb245ec4bd0fdde2c7",
+      "alt": "Working coastal fishing vessels moored at a timber harbour pier beneath overcast northern mountains",
+      "caption": "Coastal fishing vessels moored along a northern timber harbour pier.",
       "focus": {
-        "x": 0.5,
-        "y": 0.55
+        "x": 0.54,
+        "y": 0.52
       },
       "provenance": {
-        "source": "Bespoke editorial photography generated for Portlink Embark (Wave 2 catalog)",
-        "creator": "Portlink AS (generated editorial asset)",
-        "license": "Owned by Portlink AS for commercial publication",
-        "generatedAt": "2026-11-30"
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fishing_Boats.Hoonah._Alaska._-_Flickr_-_Bernard_Spragg.jpg",
+        "creator": "Bernard Spragg. NZ from Christchurch, New Zealand",
+        "camera": "SONY DSLR-A580 · 18mm · f/10 · ISO 100",
+        "license": "CC0 1.0 Universal",
+        "verifiedAt": "2026-11-30"
       },
       "derivatives": [
         {
           "src": "/embark-verticals/responsive/fishing-charters-hero-640.webp",
           "width": 640,
-          "height": 429
+          "height": 421
         },
         {
           "src": "/embark-verticals/responsive/fishing-charters-hero-960.webp",
           "width": 960,
-          "height": 644
+          "height": 631
         },
         {
-          "src": "/embark-verticals/responsive/fishing-charters-hero-1264.webp",
-          "width": 1264,
-          "height": 848
+          "src": "/embark-verticals/responsive/fishing-charters-hero-1440.webp",
+          "width": 1440,
+          "height": 946
         }
       ]
     },
@@ -357,38 +375,40 @@
       "id": "fishing-charters-experience",
       "vertical": "fishing-charters",
       "slot": "experience",
-      "src": "/embark-verticals/responsive/fishing-charters-experience-1264.webp",
+      "src": "/embark-verticals/responsive/fishing-charters-experience-1440.webp",
       "originalSrc": "/embark-verticals/originals/fishing-charters-experience.jpg",
-      "width": 1264,
-      "height": 848,
-      "sha256": "68e10b3a6d5d4d5529b672dd2ad94ab05955b26b9e4f33e37b22c2f65d01d87f",
-      "alt": "Charter skipper in yellow foul-weather bib overalls assisting two bundled-up guests reeling in a sea-angling rod on the aft deck",
-      "caption": "Skipper helping charter guests haul in a catch on the aft deck.",
+      "width": 2048,
+      "height": 1365,
+      "sha256": "8f752ff20a338ef53b5ee2067ed1ccf48c73f481e3cc13ff6d46e7bff80fd94c",
+      "alt": "Two anglers casting fishing rods from the open deck of a center-console charter fishing boat on calm water",
+      "caption": "Charter guests casting sea-angling rods from the open boat deck.",
       "focus": {
-        "x": 0.5,
-        "y": 0.46
+        "x": 0.54,
+        "y": 0.48
       },
       "provenance": {
-        "source": "Bespoke editorial photography generated for Portlink Embark (Wave 2 catalog)",
-        "creator": "Portlink AS (generated editorial asset)",
-        "license": "Owned by Portlink AS for commercial publication",
-        "generatedAt": "2026-11-30"
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Florida_Bay_Fishing_(4),_NPSPhoto,_R._Cammauf_(9255459729).jpg",
+        "creator": "Everglades NPS from Homestead, Florida, United States",
+        "camera": "Canon EOS 10D · 75mm · f/16 · ISO 400",
+        "license": "Public Domain (PDM)",
+        "verifiedAt": "2026-11-30"
       },
       "derivatives": [
         {
           "src": "/embark-verticals/responsive/fishing-charters-experience-640.webp",
           "width": 640,
-          "height": 429
+          "height": 426
         },
         {
           "src": "/embark-verticals/responsive/fishing-charters-experience-960.webp",
           "width": 960,
-          "height": 644
+          "height": 640
         },
         {
-          "src": "/embark-verticals/responsive/fishing-charters-experience-1264.webp",
-          "width": 1264,
-          "height": 848
+          "src": "/embark-verticals/responsive/fishing-charters-experience-1440.webp",
+          "width": 1440,
+          "height": 960
         }
       ]
     },
@@ -396,38 +416,40 @@
       "id": "sailing-charters-hero",
       "vertical": "sailing-charters",
       "slot": "hero",
-      "src": "/embark-verticals/responsive/sailing-charters-hero-1264.webp",
+      "src": "/embark-verticals/responsive/sailing-charters-hero-1440.webp",
       "originalSrc": "/embark-verticals/originals/sailing-charters-hero.jpg",
-      "width": 1264,
-      "height": 848,
-      "sha256": "e3733808ff58c1551d65d9fb98eb87674c4d2fd4e25e8d07be28bf81422aeeb9",
-      "alt": "White Nordic cruising yacht under full sails tacking across deep navy Scandinavian coastal fjord waters with rocky islets in golden-hour light",
-      "caption": "Cruising yacht under full sail in Scandinavian fjord waters.",
+      "width": 2048,
+      "height": 1367,
+      "sha256": "b09fffbe438905d3a0dd5e443a8fb73e9650a9eb8ef3a3eba982f1c6c65eaf11",
+      "alt": "Cruising sailing yacht under full white sails tacking across deep blue coastal sea water",
+      "caption": "Cruising yacht under full sail crossing open coastal waters.",
       "focus": {
-        "x": 0.52,
-        "y": 0.52
+        "x": 0.44,
+        "y": 0.54
       },
       "provenance": {
-        "source": "Bespoke editorial photography generated for Portlink Embark (Wave 2 catalog)",
-        "creator": "Portlink AS (generated editorial asset)",
-        "license": "Owned by Portlink AS for commercial publication",
-        "generatedAt": "2026-11-30"
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tatiana_Zhukova_2016-08-12_(Unsplash).jpg",
+        "creator": "Tatiana Zhukova",
+        "camera": "NIKON D750 · 50mm · f/5.6 · ISO 160",
+        "license": "CC0 1.0 Universal",
+        "verifiedAt": "2026-11-30"
       },
       "derivatives": [
         {
           "src": "/embark-verticals/responsive/sailing-charters-hero-640.webp",
           "width": 640,
-          "height": 429
+          "height": 427
         },
         {
           "src": "/embark-verticals/responsive/sailing-charters-hero-960.webp",
           "width": 960,
-          "height": 644
+          "height": 641
         },
         {
-          "src": "/embark-verticals/responsive/sailing-charters-hero-1264.webp",
-          "width": 1264,
-          "height": 848
+          "src": "/embark-verticals/responsive/sailing-charters-hero-1440.webp",
+          "width": 1440,
+          "height": 961
         }
       ]
     },
@@ -435,38 +457,40 @@
       "id": "sailing-charters-experience",
       "vertical": "sailing-charters",
       "slot": "experience",
-      "src": "/embark-verticals/responsive/sailing-charters-experience-1264.webp",
+      "src": "/embark-verticals/responsive/sailing-charters-experience-1440.webp",
       "originalSrc": "/embark-verticals/originals/sailing-charters-experience.jpg",
-      "width": 1264,
-      "height": 848,
-      "sha256": "52607c10249b559a9f57ff235cc87a7ad6475313007de7ad47b9ff687b9f32b2",
-      "alt": "Four charter guests relaxing in wool blankets with warm mugs in a teak sailing cockpit while the skipper trims the mainsheet at sunset",
-      "caption": "Charter guests enjoying a golden-hour fjord sail in the cockpit.",
+      "width": 2048,
+      "height": 1280,
+      "sha256": "4c8eae26639a68ed7989d82c1d50525e559604de5c749650561f9b6131cab197",
+      "alt": "Sailing yacht moving across open sunlit ocean swells with white canvas sails trimmed against the breeze",
+      "caption": "Charter sailing yacht trimming canvas on an open-water passage.",
       "focus": {
-        "x": 0.5,
-        "y": 0.46
+        "x": 0.58,
+        "y": 0.5
       },
       "provenance": {
-        "source": "Bespoke editorial photography generated for Portlink Embark (Wave 2 catalog)",
-        "creator": "Portlink AS (generated editorial asset)",
-        "license": "Owned by Portlink AS for commercial publication",
-        "generatedAt": "2026-11-30"
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:ANGELA_FRANKLIN_2015_(Unsplash).jpg",
+        "creator": "ANGELA FRANKLIN",
+        "camera": "NIKON D7000 · 66mm · f/7.1 · ISO 200",
+        "license": "CC0 1.0 Universal",
+        "verifiedAt": "2026-11-30"
       },
       "derivatives": [
         {
           "src": "/embark-verticals/responsive/sailing-charters-experience-640.webp",
           "width": 640,
-          "height": 429
+          "height": 400
         },
         {
           "src": "/embark-verticals/responsive/sailing-charters-experience-960.webp",
           "width": 960,
-          "height": 644
+          "height": 600
         },
         {
-          "src": "/embark-verticals/responsive/sailing-charters-experience-1264.webp",
-          "width": 1264,
-          "height": 848
+          "src": "/embark-verticals/responsive/sailing-charters-experience-1440.webp",
+          "width": 1440,
+          "height": 900
         }
       ]
     },
@@ -474,38 +498,40 @@
       "id": "floating-saunas-hero",
       "vertical": "floating-saunas",
       "slot": "hero",
-      "src": "/embark-verticals/responsive/floating-saunas-hero-1264.webp",
+      "src": "/embark-verticals/responsive/floating-saunas-hero-1440.webp",
       "originalSrc": "/embark-verticals/originals/floating-saunas-hero.jpg",
-      "width": 1264,
-      "height": 848,
-      "sha256": "6daae15d7241f0e996a8ac71b4dda3e66751b54783ae546ac5bd04b0b61e1915",
-      "alt": "Dark charred-timber floating sauna with warm interior light and swim deck moored on calm Nordic fjord water",
-      "caption": "Floating timber sauna moored on calm fjord water.",
+      "width": 2048,
+      "height": 1364,
+      "sha256": "2b2e4821aa4767c8a384f67df7d019306d4b5efba2cc453ea11b6f2009b0007d",
+      "alt": "Overhead view of a warm-lit timber waterfront cabin and swim deck reached by a wooden walkway over deep emerald water",
+      "caption": "Waterfront timber cabin and swim deck connected by a wooden gangway.",
       "focus": {
-        "x": 0.52,
-        "y": 0.52
+        "x": 0.58,
+        "y": 0.56
       },
       "provenance": {
-        "source": "Bespoke editorial photography generated for Portlink Embark (Wave 1 pilot)",
-        "creator": "Portlink AS (generated editorial asset)",
-        "license": "Owned by Portlink AS for commercial publication",
-        "generatedAt": "2026-11-30"
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_a_boathouse_(Unsplash).jpg",
+        "creator": "Nathan Anderson",
+        "camera": "DJI FC6310 · 8.8mm · f/2.8 · ISO 100",
+        "license": "CC0 1.0 Universal",
+        "verifiedAt": "2026-11-30"
       },
       "derivatives": [
         {
           "src": "/embark-verticals/responsive/floating-saunas-hero-640.webp",
           "width": 640,
-          "height": 429
+          "height": 426
         },
         {
           "src": "/embark-verticals/responsive/floating-saunas-hero-960.webp",
           "width": 960,
-          "height": 644
+          "height": 639
         },
         {
-          "src": "/embark-verticals/responsive/floating-saunas-hero-1264.webp",
-          "width": 1264,
-          "height": 848
+          "src": "/embark-verticals/responsive/floating-saunas-hero-1440.webp",
+          "width": 1440,
+          "height": 959
         }
       ]
     },
@@ -513,38 +539,40 @@
       "id": "floating-saunas-experience",
       "vertical": "floating-saunas",
       "slot": "experience",
-      "src": "/embark-verticals/responsive/floating-saunas-experience-1264.webp",
+      "src": "/embark-verticals/responsive/floating-saunas-experience-1440.webp",
       "originalSrc": "/embark-verticals/originals/floating-saunas-experience.jpg",
-      "width": 1264,
-      "height": 848,
-      "sha256": "d001388b3f76c599b8c254faa00b90af9133ac5ac30b2d43d424782bd093ab26",
-      "alt": "Cedar sauna benches looking out through a floor-to-ceiling glass window onto a wet plunge deck and Nordic fjord horizon",
-      "caption": "Panoramic fjord view from inside a floating sauna.",
+      "width": 2048,
+      "height": 1302,
+      "sha256": "4b3627345f8058b6d40afd3de3310aca64dbb2aa08ba85e1e098b2b26b26a07a",
+      "alt": "Dark Nordic timber lakeside sauna with chimney and wooden walkway descending directly to calm lake water in Finland",
+      "caption": "Nordic timber lakeside sauna with wooden walkway down to the water.",
       "focus": {
-        "x": 0.5,
-        "y": 0.48
+        "x": 0.44,
+        "y": 0.54
       },
       "provenance": {
-        "source": "Bespoke editorial photography generated for Portlink Embark (Wave 1 pilot)",
-        "creator": "Portlink AS (generated editorial asset)",
-        "license": "Owned by Portlink AS for commercial publication",
-        "generatedAt": "2026-11-30"
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eerikkil%C3%A4,_Tammela,_Finland_(03).jpg",
+        "creator": "Kanta-Hämeen kuvapankki",
+        "camera": "Canon EOS 80D · 17mm · f/16 · ISO 640",
+        "license": "CC0 1.0 Universal",
+        "verifiedAt": "2026-11-30"
       },
       "derivatives": [
         {
           "src": "/embark-verticals/responsive/floating-saunas-experience-640.webp",
           "width": 640,
-          "height": 429
+          "height": 407
         },
         {
           "src": "/embark-verticals/responsive/floating-saunas-experience-960.webp",
           "width": 960,
-          "height": 644
+          "height": 610
         },
         {
-          "src": "/embark-verticals/responsive/floating-saunas-experience-1264.webp",
-          "width": 1264,
-          "height": 848
+          "src": "/embark-verticals/responsive/floating-saunas-experience-1440.webp",
+          "width": 1440,
+          "height": 915
         }
       ]
     },
@@ -552,38 +580,40 @@
       "id": "northern-lights-tours-hero",
       "vertical": "northern-lights-tours",
       "slot": "hero",
-      "src": "/embark-verticals/responsive/northern-lights-tours-hero-1264.webp",
+      "src": "/embark-verticals/responsive/northern-lights-tours-hero-1440.webp",
       "originalSrc": "/embark-verticals/originals/northern-lights-tours-hero.jpg",
-      "width": 1264,
-      "height": 848,
-      "sha256": "3c9487b83696d0c497f32f6ca93b9a96f07fb54e57118c9950a47d8b740be8be",
-      "alt": "Natural green aurora borealis ribbons arching over snow-covered Norwegian fjords above a dark expedition minibus on a snowy pullout",
-      "caption": "Aurora ribbons arching above an Arctic expedition chase van.",
+      "width": 2048,
+      "height": 1365,
+      "sha256": "5319da4d1cdb45e4c544e98157eb93b0be0253571c29aeafb92f61fe916d1b84",
+      "alt": "Vivid green aurora borealis ribbons glowing above dark coastal mountain peaks in Lofoten, Norway",
+      "caption": "Green aurora borealis arching over coastal peaks in Lofoten, Norway.",
       "focus": {
         "x": 0.5,
         "y": 0.48
       },
       "provenance": {
-        "source": "Bespoke editorial photography generated for Portlink Embark (Wave 2 catalog)",
-        "creator": "Portlink AS (generated editorial asset)",
-        "license": "Owned by Portlink AS for commercial publication",
-        "generatedAt": "2026-11-30"
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lofoten,_Norway_(Unsplash_dVV1h3odR9s).jpg",
+        "creator": "Johannes Groll",
+        "camera": "NIKON D5300 · 12mm · f/4 · ISO 1000",
+        "license": "CC0 1.0 Universal",
+        "verifiedAt": "2026-11-30"
       },
       "derivatives": [
         {
           "src": "/embark-verticals/responsive/northern-lights-tours-hero-640.webp",
           "width": 640,
-          "height": 429
+          "height": 426
         },
         {
           "src": "/embark-verticals/responsive/northern-lights-tours-hero-960.webp",
           "width": 960,
-          "height": 644
+          "height": 640
         },
         {
-          "src": "/embark-verticals/responsive/northern-lights-tours-hero-1264.webp",
-          "width": 1264,
-          "height": 848
+          "src": "/embark-verticals/responsive/northern-lights-tours-hero-1440.webp",
+          "width": 1440,
+          "height": 960
         }
       ]
     },
@@ -591,38 +621,40 @@
       "id": "northern-lights-tours-experience",
       "vertical": "northern-lights-tours",
       "slot": "experience",
-      "src": "/embark-verticals/responsive/northern-lights-tours-experience-1264.webp",
+      "src": "/embark-verticals/responsive/northern-lights-tours-experience-1440.webp",
       "originalSrc": "/embark-verticals/originals/northern-lights-tours-experience.jpg",
-      "width": 1264,
-      "height": 848,
-      "sha256": "33ac0b6f53d9b0de610ebfc731ba6122096fd416719feeca3121dce2d4635390",
-      "alt": "Five travellers in thermal winter suits gathered around a campfire in deep Arctic snow with warm cups as a guide points up at green northern lights",
-      "caption": "Small-group aurora campfire pause under clear northern skies.",
+      "width": 2048,
+      "height": 1367,
+      "sha256": "e3e96d700bec76f4faa51a7c69c17a8ae44c706dda4187e4019aa98945bf0666",
+      "alt": "Northern lights dancing across a starry Arctic night sky above snow-covered terrain at Lake Myvatn, Iceland",
+      "caption": "Clear Arctic night skies glowing with northern lights over Lake Myvatn.",
       "focus": {
-        "x": 0.5,
-        "y": 0.5
+        "x": 0.52,
+        "y": 0.48
       },
       "provenance": {
-        "source": "Bespoke editorial photography generated for Portlink Embark (Wave 2 catalog)",
-        "creator": "Portlink AS (generated editorial asset)",
-        "license": "Owned by Portlink AS for commercial publication",
-        "generatedAt": "2026-11-30"
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:M%C3%BDvatn,_Iceland_(Unsplash).jpg",
+        "creator": "Jan northlandscapes",
+        "camera": "NIKON D750 · 16mm · f/4 · ISO 1250",
+        "license": "CC0 1.0 Universal",
+        "verifiedAt": "2026-11-30"
       },
       "derivatives": [
         {
           "src": "/embark-verticals/responsive/northern-lights-tours-experience-640.webp",
           "width": 640,
-          "height": 429
+          "height": 427
         },
         {
           "src": "/embark-verticals/responsive/northern-lights-tours-experience-960.webp",
           "width": 960,
-          "height": 644
+          "height": 641
         },
         {
-          "src": "/embark-verticals/responsive/northern-lights-tours-experience-1264.webp",
-          "width": 1264,
-          "height": 848
+          "src": "/embark-verticals/responsive/northern-lights-tours-experience-1440.webp",
+          "width": 1440,
+          "height": 961
         }
       ]
     },
@@ -630,38 +662,40 @@
       "id": "dog-sledding-hero",
       "vertical": "dog-sledding",
       "slot": "hero",
-      "src": "/embark-verticals/responsive/dog-sledding-hero-1264.webp",
+      "src": "/embark-verticals/responsive/dog-sledding-hero-1440.webp",
       "originalSrc": "/embark-verticals/originals/dog-sledding-hero.jpg",
-      "width": 1264,
-      "height": 848,
-      "sha256": "745fd4cd513a27ec1978cdde570769d4ce3902e8a93a8a92fe1706e5db531738",
-      "alt": "Team of Alaskan huskies pulling a wooden sled and musher along a groomed snowy pine forest trail during pink-blue Arctic twilight",
-      "caption": "Husky team running a groomed Arctic forest trail at twilight.",
+      "width": 2048,
+      "height": 1365,
+      "sha256": "97dd2891ec0d2c746f3dc1a3cbc13f684bba20f39ebcc98e4150fda55ad36080",
+      "alt": "Team of sled dogs pulling a wooden dog sled and musher across a sunlit snowfield",
+      "caption": "Husky sled team running across an open winter snowfield.",
       "focus": {
-        "x": 0.52,
-        "y": 0.54
+        "x": 0.44,
+        "y": 0.56
       },
       "provenance": {
-        "source": "Bespoke editorial photography generated for Portlink Embark (Wave 2 catalog)",
-        "creator": "Portlink AS (generated editorial asset)",
-        "license": "Owned by Portlink AS for commercial publication",
-        "generatedAt": "2026-11-30"
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dog_sled_pulled_by_dogs_(Unsplash).jpg",
+        "creator": "fox jia foxjeef",
+        "camera": "Canon EOS 5D Mark III · 35mm · f/3.5 · ISO 400",
+        "license": "CC0 1.0 Universal",
+        "verifiedAt": "2026-11-30"
       },
       "derivatives": [
         {
           "src": "/embark-verticals/responsive/dog-sledding-hero-640.webp",
           "width": 640,
-          "height": 429
+          "height": 426
         },
         {
           "src": "/embark-verticals/responsive/dog-sledding-hero-960.webp",
           "width": 960,
-          "height": 644
+          "height": 640
         },
         {
-          "src": "/embark-verticals/responsive/dog-sledding-hero-1264.webp",
-          "width": 1264,
-          "height": 848
+          "src": "/embark-verticals/responsive/dog-sledding-hero-1440.webp",
+          "width": 1440,
+          "height": 960
         }
       ]
     },
@@ -669,38 +703,40 @@
       "id": "dog-sledding-experience",
       "vertical": "dog-sledding",
       "slot": "experience",
-      "src": "/embark-verticals/responsive/dog-sledding-experience-1264.webp",
+      "src": "/embark-verticals/responsive/dog-sledding-experience-1440.webp",
       "originalSrc": "/embark-verticals/originals/dog-sledding-experience.jpg",
-      "width": 1264,
-      "height": 848,
-      "sha256": "f6dbbb159666ccd6bcc507f7d532c332009f89bc23a767f561513bc286a8235e",
-      "alt": "Arctic kennel guide kneeling beside harnessed huskies in crisp snow while briefing two guests standing behind their wooden dog sled",
-      "caption": "Kennel musher briefing guests beside harnessed huskies.",
+      "width": 2048,
+      "height": 1536,
+      "sha256": "9362168e56493e371423f0010e9a9b8377f00b0447946b8b1d114b6e55cf28be",
+      "alt": "Harnessed sled dogs resting along the snow-packed Kungsleden winter trail in northern Sweden",
+      "caption": "Harnessed sled dogs paused along the Kungsleden winter trail.",
       "focus": {
-        "x": 0.5,
-        "y": 0.48
+        "x": 0.52,
+        "y": 0.56
       },
       "provenance": {
-        "source": "Bespoke editorial photography generated for Portlink Embark (Wave 2 catalog)",
-        "creator": "Portlink AS (generated editorial asset)",
-        "license": "Owned by Portlink AS for commercial publication",
-        "generatedAt": "2026-11-30"
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kungsleden_sled_dogs_(Unsplash).jpg",
+        "creator": "James Padolsey",
+        "camera": "SONY DSC-HX50 · 4.3mm · f/6.3 · ISO 80",
+        "license": "CC0 1.0 Universal",
+        "verifiedAt": "2026-11-30"
       },
       "derivatives": [
         {
           "src": "/embark-verticals/responsive/dog-sledding-experience-640.webp",
           "width": 640,
-          "height": 429
+          "height": 480
         },
         {
           "src": "/embark-verticals/responsive/dog-sledding-experience-960.webp",
           "width": 960,
-          "height": 644
+          "height": 720
         },
         {
-          "src": "/embark-verticals/responsive/dog-sledding-experience-1264.webp",
-          "width": 1264,
-          "height": 848
+          "src": "/embark-verticals/responsive/dog-sledding-experience-1440.webp",
+          "width": 1440,
+          "height": 1080
         }
       ]
     },
@@ -708,38 +744,40 @@
       "id": "snowmobile-tours-hero",
       "vertical": "snowmobile-tours",
       "slot": "hero",
-      "src": "/embark-verticals/responsive/snowmobile-tours-hero-1264.webp",
+      "src": "/embark-verticals/responsive/snowmobile-tours-hero-1440.webp",
       "originalSrc": "/embark-verticals/originals/snowmobile-tours-hero.jpg",
-      "width": 1264,
-      "height": 848,
-      "sha256": "a94d216b606da5a1fe825a0c9a67ddb24eabe9f6fefc6beea5db1b2536f1df10",
-      "alt": "Line of three touring snowmobiles following a lead guide across a sunlit frozen Finnmark plateau with sweeping snowdrifts",
-      "caption": "Touring snowmobile convoy crossing a sunlit Arctic plateau.",
+      "width": 2048,
+      "height": 1365,
+      "sha256": "03014851697fa99fef63f04a1843bea858d97e883e03e970e11dfcf04c9543a3",
+      "alt": "Guided convoy of touring snowmobiles riding with headlights glowing along a groomed snowy pine forest trail",
+      "caption": "Guided touring snowmobile convoy following a snowy forest corridor.",
       "focus": {
-        "x": 0.52,
-        "y": 0.56
+        "x": 0.44,
+        "y": 0.54
       },
       "provenance": {
-        "source": "Bespoke editorial photography generated for Portlink Embark (Wave 2 catalog)",
-        "creator": "Portlink AS (generated editorial asset)",
-        "license": "Owned by Portlink AS for commercial publication",
-        "generatedAt": "2026-11-30"
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Snowmobile_tour_headed_to_the_Canyon_Village_Area_(47170881412).jpg",
+        "creator": "Yellowstone National Park",
+        "camera": "Canon EOS 5DS · 255mm · f/9 · ISO 400",
+        "license": "Public Domain (PDM)",
+        "verifiedAt": "2026-11-30"
       },
       "derivatives": [
         {
           "src": "/embark-verticals/responsive/snowmobile-tours-hero-640.webp",
           "width": 640,
-          "height": 429
+          "height": 426
         },
         {
           "src": "/embark-verticals/responsive/snowmobile-tours-hero-960.webp",
           "width": 960,
-          "height": 644
+          "height": 640
         },
         {
-          "src": "/embark-verticals/responsive/snowmobile-tours-hero-1264.webp",
-          "width": 1264,
-          "height": 848
+          "src": "/embark-verticals/responsive/snowmobile-tours-hero-1440.webp",
+          "width": 1440,
+          "height": 960
         }
       ]
     },
@@ -747,38 +785,40 @@
       "id": "snowmobile-tours-experience",
       "vertical": "snowmobile-tours",
       "slot": "experience",
-      "src": "/embark-verticals/responsive/snowmobile-tours-experience-1264.webp",
+      "src": "/embark-verticals/responsive/snowmobile-tours-experience-1440.webp",
       "originalSrc": "/embark-verticals/originals/snowmobile-tours-experience.jpg",
-      "width": 1264,
-      "height": 848,
-      "sha256": "08db4fd3c22d7d5b4e1d5a51886e9ed8caed9704b77da7a01397a1debb602d6a",
-      "alt": "Expedition guide in insulated helmet showing a trail route map to four riders seated on parked snowmobiles at a snowy mountain viewpoint",
-      "caption": "Trail guide reviewing the plateau route with riders before launch.",
+      "width": 2048,
+      "height": 1365,
+      "sha256": "1c781a0501c10961816b82f22326fb05363d3de5cee8e1799509de2f967afaa5",
+      "alt": "Rider view over a touring snowmobile windshield looking down a groomed snow track under crisp blue winter skies",
+      "caption": "Rider view looking down a groomed sunlit winter snowmobile trail.",
       "focus": {
         "x": 0.5,
-        "y": 0.46
+        "y": 0.48
       },
       "provenance": {
-        "source": "Bespoke editorial photography generated for Portlink Embark (Wave 2 catalog)",
-        "creator": "Portlink AS (generated editorial asset)",
-        "license": "Owned by Portlink AS for commercial publication",
-        "generatedAt": "2026-11-30"
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Snowmobile_Views_of_Lower_Geyser_Basin_(31455528860).jpg",
+        "creator": "Yellowstone National Park",
+        "camera": "Canon EOS 5DS · 24mm · f/8 · ISO 100",
+        "license": "Public Domain (PDM)",
+        "verifiedAt": "2026-11-30"
       },
       "derivatives": [
         {
           "src": "/embark-verticals/responsive/snowmobile-tours-experience-640.webp",
           "width": 640,
-          "height": 429
+          "height": 426
         },
         {
           "src": "/embark-verticals/responsive/snowmobile-tours-experience-960.webp",
           "width": 960,
-          "height": 644
+          "height": 640
         },
         {
-          "src": "/embark-verticals/responsive/snowmobile-tours-experience-1264.webp",
-          "width": 1264,
-          "height": 848
+          "src": "/embark-verticals/responsive/snowmobile-tours-experience-1440.webp",
+          "width": 1440,
+          "height": 960
         }
       ]
     },
@@ -786,38 +826,40 @@
       "id": "glacier-hiking-tours-hero",
       "vertical": "glacier-hiking-tours",
       "slot": "hero",
-      "src": "/embark-verticals/responsive/glacier-hiking-tours-hero-1264.webp",
+      "src": "/embark-verticals/responsive/glacier-hiking-tours-hero-1440.webp",
       "originalSrc": "/embark-verticals/originals/glacier-hiking-tours-hero.jpg",
-      "width": 1264,
-      "height": 848,
-      "sha256": "bae0bf427717f390f351d3660cc72b802f6be90781f6abadc45936bdfb993554",
-      "alt": "Roped-up party of glacier hikers wearing crampons and helmets crossing sculpted blue-white glacial ice ridges beneath dark Norwegian peaks",
-      "caption": "Roped glacier team traversing blue alpine ice ridges.",
+      "width": 2048,
+      "height": 1377,
+      "sha256": "6dda33c82caaf52442c106f33479fe6433f3affa5c6b44c214a738c92bc7c562",
+      "alt": "Two glacier hikers walking across a vast crevassed alpine icefield beneath sculpted blue-white ice formations",
+      "caption": "Glacier hikers crossing an open crevassed alpine icefield.",
       "focus": {
-        "x": 0.5,
-        "y": 0.52
+        "x": 0.36,
+        "y": 0.64
       },
       "provenance": {
-        "source": "Bespoke editorial photography generated for Portlink Embark (Wave 2 catalog)",
-        "creator": "Portlink AS (generated editorial asset)",
-        "license": "Owned by Portlink AS for commercial publication",
-        "generatedAt": "2026-11-30"
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Glacier_Walk_(15795783840).jpg",
+        "creator": "U.S. Geological Survey",
+        "camera": "NIKON D7100 · 58mm · f/6.3 · ISO 100",
+        "license": "Public Domain (PDM)",
+        "verifiedAt": "2026-11-30"
       },
       "derivatives": [
         {
           "src": "/embark-verticals/responsive/glacier-hiking-tours-hero-640.webp",
           "width": 640,
-          "height": 429
+          "height": 430
         },
         {
           "src": "/embark-verticals/responsive/glacier-hiking-tours-hero-960.webp",
           "width": 960,
-          "height": 644
+          "height": 645
         },
         {
-          "src": "/embark-verticals/responsive/glacier-hiking-tours-hero-1264.webp",
-          "width": 1264,
-          "height": 848
+          "src": "/embark-verticals/responsive/glacier-hiking-tours-hero-1440.webp",
+          "width": 1440,
+          "height": 968
         }
       ]
     },
@@ -825,38 +867,40 @@
       "id": "glacier-hiking-tours-experience",
       "vertical": "glacier-hiking-tours",
       "slot": "experience",
-      "src": "/embark-verticals/responsive/glacier-hiking-tours-experience-1264.webp",
+      "src": "/embark-verticals/responsive/glacier-hiking-tours-experience-1440.webp",
       "originalSrc": "/embark-verticals/originals/glacier-hiking-tours-experience.jpg",
-      "width": 1264,
-      "height": 848,
-      "sha256": "d9e5a68704c6c8113b79b5002588a1601088683c2de49dc8ae3529149371f86e",
-      "alt": "Certified mountain guide crouching on moraine rock beside a blue ice tongue fitting crampons and checking harnesses for three hikers",
-      "caption": "Glacier guide fitting crampons and checking knots before stepping on ice.",
+      "width": 2048,
+      "height": 1365,
+      "sha256": "9f51a8c50f0c70163cbcf9887635d975c24ce487b176406f5370481811c45467",
+      "alt": "Translucent deep-blue glacial ice walls and vaulted ceiling inside a natural ice cave at Jokulsarlon, Iceland",
+      "caption": "Sculpted blue glacial ice walls inside a natural ice cave.",
       "focus": {
         "x": 0.5,
-        "y": 0.48
+        "y": 0.5
       },
       "provenance": {
-        "source": "Bespoke editorial photography generated for Portlink Embark (Wave 2 catalog)",
-        "creator": "Portlink AS (generated editorial asset)",
-        "license": "Owned by Portlink AS for commercial publication",
-        "generatedAt": "2026-11-30"
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jokulsarlon_Ice_Caves_(Unsplash).jpg",
+        "creator": "Adam Jang",
+        "camera": "SONY ILCE-7M2 · 55mm · f/16 · ISO 250",
+        "license": "CC0 1.0 Universal",
+        "verifiedAt": "2026-11-30"
       },
       "derivatives": [
         {
           "src": "/embark-verticals/responsive/glacier-hiking-tours-experience-640.webp",
           "width": 640,
-          "height": 429
+          "height": 426
         },
         {
           "src": "/embark-verticals/responsive/glacier-hiking-tours-experience-960.webp",
           "width": 960,
-          "height": 644
+          "height": 640
         },
         {
-          "src": "/embark-verticals/responsive/glacier-hiking-tours-experience-1264.webp",
-          "width": 1264,
-          "height": 848
+          "src": "/embark-verticals/responsive/glacier-hiking-tours-experience-1440.webp",
+          "width": 1440,
+          "height": 960
         }
       ]
     },
@@ -864,38 +908,40 @@
       "id": "rafting-tours-hero",
       "vertical": "rafting-tours",
       "slot": "hero",
-      "src": "/embark-verticals/responsive/rafting-tours-hero-1264.webp",
+      "src": "/embark-verticals/responsive/rafting-tours-hero-1440.webp",
       "originalSrc": "/embark-verticals/originals/rafting-tours-hero.jpg",
-      "width": 1264,
-      "height": 848,
-      "sha256": "bcb3dc09353474fee85005878715e87cf9f590adc83f72c1a905fb824a7a3c56",
-      "alt": "Yellow inflatable whitewater raft with six helmeted paddlers and a river guide splashing through foaming turquoise Norwegian river rapids",
-      "caption": "Guided whitewater raft running foaming Nordic rapids.",
+      "width": 2048,
+      "height": 1365,
+      "sha256": "1985662c72e049a009a71dd231f6e84b71e4558b91df133e9683f6f774bf81c0",
+      "alt": "Inflatable whitewater raft carrying helmeted paddlers through foaming mountain river rapids",
+      "caption": "Guided whitewater raft running foaming mountain river rapids.",
       "focus": {
-        "x": 0.5,
+        "x": 0.52,
         "y": 0.54
       },
       "provenance": {
-        "source": "Bespoke editorial photography generated for Portlink Embark (Wave 2 catalog)",
-        "creator": "Portlink AS (generated editorial asset)",
-        "license": "Owned by Portlink AS for commercial publication",
-        "generatedAt": "2026-11-30"
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rafting,_F%C4%B1rt%C4%B1na_Deresi,_Rize_2014.jpg",
+        "creator": "Hamdigumus",
+        "camera": "Canon EOS 600D · 250mm · f/7.1 · ISO 100",
+        "license": "CC0 1.0 Universal",
+        "verifiedAt": "2026-11-30"
       },
       "derivatives": [
         {
           "src": "/embark-verticals/responsive/rafting-tours-hero-640.webp",
           "width": 640,
-          "height": 429
+          "height": 426
         },
         {
           "src": "/embark-verticals/responsive/rafting-tours-hero-960.webp",
           "width": 960,
-          "height": 644
+          "height": 640
         },
         {
-          "src": "/embark-verticals/responsive/rafting-tours-hero-1264.webp",
-          "width": 1264,
-          "height": 848
+          "src": "/embark-verticals/responsive/rafting-tours-hero-1440.webp",
+          "width": 1440,
+          "height": 960
         }
       ]
     },
@@ -903,38 +949,40 @@
       "id": "rafting-tours-experience",
       "vertical": "rafting-tours",
       "slot": "experience",
-      "src": "/embark-verticals/responsive/rafting-tours-experience-1264.webp",
+      "src": "/embark-verticals/responsive/rafting-tours-experience-1440.webp",
       "originalSrc": "/embark-verticals/originals/rafting-tours-experience.jpg",
-      "width": 1264,
-      "height": 848,
-      "sha256": "696dcba220d7fac6b05f0e882ad402e23dfee178284e279d2e88d130b3947089",
-      "alt": "River rafting guide in wetsuit giving a paddle briefing on a timber riverside deck to six helmeted guests beside stacked rafts",
-      "caption": "River trip leader briefing paddlers at the riverside put-in.",
+      "width": 2048,
+      "height": 1536,
+      "sha256": "f6a5c4c7ae805cb1d9208cf2ebc1d8a6409185121af5d06bfd8e1d3e4fe5283e",
+      "alt": "Small rafting crew paddling an inflatable boat down a clear emerald canyon river framed by rocky banks",
+      "caption": "Paddlers navigating a clear emerald river gorge on a guided raft trip.",
       "focus": {
-        "x": 0.5,
-        "y": 0.46
+        "x": 0.44,
+        "y": 0.56
       },
       "provenance": {
-        "source": "Bespoke editorial photography generated for Portlink Embark (Wave 2 catalog)",
-        "creator": "Portlink AS (generated editorial asset)",
-        "license": "Owned by Portlink AS for commercial publication",
-        "generatedAt": "2026-11-30"
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rafting_Cetina_06.jpg",
+        "creator": "Cookies4ever",
+        "camera": "Panasonic DMC-FT4 · 4.9mm · f/3.3 · ISO 100",
+        "license": "CC0 1.0 Universal",
+        "verifiedAt": "2026-11-30"
       },
       "derivatives": [
         {
           "src": "/embark-verticals/responsive/rafting-tours-experience-640.webp",
           "width": 640,
-          "height": 429
+          "height": 480
         },
         {
           "src": "/embark-verticals/responsive/rafting-tours-experience-960.webp",
           "width": 960,
-          "height": 644
+          "height": 720
         },
         {
-          "src": "/embark-verticals/responsive/rafting-tours-experience-1264.webp",
-          "width": 1264,
-          "height": 848
+          "src": "/embark-verticals/responsive/rafting-tours-experience-1440.webp",
+          "width": 1440,
+          "height": 1080
         }
       ]
     },
@@ -942,38 +990,40 @@
       "id": "ski-touring-hero",
       "vertical": "ski-touring",
       "slot": "hero",
-      "src": "/embark-verticals/responsive/ski-touring-hero-1264.webp",
+      "src": "/embark-verticals/responsive/ski-touring-hero-1440.webp",
       "originalSrc": "/embark-verticals/originals/ski-touring-hero.jpg",
-      "width": 1264,
-      "height": 848,
-      "sha256": "6b59b8bf2cc84caa5d845063512abb90398d230d38b823fa08c07a4652755fa7",
-      "alt": "Three backcountry ski tourers skinning uphill along a sunlit snow ridge overlooking deep blue Lyngen Alps fjord water below",
-      "caption": "Backcountry ski team skinning uphill above an Arctic fjord.",
+      "width": 2048,
+      "height": 1365,
+      "sha256": "8f478653384281b0022ce8ba05a7f9fa182b555677e20d9a8d9df6bb8db5b768",
+      "alt": "Backcountry alpine ski terrain with fresh snow slopes descending from jagged high-mountain ridges in bright winter light",
+      "caption": "High-alpine backcountry slopes in crisp winter touring conditions.",
       "focus": {
-        "x": 0.5,
-        "y": 0.52
+        "x": 0.48,
+        "y": 0.54
       },
       "provenance": {
-        "source": "Bespoke editorial photography generated for Portlink Embark (Wave 2 catalog)",
-        "creator": "Portlink AS (generated editorial asset)",
-        "license": "Owned by Portlink AS for commercial publication",
-        "generatedAt": "2026-11-30"
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rock_on_the_north_side_of_Sommet_Nord_de_Sarenne,_Le_Freney-d%27Oisans,_2026.jpg",
+        "creator": "DimiTalen",
+        "camera": "NIKON Z50_2 · 21mm · f/9 · ISO 100",
+        "license": "CC0 1.0 Universal",
+        "verifiedAt": "2026-11-30"
       },
       "derivatives": [
         {
           "src": "/embark-verticals/responsive/ski-touring-hero-640.webp",
           "width": 640,
-          "height": 429
+          "height": 426
         },
         {
           "src": "/embark-verticals/responsive/ski-touring-hero-960.webp",
           "width": 960,
-          "height": 644
+          "height": 640
         },
         {
-          "src": "/embark-verticals/responsive/ski-touring-hero-1264.webp",
-          "width": 1264,
-          "height": 848
+          "src": "/embark-verticals/responsive/ski-touring-hero-1440.webp",
+          "width": 1440,
+          "height": 960
         }
       ]
     },
@@ -981,38 +1031,40 @@
       "id": "ski-touring-experience",
       "vertical": "ski-touring",
       "slot": "experience",
-      "src": "/embark-verticals/responsive/ski-touring-experience-1264.webp",
+      "src": "/embark-verticals/responsive/ski-touring-experience-1440.webp",
       "originalSrc": "/embark-verticals/originals/ski-touring-experience.jpg",
-      "width": 1264,
-      "height": 848,
-      "sha256": "29c4ebda82d4bc109406311c9adcd9157ef5d3e3bf8866dadcba2c7314988be7",
-      "alt": "Alpine ski guide reviewing terrain and snowpack conditions with three backcountry skiers paused at a sunlit mountain saddle above fjord peaks",
-      "caption": "IFMGA ski guide reviewing terrain with a small touring group.",
+      "width": 2048,
+      "height": 1365,
+      "sha256": "8469f6047604300c6f4bc0f6aad623dbc396b8e059db4c90fd045fb25cc01fe1",
+      "alt": "Backcountry skier pausing along a sunlit snowy mountain ridge overlooking sweeping alpine peaks",
+      "caption": "Backcountry skier looking across high-mountain ridge terrain.",
       "focus": {
-        "x": 0.5,
-        "y": 0.46
+        "x": 0.46,
+        "y": 0.54
       },
       "provenance": {
-        "source": "Bespoke editorial photography generated for Portlink Embark (Wave 2 catalog)",
-        "creator": "Portlink AS (generated editorial asset)",
-        "license": "Owned by Portlink AS for commercial publication",
-        "generatedAt": "2026-11-30"
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brezovica,_Ferizaji_(Unsplash).jpg",
+        "creator": "Meddy Huduti",
+        "camera": "NIKON D7100 · 18mm · f/18 · ISO 200",
+        "license": "CC0 1.0 Universal",
+        "verifiedAt": "2026-11-30"
       },
       "derivatives": [
         {
           "src": "/embark-verticals/responsive/ski-touring-experience-640.webp",
           "width": 640,
-          "height": 429
+          "height": 426
         },
         {
           "src": "/embark-verticals/responsive/ski-touring-experience-960.webp",
           "width": 960,
-          "height": 644
+          "height": 640
         },
         {
-          "src": "/embark-verticals/responsive/ski-touring-experience-1264.webp",
-          "width": 1264,
-          "height": 848
+          "src": "/embark-verticals/responsive/ski-touring-experience-1440.webp",
+          "width": 1440,
+          "height": 960
         }
       ]
     },
@@ -1020,38 +1072,40 @@
       "id": "walking-tours-hero",
       "vertical": "walking-tours",
       "slot": "hero",
-      "src": "/embark-verticals/responsive/walking-tours-hero-1264.webp",
+      "src": "/embark-verticals/responsive/walking-tours-hero-1440.webp",
       "originalSrc": "/embark-verticals/originals/walking-tours-hero.jpg",
-      "width": 1264,
-      "height": 848,
-      "sha256": "ff17bc655b6fb54fc91a2dbb888a7fc19bbf19c877b7795a413920fd0a2d7f87",
-      "alt": "Small group of travellers strolling down a sunlit cobblestoned Nordic harbourfront alley lined with colourful painted timber warehouses",
-      "caption": "Guided heritage group exploring historic harbourfront timber lanes.",
+      "width": 2048,
+      "height": 1365,
+      "sha256": "20eabde5df0a08fb0c1837aab85620713f0fad18c79725b0769f716af2e1ebd2",
+      "alt": "Historic Gamla Stan waterfront buildings and spires in Stockholm reflected across icy winter water in golden light",
+      "caption": "Historic Nordic waterfront skyline along Stockholm old town.",
       "focus": {
         "x": 0.5,
-        "y": 0.54
+        "y": 0.52
       },
       "provenance": {
-        "source": "Bespoke editorial photography generated for Portlink Embark (Wave 2 catalog)",
-        "creator": "Portlink AS (generated editorial asset)",
-        "license": "Owned by Portlink AS for commercial publication",
-        "generatedAt": "2026-11-30"
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stockholm_(Unsplash).jpg",
+        "creator": "Jon Flobrant",
+        "camera": "Canon EOS 6D · 35mm · f/5.6 · ISO 200",
+        "license": "CC0 1.0 Universal",
+        "verifiedAt": "2026-11-30"
       },
       "derivatives": [
         {
           "src": "/embark-verticals/responsive/walking-tours-hero-640.webp",
           "width": 640,
-          "height": 429
+          "height": 426
         },
         {
           "src": "/embark-verticals/responsive/walking-tours-hero-960.webp",
           "width": 960,
-          "height": 644
+          "height": 640
         },
         {
-          "src": "/embark-verticals/responsive/walking-tours-hero-1264.webp",
-          "width": 1264,
-          "height": 848
+          "src": "/embark-verticals/responsive/walking-tours-hero-1440.webp",
+          "width": 1440,
+          "height": 960
         }
       ]
     },
@@ -1059,38 +1113,40 @@
       "id": "walking-tours-experience",
       "vertical": "walking-tours",
       "slot": "experience",
-      "src": "/embark-verticals/responsive/walking-tours-experience-1264.webp",
+      "src": "/embark-verticals/responsive/walking-tours-experience-1440.webp",
       "originalSrc": "/embark-verticals/originals/walking-tours-experience.jpg",
-      "width": 1264,
-      "height": 848,
-      "sha256": "ca09ad7bbdd3696b4e66323dd065eeb4018a3b0ebfaec3f567af9dc42a7f39e8",
-      "alt": "Local heritage guide holding a notebook while introducing historic Nordic architecture to an attentive small group on a sunny square",
-      "caption": "City guide introducing historic landmarks on a sunlit square.",
+      "width": 2048,
+      "height": 1365,
+      "sha256": "021b0b2a0d6d397415850094565b1ae29687e0c6fb0defe1e90ca34f768f69f8",
+      "alt": "Narrow historic Nordic street lined with warm ochre and stone townhouses dusted with fresh winter snow",
+      "caption": "Historic old-town walking street lined with heritage Nordic facades.",
       "focus": {
         "x": 0.5,
-        "y": 0.46
+        "y": 0.52
       },
       "provenance": {
-        "source": "Bespoke editorial photography generated for Portlink Embark (Wave 2 catalog)",
-        "creator": "Portlink AS (generated editorial asset)",
-        "license": "Owned by Portlink AS for commercial publication",
-        "generatedAt": "2026-11-30"
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Snowy_stockholm_street_(Unsplash).jpg",
+        "creator": "Jason Briscoe",
+        "camera": "Canon EOS 6D · 50mm · f/5.6 · ISO 640",
+        "license": "CC0 1.0 Universal",
+        "verifiedAt": "2026-11-30"
       },
       "derivatives": [
         {
           "src": "/embark-verticals/responsive/walking-tours-experience-640.webp",
           "width": 640,
-          "height": 429
+          "height": 426
         },
         {
           "src": "/embark-verticals/responsive/walking-tours-experience-960.webp",
           "width": 960,
-          "height": 644
+          "height": 640
         },
         {
-          "src": "/embark-verticals/responsive/walking-tours-experience-1264.webp",
-          "width": 1264,
-          "height": 848
+          "src": "/embark-verticals/responsive/walking-tours-experience-1440.webp",
+          "width": 1440,
+          "height": 960
         }
       ]
     },
@@ -1098,38 +1154,40 @@
       "id": "food-tours-hero",
       "vertical": "food-tours",
       "slot": "hero",
-      "src": "/embark-verticals/responsive/food-tours-hero-1264.webp",
+      "src": "/embark-verticals/responsive/food-tours-hero-1440.webp",
       "originalSrc": "/embark-verticals/originals/food-tours-hero.jpg",
-      "width": 1264,
-      "height": 848,
-      "sha256": "81a7ad96122e096e5af059a8ac86009e789fd5c8cc3eea38baf7c9b8967f5e31",
-      "alt": "Nordic culinary tasting spread with smoked salmon on rye, brown cheese and fjord oysters on crushed ice in a harbour food hall",
-      "caption": "Nordic tasting table inside a harbourfront food hall.",
+      "width": 2048,
+      "height": 1365,
+      "sha256": "cb0c799a712d5c7aec1f8adc93046efaafb817f6a7381be6d9c084f8ccba8ef6",
+      "alt": "Artisan tasting board arranged with aged cheeses, crisp flatbreads, seasonal berries and preserves on a deep navy table",
+      "caption": "Artisanal cheese, berry and preserve tasting board set for a small group.",
       "focus": {
         "x": 0.5,
-        "y": 0.52
+        "y": 0.5
       },
       "provenance": {
-        "source": "Bespoke editorial photography generated for Portlink Embark (Wave 1 pilot)",
-        "creator": "Portlink AS (generated editorial asset)",
-        "license": "Owned by Portlink AS for commercial publication",
-        "generatedAt": "2026-11-30"
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Summer_Cheese_Platter_(Unsplash).jpg",
+        "creator": "Brooke Lark",
+        "camera": "Canon EOS 5D Mark III · 40mm · f/5 · ISO 800",
+        "license": "CC0 1.0 Universal",
+        "verifiedAt": "2026-11-30"
       },
       "derivatives": [
         {
           "src": "/embark-verticals/responsive/food-tours-hero-640.webp",
           "width": 640,
-          "height": 429
+          "height": 426
         },
         {
           "src": "/embark-verticals/responsive/food-tours-hero-960.webp",
           "width": 960,
-          "height": 644
+          "height": 640
         },
         {
-          "src": "/embark-verticals/responsive/food-tours-hero-1264.webp",
-          "width": 1264,
-          "height": 848
+          "src": "/embark-verticals/responsive/food-tours-hero-1440.webp",
+          "width": 1440,
+          "height": 960
         }
       ]
     },
@@ -1137,38 +1195,40 @@
       "id": "food-tours-experience",
       "vertical": "food-tours",
       "slot": "experience",
-      "src": "/embark-verticals/responsive/food-tours-experience-1264.webp",
+      "src": "/embark-verticals/responsive/food-tours-experience-1440.webp",
       "originalSrc": "/embark-verticals/originals/food-tours-experience.jpg",
-      "width": 1264,
-      "height": 848,
-      "sha256": "ab02b9988287af1a176ced5a8ce42e534b9c2df92d1a792487643c09381b38b6",
-      "alt": "Small group of five travellers gathered around an oak tasting counter while a local culinary guide introduces Nordic dishes",
-      "caption": "Small-group tasting stop led by a local culinary guide.",
+      "width": 2048,
+      "height": 1383,
+      "sha256": "6e5ba5b55578476dff07b5b266a888440d16c2e3b2200311f0dfc1a3c54f9a35",
+      "alt": "Plated coastal seafood tasting dish with poached shellfish, herbs and delicate sauce served in fine ceramic",
+      "caption": "Plated coastal seafood course served at a culinary tasting stop.",
       "focus": {
         "x": 0.5,
-        "y": 0.44
+        "y": 0.52
       },
       "provenance": {
-        "source": "Bespoke editorial photography generated for Portlink Embark (Wave 1 pilot)",
-        "creator": "Portlink AS (generated editorial asset)",
-        "license": "Owned by Portlink AS for commercial publication",
-        "generatedAt": "2026-11-30"
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gourmet_Seafood_(Unsplash).jpg",
+        "creator": "Julien Sarazin",
+        "camera": "NIKON D700 · 50mm · f/5.6 · ISO 640",
+        "license": "CC0 1.0 Universal",
+        "verifiedAt": "2026-11-30"
       },
       "derivatives": [
         {
           "src": "/embark-verticals/responsive/food-tours-experience-640.webp",
           "width": 640,
-          "height": 429
+          "height": 432
         },
         {
           "src": "/embark-verticals/responsive/food-tours-experience-960.webp",
           "width": 960,
-          "height": 644
+          "height": 648
         },
         {
-          "src": "/embark-verticals/responsive/food-tours-experience-1264.webp",
-          "width": 1264,
-          "height": 848
+          "src": "/embark-verticals/responsive/food-tours-experience-1440.webp",
+          "width": 1440,
+          "height": 972
         }
       ]
     },
@@ -1176,38 +1236,40 @@
       "id": "bike-tours-hero",
       "vertical": "bike-tours",
       "slot": "hero",
-      "src": "/embark-verticals/responsive/bike-tours-hero-1264.webp",
+      "src": "/embark-verticals/responsive/bike-tours-hero-1440.webp",
       "originalSrc": "/embark-verticals/originals/bike-tours-hero.jpg",
-      "width": 1264,
-      "height": 848,
-      "sha256": "53372e74ca0958b96f474df1bbc0ae26ada1c0a1018215018e4a880319c91260",
-      "alt": "Group of five cyclists on sleek urban e-bikes riding along a scenic Scandinavian harbour waterfront promenade in crisp morning sunlight",
-      "caption": "Guided e-bike group riding along a Scandinavian waterfront cycle path.",
+      "width": 2048,
+      "height": 1365,
+      "sha256": "4ae66b785f741cdef8b0fb8c5bd7e670e901292bc588b3789ccd9560da9c2869",
+      "alt": "Three cyclists riding single file down a quiet scenic mountain road toward snow-capped alpine peaks",
+      "caption": "Guided cyclists riding a scenic mountain road toward snow-capped peaks.",
       "focus": {
-        "x": 0.5,
-        "y": 0.54
+        "x": 0.44,
+        "y": 0.5
       },
       "provenance": {
-        "source": "Bespoke editorial photography generated for Portlink Embark (Wave 2 catalog)",
-        "creator": "Portlink AS (generated editorial asset)",
-        "license": "Owned by Portlink AS for commercial publication",
-        "generatedAt": "2026-11-30"
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Spring_Biking_on_the_Teton_Park_Road_(52098552658).jpg",
+        "creator": "GrandTetonNPS",
+        "camera": "Canon EOS Rebel T7i · 56mm · f/6.3 · ISO 100",
+        "license": "Public Domain (PDM)",
+        "verifiedAt": "2026-11-30"
       },
       "derivatives": [
         {
           "src": "/embark-verticals/responsive/bike-tours-hero-640.webp",
           "width": 640,
-          "height": 429
+          "height": 426
         },
         {
           "src": "/embark-verticals/responsive/bike-tours-hero-960.webp",
           "width": 960,
-          "height": 644
+          "height": 640
         },
         {
-          "src": "/embark-verticals/responsive/bike-tours-hero-1264.webp",
-          "width": 1264,
-          "height": 848
+          "src": "/embark-verticals/responsive/bike-tours-hero-1440.webp",
+          "width": 1440,
+          "height": 960
         }
       ]
     },
@@ -1215,38 +1277,40 @@
       "id": "bike-tours-experience",
       "vertical": "bike-tours",
       "slot": "experience",
-      "src": "/embark-verticals/responsive/bike-tours-experience-1264.webp",
+      "src": "/embark-verticals/responsive/bike-tours-experience-1440.webp",
       "originalSrc": "/embark-verticals/originals/bike-tours-experience.jpg",
-      "width": 1264,
-      "height": 848,
-      "sha256": "5e187783beb5d910bd00d1dff2e0c75e1ce1e9ccf270dbb1fdae3672f106764a",
-      "alt": "Cycling guide adjusting saddle height and handing helmets to guests beside a tidy rack of modern grey e-bikes outside a brick waterfront hub",
-      "caption": "Guide fitting e-bikes and helmets at the waterfront hub.",
+      "width": 2048,
+      "height": 1365,
+      "sha256": "596777b6fcba0398c875e4cbca0ed6eccffb0873415ded9dea16a19b008a1b12",
+      "alt": "Cyclist paused beside a modern step-through e-bike at a sunlit overlook above a forested mountain river valley",
+      "caption": "Rider pausing with an e-bike above a forested mountain river valley.",
       "focus": {
-        "x": 0.5,
+        "x": 0.34,
         "y": 0.46
       },
       "provenance": {
-        "source": "Bespoke editorial photography generated for Portlink Embark (Wave 2 catalog)",
-        "creator": "Portlink AS (generated editorial asset)",
-        "license": "Owned by Portlink AS for commercial publication",
-        "generatedAt": "2026-11-30"
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Biking_in_Glacier_(48490236876).jpg",
+        "creator": "GlacierNPS",
+        "camera": "Canon EOS 5D Mark IV · 100mm · f/5.6 · ISO 100",
+        "license": "Public Domain (PDM)",
+        "verifiedAt": "2026-11-30"
       },
       "derivatives": [
         {
           "src": "/embark-verticals/responsive/bike-tours-experience-640.webp",
           "width": 640,
-          "height": 429
+          "height": 426
         },
         {
           "src": "/embark-verticals/responsive/bike-tours-experience-960.webp",
           "width": 960,
-          "height": 644
+          "height": 640
         },
         {
-          "src": "/embark-verticals/responsive/bike-tours-experience-1264.webp",
-          "width": 1264,
-          "height": 848
+          "src": "/embark-verticals/responsive/bike-tours-experience-1440.webp",
+          "width": 1440,
+          "height": 960
         }
       ]
     },
@@ -1254,38 +1318,40 @@
       "id": "bus-day-tours-hero",
       "vertical": "bus-day-tours",
       "slot": "hero",
-      "src": "/embark-verticals/responsive/bus-day-tours-hero-1264.webp",
+      "src": "/embark-verticals/responsive/bus-day-tours-hero-1440.webp",
       "originalSrc": "/embark-verticals/originals/bus-day-tours-hero.jpg",
-      "width": 1264,
-      "height": 848,
-      "sha256": "6860c20db83ea68670f8f8056c3f35f07427a6b46efa94c10f4e157e00cb2589",
-      "alt": "Clean dark-navy modern touring coach gliding along a dramatic winding Norwegian fjord mountain road with waterfalls and valley views",
-      "caption": "Touring coach climbing a scenic Norwegian fjord valley pass.",
+      "width": 2048,
+      "height": 1360,
+      "sha256": "6069131b8fec0a8515b8ee0f2800359e0be48e04e4fa14fd2ea6fd3a2f34c421",
+      "alt": "Dark green scenic day-tour bus rounding a winding mountain tundra road beneath sweeping alpine slopes",
+      "caption": "Day-tour coach climbing a sweeping alpine mountain pass road.",
       "focus": {
-        "x": 0.52,
+        "x": 0.42,
         "y": 0.56
       },
       "provenance": {
-        "source": "Bespoke editorial photography generated for Portlink Embark (Wave 2 catalog)",
-        "creator": "Portlink AS (generated editorial asset)",
-        "license": "Owned by Portlink AS for commercial publication",
-        "generatedAt": "2026-11-30"
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Any_Ordinary_Day-_Shuttle_Bus_(7945554054).jpg",
+        "creator": "Denali National Park and Preserve",
+        "camera": "NIKON D300S · 38mm · f/14 · ISO 320",
+        "license": "Public Domain (PDM)",
+        "verifiedAt": "2026-11-30"
       },
       "derivatives": [
         {
           "src": "/embark-verticals/responsive/bus-day-tours-hero-640.webp",
           "width": 640,
-          "height": 429
+          "height": 425
         },
         {
           "src": "/embark-verticals/responsive/bus-day-tours-hero-960.webp",
           "width": 960,
-          "height": 644
+          "height": 638
         },
         {
-          "src": "/embark-verticals/responsive/bus-day-tours-hero-1264.webp",
-          "width": 1264,
-          "height": 848
+          "src": "/embark-verticals/responsive/bus-day-tours-hero-1440.webp",
+          "width": 1440,
+          "height": 956
         }
       ]
     },
@@ -1293,38 +1359,40 @@
       "id": "bus-day-tours-experience",
       "vertical": "bus-day-tours",
       "slot": "experience",
-      "src": "/embark-verticals/responsive/bus-day-tours-experience-1264.webp",
+      "src": "/embark-verticals/responsive/bus-day-tours-experience-1440.webp",
       "originalSrc": "/embark-verticals/originals/bus-day-tours-experience.jpg",
-      "width": 1264,
-      "height": 848,
-      "sha256": "e38bd0154b88006015e1bc24fcec769e92060c8a2943d91ea23e55ccc493e6c3",
-      "alt": "Coach tour leader in a navy jacket welcoming a small line of travellers boarding a modern touring minibus at a sunlit harbourfront pier",
-      "caption": "Tour leader welcoming day-trip guests aboard at the pier pickup.",
+      "width": 2048,
+      "height": 1367,
+      "sha256": "59f6722fc90616d85769bfa19860a3db9a5db196730f416842869afc08c9b8a1",
+      "alt": "Sightseeing passengers seen from behind inside an open-top mountain tour coach overlooking a deep blue alpine lake",
+      "caption": "Day-trip passengers taking in mountain lake views from an open-top coach.",
       "focus": {
-        "x": 0.5,
+        "x": 0.56,
         "y": 0.46
       },
       "provenance": {
-        "source": "Bespoke editorial photography generated for Portlink Embark (Wave 2 catalog)",
-        "creator": "Portlink AS (generated editorial asset)",
-        "license": "Owned by Portlink AS for commercial publication",
-        "generatedAt": "2026-11-30"
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sun_Road-_Red_Bus_Tour_(29951564264).jpg",
+        "creator": "GlacierNPS",
+        "camera": "NIKON D800E · 16mm · f/16 · ISO 640",
+        "license": "Public Domain (PDM)",
+        "verifiedAt": "2026-11-30"
       },
       "derivatives": [
         {
           "src": "/embark-verticals/responsive/bus-day-tours-experience-640.webp",
           "width": 640,
-          "height": 429
+          "height": 427
         },
         {
           "src": "/embark-verticals/responsive/bus-day-tours-experience-960.webp",
           "width": 960,
-          "height": 644
+          "height": 641
         },
         {
-          "src": "/embark-verticals/responsive/bus-day-tours-experience-1264.webp",
-          "width": 1264,
-          "height": 848
+          "src": "/embark-verticals/responsive/bus-day-tours-experience-1440.webp",
+          "width": 1440,
+          "height": 961
         }
       ]
     },
@@ -1332,38 +1400,40 @@
       "id": "wildlife-photography-tours-hero",
       "vertical": "wildlife-photography-tours",
       "slot": "hero",
-      "src": "/embark-verticals/responsive/wildlife-photography-tours-hero-1264.webp",
+      "src": "/embark-verticals/responsive/wildlife-photography-tours-hero-1440.webp",
       "originalSrc": "/embark-verticals/originals/wildlife-photography-tours-hero.jpg",
-      "width": 1264,
-      "height": 848,
-      "sha256": "004620c1cc26e03fffeeae08b56ab0a351404fe3e107e1fd78fe6e13d5b86515",
-      "alt": "Three wildlife photographers with telephoto lenses on tripods quietly observing a wild musk ox across misty Nordic highland tundra in morning light",
-      "caption": "Small-group wildlife photographers tracking musk ox on highland tundra.",
+      "width": 2048,
+      "height": 1365,
+      "sha256": "338bf6059f2a9b695a06dcf3359f6826436af79a33a1c087420be1ade98a84af",
+      "alt": "Wild white Arctic fox seated calmly on wind-sculpted snow during crisp blue-hour light in Iceland",
+      "caption": "Wild Arctic fox photographed in crisp blue-hour snow in Iceland.",
       "focus": {
-        "x": 0.5,
-        "y": 0.52
+        "x": 0.38,
+        "y": 0.54
       },
       "provenance": {
-        "source": "Bespoke editorial photography generated for Portlink Embark (Wave 2 catalog)",
-        "creator": "Portlink AS (generated editorial asset)",
-        "license": "Owned by Portlink AS for commercial publication",
-        "generatedAt": "2026-11-30"
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arctic_Fox,_Iceland_2_(Unsplash).jpg",
+        "creator": "Jonatan Pie",
+        "camera": "SONY ILCE-7R · 300mm · f/10 · ISO 1600",
+        "license": "CC0 1.0 Universal",
+        "verifiedAt": "2026-11-30"
       },
       "derivatives": [
         {
           "src": "/embark-verticals/responsive/wildlife-photography-tours-hero-640.webp",
           "width": 640,
-          "height": 429
+          "height": 426
         },
         {
           "src": "/embark-verticals/responsive/wildlife-photography-tours-hero-960.webp",
           "width": 960,
-          "height": 644
+          "height": 640
         },
         {
-          "src": "/embark-verticals/responsive/wildlife-photography-tours-hero-1264.webp",
-          "width": 1264,
-          "height": 848
+          "src": "/embark-verticals/responsive/wildlife-photography-tours-hero-1440.webp",
+          "width": 1440,
+          "height": 960
         }
       ]
     },
@@ -1371,38 +1441,40 @@
       "id": "wildlife-photography-tours-experience",
       "vertical": "wildlife-photography-tours",
       "slot": "experience",
-      "src": "/embark-verticals/responsive/wildlife-photography-tours-experience-1264.webp",
+      "src": "/embark-verticals/responsive/wildlife-photography-tours-experience-1440.webp",
       "originalSrc": "/embark-verticals/originals/wildlife-photography-tours-experience.jpg",
-      "width": 1264,
-      "height": 848,
-      "sha256": "3dd521e1f466ab03982f38d50d159b8d5bfc7aeb55ead297b98da4047fa8fbce",
-      "alt": "Photography safari guide reviewing a camera viewfinder beside two bundled-up guests on a rocky Scandinavian coastal headland above a misty fjord",
-      "caption": "Photo guide reviewing field compositions with two safari guests.",
+      "width": 2048,
+      "height": 1365,
+      "sha256": "56af25c2b9c9fa0e755b7e7b446f8e4817453b160a9132e1b360314450c37c6c",
+      "alt": "Field photographer in a red weatherproof shell seen from behind framing snow-dusted mountain ridges",
+      "caption": "Field photographer framing alpine ridges on a wildlife safari.",
       "focus": {
-        "x": 0.5,
+        "x": 0.46,
         "y": 0.46
       },
       "provenance": {
-        "source": "Bespoke editorial photography generated for Portlink Embark (Wave 2 catalog)",
-        "creator": "Portlink AS (generated editorial asset)",
-        "license": "Owned by Portlink AS for commercial publication",
-        "generatedAt": "2026-11-30"
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Photographer_Hiking_(Unsplash).jpg",
+        "creator": "Cameron Kirby",
+        "camera": "SONY ILCE-6000 · 50mm · f/1.8 · ISO 400",
+        "license": "CC0 1.0 Universal",
+        "verifiedAt": "2026-11-30"
       },
       "derivatives": [
         {
           "src": "/embark-verticals/responsive/wildlife-photography-tours-experience-640.webp",
           "width": 640,
-          "height": 429
+          "height": 426
         },
         {
           "src": "/embark-verticals/responsive/wildlife-photography-tours-experience-960.webp",
           "width": 960,
-          "height": 644
+          "height": 640
         },
         {
-          "src": "/embark-verticals/responsive/wildlife-photography-tours-experience-1264.webp",
-          "width": 1264,
-          "height": 848
+          "src": "/embark-verticals/responsive/wildlife-photography-tours-experience-1440.webp",
+          "width": 1440,
+          "height": 960
         }
       ]
     },
@@ -1410,38 +1482,40 @@
       "id": "brewery-winery-tours-hero",
       "vertical": "brewery-winery-tours",
       "slot": "hero",
-      "src": "/embark-verticals/responsive/brewery-winery-tours-hero-1264.webp",
+      "src": "/embark-verticals/responsive/brewery-winery-tours-hero-1440.webp",
       "originalSrc": "/embark-verticals/originals/brewery-winery-tours-hero.jpg",
-      "width": 1264,
-      "height": 848,
-      "sha256": "d8f1cc3a719193c897e1d47d768a442bd500f7ffe5253363219de2a855ff85e9",
-      "alt": "Stainless steel fermentation tanks and oak cider barrels inside a sunlit Nordic brick-and-timber brewhouse with tasting flights on an oak table",
-      "caption": "Nordic brewhouse tasting table beside oak barrels and fermentation tanks.",
+      "width": 2048,
+      "height": 1365,
+      "sha256": "cdf08a72437e2e13fae52c8102a2ba5ead05766c97b06682c5b87f15a79d9d16",
+      "alt": "Sunlit vineyard trellises overlooking a mist-filled valley under a pastel golden-hour sky",
+      "caption": "Estate vineyard rows overlooking a mist-filled valley at dusk.",
       "focus": {
         "x": 0.5,
-        "y": 0.54
+        "y": 0.58
       },
       "provenance": {
-        "source": "Bespoke editorial photography generated for Portlink Embark (Wave 2 catalog)",
-        "creator": "Portlink AS (generated editorial asset)",
-        "license": "Owned by Portlink AS for commercial publication",
-        "generatedAt": "2026-11-30"
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vineyard_during_sunset_(Unsplash).jpg",
+        "creator": "Karsten Würth (@inf1783)",
+        "camera": "Pentax K-S2 · 18mm · f/8 · ISO 100",
+        "license": "CC0 1.0 Universal",
+        "verifiedAt": "2026-11-30"
       },
       "derivatives": [
         {
           "src": "/embark-verticals/responsive/brewery-winery-tours-hero-640.webp",
           "width": 640,
-          "height": 429
+          "height": 426
         },
         {
           "src": "/embark-verticals/responsive/brewery-winery-tours-hero-960.webp",
           "width": 960,
-          "height": 644
+          "height": 640
         },
         {
-          "src": "/embark-verticals/responsive/brewery-winery-tours-hero-1264.webp",
-          "width": 1264,
-          "height": 848
+          "src": "/embark-verticals/responsive/brewery-winery-tours-hero-1440.webp",
+          "width": 1440,
+          "height": 960
         }
       ]
     },
@@ -1449,38 +1523,40 @@
       "id": "brewery-winery-tours-experience",
       "vertical": "brewery-winery-tours",
       "slot": "experience",
-      "src": "/embark-verticals/responsive/brewery-winery-tours-experience-1264.webp",
+      "src": "/embark-verticals/responsive/brewery-winery-tours-experience-1440.webp",
       "originalSrc": "/embark-verticals/originals/brewery-winery-tours-experience.jpg",
-      "width": 1264,
-      "height": 848,
-      "sha256": "3311352a48772508ec9848b6b89923558c4498439f8e7539b8033334ae7d0bde",
-      "alt": "Head brewer in an apron pouring golden craft cider samples into tasting glasses across a warm wooden bar for an attentive small group of visitors",
-      "caption": "Head brewer pouring a guided tasting flight across the taproom bar.",
+      "width": 2048,
+      "height": 1367,
+      "sha256": "628c84e8c605146da8af986560882b5444df1fc790882e2dea7262ac00b8364a",
+      "alt": "Craft stout tasting glass and flight paddles arranged across a weathered oak barrel top in warm taproom light",
+      "caption": "Craft beer tasting flight served atop a weathered oak barrel.",
       "focus": {
-        "x": 0.5,
-        "y": 0.46
+        "x": 0.46,
+        "y": 0.52
       },
       "provenance": {
-        "source": "Bespoke editorial photography generated for Portlink Embark (Wave 2 catalog)",
-        "creator": "Portlink AS (generated editorial asset)",
-        "license": "Owned by Portlink AS for commercial publication",
-        "generatedAt": "2026-11-30"
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beer_on_a_barrel_top_(Unsplash).jpg",
+        "creator": "Alice Donovan Rouse",
+        "camera": "NIKON D750 · 35mm · f/2.5 · ISO 250",
+        "license": "CC0 1.0 Universal",
+        "verifiedAt": "2026-11-30"
       },
       "derivatives": [
         {
           "src": "/embark-verticals/responsive/brewery-winery-tours-experience-640.webp",
           "width": 640,
-          "height": 429
+          "height": 427
         },
         {
           "src": "/embark-verticals/responsive/brewery-winery-tours-experience-960.webp",
           "width": 960,
-          "height": 644
+          "height": 641
         },
         {
-          "src": "/embark-verticals/responsive/brewery-winery-tours-experience-1264.webp",
-          "width": 1264,
-          "height": 848
+          "src": "/embark-verticals/responsive/brewery-winery-tours-experience-1440.webp",
+          "width": 1440,
+          "height": 961
         }
       ]
     },
@@ -1488,38 +1564,40 @@
       "id": "zipline-adventure-parks-hero",
       "vertical": "zipline-adventure-parks",
       "slot": "hero",
-      "src": "/embark-verticals/responsive/zipline-adventure-parks-hero-1264.webp",
+      "src": "/embark-verticals/responsive/zipline-adventure-parks-hero-1440.webp",
       "originalSrc": "/embark-verticals/originals/zipline-adventure-parks-hero.jpg",
-      "width": 1264,
-      "height": 848,
-      "sha256": "fb60b94e37773d010eb801c04e34dabf5ed5da6590880f6046c669c1dfba8612",
-      "alt": "Guest in climbing harness and helmet gliding along a high forest zipline spanning a sunlit Nordic pine canyon and emerald river gorge",
-      "caption": "Climber crossing a sunlit Nordic pine canyon by zipline.",
+      "width": 2048,
+      "height": 1366,
+      "sha256": "803bbdef096baf920b91c8e1c4713fe2a80b968b080996299fa59836e658cb49",
+      "alt": "Adventurer crossing a high timber-and-cable suspension bridge stretching through a dense evergreen forest canopy",
+      "caption": "High timber-and-cable canopy suspension bridge spanning an evergreen gorge.",
       "focus": {
         "x": 0.5,
-        "y": 0.46
+        "y": 0.48
       },
       "provenance": {
-        "source": "Bespoke editorial photography generated for Portlink Embark (Wave 2 catalog)",
-        "creator": "Portlink AS (generated editorial asset)",
-        "license": "Owned by Portlink AS for commercial publication",
-        "generatedAt": "2026-11-30"
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bridge_in_green_woods_(Unsplash).jpg",
+        "creator": "Eric Huang",
+        "camera": "SONY ILCE-7M2 · 24mm · f/2.8 · ISO 800",
+        "license": "CC0 1.0 Universal",
+        "verifiedAt": "2026-11-30"
       },
       "derivatives": [
         {
           "src": "/embark-verticals/responsive/zipline-adventure-parks-hero-640.webp",
           "width": 640,
-          "height": 429
+          "height": 427
         },
         {
           "src": "/embark-verticals/responsive/zipline-adventure-parks-hero-960.webp",
           "width": 960,
-          "height": 644
+          "height": 640
         },
         {
-          "src": "/embark-verticals/responsive/zipline-adventure-parks-hero-1264.webp",
-          "width": 1264,
-          "height": 848
+          "src": "/embark-verticals/responsive/zipline-adventure-parks-hero-1440.webp",
+          "width": 1440,
+          "height": 960
         }
       ]
     },
@@ -1527,38 +1605,40 @@
       "id": "zipline-adventure-parks-experience",
       "vertical": "zipline-adventure-parks",
       "slot": "experience",
-      "src": "/embark-verticals/responsive/zipline-adventure-parks-experience-1264.webp",
+      "src": "/embark-verticals/responsive/zipline-adventure-parks-experience-1440.webp",
       "originalSrc": "/embark-verticals/originals/zipline-adventure-parks-experience.jpg",
-      "width": 1264,
-      "height": 848,
-      "sha256": "7bc235ea94d33ce491eecb1f4dc1cbc336a170e50457a3e2a5f28c6371341ef1",
-      "alt": "Adventure park instructor checking harness carabiners and safety lanyards for three guests on a timber treetop platform in a Nordic pine forest",
-      "caption": "Instructor checking harnesses on the treetop launch platform.",
+      "width": 2048,
+      "height": 1365,
+      "sha256": "9916aac88874a912eb097583d2fbcf3913e96623c83a8cb9fdf78498b193f8e9",
+      "alt": "Harnessed climber ascending a steep sunlit sandstone cliff face above a high canyon ridge",
+      "caption": "Harnessed climber ascending a steep sunlit vertical rock route.",
       "focus": {
-        "x": 0.5,
-        "y": 0.46
+        "x": 0.44,
+        "y": 0.48
       },
       "provenance": {
-        "source": "Bespoke editorial photography generated for Portlink Embark (Wave 2 catalog)",
-        "creator": "Portlink AS (generated editorial asset)",
-        "license": "Owned by Portlink AS for commercial publication",
-        "generatedAt": "2026-11-30"
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Extreme_Climbing_(Unsplash).jpg",
+        "creator": "Cindy Chen",
+        "camera": "SONY ILCE-7 · 35mm · f/5.6 · ISO 100",
+        "license": "CC0 1.0 Universal",
+        "verifiedAt": "2026-11-30"
       },
       "derivatives": [
         {
           "src": "/embark-verticals/responsive/zipline-adventure-parks-experience-640.webp",
           "width": 640,
-          "height": 429
+          "height": 426
         },
         {
           "src": "/embark-verticals/responsive/zipline-adventure-parks-experience-960.webp",
           "width": 960,
-          "height": 644
+          "height": 640
         },
         {
-          "src": "/embark-verticals/responsive/zipline-adventure-parks-experience-1264.webp",
-          "width": 1264,
-          "height": 848
+          "src": "/embark-verticals/responsive/zipline-adventure-parks-experience-1440.webp",
+          "width": 1440,
+          "height": 960
         }
       ]
     }

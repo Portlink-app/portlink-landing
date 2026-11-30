@@ -26,7 +26,7 @@ export const EXPERIENCES_VERTICALS: readonly VerticalConfig[] = [
       photoKey: 'brewery-winery-tours-hero',
       surface: {
         product: 'embark',
-        source: '/embark-verticals/responsive/brewery-winery-tours-hero-1264.webp',
+        source: '/embark-verticals/responsive/brewery-winery-tours-hero-1440.webp',
         context: 'Hardanger Sider & Bryggeri · Taproom',
         title: "Today's tasting sessions",
         meta: 'Sat 22.08.2026 · 4 guided tastings · Barrel Hall & Orchard',
@@ -209,7 +209,7 @@ export const EXPERIENCES_VERTICALS: readonly VerticalConfig[] = [
       lead: 'Take Vipps MobilePay and Stripe cards for weekend tastings, sell tasting gift cards online and export clean accounting rows once configured.',
       surface: {
         product: 'embark',
-        source: '/embark-verticals/responsive/brewery-winery-tours-experience-1264.webp',
+        source: '/embark-verticals/responsive/brewery-winery-tours-experience-1440.webp',
         context: 'Hardanger Sider & Bryggeri · Settlement',
         title: 'Tastings, gift cards & group bills',
         meta: 'Sat 22.08.2026 · Vipps, Stripe & B2B invoicing',
@@ -300,7 +300,7 @@ export const EXPERIENCES_VERTICALS: readonly VerticalConfig[] = [
       photoKey: 'zipline-adventure-parks-hero',
       surface: {
         product: 'embark',
-        source: '/embark-verticals/responsive/zipline-adventure-parks-hero-1264.webp',
+        source: '/embark-verticals/responsive/zipline-adventure-parks-hero-1440.webp',
         context: 'Voss Canyon Zipline & Park · Ops',
         title: "Today's harness waves",
         meta: 'Sun 16.08.2026 · 6 timed waves · 36 harnesses active',
@@ -483,7 +483,7 @@ export const EXPERIENCES_VERTICALS: readonly VerticalConfig[] = [
       lead: 'Take Vipps MobilePay and Stripe cards for weekend climbers, invoice schools and clubs, and export to Fiken, Tripletex or e-conomic once configured.',
       surface: {
         product: 'embark',
-        source: '/embark-verticals/responsive/zipline-adventure-parks-experience-1264.webp',
+        source: '/embark-verticals/responsive/zipline-adventure-parks-experience-1440.webp',
         context: 'Voss Canyon Zipline & Park · Settlement',
         title: 'Passes, gloves & group bills',
         meta: 'Sun 16.08.2026 · Vipps, Stripe & B2B invoicing',

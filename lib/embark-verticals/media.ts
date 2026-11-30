@@ -15,9 +15,11 @@ export interface VerticalMediaManifestEntry {
   focus: { x: number; y: number }
   provenance: {
     source: string
+    sourceUrl: string
     creator: string
+    camera: string
     license: string
-    generatedAt: string
+    verifiedAt: string
   }
   derivatives: readonly { src: string; width: number; height: number }[]
 }

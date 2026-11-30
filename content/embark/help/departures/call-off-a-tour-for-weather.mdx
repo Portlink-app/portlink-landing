@@ -1,0 +1,66 @@
+---
+title: Call off a tour for weather
+description: Read the weather in On Tour, record that a trip did not run, then move, refund and tell the guests from the office, knowing exactly what each button does.
+keyword: weather cancellation boat tour
+status: draft
+updated: 2026-11-30
+related: [/embark/guides/weather-cancellation-policy-for-boat-tours/, /embark/help/bookings/cancel-and-refund-a-booking/, /embark/help/departures/generate-departures-for-a-season/]
+---
+
+Weather calls are made in two places. At the pier, the guide sees the forecast in On Tour and can record that the trip did not run. In the office, an admin decides what happens to the guests: move them to another departure, refund them, or both. Embark keeps these apart on purpose, so a guide in the field never triggers a refund. This page says exactly what each button does, so nothing is done twice or left undone.
+
+## Before you start
+
+- Set the **Weather location** under **Settings**, **Company**. Without it, On Tour shows no forecast.
+- A guide can only call off departures they are assigned to. Refunds, cancelling a departure and the guest emails need an admin.
+
+## 1. Read the weather in On Tour
+
+Open **On Tour** and pick today's departure. Under the tour name, Embark shows the current forecast from Yr (met.no) for your weather location: the sky and temperature, the wind in metres per second with its direction, fog when it covers more than 30 %, and rain in millimetres. The wind is marked **Strong wind** from 10.7 m/s and **Gale** from 17.1 m/s, which is shown in red. The forecast refreshes every 10 minutes.
+
+The forecast is there to support the skipper's call. Embark does not cancel anything because of it. For an early warning, Embark notifies admins when a departure within the next 24 hours is forecast by Yr to have wind above 12 m/s. This notification, **Weather warnings (wind > 12 m/s)**, is on unless someone has turned it off.
+
+## 2. Tell the office
+
+At the bottom of On Tour, under **Tell the office**, the guide has three buttons:
+
+- **Bad weather** flags the departure as weather affected. It cancels nothing; the flag shows in the tour report. Tap it again to turn it off.
+- **Delayed** flags that the trip is running late.
+- **Call off tour** records that the trip did not run.
+
+<Shot src="/embark-help/call-off-a-tour-for-weather-on-tour.webp" alt="The top and bottom of the On Tour screen: the weather and wind under the tour name, and the Tell the office section with Delayed, Bad weather and Call off tour." caption="On Tour, top and bottom of the screen. The forecast under the tour name; the flags and Call off tour at the end of the page." width="2048" height="804" />
+
+## 3. Call off the tour
+
+**Call off tour** asks for a **Reason (required)**, a short note to the office such as "Seas too rough, could not sail out", and the guide confirms with **Call off tour**.
+
+What happens, and what does not:
+
+- The departure is marked **Called off** and On Tour closes for it.
+- Admins get a warning notice that the tour was called off in the field and that refunds and guest messages are still to do.
+- Guests are **not** emailed, nothing is refunded and the bookings stay as they are.
+
+<Shot src="/embark-help/call-off-a-tour-for-weather-dialog.webp" alt="The Call off tour dialog explaining that it does not refund or notify guests, with a required reason field." caption="Call off tour records the decision. The guests are handled from the office." width="1035" height="880" narrow="true" />
+
+## 4. Look after the guests
+
+Start with the guests who want another day, then refund the rest.
+
+**Move the guests who want another day.** Open each booking (the departure page lists them) and choose **Move**. Pick a departure of the same tour with room, keep **Email the guest the new time** on, and click **Move booking**. The guest gets an email with the new time, the price stays as it is and the seats move with the booking.
+
+**Refund the rest.** How depends on whether the departure was called off first.
+
+- **If the departure has not been called off**, for example when the office decides the evening before, open the departure and choose **Cancel departure**. Write the **Reason**, which goes into the email to every guest (one field per language you send emails in), tick the box that confirms you understand, and click **Confirm cancellation**. Embark cancels the departure, refunds every paid booking in full and emails every guest on it. Card payments go back to the card; bookings paid by cash or invoice are listed as refunds you pay out yourself, and those guests are asked to reply with their bank account details. A summary shows how many were refunded and emailed. This cannot be undone.
+- **If the guide has called it off**, the departure page no longer offers **Cancel departure**. Refund each remaining booking with **Refund booking** instead. The dialog suggests the amount from the booking's cancellation terms, which are meant for guests who cancel, so change it to the full amount when the weather is the reason. The guest gets a refund confirmation email. Write to guests with **Send email** about the cancellation itself, because a single refund does not explain why.
+
+See [Cancel and refund a booking](/embark/help/bookings/cancel-and-refund-a-booking/) for how card, cash and gift card payments come back.
+
+<Note title="Move before you cancel the departure">
+**Cancel departure** refunds and emails every guest still on the departure, in one go. Move the bookings that should go to another day first, then cancel the departure for the rest.
+</Note>
+
+## When the call is made days ahead
+
+If the forecast makes the decision before the day, the office can cancel the departure directly with **Cancel departure**; there is no need to call it off in On Tour first. For a tour made by a rule, closing the date on the tour's **Availability** tab also stops new bookings on it: see [Generate departures for a season](/embark/help/departures/generate-departures-for-a-season/).
+
+For how to write a weather policy guests accept, read [A weather cancellation policy for boat tours](/embark/guides/weather-cancellation-policy-for-boat-tours/).

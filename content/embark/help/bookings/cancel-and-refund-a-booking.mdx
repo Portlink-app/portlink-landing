@@ -1,0 +1,64 @@
+---
+title: Cancel and refund a booking
+description: Refund and close a single booking by the cancellation terms it was made on, take one guest off a booking, or move it to another departure, and know what the guest is told.
+keyword: refund tour booking
+status: draft
+updated: 2026-11-30
+related: [/embark/help/bookings/let-guests-cancel-or-move/, /embark/help/payments/accept-card-payments-with-stripe/, /embark/help/departures/call-off-a-tour-for-weather/]
+---
+
+When one guest cancels, you handle it on their booking. **Refund booking** gives money back and closes the booking, **Move** puts it on another departure of the same tour, and on the departure you can take a single guest off a booking that has several. If the whole departure is off, for example for weather, cancel the departure instead: see [Call off a tour for weather](/embark/help/departures/call-off-a-tour-for-weather/).
+
+## Before you start
+
+- Refunds, cancellation terms and removing guests need an admin in Embark. Moving a booking can also be done by staff.
+- Card refunds go back through Stripe, so card payments must be [connected](/embark/help/payments/accept-card-payments-with-stripe/).
+
+## 1. Set your cancellation terms
+
+The terms decide what Embark suggests when you refund, and what a guest gets back if they [cancel themselves](/embark/help/bookings/let-guests-cancel-or-move/).
+
+Go to **Tours**, open a tour and choose the **Booking** tab. The **Cancellation** card shows the terms that apply. Click **Edit terms** and add one row per step: **Hours before** the start and **Percent back**. For example 48 hours and 100, then 24 hours and 50, means a full refund until two days before, half until the day before, and nothing after that. Use **Add step** for more rows. Under **On**, choose **This tour** for terms that only apply here, or **Every tour** to make them the company's default. Click **Save terms**.
+
+The card shows what the guest will read for an example departure. A tour with its own terms is marked **This tour's own**; **Use the company's** puts it back on the default. With no terms at all, a refund is the whole amount.
+
+<Shot src="/embark-help/cancel-and-refund-a-booking-terms.webp" alt="The Cancellation card on a tour's Booking tab: 100 % back 48 hours or more before, 50 % back 24 hours or more before, no refund later, and the sentences the guest reads." caption="Tours, a tour, Booking. The steps, and what the guest reads for an example departure." width="1300" height="700" />
+
+<Note title="A booking keeps its own terms">
+Terms are copied onto each booking when it is made. If you change the terms later, bookings made before the change still follow the old ones.
+</Note>
+
+## 2. Refund the booking
+
+Open the booking from **Bookings**. On a computer, the booking's actions sit in the strip beside the page: **Move**, **Send email**, **Call** and **Refund booking**. On a phone they are at the top of the booking.
+
+Choose **Refund booking**. The dialog says what will happen. When the booking has been paid and the tour has terms, Embark works out the share for today, for example "By the terms the booking was made on: 50 % of NOK 1,790 = NOK 895.", and puts that in **Amount to give back**. You can change the amount, for example to give a goodwill refund. Embark never refunds more than was actually paid. Click **Confirm refund**. This cannot be undone.
+
+<Shot src="/embark-help/cancel-and-refund-a-booking-dialog.webp" alt="The Refund booking dialog with the amount suggested by the cancellation terms in an editable field and a Confirm refund button." caption="The suggested amount follows the terms the booking was made on. You can change it before you confirm." width="920" height="730" narrow="true" />
+
+## Where the money goes
+
+- **Paid by card:** the amount goes back to the guest's card through Stripe, and the booking is marked **Refunded**.
+- **Paid outside Embark** (marked as paid by cash or invoice): no money moves by itself. Embark records the refund in the booking's **Payment history**, and you send the money back yourself.
+- **Paid partly with a gift card:** that part goes back onto the gift card, the rest to the card or by hand.
+- **Nothing paid yet:** no money moves, and the booking is marked **Cancelled**. This is how you cancel an unpaid booking.
+
+Either way the seats on the departure are free again.
+
+If the booking had a deposit invoice, the booking page asks what happens to it: **Keep the deposit** or **Credit the deposit**.
+
+## What the guest receives
+
+When money goes back, the contact person gets a refund confirmation email with the amount, and a copy goes to your company's email address. When nothing is refunded, for example an unpaid booking or terms that give nothing back, Embark sends no email, so tell the guest yourself with **Send email**.
+
+## Take one guest off a booking
+
+When one person in a group drops out, open the departure (**Open the departure** on the booking). In the guest list, a booking with more than one guest has a remove button next to each guest. Click it, read "Remove this guest?" and choose **Remove guest**. One seat is freed and the other guests stay on the booking. This cannot be undone.
+
+Removing a guest does not change the booking's amount or give any money back. **Refund booking** closes the whole booking, so settle a partial refund for one guest with the guest directly. The last guest on a booking cannot be removed: refund the booking instead.
+
+## Move the booking instead
+
+Many guests would rather change the day than cancel. Choose **Move**, pick a departure under **Move to** (each one shows how many seats are free), and keep **Email the guest the new time** on to send the guest the new time. Click **Move booking**.
+
+You can move to any open, future departure of the same tour that has room. The price stays as it is, so settle any difference yourself. Only bookings that are paid or awaiting payment can be moved.

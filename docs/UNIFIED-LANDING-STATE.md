@@ -892,3 +892,34 @@ David released the design-system hold on 30.11.2026 ("Yes, release it"). Commits
 - Watch: the launchd preview on 4340 serves this worktree's `.next` from memory of an older build. Its CSS chunk now returns 500 (page 200). Rebuilds since 28.11 cause it; it is the host owner's to restart or retire.
 
 Evidence: `/Users/nyx/Projects/_evidence/portlink-unified-landing-20261128/ds-413/` (build and verify logs, `wv-*.txt`/`wv-full*.json`, stills, diffs, probes, proposals).
+
+## Session-close handover (30.11.2026, context reached 85 %+ during Phase 1 audit)
+
+### Verified state
+- **Worktree:** `/Users/nyx/Projects/_workspaces/portlink-landing/unified-4route-20261124`, branch `preview/unified-4route-20261124`.
+- **Git fetch done:** `origin/main` fetched and confirmed at `66594c8` (`content(embark): approve the remaining 20 help pages and guides for indexing (#52)`), 5 commits ahead of worktree merge-base (`b7fca73`..`66594c8`, PRs #48-#52). Not yet merged into `preview/unified-4route-20261124`.
+- **Preview:** `http://127.0.0.1:4462/` answering `HTTP/1.1 200 OK` (not altered).
+- **Phase 1 code audit findings recorded** in `/Users/nyx/Projects/portlink/design/unified-landing/CONTENT-LAYER-PLAN-2026-11-30.md`:
+  - Confirmed offline check-in claim at `components/product/EmbarkQuayCheckInSample.tsx:336,365` (Embark has no admin offline SW).
+  - Confirmed Apple Pay wording at `lib/product-surfaces.ts:166` (`Pay with Vipps, or card / Apple Pay` -> Stripe Checkout card only).
+  - Confirmed QR ticket scan in `EmbarkQuayCheckInSample.tsx:345` matches `embark/web/src/app/(admin)/admin/on-tour/scan/page.tsx` (distinct from code-only gift cards).
+  - Confirmed Wheelhouse starter lanes (`Backlog`, `In progress`, `Review`, `Done`) and priorities (`Urgent`, `High`) match `portlink-platform/src/modules/wheelhouse/`; noted Norwegian city spelling normalization (`Tromso`/`Alesund`/`Honningsvag` -> `Tromsø`/`Ålesund`/`Honningsvåg`) in `lib/product-surfaces.ts`.
+  - Confirmed `origin/main` Embark docs architecture (`lib/embark-docs.ts`, `DocShell.tsx`, `DocArticle.tsx`, `DocBody.tsx`, `Docs.module.css`, `lint-dashes.mjs`) and inspected the 3 `ds-413/proposals/` diffs (`lint-td.diff`, `probe-icon-cards.diff`, `wiring-removed.diff`).
+
+### Open decisions / remaining work
+1. **Complete Phase 1b (visual & UX audit on `:4462`):** Inspect live rendered views and motion across `/`, `/platform/`, `/embark/`, `/wheelhouse/`, topics, `/team/`, `/contact/`, `/privacy/` at `1440x900`, `1280x800`, `768x1024`, `390x844`; check crops, CameraStage pans, BrandPanel/form UX; check `_workspaces/portlink-design-system/landing-base-profile-20261126` and `app/_fonts/fonts.css` for `website-verify` status.
+2. **Phase 2:** Merge `origin/main` (`66594c8`) into `preview/unified-4route-20261124`, preserving `next-mdx-remote`, unified `app/sitemap.ts` (extended via `lib/routes.ts`), `.mdx` support in `scripts/lint-dashes.mjs`, and `status` metadata on all 24 MDX files.
+3. **Phase 3:** Remove old `DocShell.tsx` / `Docs.module.css`; build native unified `DocIndex`, `DocArticle`, `DocSearch`, `DocBody` on `UnifiedShell` (`motion={false}`) with `docs.css` added to `check-grid.mjs` `SCOPE`, top-level `Help` nav + footer + `/embark/` cross-link, `lib/routes.ts` integration (50 routes / 42 indexable), and apply Phase 1 perfection fixes.
+4. **Phase 4:** Run `npm run verify`, `tsc --noEmit`, `npm run build`, restart `:4462` preview (logs outside repo), run `check:grid-live`, `check:routes`, `check:rasters`, `wiring-snapshot.mjs --kept`, check `website-verify`, and visually inspect fresh desktop/phone stills in `/Users/nyx/Projects/_evidence/portlink-unified-landing-20261130-docs/after/`.
+5. **Phase 5:** Update this file cleanly, commit, load `service-accounts`, mint `portlink-app-factory[bot]` token, push `preview/unified-4route-20261124`, open PR to `main` (without minting `portlink/verdict` or merging), and wait for CI `verify` green.
+
+### Paste-ready resume prompt
+```text
+Continue Portlink unified landing takeover in /Users/nyx/Projects/_workspaces/portlink-landing/unified-4route-20261124 (branch preview/unified-4route-20261124).
+Read /Users/nyx/Projects/portlink/design/unified-landing/CONTENT-LAYER-PLAN-2026-11-30.md (incl. "Phase 1 findings recorded") and docs/UNIFIED-LANDING-STATE.md ("Session-close handover (30.11.2026)").
+1. Finish Phase 1b live browser audit on http://127.0.0.1:4462 (crops, motion, 1440/1280/768/390 layouts, UX/forms/BrandPanel) + check website-verify blockers (DS-413 proposals, fonts).
+2. Merge origin/main (66594c8, already fetched) cleanly.
+3. Build native Embark help center & guides (DocIndex, DocArticle, DocSearch, DocBody on UnifiedShell, zero old DocShell/Docs.module.css), wire header/footer/Embark links + lib/routes.ts (50 routes, 42 indexable), and apply all Phase 1 perfection fixes.
+4. Run full verification (verify, tsc, build, restart :4462, grid-live, routes, rasters, wiring, website-verify) and view fresh 1440x900 & 390x844 stills.
+5. Push preview/unified-4route-20261124 via portlink-app-factory[bot], open PR to main, and wait for CI verify green (do NOT mint portlink/verdict or merge).
+```

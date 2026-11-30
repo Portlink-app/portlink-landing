@@ -27,6 +27,7 @@ const root = new URL('..', import.meta.url).pathname
 const { SITE_ROUTES, NOT_FOUND_PATH } = await import('../lib/routes.ts')
 const { topics } = await import('../components/acquisition/journey-content.ts')
 const { guideDocs, helpDocs } = await import('../lib/embark-docs.ts')
+const { PUBLISHED_VERTICALS, verticalHref } = await import('../lib/embark-verticals/registry.ts')
 const { siteUrl } = await import('../lib/site.ts')
 const sitemap = (await import('../app/sitemap.ts')).default
 const robots = (await import('../app/robots.ts')).default
@@ -36,6 +37,7 @@ const ISOLATED = { 'app/harbour/page.tsx': '/harbour/' }
 const DYNAMIC = {
   'app/(product)/portlink/[topic]': topics.platform.map(t => `/portlink/${t.id}/`),
   'app/(product)/embark/[topic]': topics.embark.map(t => `/embark/${t.id}/`),
+  'app/(product)/embark/for/[slug]': PUBLISHED_VERTICALS.map(v => verticalHref(v.slug)),
   'app/(product)/embark/help/[category]/[slug]': helpDocs().map(d => d.href),
   'app/(product)/embark/guides/[slug]': guideDocs().map(d => d.href),
 }

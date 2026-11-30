@@ -5,6 +5,12 @@
  */
 import type { PortCallRole } from '@/components/sections/portCallStory'
 import { validateBrand } from './acquisition-preferences'
+import {
+  isApprovedVerticalSlug,
+  isEmbarkTemplateId,
+  type ApprovedVerticalSlug,
+  type EmbarkTemplateId,
+} from './embark-verticals/types'
 
 type SelfServeSegment = 'cruise_line' | 'port_agent' | 'dmc'
 type EmbarkAudience = 'operator' | 'tour'
@@ -25,6 +31,13 @@ export interface BrandHandoffPayload {
   intent: 'preferences'
   company?: string
   brand_primary?: string
+  template_id?: EmbarkTemplateId
+  vertical?: ApprovedVerticalSlug
+}
+
+export interface BrandHandoffContext {
+  templateId?: string | null
+  vertical?: string | null
 }
 
 export interface BrandHandoffForm {
@@ -51,14 +64,22 @@ function configuredOrigin(value: string | null | undefined): string | null {
 /**
  * Bounded "Your brand" projection for Embark's POST /api/signup receiver (SIGNUP-PREFERENCES.md).
  * Unknown fields, tenant IDs and arbitrary parameters are discarded; returns null if nothing valid is set.
+ * Optional allowlisted `templateId` and `vertical` context can also trigger a POST preferences handoff.
  */
-export function resolveBrandHandoff(input: unknown): BrandHandoffPayload | null {
+export function resolveBrandHandoff(input: unknown, context?: BrandHandoffContext): BrandHandoffPayload | null {
   const brand = validateBrand(input)
-  if (!brand || (!brand.companyName && !brand.brandColor)) return null
+  const templateId = context?.templateId && isEmbarkTemplateId(context.templateId) ? context.templateId : undefined
+  const vertical = context?.vertical && isApprovedVerticalSlug(context.vertical) ? context.vertical : undefined
+  if (!brand && !templateId && !vertical) return null
+  const company = brand?.companyName || undefined
+  const brandPrimary = brand?.brandColor || undefined
+  if (!company && !brandPrimary && !templateId && !vertical) return null
   return {
     intent: 'preferences',
-    ...(brand.companyName ? { company: brand.companyName } : {}),
-    ...(brand.brandColor ? { brand_primary: brand.brandColor } : {}),
+    ...(company ? { company } : {}),
+    ...(brandPrimary ? { brand_primary: brandPrimary } : {}),
+    ...(templateId ? { template_id: templateId } : {}),
+    ...(vertical ? { vertical } : {}),
   }
 }
 
@@ -67,10 +88,11 @@ export function resolveBrandHandoffForm(
   product: 'platform' | 'embark',
   input: unknown,
   embarkBaseUrl: string | null | undefined,
+  context?: BrandHandoffContext,
 ): BrandHandoffForm | null {
   if (product !== 'embark') return null
   const origin = configuredOrigin(embarkBaseUrl)
-  const fields = resolveBrandHandoff(input)
+  const fields = resolveBrandHandoff(input, context)
   if (!origin || !fields) return null
   return { action: new URL('/api/signup', origin).href, method: 'POST', fields }
 }

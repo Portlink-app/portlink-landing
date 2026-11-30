@@ -79,5 +79,20 @@ assert.deepEqual(resolveBrandHandoffForm('embark', { companyName: 'Hurtigruten',
 })
 assert.equal(resolveBrandHandoffForm('embark', { companyName: 'Hurtigruten', brandColor: '#d52b1e' }, null), null)
 assert.equal(resolveBrandHandoffForm('platform', { companyName: 'Hurtigruten', brandColor: '#d52b1e' }, embarkOrigin), null)
-cases += 9
+assert.deepEqual(
+  resolveBrandHandoffForm('embark', { companyName: '', brandColor: '' }, embarkOrigin, {
+    templateId: 'lumen',
+    vertical: 'floating-saunas',
+  }),
+  {
+    action: `${embarkOrigin}/api/signup`,
+    method: 'POST',
+    fields: { intent: 'preferences', template_id: 'lumen', vertical: 'floating-saunas' },
+  },
+)
+assert.equal(
+  resolveBrandHandoff({ companyName: '', brandColor: '' }, { templateId: 'almanac', vertical: 'not-real' }),
+  null,
+)
+cases += 11
 console.log(`check:acquisition clean: ${cases} handoff cases; no network, mail or billing calls.`)

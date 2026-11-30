@@ -36,6 +36,7 @@ import {
 } from '@/lib/access/eligibility'
 import { clientIp, rateLimit } from '@/lib/rateLimit'
 import { CONTACT_PROMISES } from '@/lib/contact/promises'
+import { isApprovedVerticalSlug } from '@/lib/embark-verticals/types'
 
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'admin@portlink.app'
 
@@ -78,6 +79,14 @@ interface AccessRequest {
   product?: ContactProduct
   /** Optional brand colour from the site's Your brand panel: exactly #rrggbb, or absent. */
   brandColor?: string
+  /** Optional Embark vertical slug when submitted from /embark/for/[slug]/. */
+  vertical?: string
+  /** Optional first-party UTM parameters captured from the landing URL. */
+  utm_source?: string
+  utm_medium?: string
+  utm_campaign?: string
+  utm_term?: string
+  utm_content?: string
 }
 
 /** Anything a caller can put on the wire. Nothing here is trusted to be a string. */
@@ -324,9 +333,23 @@ function buildAdminEmail(data: AccessRequest): string {
         <td style="padding:8px 12px 8px 0;font-size:13px;color:#6b7280;white-space:nowrap;vertical-align:top">Product</td>
         <td style="padding:8px 0;font-size:14px;color:#111827">${esc(CONTACT_PRODUCT_LABEL[data.product])}</td>
       </tr>` : ''}
+      ${data.vertical ? `<tr>
+        <td style="padding:8px 12px 8px 0;font-size:13px;color:#6b7280;white-space:nowrap;vertical-align:top">Vertical</td>
+        <td style="padding:8px 0;font-size:14px;color:#111827">${esc(data.vertical)}</td>
+      </tr>` : ''}
       ${data.brandColor ? `<tr>
         <td style="padding:8px 12px 8px 0;font-size:13px;color:#6b7280;white-space:nowrap;vertical-align:top">Brand colour</td>
         <td style="padding:8px 0;font-size:14px;color:#111827"><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:${data.brandColor};vertical-align:-1px;margin-right:6px"></span>${esc(data.brandColor)}</td>
+      </tr>` : ''}
+      ${(data.utm_source || data.utm_medium || data.utm_campaign || data.utm_term || data.utm_content) ? `<tr>
+        <td style="padding:8px 12px 8px 0;font-size:13px;color:#6b7280;white-space:nowrap;vertical-align:top">Attribution</td>
+        <td style="padding:8px 0;font-size:13px;color:#374151">${esc([
+          data.utm_source && `source=${data.utm_source}`,
+          data.utm_medium && `medium=${data.utm_medium}`,
+          data.utm_campaign && `campaign=${data.utm_campaign}`,
+          data.utm_term && `term=${data.utm_term}`,
+          data.utm_content && `content=${data.utm_content}`,
+        ].filter(Boolean).join(' · '))}</td>
       </tr>` : ''}
     </table>
 
@@ -420,6 +443,12 @@ export async function POST(request: Request) {
     keyPorts: optional(body.keyPorts, 200),
     message: block(body.message, 2000) || undefined,
     brandColor: typeof body.brandColor === 'string' && /^#[0-9a-f]{6}$/i.test(body.brandColor.trim()) ? body.brandColor.trim().toLowerCase() : undefined,
+    vertical: typeof body.vertical === 'string' && isApprovedVerticalSlug(body.vertical.trim()) ? body.vertical.trim() : undefined,
+    utm_source: optional(body.utm_source, 120),
+    utm_medium: optional(body.utm_medium, 120),
+    utm_campaign: optional(body.utm_campaign, 120),
+    utm_term: optional(body.utm_term, 120),
+    utm_content: optional(body.utm_content, 120),
   }
 
   // Nothing above this line can reach the network. The client is built only for a submission that

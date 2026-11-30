@@ -8,15 +8,16 @@
  * interface fragment (design-taste-frontend imagery §7): the product's own 12 px rows and 1px rules apply inside.
  */
 import ProductMark from '@/components/brand/ProductMark'
-import { PRODUCT_SURFACES, type SurfaceKey } from '@/lib/product-surfaces'
+import { PRODUCT_SURFACES, type ProductSurfaceData, type SurfaceKey } from '@/lib/product-surfaces'
 import './product-surface.css'
 
-export default function ProductSurface({ surface, decorative = true, compact = false, phone = false, className }: {
-  surface: SurfaceKey; decorative?: boolean; compact?: boolean; phone?: boolean; className?: string
+export default function ProductSurface({ surface, data, decorative = true, compact = false, phone = false, className }: {
+  surface?: SurfaceKey; data?: ProductSurfaceData; decorative?: boolean; compact?: boolean; phone?: boolean; className?: string
 }) {
-  const s = PRODUCT_SURFACES[surface]
+  const s = data ?? (surface ? PRODUCT_SURFACES[surface] : undefined)
+  if (!s) return null
   return (
-    <div className={['ps', className].filter(Boolean).join(' ')} data-ui="" data-surface={surface} data-product={s.product} data-theme="light" data-compact={compact ? '' : undefined} data-phone={phone ? '' : undefined} aria-hidden={decorative ? true : undefined}>
+    <div className={['ps', className].filter(Boolean).join(' ')} data-ui="" data-surface={surface ?? 'custom'} data-product={s.product} data-theme="light" data-compact={compact ? '' : undefined} data-phone={phone ? '' : undefined} aria-hidden={decorative ? true : undefined}>
       <div className="ps-in">
         <p className="ps-context"><ProductMark product={s.product} size={16} showName={false} />{s.context}</p>
         <p className="ps-title">{s.title}</p>

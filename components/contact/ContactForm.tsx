@@ -330,9 +330,36 @@ type ContactFormProps = {
   walkthrough?: boolean
   /** When true, reads `?product=embark|platform|wheelhouse` on /contact/ to pre-select product context. */
   readProductQuery?: boolean
+  /** Optional Embark vertical slug when mounted on /embark/for/[slug]/. */
+  vertical?: string
+  /** Optional product pre-selection when mounted on a product-specific vertical page. */
+  defaultProduct?: ContactProduct
 }
 
-export default function ContactForm({ intent, lockIntent = false, walkthrough = false, readProductQuery = false }: ContactFormProps) {
+function readFirstPartyUtms(): Record<string, string> {
+  if (typeof window === 'undefined') return {}
+  try {
+    const params = new URLSearchParams(window.location.search)
+    const keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'] as const
+    const out: Record<string, string> = {}
+    for (const k of keys) {
+      const v = params.get(k)?.trim()
+      if (v) out[k] = v.slice(0, 120)
+    }
+    return out
+  } catch {
+    return {}
+  }
+}
+
+export default function ContactForm({
+  intent,
+  lockIntent = false,
+  walkthrough = false,
+  readProductQuery = false,
+  vertical,
+  defaultProduct,
+}: ContactFormProps) {
   /* Unique per mount, so two mounts on one document cannot collide on an input id. The homepage has
      one today, but a duplicate id silently breaks every `label for=`, which is the kind of defect
      that only shows up in a screen reader. */
@@ -349,7 +376,12 @@ export default function ContactForm({ intent, lockIntent = false, walkthrough = 
   const pendingFocus = useRef<StepId | null>(null)
   const userSelectionRef = useRef(false)
   /* No `??` tail. The caller decided, and the type made it decide. */
-  const [data, setData] = useState<FormData>({ ...EMPTY, intent })
+  const [data, setData] = useState<FormData>({
+    ...EMPTY,
+    intent,
+    product: defaultProduct ?? '',
+    role: defaultProduct === 'embark' ? 'Tour Operator' : '',
+  })
 
   const applyQueryProduct = useCallback((product: ContactProduct) => {
     if (userSelectionRef.current) return
@@ -369,7 +401,6 @@ export default function ContactForm({ intent, lockIntent = false, walkthrough = 
   const { brand } = useBrand()
   const [companyEdited, setCompanyEdited] = useState(false)
   const company = companyEdited ? data.company : data.company || brand.companyName
-  const request = { ...data, company, ...(brand.brandColor ? { brandColor: brand.brandColor } : {}) }
 
   const go = (next: StepId, direction: number) => {
     pendingFocus.current = next
@@ -399,6 +430,13 @@ export default function ContactForm({ intent, lockIntent = false, walkthrough = 
     setSubmitting(true)
     setSubmitError('')
     try {
+      const request = {
+        ...data,
+        company,
+        ...(brand.brandColor ? { brandColor: brand.brandColor } : {}),
+        ...(vertical ? { vertical } : {}),
+        ...readFirstPartyUtms(),
+      }
       const res = await fetch('/api/access', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

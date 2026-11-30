@@ -142,6 +142,7 @@ export function HelpGuidesChapter() {
       <div className="u-copy">
         <p>Read how to set up tours, accept Vipps and Stripe, check guests in on the quay and handle cruise ship calls.</p>
         <div className="u-next">
+          <Link href="/embark/for/" className="interactive-link">Embark by tour type</Link>
           <Link href="/embark/help/" className="interactive-link">Embark help center</Link>
           <Link href="/embark/guides/" className="interactive-link">Operator guides</Link>
         </div>

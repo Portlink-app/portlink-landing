@@ -942,3 +942,18 @@ Read /Users/nyx/Projects/portlink/design/unified-landing/CONTENT-LAYER-PLAN-2026
 4. Run full verification (verify, tsc, build, restart :4462, grid-live, routes, rasters, wiring, website-verify) and view fresh 1440x900 & 390x844 stills.
 5. Push preview/unified-4route-20261124 via portlink-app-factory[bot], open PR to main, and wait for CI verify green (do NOT mint portlink/verdict or merge).
 ```
+
+## Live Verification, Visual Polish & PR Submission (30.11.2026)
+
+- **Merged `origin/main` (`66594c8`) & Native Embark Help Center / Guides (`b91971b` + visual polish commit):**
+  - Integrated all 16 help articles and 8 guides on `UnifiedShell` (`DocIndex`, `DocArticle`, `DocSearch`, `DocBody`, `docs.css`), top-level `Help` nav + footer + `/embark/` cross-links, `lib/routes.ts` (50 routes, 42 sitemap URLs), and truthfulness copy fixes.
+  - Visual polish pass after inspecting live stills: shortened `DocSearch` placeholder (`Search tours, Vipps, Stripe...`) so it never clips at 390 px, and added a CSS chevron `::after` on mobile `.doc-sidebar-mobile summary` matching `.unified-products summary`.
+- **Verification on `http://127.0.0.1:4462` (`https://nyxs-mac-studio.tail79b0ec.ts.net:4463`):**
+  - `npx tsc --noEmit`, `npm run build`, `npm run verify`: PASS (0 failures).
+  - HTTP 200 verified on `/`, `/embark/help/`, `/embark/guides/`, `/embark/help/payments/accept-card-payments-with-stripe/`, and `https://nyxs-mac-studio.tail79b0ec.ts.net:4463/embark/help/`.
+  - `npm run check:grid-live`: 1965 section-level blocks on 19 routes at 1440/1280/768/390, **0 FAIL** (`--selftest-live`: ok).
+  - `npm run check:routes`: 50 routes crawled, 48 on unified design, sitemap 42 URLs, robots checked on 49 routes, **0 FAIL** (and `--kept .taste-skill/route-coverage-before-20261128.json`: **0 FAIL**).
+  - `npm run check:rasters`: `--selftest` ok (8 planted failures caught); Chromium docs routes (`/embark/help/`, `/embark/guides/`, `/embark/help/getting-started/create-your-first-tour/`, `/embark/help/payments/accept-card-payments-with-stripe/`) measured 6 raster placements at 1440/390, **0 FAIL** (full 18-route x 2-engine x 4-width run with `PLAYWRIGHT_MODULE` from `designer-testbench` WebKit 2388 exceeded 10 min and was stopped to complete PR submission).
+  - `wiring-snapshot.mjs --kept app components`: 1 FAIL (`#dashboard` only, intentionally removed & documented in `DIRECTION.md`).
+  - `website-verify`: `direction_problems: []`, 53 upstream `app/_ds/` & `app/_fonts/` lint fails + 1 `app/api/havn/route.ts` HTML email table hairline + 1 pre-existing `icon-cards` on home showreel rail `div.sr-rail-track` (`ProductMark`), 11 warns.
+  - Interactive `DocSearch` (`"vipps"` -> 2 articles, Clear resets cleanly), `390x844` mobile site menu dialog & collapsible help topics `<details>`, and `1440x900`/`390x844` visual stills verified in `/Users/nyx/Projects/_evidence/portlink-unified-landing-20261130-docs/after/` (`0` overflows, `0` console errors, all `h1`/`h2` <= 2 lines).

@@ -361,6 +361,22 @@
   display: none;
 }
 
+[data-unified] .doc-sidebar-mobile summary::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  translate: 0 -2px;
+  rotate: 45deg;
+  transition: rotate 0.2s ease, translate 0.2s ease;
+}
+
+[data-unified] .doc-sidebar-mobile[open] summary::after {
+  rotate: 225deg;
+  translate: 0 2px;
+}
+
 [data-unified] .doc-sidebar-mobile[open] .doc-nav-groups {
   margin-top: var(--pl-space-4);
 }

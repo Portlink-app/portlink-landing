@@ -37,7 +37,7 @@ export default function DocSearch({ items }: { items: DocSearchItem[] }) {
           className="doc-search-input"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search tours, Vipps, Stripe, departures, QR check-in..."
+          placeholder="Search tours, Vipps, Stripe..."
           autoComplete="off"
         />
         {trimmed ? (

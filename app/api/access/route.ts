@@ -36,6 +36,7 @@ import {
 } from '@/lib/access/eligibility'
 import { clientIp, rateLimit } from '@/lib/rateLimit'
 import { CONTACT_PROMISES } from '@/lib/contact/promises'
+import { isApprovedVerticalSlug } from '@/lib/embark-verticals/types'
 
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'admin@portlink.app'
 
@@ -442,7 +443,7 @@ export async function POST(request: Request) {
     keyPorts: optional(body.keyPorts, 200),
     message: block(body.message, 2000) || undefined,
     brandColor: typeof body.brandColor === 'string' && /^#[0-9a-f]{6}$/i.test(body.brandColor.trim()) ? body.brandColor.trim().toLowerCase() : undefined,
-    vertical: typeof body.vertical === 'string' && /^[a-z0-9-]{2,64}$/.test(body.vertical.trim()) ? body.vertical.trim() : undefined,
+    vertical: typeof body.vertical === 'string' && isApprovedVerticalSlug(body.vertical.trim()) ? body.vertical.trim() : undefined,
     utm_source: optional(body.utm_source, 120),
     utm_medium: optional(body.utm_medium, 120),
     utm_campaign: optional(body.utm_campaign, 120),

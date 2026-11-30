@@ -190,7 +190,7 @@ export const EXPERIENCES_VERTICALS: readonly VerticalConfig[] = [
         {
           title: 'Pre-paid tastings stop weekend no-shows.',
           pain: 'Holding sixteen Saturday stools on free email reservations only to have half the group cancel an hour before kills taproom margin.',
-          fix: 'Take full Vipps or Stripe payment upfront inside your widget so every reserved glass is committed.',
+          fix: 'Take full Vipps or Stripe payment upfront inside your widget once configured so every reserved glass is committed.',
         },
         {
           title: 'Pairing platters prepped in advance.',

@@ -7,7 +7,9 @@ import { customerBrand } from '@/lib/customer-brand'
 import type { VerticalWidgetScenario } from '@/lib/embark-verticals/types'
 
 function formatMoney(amount: number, currency: 'NOK' | 'EUR'): string {
-  const formatted = amount.toLocaleString('nb-NO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+  const [intPart, decPart] = amount.toFixed(2).split('.')
+  const grouped = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ' ')
+  const formatted = `${grouped},${decPart}`
   return currency === 'NOK' ? `${formatted} kr` : `EUR ${formatted}`
 }
 
@@ -197,8 +199,8 @@ export default function EmbarkWidgetPreview({ scenario }: { scenario: VerticalWi
 
         <p className="ev-widget-status" role="status">
           {held
-            ? `Capacity lock active: ${effectiveGuests} spots reserved for 15 minutes during checkout. ${scenario.templateSummary}`
-            : `Live interactive example using the ${scenario.templateLabel}. Payment methods activate once configured for your account.`}
+            ? `Sample hold active: ${effectiveGuests} spots held for 15 minutes in this example. ${scenario.templateSummary} Payment methods activate once configured.`
+            : `Sample using the ${scenario.templateLabel}. Payment methods activate once configured for your account.`}
         </p>
       </div>
     </div>

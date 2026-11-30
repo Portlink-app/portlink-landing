@@ -116,7 +116,7 @@ export default function EmbarkGroupQuoteSample({ scenario }: { scenario: Vertica
               {stage === 'paid'
                 ? 'Payment settled and departure locked on your calendar, closing overlapping public slots.'
                 : stage === 'sent'
-                  ? 'Customer can pay by Stripe link, Vipps or corporate invoice directly from the quote.'
+                  ? 'Customer can pay by Stripe link, Vipps or corporate invoice directly from the quote once configured for your account.'
                   : 'Incoming private inquiries stay tied to live resource availability instead of email threads.'}
             </span>
             <button type="button" className="pp-action-primary" onClick={advanceStage}>

@@ -138,7 +138,7 @@ export default function VerticalLandingPage({ vertical }: { vertical: VerticalCo
               <strong>Interactive example</strong>
               <span>Sample {vertical.shortLabel.toLowerCase()} departures, not a live account.</span>
             </p>
-            <EmbarkQuayCheckInSample scenario={vertical.operations.scenario} />
+            <EmbarkQuayCheckInSample key={vertical.slug} scenario={vertical.operations.scenario} />
           </div>
         </div>
       </section>
@@ -152,7 +152,13 @@ export default function VerticalLandingPage({ vertical }: { vertical: VerticalCo
           </div>
 
           <div className="ev-widget-grid">
-            <EmbarkWidgetPreview scenario={vertical.widget.scenario} />
+            <div className="ev-widget-sample">
+              <p className="u-sample-label">
+                <strong>Interactive example</strong>
+                <span>Sample booking widget, not a live account. Payment methods activate once configured.</span>
+              </p>
+              <EmbarkWidgetPreview key={vertical.slug} scenario={vertical.widget.scenario} />
+            </div>
             <VerticalPhoto photoKey={vertical.widget.photoKey} />
           </div>
         </div>
@@ -220,7 +226,7 @@ export default function VerticalLandingPage({ vertical }: { vertical: VerticalCo
                 <strong>Illustrative workflow</strong>
                 <span>How a DMC request and a departure could meet. Not a description of a live connection.</span>
               </p>
-              <EmbarkCruiseTradeBridge scenario={vertical.growthChannel.scenario} />
+              <EmbarkCruiseTradeBridge key={vertical.slug} scenario={vertical.growthChannel.scenario} />
             </div>
           ) : (
             <div className="u-sample pp pp--embark">
@@ -228,7 +234,7 @@ export default function VerticalLandingPage({ vertical }: { vertical: VerticalCo
                 <strong>Interactive example</strong>
                 <span>Sample group quote and gift card workflow, not a live account.</span>
               </p>
-              <EmbarkGroupQuoteSample scenario={vertical.growthChannel.scenario} />
+              <EmbarkGroupQuoteSample key={vertical.slug} scenario={vertical.growthChannel.scenario} />
             </div>
           )}
         </div>
@@ -259,7 +265,7 @@ export default function VerticalLandingPage({ vertical }: { vertical: VerticalCo
               <h2>{vertical.pricing.heading}</h2>
               <p>{vertical.pricing.summary}</p>
               <div className="u-next">
-                <a href="#access" className="interactive-link">Ask for pricing</a>
+                <Link href="/contact/?product=embark" className="interactive-link">Ask for pricing</Link>
                 <EmbarkStartLink
                   templateId={vertical.template}
                   vertical={vertical.slug}

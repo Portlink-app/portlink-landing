@@ -195,7 +195,7 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
         {
           title: 'Keep margins on 390 kr city walks.',
           pain: 'Marketplace cuts and per-ticket booking fees eat nearly a third of every affordable walking tour ticket.',
-          fix: 'Take direct Stripe and Vipps bookings on your own website with zero guest checkout surcharges.',
+          fix: 'Take direct Stripe and Vipps bookings on your own website once configured, with zero guest checkout surcharges.',
         },
         {
           title: 'Fast QR check-in on busy squares.',
@@ -302,7 +302,7 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
       photoKey: 'food-tours-hero',
       surface: {
         product: 'embark',
-        source: '/embark-verticals/responsive/food-tours-hero-1440.webp',
+        source: '/embark-verticals/responsive/food-tours-hero-1264.webp',
         context: 'Nordic Table Walks · Operations',
         title: "Today's tasting tours",
         meta: 'Sat 08.08.2026 · 4 departures · 4 tasting stops',
@@ -465,7 +465,7 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
       items: [
         {
           title: 'Keep direct booking margins.',
-          pain: 'Paying 20 to 30% commission to marketplaces on top of five tasting stops leaves almost nothing after guide pay.',
+          pain: 'Paying steep marketplace commissions on top of five tasting stops leaves thin margins after guide pay.',
           fix: 'Sell directly from your website with drink pairings, gift cards and discount codes so returning locals and visitors book with you first.',
         },
         {
@@ -485,7 +485,7 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
       lead: 'Collect card payments via Stripe, offer Vipps MobilePay for local guests and send corporate invoices with Fiken, Tripletex or e-conomic export once configured.',
       surface: {
         product: 'embark',
-        source: '/embark-verticals/responsive/food-tours-experience-1440.webp',
+        source: '/embark-verticals/responsive/food-tours-experience-1264.webp',
         context: 'Nordic Table Walks · Settlement',
         title: 'Tastings, pairings & corporate invoices',
         meta: 'Sat 08.08.2026 · Stripe, Vipps & B2B invoicing',
@@ -539,7 +539,7 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
     pricing: {
       showPublicPrices: false,
       heading: 'Pricing that protects your margin.',
-      summary: 'No 6% guest checkout fees or marketplace commissions on your own website traffic. Tell us how many tours you run.',
+      summary: 'No guest checkout surcharges or marketplace commissions on your own website traffic. Tell us how many tours you run.',
       highlights: [
         'Keep direct website bookings and pairing upsells fee-free for guests',
         'Gift cards, promo codes and corporate invoicing in one workspace',

@@ -20,7 +20,7 @@
   text-decoration: underline;
 }
 
-/* Band 1: Mirrored hero — headline + copy on top, documentary photo + live ProductSurface paired below. */
+/* Band 1: Mirrored hero: headline + copy on top, documentary photo + live ProductSurface paired below. */
 [data-unified] .ev-hero {
   padding-block: 48px 80px;
 }
@@ -361,8 +361,9 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
-  padding-top: 16px;
-  border-top: 1px solid var(--ds-border-subtle);
+  padding: 16px;
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-surface-2);
 }
 [data-unified] .ev-pay-toggle {
   display: flex;
@@ -421,8 +422,9 @@
   column-gap: var(--u-gap);
   row-gap: 16px;
   align-items: start;
-  padding-top: 32px;
-  border-top: 1px solid var(--ds-border-subtle);
+  padding: 24px;
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-surface-1);
 }
 [data-unified] .ev-proof-item > * {
   grid-column: 1 / -1;
@@ -523,9 +525,19 @@
 [data-unified] .ev-vertical-card h3 {
   margin: 0;
 }
+[data-unified] .ev-widget-sample {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+[data-unified] .ev-vertical-card-thumb {
+  display: block;
+  text-decoration: none;
+}
 [data-unified] .ev-vertical-card p {
   margin: 0;
-  font-size: var(--type-small);
+  font-size: var(--type-body);
   color: var(--ds-text-2);
 }
 [data-unified] .ev-vertical-card-meta {

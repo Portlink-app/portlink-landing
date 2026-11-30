@@ -6,8 +6,13 @@ import {
   APPROVED_VERTICAL_CATALOG,
   VERTICAL_CLUSTERS,
 } from '@/lib/embark-verticals/types'
+import { focusAttribute, focusObjectPosition, getVerticalPhoto, verticalPhotoSrcSet } from '@/lib/embark-verticals/media'
 import { getVertical, verticalHref } from '@/lib/embark-verticals/registry'
 import './verticals.css'
+
+function formatTemplateName(template: string): string {
+  return template.charAt(0).toUpperCase() + template.slice(1)
+}
 
 export default function VerticalHubPage() {
   return (
@@ -54,16 +59,37 @@ export default function VerticalHubPage() {
               <ul className="ev-cluster-grid">
                 {published.map((item) => {
                   const cfg = getVertical(item.slug)!
+                  const photo = getVerticalPhoto(cfg.hero.photoKey)
                   return (
                     <li key={item.slug}>
                       <div className="ev-vertical-card">
+                        <Link href={verticalHref(item.slug)} className="ev-vertical-card-thumb" tabIndex={-1} aria-hidden="true">
+                          <span className="ev-photo-frame" data-focus={focusAttribute(photo.focus)}>
+                            <picture>
+                              <source
+                                type="image/webp"
+                                srcSet={verticalPhotoSrcSet(photo)}
+                                sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 90vw"
+                              />
+                              <img
+                                src={photo.src}
+                                alt=""
+                                width={photo.width}
+                                height={photo.height}
+                                loading="lazy"
+                                data-focus={focusAttribute(photo.focus)}
+                                style={{ objectPosition: focusObjectPosition(photo.focus) }}
+                              />
+                            </picture>
+                          </span>
+                        </Link>
                         <h3>{item.name}</h3>
                         <p>{cfg.hero.lead}</p>
                         <div className="ev-vertical-card-meta">
                           <Link href={verticalHref(item.slug)} className="interactive-link">
                             Explore {cfg.shortLabel}
                           </Link>
-                          <span className="ev-status-tag">Template: {item.template}</span>
+                          <span className="ev-status-tag">Template: {formatTemplateName(item.template)}</span>
                         </div>
                       </div>
                     </li>

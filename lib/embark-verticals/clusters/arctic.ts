@@ -265,7 +265,7 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
     pricing: {
       showPublicPrices: false,
       heading: 'Built for winter peak margins.',
-      summary: 'Stop giving away 25% of every aurora seat to marketplaces or passing 6% booking fees to guests.',
+      summary: 'Keep direct aurora bookings on your own website without marketplace commissions or guest booking surcharges.',
       highlights: [
         'No guest booking surcharges at checkout',
         'Direct payouts to your Stripe and Vipps accounts once configured',
@@ -1642,7 +1642,7 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
       highlights: [
         'Keep 100% of direct bookings and private multi-day quotes',
         'Direct payouts to your own Stripe and Vipps accounts once configured',
-        'Lumen website template and mobile manifests included',
+        'Lumen website template (when the website option is enabled) and mobile manifests',
       ],
     },
     walkthrough: {

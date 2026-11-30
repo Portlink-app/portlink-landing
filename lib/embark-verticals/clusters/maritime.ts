@@ -26,7 +26,7 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
       photoKey: 'rib-boat-tours-hero',
       surface: {
         product: 'embark',
-        source: '/embark-verticals/responsive/rib-boat-tours-hero-1440.webp',
+        source: '/embark-verticals/responsive/rib-boat-tours-hero-1264.webp',
         context: 'Fjordland RIB AS · Operations',
         title: "Today's departures",
         meta: 'Thu 06.08.2026 · 3 RIB hulls · 0 double-bookings',
@@ -210,7 +210,7 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
       lead: 'Accept Vipps MobilePay and card payments via Stripe, invoice corporate or cruise partners and export to Fiken, Tripletex or e-conomic once configured for your account.',
       surface: {
         product: 'embark',
-        source: '/embark-verticals/responsive/rib-boat-tours-experience-1440.webp',
+        source: '/embark-verticals/responsive/rib-boat-tours-experience-1264.webp',
         context: 'Fjordland RIB AS · Settlement',
         title: 'Bookings & payout ledger',
         meta: 'Thu 06.08.2026 · Vipps, Stripe & EHF invoices',
@@ -1298,12 +1298,12 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
         {
           title: 'Pre-paid checkout stops no-shows.',
           pain: 'Holding six spots on a verbal promise and watching half the group skip a windy 07.00 launch costs real fuel money.',
-          fix: 'Take full payment via Stripe or Vipps at booking and issue clear automated confirmation emails with pier directions.',
+          fix: 'Take full payment via Stripe or Vipps at booking once configured and issue clear automated confirmation emails with pier directions.',
         },
         {
           title: 'Clean gale-day rescheduling.',
           pain: 'Calling ten anglers individually when wind gusts cross safety limits wastes half a day.',
-          fix: 'Move the entire boat to the next calm tide or trigger direct Stripe and Vipps refunds from the departure record.',
+          fix: 'Move the entire boat to the next calm tide or trigger Stripe and Vipps refunds from the departure record once configured.',
         },
       ],
     },
@@ -1678,7 +1678,7 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
       photoKey: 'floating-saunas-hero',
       surface: {
         product: 'embark',
-        source: '/embark-verticals/responsive/floating-saunas-hero-1440.webp',
+        source: '/embark-verticals/responsive/floating-saunas-hero-1264.webp',
         context: 'Fjordbad Sauna AS · Sessions',
         title: "Today's sauna sessions",
         meta: 'Fri 07.08.2026 · 3 floating decks · Drop-in & Private',
@@ -1862,7 +1862,7 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
       lead: 'Take instant mobile payments for morning drop-ins, invoice companies for Friday evening buyouts and export clean accounting rows once configured.',
       surface: {
         product: 'embark',
-        source: '/embark-verticals/responsive/floating-saunas-experience-1440.webp',
+        source: '/embark-verticals/responsive/floating-saunas-experience-1264.webp',
         context: 'Fjordbad Sauna AS · Settlement',
         title: 'Sessions, gift cards & invoices',
         meta: 'Fri 07.08.2026 · Vipps, Stripe & corporate billing',

@@ -1,15 +1,17 @@
 import { MARITIME_VERTICALS } from './clusters/maritime'
+import { ARCTIC_VERTICALS } from './clusters/arctic'
 import { CITY_LAND_VERTICALS } from './clusters/city-land'
+import { EXPERIENCES_VERTICALS } from './clusters/experiences'
 import { APPROVED_VERTICAL_CATALOG, type ApprovedVerticalSlug, type VerticalConfig } from './types'
 
 /**
- * Published Embark vertical landing pages.
- * Wave 1 ships 3 diverse pilot verticals across Maritime/Cruise, Maritime/Wellness, and City/Food.
- * Wave 2 populates the remaining 17 verticals from APPROVED_VERTICAL_CATALOG.
+ * All 20 published Embark tour operator vertical landing pages across 4 clusters.
  */
 export const PUBLISHED_VERTICALS: readonly VerticalConfig[] = [
   ...MARITIME_VERTICALS,
+  ...ARCTIC_VERTICALS,
   ...CITY_LAND_VERTICALS,
+  ...EXPERIENCES_VERTICALS,
 ]
 
 const bySlug = new Map<string, VerticalConfig>(PUBLISHED_VERTICALS.map((v) => [v.slug, v]))

@@ -842,3 +842,53 @@ Convention: one teal element per product mark (P dot, W column, E gangway).
 3. Kris: written agreement on the marks (rule #33), Platform colour honesty (decision 1); trademark clearance for Wheelhouse and Embark.
 4. Starboard: independent acceptance; host owner: a persistent preview service in place of the `nohup` server on 4462 (`.serve-preview-logs/restart-4462.sh`).
 5. Not verified: the robots meta under `CONTEXT=production` in a real render (`check:routes --production` checks the rule against the registry), and the Netlify deploy preview (no deploy in this phase).
+
+## DS v4.1.3 released, receipt run (30.11.2026)
+
+David released the design-system hold on 30.11.2026 ("Yes, release it"). Commits (local only): `d50eb5d` DS v4.1.3, `54ae85e` ignore host preview logs, `0950402` own-code lint fixes, `141e390` Grieg Connect heading.
+
+**What v4.1.3 changes.** `app/_ds/ds-styles.css` becomes the DS base profile (reset, base, utilities): 212 component rules (`.ds-`, `.pl-`, `.wh-`, `.pp-`) and two keyframes leave it. Token values are unchanged (`portlink-tokens.dist.css` differs in comment punctuation only). `scripts/check-ds-version.mjs` now fails if source uses a component class the base profile no longer ships. The vendored files are byte-identical to the DS source in `_workspaces/portlink-design-system/landing-base-profile-20261126`, whose changes are **uncommitted** on branch `ds/landing-base-profile-20261126` (base `7d0e1b7b`). DS `CONSUMERS.md` still lists landing at v4.1.2.
+
+**Visible effect: none.** Verified by running:
+- the DS guard: 0 component classes used;
+- `ds-413/dropped-probe.mjs`: 0 rendered elements match any of the 260 dropped selectors, across 20 routes at 1440 and 390;
+- stills against `fixes/final` and `fixes/after/final`: team, contact, Wheelhouse route and carousel are pixel-identical at 1440x900 and 390x844. Home hero and the access section differ only by the C6 Platform mark (`2e38d55`), which postdates those stills.
+
+**Fixed in own code** (`0950402`, `141e390`):
+- dead `[data-unified] .telemetry` rule and the local `--ds-font-mono` override removed;
+- Consent in-flow strip and Grieg Connect hero strip/lead: separated by space instead of rules;
+- ProductSurface rows and the topic sample record: row rules scoped to the `data-ui` fragment both already carry. Home hero card and topic page are pixel-identical;
+- access notification mail: spacing instead of `<hr>`. Havn mail: question number in the mail face with tabular figures;
+- Coexist heading "To systemer.<br />Ett anløp." (signature two-beat tagline) became "To systemer i samme anløp." (two lines at 1440 and 390).
+- `.serve-preview-logs/` is gitignored. The 4340 launchd server keeps its open logs there; nothing in the repo inventory is written during a run now. Final runs show no "Source changed" integrity line.
+
+**Repo checks on the final build** `rnPPVkWv3LgN3z85mOhjf` (HEAD `141e390`):
+- build with prebuild and postbuild: 0. `npm run verify`: 0 (0 errors, 14 warnings). `tsc`: 0;
+- grid live: 0 FAIL on 1 688 blocks, 15 routes. Measured after the DS commit, before the CSS fixes. The count was 1 697 on 28.11; the drop is not from the DS, since no dropped selector matches;
+- routes and `--kept`: 0 FAIL (24 crawled, sitemap 16).
+- Rasters were not re-run: no raster or placement changed.
+
+**website-verify** at HEAD `141e390`, `--url http://127.0.0.1:4462/`: hero-only exit 1 and full exit 1, each with 59 FAIL lines. No receipt. Remaining lines by cause:
+
+1. Vendored `app/_ds` (30 taste lines, 3 signature; do not edit). The upstream fix belongs in `portlink-design-system`:
+   - `ds-styles.bundle.css` is vendored but never imported. Its only reader is the guard's class list. Landing's sync should stop shipping it, and the guard should read the class list from the DS manifest. That clears shadow 217, 222, 339, 347, 385, 420, 836, 1078, 1114, 1258, 1380, 1553, 1631, 1671, 1817; hairline 1124, 1188, 1379, 1390, 1414, 1441; mono 116, 520, 718, 821, 1509; gradient 574, 575, 576, 901; glass 429, 1665; pill 1645.
+   - Mono in `ds-styles.css:89` (`.ds-mono`) and `portlink-tokens.dist.css:137, 307` (`--pl-font-mono`, `--ds-font-mono`): drop `.ds-mono` from the base profile. The tokens need a scoped mono disposition (the checker supports mono), and that runs only through `--surface`.
+2. Generated `app/_fonts/fonts.css`: 20 taste mono lines (JetBrains Mono 506 to 659, Red Hat Mono 755 and 764) and 20 signature default-font lines (Plus Jakarta Sans 9 to 180).
+   - Plus Jakarta Sans is the DS v4 sans and loads on every route (product replicas included). `default-font` has no disposition path at all (`SCOPED_REFLEX_RULES`), so only a DS or pipeline policy decision clears it.
+   - JetBrains Mono loads on no route at 1440 (`ds-413/fonts-probe.mjs`). It stays because `check-font-hosts` requires it and DIRECTION requires D14 mono. Dropping it is a scoped design decision, not taken here.
+3. Checker defects (not edited). Proposed patches, each tested on scratch copies with fixtures (`ds-413/proposals/`):
+   - `inspect:icon-cards` (Floor, plus the integrity line "Browser inspector exited 1" it causes) at `lib/probe.mjs:391`. The 16 px ProductMark that tops each 893x720 showreel rail card sits inside the card's `data-ui` record. Patch: take the first icon not inside `[data-ui]` (`probe-icon-cards.diff`). Real 3-card icon grid fixture: FAIL before and after. Data-ui fixture: FAIL before, clear after.
+   - taste `hairline` at `app/api/havn/route.ts:114`: `border-bottom` on a `<td>` of a real mail table. The table exemption reads only CSS selectors. Patch: exempt inline-styled `<td>`/`<th>` border-top/bottom at `lint.mjs:126` (`lint-td.diff`). The `<hr>` and `<div>` border fixtures still FAIL; the `<td>` fixture clears.
+   - wiring `#dashboard` (2 lines). `--kept` has no sanctioned removal route; it says "document ... in DIRECTION.md" but reads no file (DIRECTION.md:821 records the removal). Patch: `wiring-removed: <href> <commit> <reason>` in DIRECTION.md, honoured only when the commit exists (`wiring-removed.diff`). Fixture runs:
+     - undeclared: 1 FAIL;
+     - declared: 0;
+     - declared plus a second, undeclared drop: 1 FAIL;
+     - a commit that does not exist: 1 FAIL.
+     - After a merge, DIRECTION.md would need `wiring-removed: #dashboard 6839474 old home hero link; destination kept as /#dashboard`.
+   - Not a defect: `--strict` ignoring DIRECTION `signature-ok` lines is by design: release runs accept only evidenced dispositions.
+4. A receipt needs, at the least: the DS upstream change in 1, a decision on 2, and the three checker patches (or the coordinator's ruling) in 3.
+
+**Preview:** `next start` on 127.0.0.1:4462 (logs in `preview-logs/`) serves build `rnPPVkWv3LgN3z85mOhjf`. `https://nyxs-mac-studio.tail79b0ec.ts.net:4463` returns 200 on `/`, `/platform/`, `/embark/`, `/wheelhouse/`, `/team/`, `/contact/` and `/portlink+griegconnect/`. The served HTML carries the build id. Serve routes were not changed.
+- Watch: the launchd preview on 4340 serves this worktree's `.next` from memory of an older build. Its CSS chunk now returns 500 (page 200). Rebuilds since 28.11 cause it; it is the host owner's to restart or retire.
+
+Evidence: `/Users/nyx/Projects/_evidence/portlink-unified-landing-20261128/ds-413/` (build and verify logs, `wv-*.txt`/`wv-full*.json`, stills, diffs, probes, proposals).

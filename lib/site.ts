@@ -32,7 +32,7 @@ export const siteUrl =
  */
 export const CONTACT_EMAIL = 'pilot@portlink.app'
 
-/** True only on the production deploy of the real domain. */
+/** True only on the production deploy of the real domain. CONTEXT is inlined at build (next.config.ts). */
 export const isProduction = process.env.CONTEXT === 'production'
 
 /**

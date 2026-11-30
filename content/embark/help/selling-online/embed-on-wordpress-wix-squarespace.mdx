@@ -1,0 +1,77 @@
+---
+title: Embed the widget on WordPress, Wix or Squarespace
+description: Paste Embark's one-line booking widget code into WordPress, Wix, Squarespace or Webflow, step by step, and know what to do if your builder will not run it.
+keyword: embed booking widget wordpress
+status: draft
+updated: 2026-11-30
+related: [/embark/help/selling-online/add-the-booking-widget-to-your-website/, /embark/help/payments/accept-card-payments-with-stripe/, /embark/help/payments/accept-vipps-mobilepay/]
+---
+
+The booking widget is one line of code: a script tag with your company in it. Wherever the line sits on your page, the script places Embark's booking form in a frame that grows with its content, so the page never shows a second scroll bar inside the form. This page shows where to paste that line in the four most common website builders, and what to do when a builder will not run it.
+
+## Before you start
+
+- Copy your code first. Go to **Channels**, open **Booking widget**, and under **Put it on your site** click **Copy code**. [Add the booking widget to your website](/embark/help/selling-online/add-the-booking-widget-to-your-website/) explains the settings on that page.
+- The code is the same on every page. You can paste it on as many pages as you like.
+
+<Shot src="/embark-help/booking-widget-embed-code.webp" alt="The Put it on your site box, showing a script tag, a Copy code button and an Open as a page link." caption="Channels, Booking widget. Copy code puts the whole line on your clipboard." width="850" height="550" />
+
+## Language on each page
+
+Without anything added, the widget follows the language your page declares, then the visitor's browser, and picks among the languages your company sells in. On a site with one page per language, you can fix the language by adding `data-lang` to the line, for example `data-lang="de"` on your German page. Paste the line as Embark gives it, then add the attribute inside the tag.
+
+## WordPress
+
+In the block editor:
+
+1. Open the page and click the **+** block inserter.
+2. Search for "HTML" and choose **Custom HTML**.
+3. Paste the code into the block.
+4. Update or publish the page, and open it as a visitor to check.
+
+On WordPress.com, the help pages say script tags in this block need a paid plan with hosting features activated. On a free plan, use the link instead. If you run WordPress yourself and the script disappears when you save, your user account may not be allowed to add scripts: ask whoever manages the site, or use the link described at the end of this page.
+
+## Wix
+
+In the Wix Editor:
+
+1. Click **Add Elements** on the left.
+2. Click **Embed Code**, then **Popular Embeds**, then **Embed HTML**, and place it on the page.
+3. Click the element, click **Enter Code**, paste the code under **Add your code here**, and click **Apply**.
+
+Wix shows embedded code inside a box of its own, with the size you give the element in the editor. The widget grows inside that box but cannot make the box itself taller. Drag the element tall enough for the whole booking form, about the height of a phone screen or more, and check the page on a phone. If guests still have to scroll inside the box, link to the booking page instead (see the end of this page).
+
+## Squarespace
+
+1. Edit the page, click **Add block** (or **+**) and choose **Code**.
+2. Click the pencil icon on the block, set the mode to **HTML**, and paste the code.
+3. Leave **Display Source** off. With it on, the block shows the code as text instead of running it.
+4. Save and publish.
+
+Squarespace runs JavaScript in a code block only on the **Core**, **Plus** and **Advanced** plans. On another plan, use the link instead. Squarespace also says embedded code may not show while you are logged in: check the page in a private window, or with **Preview in Safe Mode**.
+
+## Webflow
+
+1. In the Designer, open the **Add** panel and drag a **Code Embed** element onto the page.
+2. Paste the code in the code editor that opens, then save and close it.
+3. Publish the site and check the published page.
+
+Webflow's **Code Embed** element needs a paid site plan or Workspace. If you cannot find the element, check your plan in Webflow.
+
+## If your builder will not run the script
+
+Some builders and plans strip script tags, or only show them on the live site. You can still sell online without the code:
+
+1. In Embark, go to **Channels**, open **Booking widget**, and click **Open as a page**.
+2. Copy the address of the page that opens. It is the same booking form, on its own page.
+3. On your site, add an ordinary button or link, such as "Book now", that points to that address.
+
+Bookings from that page land in **Bookings** like any other widget booking. The same link works in your Instagram bio, your Google Business profile and your emails.
+
+<Note title="Check it as a guest would">
+After publishing, open the page in a private window, on a phone as well as a computer, and click through to the guest details. If the form is cut off, or you see the code as text, the builder is not running the script: use **Open as a page** instead.
+</Note>
+
+## What guests pay with
+
+The widget takes card payment once [Stripe is connected](/embark/help/payments/accept-card-payments-with-stripe/), and Vipps or MobilePay once you have [set up Vipps MobilePay](/embark/help/payments/accept-vipps-mobilepay/). Without either, guests can still book and you settle by cash or invoice.

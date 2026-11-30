@@ -14,6 +14,7 @@
  */
 
 import { AppFrame, Caps, Narrow, Num, Pill, Wide, type Tone } from './ui'
+import VisitorName from '@/components/brand/VisitorName'
 
 type Call = {
   vessel: string
@@ -44,12 +45,12 @@ function Chips() {
         <span
           key={c}
           style={{
-            fontSize: 11,
+            fontSize: 13,
             fontWeight: 600,
             padding: '4px 10px',
             borderRadius: 'var(--ds-radius-pill)',
-            border: '1px solid var(--ds-border-1)',
-            background: i === 0 ? 'var(--ds-primary-faint)' : 'transparent',
+            border: 0,
+            background: i === 0 ? 'var(--ds-primary-faint)' : 'var(--ds-surface-2)',
             color: i === 0 ? 'var(--ds-primary)' : 'var(--ds-text-3)',
             whiteSpace: 'nowrap',
           }}
@@ -62,6 +63,8 @@ function Chips() {
 }
 
 export default function S2Calls() {
+  // The visitor's company (Your brand) stands in for the sample's own line, Nordvik Line (VisitorName: no flash, ellipsis).
+  const lineOf = (c: Call) => (c.line === 'Nordvik Line' ? <VisitorName fallback="Nordvik Line" /> : c.line)
   return (
     <>
       {/* ── Wide: the ledger, as it is in the product ───────────────────── */}
@@ -90,12 +93,12 @@ export default function S2Calls() {
               }}
             >
               <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--ds-text-1)' }}>{c.vessel}</span>
-              <span style={{ fontSize: 12, color: 'var(--ds-text-2)' }}>{c.line}</span>
-              <span style={{ fontSize: 12, color: 'var(--ds-text-2)' }}>{c.port}</span>
+              <span style={{ fontSize: 13, color: 'var(--ds-text-2)' }}>{lineOf(c)}</span>
+              <span style={{ fontSize: 13, color: 'var(--ds-text-2)' }}>{c.port}</span>
               <Num>{c.eta}</Num>
               <Num>{c.etd}</Num>
               <span><Pill tone={c.tone}>{c.state}</Pill></span>
-              <span style={{ fontSize: 12, color: c.agent === 'Not appointed' ? 'var(--ds-danger)' : 'var(--ds-text-2)' }}>{c.agent}</span>
+              <span style={{ fontSize: 13, color: c.agent === 'Not appointed' ? 'var(--ds-danger)' : 'var(--ds-text-2)' }}>{c.agent}</span>
             </div>
           ))}
         </AppFrame>
@@ -123,17 +126,17 @@ export default function S2Calls() {
                 </div>
 
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginTop: 6, flexWrap: 'wrap' }}>
-                  <span style={{ fontSize: 12.5, color: 'var(--ds-text-2)' }}>{c.port}</span>
-                  <span style={{ color: 'var(--ds-text-3)', fontSize: 12 }}>·</span>
-                  <Num style={{ fontSize: 12.5 }}>{c.eta}</Num>
-                  <span style={{ color: 'var(--ds-text-3)', fontSize: 12 }}>→</span>
-                  <Num style={{ fontSize: 12.5 }}>{c.etd.slice(-5)}</Num>
+                  <span style={{ fontSize: 13, color: 'var(--ds-text-2)' }}>{c.port}</span>
+                  <span style={{ color: 'var(--ds-text-3)', fontSize: 13 }}>·</span>
+                  <Num style={{ fontSize: 13 }}>{c.eta}</Num>
+                  <span style={{ color: 'var(--ds-text-3)', fontSize: 13 }}>→</span>
+                  <Num style={{ fontSize: 13 }}>{c.etd.slice(-5)}</Num>
                 </div>
 
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 6 }}>
-                  <Caps style={{ fontSize: 11 }}>{c.line}</Caps>
-                  <span style={{ color: 'var(--ds-text-3)', fontSize: 11 }}>·</span>
-                  <span style={{ fontSize: 11.5, color: c.agent === 'Not appointed' ? 'var(--ds-danger)' : 'var(--ds-text-3)', fontWeight: c.agent === 'Not appointed' ? 600 : 400 }}>
+                  <Caps style={{ fontSize: 13 }}>{lineOf(c)}</Caps>
+                  <span style={{ color: 'var(--ds-text-3)', fontSize: 13 }}>·</span>
+                  <span style={{ fontSize: 13, color: c.agent === 'Not appointed' ? 'var(--ds-danger)' : 'var(--ds-text-3)', fontWeight: c.agent === 'Not appointed' ? 600 : 400 }}>
                     {c.agent}
                   </span>
                 </div>

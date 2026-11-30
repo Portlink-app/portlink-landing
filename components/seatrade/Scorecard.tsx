@@ -297,12 +297,12 @@ export default function Scorecard() {
 
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}
           style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 'var(--ds-radius-xl)', padding: 'var(--ds-gap-6)', marginBottom: 'var(--ds-gap-5)' }}>
-          <p style={{ fontSize: 'var(--ds-text-xs)', textTransform: 'uppercase', letterSpacing: 'var(--ds-track-caps)', color: 'var(--text-muted)', fontWeight: 600, margin: '0 0 6px' }}>Your port call friction score</p>
+          <p style={{ fontSize: 'var(--ds-text-xs)', color: 'var(--text-muted)', fontWeight: 600, margin: '0 0 6px' }}>Your port call friction score</p>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}>
             <span id="res-title" style={{ fontSize: 'clamp(3.5rem, 16vw, 5rem)', fontWeight: 800, lineHeight: 1, letterSpacing: '-0.03em' }}>{local.score}</span>
             <span style={{ fontSize: 'var(--ds-text-body)', color: 'var(--text-muted)' }}>/ 100</span>
           </div>
-          <span style={{ display: 'inline-block', marginTop: 12, background: tone.bg, color: tone.fg, fontSize: 'var(--ds-text-xs)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: 'var(--ds-track-caps)', padding: '6px 12px', borderRadius: 'var(--ds-radius-pill)' }}>
+          <span style={{ display: 'inline-block', marginTop: 12, background: tone.bg, color: tone.fg, fontSize: 'var(--ds-text-xs)', fontWeight: 700, padding: '6px 12px', borderRadius: 'var(--ds-radius-pill)' }}>
             {local.band.label}
           </span>
           <p style={{ margin: 'var(--ds-gap-4) 0 0', fontSize: 'var(--ds-text-body)', color: 'var(--text-secondary)', lineHeight: 1.6 }}>{local.band.descriptor}</p>
@@ -401,12 +401,12 @@ export default function Scorecard() {
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, margin: '0 0 var(--ds-gap-5)' }}>
             <div style={{ background: tone.bg, borderRadius: 'var(--ds-radius-lg)', padding: '14px 12px' }}>
-              <span style={{ display: 'block', fontSize: 'var(--ds-text-xs)', color: tone.fg, fontWeight: 700, textTransform: 'uppercase', letterSpacing: 'var(--ds-track-caps)' }}>You</span>
+              <span style={{ display: 'block', fontSize: 'var(--ds-text-xs)', color: tone.fg, fontWeight: 700 }}>You</span>
               <span style={{ display: 'block', fontSize: '2rem', fontWeight: 800, lineHeight: 1.1, color: 'var(--text-primary)' }}>{response.score}</span>
               <span style={{ fontSize: 'var(--ds-text-xs)', color: tone.fg, fontWeight: 600 }}>{response.band.label}</span>
             </div>
             <div style={{ background: 'var(--surface-plain)', border: '1px solid var(--border)', borderRadius: 'var(--ds-radius-lg)', padding: '14px 12px' }}>
-              <span style={{ display: 'block', fontSize: 'var(--ds-text-xs)', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: 'var(--ds-track-caps)' }}>Show average</span>
+              <span style={{ display: 'block', fontSize: 'var(--ds-text-xs)', color: 'var(--text-muted)', fontWeight: 700 }}>Show average</span>
               <span style={{ display: 'block', fontSize: '2rem', fontWeight: 800, lineHeight: 1.1 }}>{response.stats.n >= 5 && response.stats.avg !== null ? response.stats.avg : '–'}</span>
               <span style={{ fontSize: 'var(--ds-text-xs)', color: 'var(--text-muted)', fontWeight: 500 }}>{response.stats.n >= 5 ? `${response.stats.n} scorecards` : 'needs 5 scorecards'}</span>
             </div>

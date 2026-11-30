@@ -1,0 +1,130 @@
+/*
+ * Brand panel (components/brand/BrandPanel.tsx). The open panel is an ink surface defined by its
+ * fill, not an outline or a shadow (DIRECTION.md: surfaces by fill; the taste inspector's
+ * outlined-box rule), so it reads as an overlay over any section. Tokens come from the master palette
+ * ([data-unified]: every page since fix plan step 5), with the same values as fallbacks. Flat
+ * colours only; 13px minimum text.
+ */
+.bp {
+  --bp-surface: var(--ds-text-1, #14181d);
+  --bp-on: #ffffff;
+  --bp-on-2: rgb(255 255 255 / 0.74);
+  --bp-line: rgb(255 255 255 / 0.32);
+  --bp-field: #ffffff;
+  --bp-field-text: #14181d;
+  --bp-focus: #8cc4ff;
+  --bp-danger: #ffb4a8;
+  position: relative;
+  margin-left: auto;
+  font-family: inherit;
+  color: inherit;
+}
+.bp summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  max-width: 22ch;
+  padding: 0 12px;
+  border: 1px solid currentColor;
+  border-color: color-mix(in srgb, currentColor 28%, transparent);
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  list-style: none;
+  white-space: nowrap;
+}
+.bp summary::-webkit-details-marker { display: none; }
+.bp summary:hover { border-color: currentColor; }
+.bp summary:focus-visible { outline: 2px solid var(--ds-focus, #1d4ed8); outline-offset: 2px; }
+.bp-summary-text { overflow: hidden; text-overflow: ellipsis; }
+.bp-dot { flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--visitor-fill); outline: 1px solid rgb(0 0 0 / 0.16); outline-offset: -1px; }
+/* No colour chosen yet (no html[data-visitor-brand]): an empty round chip, so the tab never pretends a colour is set. */
+html:not([data-visitor-brand]) .bp-dot { background: none; outline: none; border: 2px solid currentColor; opacity: 0.6; }
+.bp-visually-hidden {
+  position: absolute !important;
+  width: 1px !important; height: 1px !important; margin: -1px; padding: 0; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.bp-body {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 55;
+  width: 344px;
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+  border-radius: 12px;
+  background: var(--bp-surface);
+  color: var(--bp-on);
+  text-align: left;
+}
+.bp[open] .bp-body { animation: bp-in 0.22s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes bp-in { from { opacity: 0; translate: 0 -6px; } to { opacity: 1; translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .bp[open] .bp-body { animation: none; } }
+html[data-motion="off"] .bp[open] .bp-body { animation: none; }
+.bp .bp-title { font-size: 16px; font-weight: 700; line-height: 1.25; margin: 0; color: var(--bp-on); }
+.bp .bp-note, .bp .bp-status { font-size: 13px; line-height: 1.45; color: var(--bp-on-2); margin: 0; }
+.bp-field { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.bp .bp-label { padding: 0; font-size: 13px; font-weight: 600; color: var(--bp-on); }
+.bp input[type="text"] {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--bp-field);
+  color: var(--bp-field-text);
+  font: inherit;
+  font-size: 16px; /* 16px stops iOS zooming into the field */
+}
+.bp input[type="text"]::placeholder { color: #5b6472; }
+.bp input[type="text"]:focus-visible { outline: 2px solid var(--bp-focus); outline-offset: 2px; }
+.bp input[aria-invalid="true"] { outline: 2px solid var(--bp-danger); outline-offset: 2px; }
+.bp-swatches { display: flex; flex-wrap: wrap; gap: 4px; }
+.bp .bp-swatches .bp-swatch {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: none;
+  color: var(--bp-on);
+  cursor: pointer;
+}
+.bp .bp-swatches .bp-swatch > span { display: grid; place-items: center; width: 26px; height: 26px; border-radius: var(--ds-radius-sm); font-size: 18px; font-weight: 600; line-height: 1; }
+/* A faint light ring keeps dark presets (Night) visible on the ink panel. */
+.bp .bp-swatches .bp-swatch > span[aria-hidden] { outline: 1px solid rgb(255 255 255 / 0.3); outline-offset: -1px; }
+.bp .bp-swatches .bp-swatch[aria-pressed="true"], .bp .bp-swatches .bp-custom[data-active] { border-color: var(--bp-on); }
+.bp .bp-swatches .bp-swatch:focus-visible, .bp .bp-swatches .bp-custom:focus-within { outline: 2px solid var(--bp-focus); outline-offset: 2px; }
+.bp .bp-swatches .bp-custom > span { background: rgb(255 255 255 / 0.14); }
+.bp-custom input[type="color"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; border: 0; padding: 0; }
+.bp .bp-error { margin: 0; font-size: 13px; color: var(--bp-danger); }
+.bp-actions { display: flex; justify-content: space-between; gap: 8px; }
+.bp .bp-actions :is(.bp-reset, .bp-done) {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.bp .bp-actions .bp-reset { border: 1px solid var(--bp-line); background: none; color: var(--bp-on); }
+.bp .bp-actions .bp-done { border: 0; background: var(--bp-on); color: var(--bp-surface); }
+.bp .bp-actions :is(.bp-reset, .bp-done):focus-visible { outline: 2px solid var(--bp-focus); outline-offset: 2px; }
+
+/* Header placement: the tab sits before the header action and menu, which then pack beside it. */
+[data-unified] .unified-header-inner > .bp ~ * { margin-left: 0; }
+
+/* Phones: the panel spans the viewport inside the 16px gutters, under the sticky header. */
+@media (max-width: 640px) {
+  .bp summary { max-width: 16ch; padding: 0 12px; }
+  .bp-body { position: fixed; top: 72px; left: 16px; right: 16px; width: auto; max-height: calc(100dvh - 88px); overflow: auto; }
+}

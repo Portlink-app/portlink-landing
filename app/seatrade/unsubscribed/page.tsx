@@ -1,7 +1,8 @@
 import Link from 'next/link'
 import SeatradeShell from '@/components/seatrade/Shell'
+import { robotsFor } from '@/lib/routes'
 
-export const metadata = { title: 'Unsubscribed · Portlink', robots: { index: false } }
+export const metadata = { title: 'Unsubscribed · Portlink', robots: robotsFor('/seatrade/unsubscribed/') }
 
 export default function UnsubscribedPage() {
   return (

@@ -1,3 +1,158 @@
+# The Working Berth: unified website visual contract
+
+24.11.2026. Execution `portlink-unified-landing-20261124`. Private preview only.
+Tiller owns this contract, palette and symbol. Keel owns route composition and integration. Starboard owns independent acceptance. The numbered One Harbour direction retained below applies only to `/harbour/`; its consumers and reference numbers remain unchanged.
+
+## Positioning & Idea
+
+Portlink connects port-call planning, excursion operations and linked tasks. The company page explains the suite; each product page proves a distinct job and has a direct acquisition path.
+
+On this page, the ship-to-shore connection is carried by the Portlink P (Berth Link was rejected by David on 27.11.2026; see "Symbol and asset contract") and the relationship between substantial product evidence rows. The visitor's memorable action is working with a real product example. A departure-date example remains subject to the source boundary in docs/UNIFIED-LANDING-TRUTH.md.
+
+Competitor test: a generic task app can show a board, but cannot supply Portlink's same-call workspace, quay check-in, cruise trade and linked-departure examples. Those working examples carry the idea. The symbol is recognition, never evidence of product functionality.
+
+Inventory: shared port-call record, cruise line, port agent, Shorex DMC, vessel, gangway, estimate versus final account, direct booking, quay check-in, departure, linked task, Norwegian team. No invented customer logos, proof statistics or commercial promises.
+
+## References
+
+Primary composition: https://linear.app/ . Secondary paired evidence fields: https://akercompanies.com/ . Secondary exploration/acquisition separation: https://lightshiprv.com/ . All captured with playwright-cli at 1440x900 and 390x844, at 0/25/50/75/100 percent scroll on 24.11.2026. Evidence: `/Users/nyx/Projects/_evidence/portlink-unified-landing-20261124/tiller/references/` (expires 24.12.2026).
+
+Measured browser values:
+
+| Reference | Desktop | Phone | Bounded adaptation |
+|---|---|---|---|
+| Linear | H1 64px/64px, tracking -1.408px; x=78px, width 1282px; fixed 73px header | H1 38px/41.8px, x=23px, width 343px; fixed 65px header | Large product evidence and persistent direct navigation. Reject its four-line phone title, dark palette, pills and AI positioning. |
+| Aker | First measured H2 36px/36px, tracking -0.72px; paired field 698px, x=22px | 24.7897px/24.7897px, x=15.25px, width 359.5px | Alternating paired fields and grounded photographs. This is a real-estate site, not maritime product evidence. Reject serif, pill/glass actions and decorative numbering. |
+| Lightship | H1 72.0022px/72.0022px, tracking -3.60011px; x=28px | H1 40.1256px/40.1256px, tracking -2.00628px; x=28px | Product, technology and company destinations stay separate. Reject the star symbol, loading theatre and cinematic dependency. |
+
+Aker exposes Lenis, GSAP, eight canvases and one video in the measured DOM. Lightship exposes Lenis and one video. Linear exposed neither Lenis nor GSAP globals in the probe. A missing global is not proof a bundled library is absent. Desktop Lightship's initial capture showed its loader; the stable recapture replaces that first measurement set.
+
+Catalog evidence uses Portlink-isolated design-catalog: Linear style `3affd07f-e21e-46a4-8aee-26accba689a6`, Aker `9b254d6b-c287-43f0-bdc3-99f61afbdac1`, Lightship `236dd313-80f1-4778-a7dd-4edaa82e485e`. 21st search returned product hero 4710 and demo panel 26630; neither scaffold is imported because decorative overlap or mockup framing would obscure complete screenshots. GetLayers was absent from the current tool metadata inventory; no GetLayers composition ID or use is claimed.
+
+Reference lock: preserve substantial product media, persistent navigation, short arguments and distinct chapter compositions. Change three axes: D14 faces instead of reference fonts; neutral/navy/teal semantic roles instead of reference palettes; complete product screenshots and interactive proofs instead of cropped decorative interfaces. No reference asset, stylesheet, font or bundle is shipped.
+
+## Visual System
+
+`app/master-palette.css` is the sole preview override. Import after vendored styles and Tailwind, before normal rules. Do not modify `app/_ds/`, and never apply `data-unified` to html or body. UnifiedShell carries `data-unified data-theme="light"` and the existing `display.variable` and `body.variable` classes from `components/acquisition/fonts.ts`.
+
+Measured correction to the planning sample: next/font registers synthetic family names, not literal Schibsted/Manrope names in fonts.css. Bind `--ds-font-display` to `--acq-display` and `--ds-font-sans` to `--acq-body`. JetBrains Mono is already registered in fonts.css. The specimen uses the same local font files solely for independent raster inspection.
+
+Measured contrast: #111418/#eef0f4 16.19:1; #5a5e65/#e5e7eb 5.26:1; #f2f5f9/#0a2342 14.42:1; #ffffff/#176d7a 5.99:1; #eaf0f4/#25272b 13.01:1; #5fd1e0/#0a2342 8.77:1. Colours and every alias are in the CSS contract. Light: canvas #eef0f4, white surface, ink #111418, muted #5a5e65, primary #25272b with white ink, link #176d7a. Dark: canvas #0c0e12, surface #16191d, ink #eef0f3, primary #eaf0f4 with #25272b ink, link #5fd1e0. Brand: #0a2342 with #f2f5f9 ink; raised #1e3a5f. Brand uses dark action tokens, so a charcoal button never disappears on navy. Theme scopes also set their own foreground and background; rebinding variables alone would leave a dark section with inherited light-theme text.
+
+60-30-10 means neutral remainder, 25 to 35 percent navy authored surface, and at most 10 percent interactive emphasis. Exclude genuine screenshots/photos from the histogram and report their share. Do not recolour product evidence. Lane colours and semantic status indicators remain inside relevant product examples; they are not extra marketing accents. Warning yellow is never small text on white.
+
+Type: Schibsted Grotesk 600 headings, Manrope 400 body/600 actions, JetBrains Mono for real metrics, timestamps and identifiers only. H1 clamp(2.25rem,1.1rem + 4.3vw,4.5rem), line-height 1, tracking -0.035em, 18ch. H2 clamp(1.75rem,1.1rem + 2.4vw,3.25rem), line-height 1.08, tracking -0.025em, 24ch. Body clamp(1rem,0.96rem + 0.15vw,1.125rem), line-height 1.6, 62ch. Shorten any heading exceeding two lines; never clip it. The full exact scale and scopes are executable CSS.
+
+Radius 4/8/12/16px; commitment controls 8px, minimum 44px tall. Inline links underline. Focus uses a 2px ring and 2px offset; the offset shows the surface underneath, so no painted gap is needed, and brand scopes rebind the ring colour. No decorative shadow, glass, gradient, eyebrow or pill.
+
+## Storyboard & Motion Spine
+
+Complete route copy, anchors, component ownership, product truth limits, responsive geometry and sculpture specification are pinned in [the visual contract](docs/brand/VISUAL-CONTRACT.md). It carries the recovered Master Plan's sections 2, 3 and 5 without a second planning run.
+
+- Company: split introduction and finite company sculpture (now the Portlink P; Berth Link rejected 27.11.2026); three horizontal product evidence rows; role links; retained PlatformExplorer; team evidence; existing access form and pilot terms; navy footer.
+- Platform: heading and full-width readiness image; role descriptions; live workspace; AIS planning; upright gangway and season evidence; PDA/FDA sample; explicitly labelled pilot capabilities; access.
+- Embark: departures hero; website booking; dispatch and quay check-in; payment support; cruise-trade sample; linked tasks; qualitative pricing; access.
+- Wheelhouse: board hero; today's work; deterministic departure-date example; linked records; actual view captures; pipeline; import/access explanation; explicitly coming-soon iPhone; access.
+
+**Ruling, 27.11.2026 (David, relayed by the coordinator in this session):** "you removed all the animation of the last version". The motion level he has seen (template test on :4330, harbour-v4 on :4320) is the floor. This replaces the earlier cap of 12px over 320ms once and the four-second sculpture.
+
+Reference inventory (measured in Chromium at 1440x900 and 390x844, frames in `_evidence/portlink-unified-landing-20261127/motion/refs/`): :4330 has an intro loader, WebGL gradient field, a tilted hero card that flips into a suite card on scroll, a marquee band, a card stack that swaps product screens and turns into an emblem, a particle sphere, a horizontal product strip, a 3D scatter of screenshots and a chrome sculpture CTA (Lenis + own ticker). Harbour-v4 has Lenis, a sticky stage whose camera moves per chapter while the product screen under it changes, a chapter bar with progress and copy steps scrolling past the pinned stage.
+
+Spine, all routes. Lenis on fine pointers from 1024px, synced to the GSAP ticker, adopting outside scroll jumps (fragment, keyboard, find). GSAP ScrollTrigger drives everything below the fold. Staged hero entrance in CSS keyed on `html[data-intro]`, which an inline script sets before first paint only when motion is allowed: the header drops in, the headline rises word by word out of a mask, the lead and actions follow, the hero picture opens from an inset clip; complete by 1.2 s. Each h2 rises word by word from a mask as its chapter enters; copy, lists and points follow in a stagger (24px, 0.7 s). Product pictures open with a scrubbed clip wipe and settle from 1.12 scale. Navy chapters expand from an inset rounded panel to full bleed as they arrive (the section-to-section transition). A 3px scroll progress bar under the header. Hover and press: actions press to 0.97, links thicken their underline, product pictures lift 1.5 percent inside their frame, product marks turn on hover.
+
+- Company (superseded by the showreel section below; Berth Link rejected 27.11.2026): once per session an intro loader shows the mark on navy and wipes up (0.75 s). Hero: procedural Three.js sculpture of the mark in brushed metal on navy, assembling once, idling with bounded pointer parallax and turning with the scroll as the hero leaves. Suite: each product row reveals its capture by scrubbed wipe while its mark turns in like an emblem. A product marquee band runs between suite and roles.
+- Platform, Embark, Wheelhouse: the hero capture becomes a camera stage (harbour-v4 pattern). On desktop it stays in place while three steps scroll past and the camera moves over the real screen to each region (Platform: readiness, checklist, activity stream; Embark: quay check-in, fleet and guide capacity, departure schedule; Wheelhouse: views, active lanes, review and done), with a step counter and progress bar, then pulls back to the whole screen.
+
+Guarantees. Content is complete in server HTML; without JavaScript, with reduced motion or with the visible Motion toggle off, nothing is hidden, no renderer is imported and the stage is a picture with its three steps listed under it. Transforms and clip only, so no layout shift; stages use CSS sticky, never pin spacers. The 3D renderer is imported lazily when the hero is near the viewport, renders only while visible and the document is visible, caps device pixel ratio (1.75 desktop, 1.5 phone), disposes every GPU resource on unmount, and falls back to the SVG symbol if WebGL is missing. Phones keep the sculpture, reveals and wipes, without Lenis and without the pinned camera (steps listed instead). Pause media and animation outside the viewport and on hidden documents.
+
+Chose: Lenis + GSAP ScrollTrigger + a procedural Three.js sculpture and a scrubbed camera over real captures. Over: the 12px/320ms cap, and over copying the template's particle sphere and sparkle star. Because: David's ruling sets the floor; the camera stage gives the reference's motion while showing only real product screens; the sculpture uses the canonical geometry, no model file. Revisit-if: phone frame time exceeds 20 ms p95 in Chromium or WebKit, or founders ask for a calmer register.
+
+### Company home: the showreel (supersedes the company bullet above)
+
+**Ruling, 27.11.2026 (David, relayed by the coordinator):** "Yes, build it", approving `/Users/nyx/Projects/portlink/design/unified-landing/PLAN-2026-11-27.md`: the home is built from the :4330 showreel, re-skinned to the master palette (first to Berth Link, which David then rejected the same day; see the ruling below), with three calm product pages. **Gates confirmed by David 27.11.2026** (relayed by the coordinator: "all confirmed, you are the boss"): the GetLayers template may be used on public portlink.app. The second gate, Berth Link as the public symbol, was reversed by David later on 27.11.2026.
+
+**Ruling, 27.11.2026, later the same day (David, relayed by the coordinator):** "Berth Link?? i also hate the new logo suggestion ... i think we already have the waypoint logo". Berth Link is rejected, superseding the confirmation above. Nothing is named "waypoint"; the live Portlink mark is the traced rounded P (portlink-platform `src/design-system/assets/brand-marks.json`, vendored read-only as `lib/brand/portlink-mark.ts`). Five brand-family proposals for Portlink, Wheelhouse and Embark are at `/Users/nyx/Projects/portlink/design/brand-family-2026-11-27/`; David has not picked. Directions 1 to 3 keep today's P untouched, so the P is the parent mark now and product marks await his pick.
+- Chose: today's Portlink P on every surface (header, loader, footer, the company card and dive, the finale sculpture, favicon, touch and share icons), and wordmark-only labels for Embark and Wheelhouse read from one module (`lib/brand/product-marks.ts`, rendered by `components/brand/ProductMark.tsx`).
+- Over: keeping Berth Link until a family is picked (David rejected it), drawing any new symbol (not his ask; the five families are the proposals), and keeping Embark's older symbol on the unified routes (it would pre-empt his family choice).
+- Because: the P is the live mark and survives directions 1 to 3 unchanged; one module means the chosen family drops in as a data change with no rework.
+- Revisit-if: David picks a family (set each product's `mark` in `lib/brand/product-marks.ts`; if he picks direction 4 or 5, which alter the P, regenerate `lib/brand/portlink-mark.ts` and the icons with `npx tsx scripts/generate-brand-icons.mjs`), or Kris disagrees at release (rule #33). Kris's own agreement (rule #33) is not evidenced in writing here; Starboard carries it at release. Scope stays local commits and the private preview; release is a separate step.
+
+**Ruling, 27.11.2026 (David, relayed by the coordinator): product marks are brand family 1, "Alphabet".** Source: `/Users/nyx/Projects/portlink/design/brand-family-2026-11-27/svg/d1-alphabet/` and its README.md. Portlink keeps today's P untouched (the family's P path is byte-identical to `lib/brand/portlink-mark.ts`). Wheelhouse is a W of three board columns; Embark an E whose middle arm runs past the stem as the gangway; Platform, Portlink's own product, is the P on the same family tile and is always labelled "Portlink Platform".
+- Chose: Alphabet. Files copied unedited to `public/brand/alphabet/` by `scripts/import-brand-family.mjs` (`npm run check:brand` refuses an edited or stale copy); light grounds show the family tile, navy grounds the designed on-navy mark without its plate; all through `lib/brand/product-marks.ts` and `ProductMark` (never below 16px; tiles used at 18px and up).
+- Over: the four other families (2 Bridge tile, 3 Signals, 4 Harbour cut, 5 Chart waypoint).
+- Because: David's pick; it is also the clearest at small sizes in the family's own size test (all three read at 16px) and keeps the P unchanged.
+- Revisit-if: trademark counsel objects. Open: Kris's written agreement (rule #33), and `/Users/nyx/Projects/portlink/design/brand-family-2026-11-27/TRADEMARK-CHECK-2026-11-27.md` (Wheelhouse and Embark are registered by others in the US for marine software; no legal clearance yet).
+
+Storyboard (one scroll value p from 0 to 1 over the showreel track, 1 300vh on desktop and tablet, 1 100vh on phones; the template's timeline is re-implemented as Portlink's own pure functions of p, the 11 numbered moments are the plan's inventory):
+
+1. Loader (#1, adapted): the Portlink P rises on navy and the panel wipes up, once per session, 0.78 s, never locks scroll.
+2. Header drops in (#2, kept, 0.7 s).
+3. Hero card (#3, #4): full-bleed navy card, a moving navy and harbour-cyan light field (Portlink's own WebGL shader, pixel ratio 1, 36 fps), the real h1, lead and actions; centre, a framed uncropped Platform readiness screen tilting with the cursor. Scrolling, the headline letters drop and blur out from the last letter, the card shrinks by clip (never by width or height) and turns 90 degrees into the first carousel slot, where the slider has panned to the upright gangway sign-off phone capture.
+4. Marquee (#5, kept): product capabilities in navy display type behind the carousel, focusing in as the card turns.
+5. Carousel (#6, re-skinned): four cards turn through -270 degrees: Platform (phone capture), Embark (departures), Wheelhouse (board), and a company card (the Portlink P with "Portlink AS, built in Norway. One record for ship and shore.").
+6. Into the P (#7 slot): the particle sphere and star are dropped. The small navy P on the company card grows; the point held at the centre of the screen moves from the middle of the P to its solid stem, so the camera ends inside the letterform and the frame is navy; "One record. Ship and shore." rises letter by letter with its supporting line.
+7. Edge glow (#8, adapted): a quiet harbour-cyan glow in two corners behind the navy chapters; desktop only.
+8. Products rail (#9, adapted): four framed real screens slide in and pan sideways (port calls, voyage planning, departures, boards). No video until real recordings exist.
+9. Camera flight (#10, re-skinned): the camera flies through 14 real screens across all three products in depth, uncropped on navy tiles.
+10. Finale (#11, replaced): the camera arrives in a navy frame where the procedural Portlink P sculpture (the clean vector extruded in brushed metal) rises, turns to the viewer and gains its depth with the scroll and the call to action lands; a canvas-coloured frame closes the scene, and the server chapters follow (suite, roles, ecosystem, team, access).
+
+Guarantees for the showreel. Every word, heading and link a reader needs is in server HTML: the hero card's h1, lead and actions, and the chapters after the track. Decorative copies (cards, rail, tiles, finale) are `aria-hidden` with non-focusable links. An inline script sets `html[data-showreel]` before first paint only when motion is allowed; only then does CSS give the track its height and make the stage sticky, so no layout shift ever comes from the showreel mounting, and scroll-driven motion uses transform, opacity, filter and clip only. Without JavaScript, with reduced motion or with Motion off the home is the navy hero card and the chapters, with no track and no WebGL. Turning Motion off removes the track at once. Shaders and the sculpture are created only while their scene range is near, render only while visible, and are disposed on unmount.
+
+Chose: re-implement the showreel's choreography on the site's GSAP and Lenis driver with clip and transform geometry. Over: importing the template's react-spring engine and components (a second motion engine, template code inside the site, width and height animation that measured CLS 1.81) and over the harbour scene (WebKit p95 28 ms). Because: the reference look with one engine, no layout shift and content readable without JavaScript. Revisit-if: phone p95 above 20 ms in Chromium 4x or WebKit, or CLS at or above 0.1. (The licence question is closed: confirmed by David 27.11.2026.)
+
+## Desktop + Mobile Product Choreography
+
+1440x900: 1280px container, 80px gutters, 12 columns/24px gaps, 72px header, 96px anchor clearance. At 1280x800: 32px gutters, 1216px content. At 768x1024: 32px gutters, 704px content, 8 columns/20px gaps, 64px header and 88px anchor clearance. At 390x844: 20px gutters, 350px content, 4 columns/16px gaps, 64px header and 88px clearance.
+
+Section gaps 96/64/48px desktop/tablet/phone. Hero padding after header 64/40/24px. No fixed hero height. Pair columns collapse below 1024px; every child min-width:0. Product heroes put evidence below copy; only the company hero uses a side sculpture. Primary acquisition is visible without animation; the header action becomes unfilled when the hero action or form submit is visible.
+
+Desktop 2880x1800 product shots keep complete 16:10 bounds, width 100%, height auto, contain. Mobile 780x1688 captures remain upright. A desktop screen reduced to phone width is only an overview: pair it with a genuine phone capture, complete interactive sample or labelled enlarged Detail. No invented mobile UI. Product image frame 12px desktop/8px phone, no browser dots. Photography alone may crop with an explicit focus point. Actual Wheelhouse dimensions are measured by Keel before insertion.
+
+Master Plan copy is authoritative except the following shorter headings, selected to avoid three-line phone headings: company suite "One connected operation."; company access "See Portlink at work."; Platform hero "One call. Shared context."; Platform planning "Plan the whole voyage."; Platform access "Explore your operation."; Embark bookings "Your website. Your bookings."; Embark pricing "Pricing for your operation."; Wheelhouse records "Context on every card." These keep the supporting explanations unchanged. Specimen browser checks must confirm the resulting two-line maximum.
+
+## Symbol and asset contract
+
+Updated 28.11.2026: the refined Alphabet set (review of 28.11.2026) replaces the earlier FINAL Alphabet files. Berth Link stays rejected (David, 27.11.2026); its geometry, generator and exports are gone and `check:acquisition` refuses any return.
+
+**Chose / Over / Because / Revisit-if (marks, 28.11.2026).**
+- Chose: the reviewer's refined set, path A, from `/Users/nyx/Projects/portlink/design/brand-family-2026-11-27/review-2026-11-28/svg/refined/` (REVIEW.md beside it). The P is untouched. W and E are redrawn from the P's stem, bowl and terminals at one scale, the Platform dot is the wordmark's i-dot, and the Embark gangway is tilted. Chosen in this session on David's "you are the boss"; reversible through the single marks module.
+- Over: the earlier FINAL Alphabet set (`svg/d1-alphabet/`).
+- Because: in the earlier set the company tile and the Platform tile were indistinguishable at 16 to 24px (one to three teal pixels apart, two navies, two radii), W and E were not drawn from the P, and the company lockup showed two different Ps.
+- Revisit-if: David prefers the earlier set. That is a file swap: point `SRC` in `scripts/import-brand-family.mjs` back at `svg/d1-alphabet/`, run it, and set the paths in `lib/brand/product-marks.ts`.
+
+Rules, enforced by `npm run check:acquisition` (journey contract) and `npm run check:brand`:
+- **A navy tile always means a product.** Platform is the P with a teal dot in the bowl, Wheelhouse the W with a teal board column, Embark the E with a teal gangway. On navy grounds a product shows its light tile (`*-icon-on-navy.svg`).
+- **The company never sits on a tile.** It signs with the traced Portlink wordmark (`components/brand/PortlinkWordmark.tsx`, minimum 14px tall) in the header (24px), the mobile menu (24px), the footer (36px, on navy) and the showreel company card. Its favicon is the bare P cropped to the letter (`portlink-favicon.svg`, which turns light in a dark tab strip). Its touch icon is the light tile. The intro loader shows the bare P (`components/brand/PortlinkP.tsx`).
+- **Small-size rule:** below 24px Platform uses `platform-icon-small.svg` / `platform-icon-on-navy-small.svg` (the full counter fill), chosen in `markFile()`; product tiles never render under 16px.
+- **One source:** every mark file is copied byte for byte into `public/brand/marks/` by `scripts/import-brand-family.mjs`; `--check` (in prebuild) refuses an edited, extra, missing or stale file against the design source. `lib/brand/product-marks.ts` is the only place a path is named.
+- **Rasters:** `npx tsx scripts/generate-brand-icons.mjs` cuts `app/favicon.ico` (16/32/48, the bare P) and `public/icon-192.png`, `icon-512.png` and `apple-touch-icon.png` (the light tile) from the refined files, and stamps their digests in `public/brand/icons-source.json`. `--check` refuses a changed source or the return of the retired company tile (`public/brand/portlink-icon.svg` and its helpers).
+- **OG:** 1200x630 `public/og/portlink-2026-11-28.png`, the traced wordmark (no tile) over the neutral ground with one real product image; re-cut only by `scripts/build-og-card.sh`.
+
+Legacy routes outside the unified shell (havn, seatrade, mail) still carry their older marks until step 5 of the fix plan moves their shell.
+
+## Chose / Over / Because / Revisit-if
+
+Chose: product-performs composition, today's Portlink P (Berth Link rejected 27.11.2026), server-rendered product chapters and one optional company sculpture.
+Over: dense-tiles (small fragments would obscure port-call evidence), quiet-instrument (440 to 560px reading column underserves dashboards), and a pinned cinematic route (delays role and access destinations).
+Because: the delivered product examples do the persuasive work and remain usable without motion. Small-size raster checks decide silhouette viability, not a decorative 3D render.
+Revisit-if: David picks a brand family, genuine product capture cannot support a claim, or Kris does not agree at release (Berth Link, confirmed and then rejected by David on 27.11.2026, is out; Kris's own agreement (rule #33) to the marks is not evidenced in writing here, Starboard carries it at release). Company-wide adoption and trademark clearance are outside this preview.
+
+The random draw's founder letter, single-field form and shutter reveal are rejected against the explicit brief: retain verified team material, the complete existing form and visible static content. Product-performs supplies evidence scale, not authority to replace working acquisition.
+
+signature-ok: mono https://linear.app/ Only genuine product timestamps, metrics and record identifiers use the required D14 mono; navigation and prose remain Manrope.
+signature-ok: hairline https://linear.app/ Screenshot boundaries, forms and operational tables require separation; no decorative full-page grid.
+signature-ok: outlined-box https://linear.app/ Readable product samples and actual form controls retain functional bounds; marketing sections use space and tone.
+
+## Verification boundary and still unmapped
+
+This is the section 6.2 design handoff, not completion of the integrated website. Tiller verifies symbol rasters, theme aliases, local font consumption and OG/specimen layout. Keel owns all four final route renders, Cold Hero Gates, full verify/build, wiring-kept, exact-HEAD website-verify receipts and private preview; Starboard owns acceptance. No route-wide receipt or live preview is claimed by this asset delivery.
+
+Unmapped here: Wheelhouse source provenance, actual final viewport surface proportions, final route overflow/heading wraps and 3D runtime performance. Each has a named Keel integration gate in the local visual contract and execution state. No unresolved foundational design choice is delegated.
+
+# Preserved One Harbour direction
+
+The following historical contract is retained byte-for-byte. Its numbered sections, typography and waivers apply to `/harbour/` only. They do not override the unified route contract above.
+
 # One Harbour: umbrella page direction, scroll script and execution plan
 
 18.11.2026. Authored by Fable 5.2 on David's brief (event 22707ce6, with additions dc0eae0c, 80aec9d7, 28423d13). Keel builds, Tiller owns the shared design pieces, Starboard accepts. This is a new page beside portlink.app. It edits nothing on the existing landing page.
@@ -466,6 +621,30 @@ CLS is 0. `saveData` or a slow connection gets the stills path.
 - The form is the existing pilot form and mail route. No new backend.
 - A personalised "your worst pains and how we address them" sheet (T:277) is a follow-up document the founders send themselves. It never goes on a public URL.
 
+### 9.1 Your brand panel (David, 27.11.2026)
+
+David: the "make it yours" should be "a sticky small panel you can open up to enter your business name and select your brand color", not "a big section on the page, taking away from presenting the product".
+
+- **Chose:** one small "Your brand" disclosure in the sticky header on every page (`components/brand/BrandPanel.tsx`, mounted by `SiteHeader` and `ProductHeader`). Closed, it is a 44px tab showing a colour dot and the company name. Open, it drops down like the Products menu with company name, six preset colours, a custom picker, a hex field, Reset and Done. Values live in one shared browser record (`lib/acquisition-preferences.ts` brand record, seven days, no server call), re-theme every coded sample live, and arrive filled in on the access form.
+- **Over:**
+  - A floating corner tab: any fixed overlay sits on page text or a CTA at some scroll position, and the cookie notice is in the page flow.
+  - Keeping the in-page section in a smaller form.
+  - A per-product record, which made the name not follow the visitor between routes.
+- **Because:**
+  - The header is already sticky, so the tab is always one click away and never covers content.
+  - The native disclosure works with the keyboard and screen readers and without layout work.
+  - One record means one value for the samples, the scenes and the form.
+- **Colour safety:** the requested colour is never used as text. `customerBrand()` derives:
+  - a fill (`surface`, near-white darkened to stay visible on white) with a black or white foreground;
+  - an accent (`ink`, at least 4,5:1 on white and on its own tint);
+  - a tint.
+
+  The journey contract checks these bounds across the colour cube.
+- **Screenshots never re-theme** (real captures stay as captured).
+- **Revisit-if:**
+  - visitors miss the tab in recordings or analytics;
+  - the platform onboarding gets a receiver for the values (docs/UNIFIED-LANDING-STATE.md, "Your brand hand-off"), and the prefill can then travel past the lead email.
+
 ## 10. Evidence and limits of this document
 
 **Read this session:**
@@ -634,3 +813,10 @@ Each work package lands as its own commit on the branch, green before the next s
 - [ ] **WP7, reduced-motion arm.** Static composite plus captures as the server markup; no timeline when motion is not allowed. Gate: the page with JS disabled carries every claim.
 - [ ] **WP8, performance.** Frame-time trace (desktop and mid-range phone throttle), LCP, CLS, JS and SVG weight against 12.6. Gate: every budget met, trace attached to the PR.
 - [ ] **WP9, proof.** `capture.mjs` at 1440x900 and 390x844 on the preview, then `website-verify` 0 FAIL receipt at HEAD.
+
+## Intentional wiring removals (fix plan step 8, 28.11.2026)
+
+`wiring-snapshot.mjs --kept` reports one dropped literal against both baselines (`.taste-skill/wiring-before.json`, `.taste-skill/wiring-before-fixes-20261128.json`):
+
+- `#dashboard`: the in-page "See the platform" link of the old home hero (`components/film/FilmHero.tsx`), removed in commit `6839474` with the old home sections no route mounted (the showreel home replaced them, 27.11.2026). The destination is not lost: `#dashboard` is PlatformExplorer's section on `/`, linked from every page as `/#dashboard` ("Inside the platform", footer Overview column). The rendered crawl (`npm run check:routes -- --kept`) reports 0 dropped links.
+- Chose: document the removal. Over: restoring the unmounted component or adding a second home link only to carry the literal. Because: either would be code kept to satisfy a scanner, not a visitor. Revisit-if: the baseline is re-taken, or the scanner learns to resolve `/#id` against the page that declares it.

@@ -104,9 +104,9 @@ export default function Leaderboard({ limit = 10, compact = false }: { limit?: n
         </caption>
         <thead>
           <tr>
-            <th scope="col" style={{ ...cell, color: 'var(--text-muted)', fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.08em', width: '48px' }}>#</th>
-            <th scope="col" style={{ ...cell, color: 'var(--text-muted)', fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Who</th>
-            <th scope="col" style={{ ...cell, color: 'var(--text-muted)', fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.08em', textAlign: 'right' }}>Entries</th>
+            <th scope="col" style={{ ...cell, color: 'var(--text-muted)', fontSize: '12px', width: '48px' }}>#</th>
+            <th scope="col" style={{ ...cell, color: 'var(--text-muted)', fontSize: '12px' }}>Who</th>
+            <th scope="col" style={{ ...cell, color: 'var(--text-muted)', fontSize: '12px', textAlign: 'right' }}>Entries</th>
           </tr>
         </thead>
         <tbody>

@@ -1,14 +1,18 @@
 {
-  "version": "v4.1.2",
-  "generatedAt": "2026-11-01T00:32:45.650Z",
+  "version": "v4.1.3",
+  "generatedAt": "2026-11-26T16:54:11.712Z",
   "files": {
     "portlink-tokens.dist.css": {
-      "bytes": 22177,
-      "sha256": "bfdf45b529d9f9d1cf68fc3ab60ca53ba20697cc7779d07bc899b29834b1014e"
+      "bytes": 22123,
+      "sha256": "8fc74a52dd633584259e4d4e7a3ee57f30501a9a51f8b9cad892d1651e65fd6e"
     },
     "ds-styles.bundle.css": {
       "bytes": 43718,
-      "sha256": "c591f7733a62c0f8a0c656b4760d10e188857826341372ad01e6ce33b5f4132f"
+      "sha256": "5806fa07c0928ee54ced0a724a6f9df0cc1d1f89c3a3e9bcc9137733820ecf17"
+    },
+    "ds-styles.base.css": {
+      "bytes": 4981,
+      "sha256": "5b428cfad7dd7f0dbbc846295671b3979705d03188a34d3aaa67662830b70442"
     }
   }
 }

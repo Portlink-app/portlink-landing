@@ -4,7 +4,7 @@ import { createContext, useContext, useEffect, useRef, useState, type ReactNode 
 import DemoShell from './DemoShell'
 import { defaultPreferences, readPreferences, resetPreferences, savePreferences, validatePreferences, type AcquisitionPreferences, type AcquisitionProduct } from '@/lib/acquisition-preferences'
 import { topics } from './journey-content'
-let handoff: { product: AcquisitionProduct; companyName: string; brandColor: string; stored: boolean } | null = null
+import { clearBrand, setBrand, useBrand } from '@/components/brand/useBrand'
 type Session = {
   product: AcquisitionProduct; preferences: AcquisitionPreferences; storageAvailable: boolean
   update: (value: AcquisitionPreferences) => boolean; resetPreferences: () => void
@@ -16,8 +16,12 @@ const Context = createContext<Session | null>(null)
 export const useOptionalProductSession = () => useContext(Context)
 export const useProductSession = () => { const value = useContext(Context); if (!value) throw new Error('Product session missing'); return value }
 export default function ProductSession({ product, children }: { product: AcquisitionProduct; children: ReactNode }) {
-  const [preferences, setPreferences] = useState(defaultPreferences(product))
-  const [storageAvailable, setStorageAvailable] = useState(true)
+  // Name and colour are the site-wide brand (components/brand/useBrand.ts); only the audience is per product.
+  const { brand, stored: brandStored } = useBrand()
+  const [audience, setAudience] = useState(defaultPreferences(product).audience)
+  const [audienceStored, setAudienceStored] = useState(true)
+  const preferences: AcquisitionPreferences = { ...brand, audience }
+  const storageAvailable = brandStored && audienceStored
   const [progress, setProgress] = useState<Record<string, boolean>>({})
   const [scene, setScene] = useState<string | null>(null)
   const trigger = useRef<HTMLElement | null>(null)
@@ -25,10 +29,7 @@ export default function ProductSession({ product, children }: { product: Acquisi
   const entry = useRef<string | null>(null)
   useEffect(() => {
     const value = readPreferences(product, () => localStorage)
-    if (value) setPreferences({ ...value, audience: product === 'embark' ? 'operator' : value.audience === 'operator' ? 'cruise' : value.audience })
-    if (handoff?.product === product) {
-      setPreferences({ ...(value ?? defaultPreferences(product)), companyName: handoff.companyName, brandColor: handoff.brandColor }); setStorageAvailable(handoff.stored); handoff = null
-    }
+    if (value) setAudience(product === 'embark' ? 'operator' : value.audience === 'operator' ? 'cruise' : value.audience)
     function readView() {
       const hash = location.hash.slice(1)
       const id = hash.startsWith('demo-') ? hash.slice(5) : ''
@@ -40,7 +41,8 @@ export default function ProductSession({ product, children }: { product: Acquisi
   function update(value: AcquisitionPreferences) {
     const clean = validatePreferences(value)
     if (!clean || (product === 'embark' ? clean.audience !== 'operator' : clean.audience === 'operator')) return false
-    setPreferences(clean); setStorageAvailable(savePreferences(product, clean, () => localStorage)); return true
+    if (clean.companyName !== brand.companyName || clean.brandColor !== brand.brandColor) setBrand(clean)
+    setAudience(clean.audience); setAudienceStored(savePreferences(product, { ...clean, companyName: '', brandColor: '' }, () => localStorage)); return true
   }
   function open(topic: string, element?: HTMLElement) {
     if (!topics[product].some(t => t.id === topic)) return
@@ -56,8 +58,9 @@ export default function ProductSession({ product, children }: { product: Acquisi
     else { history.replaceState(history.state, '', location.pathname + location.search); setScene(null) }
   }
   return <Context.Provider value={{ product, preferences, storageAvailable, update,
-    resetPreferences: () => { setPreferences(defaultPreferences(product)); setStorageAvailable(resetPreferences(product, () => localStorage)) },
-    transfer: target => { if (target === product) return; const current = validatePreferences(preferences); if (!current) return; const other = readPreferences(target, () => localStorage) ?? defaultPreferences(target); const stored = savePreferences(target, { ...other, companyName: current.companyName, brandColor: current.brandColor }, () => localStorage); handoff = { product: target, companyName: current.companyName, brandColor: current.brandColor, stored } },
+    resetPreferences: () => { clearBrand(); setAudience(defaultPreferences(product).audience); setAudienceStored(resetPreferences(product, () => localStorage)) },
+    // The brand record is shared by every route, so switching product carries name and colour with no copy.
+    transfer: () => {},
     progress: Object.fromEntries(topics[product].map(t => [t.id, !!progress[`${preferences.audience}:${t.id}`]])), review: topic => setProgress(old => ({ ...old, [`${preferences.audience}:${topic}`]: true })), resetDemo: () => setProgress({}), open }}>
     {children}
     {scene && <DemoShell topic={scene} onClose={close} onRestore={() => { window.scrollTo(0, scroll.current); (trigger.current?.isConnected ? trigger.current : document.querySelector<HTMLElement>('[data-demo-focus-fallback]'))?.focus({ preventScroll: true }) }} />}

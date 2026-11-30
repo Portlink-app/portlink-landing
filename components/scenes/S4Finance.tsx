@@ -34,7 +34,7 @@ const signed = (n: number) => (n === 0 ? '-' : `${n > 0 ? '+' : '−'}${kr(Math.
 
 function TotalBar() {
   return (
-    <div style={{ marginTop: 14, padding: '12px 14px', background: 'var(--ds-surface-2)', borderRadius: 'var(--ds-radius-md)', border: '1px solid var(--ds-border-1)' }}>
+    <div style={{ marginTop: 14, padding: '12px 14px', background: 'var(--ds-surface-2)', borderRadius: 'var(--ds-radius-md)', border: 0 }}>
       <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
         <Caps>Final against estimate</Caps>
         <span style={{ display: 'flex', alignItems: 'baseline', gap: 8 }}>
@@ -47,8 +47,8 @@ function TotalBar() {
         <span style={{ flex: 1, background: 'var(--ds-warning)' }} />
       </div>
       <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 7 }}>
-        <Num style={{ fontSize: 11.5, color: 'var(--ds-text-3)' }}>Estimate {kr(pdaTotal)}</Num>
-        <Num style={{ fontSize: 11.5, color: 'var(--ds-text-3)' }}>Over by {kr(delta)}</Num>
+        <Num style={{ fontSize: 13, color: 'var(--ds-text-3)' }}>Estimate {kr(pdaTotal)}</Num>
+        <Num style={{ fontSize: 13, color: 'var(--ds-text-3)' }}>Over by {kr(delta)}</Num>
       </div>
     </div>
   )
@@ -59,7 +59,7 @@ export default function S4Finance() {
     <>
       <Wide>
         <AppFrame title="Nordvik Aurora · Oslo · 19 Sep" meta={<Caps>PDA → FDA</Caps>}>
-          <div style={{ border: '1px solid var(--ds-border-1)', borderRadius: 'var(--ds-radius-md)', overflow: 'hidden' }}>
+          <div style={{ border: 0, background: 'var(--ds-surface-2)', borderRadius: 'var(--ds-radius-md)', overflow: 'hidden' }}>
             <div style={{ display: 'grid', gridTemplateColumns: '1.6fr 1fr 1fr 1fr', padding: '9px 14px', background: 'var(--ds-surface-2)', borderBottom: '1px solid var(--ds-border-1)' }}>
               <Caps>Cost line</Caps>
               <Caps style={{ textAlign: 'right' }}>Estimate (PDA)</Caps>
@@ -112,9 +112,9 @@ export default function S4Finance() {
                     <Num style={{ fontSize: 13, fontWeight: 600 }}>{kr(l.fda)}</Num>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginTop: 4 }}>
-                    <Num style={{ fontSize: 11.5, color: 'var(--ds-text-3)' }}>est. {kr(l.pda)}</Num>
+                    <Num style={{ fontSize: 13, color: 'var(--ds-text-3)' }}>est. {kr(l.pda)}</Num>
                     {d !== 0 && (
-                      <Num style={{ fontSize: 11.5, color: 'var(--ds-warning)', fontWeight: 600 }}>{signed(d)}</Num>
+                      <Num style={{ fontSize: 13, color: 'var(--ds-warning)', fontWeight: 600 }}>{signed(d)}</Num>
                     )}
                   </div>
                 </div>

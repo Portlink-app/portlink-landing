@@ -38,7 +38,7 @@ function Summary({ stacked = false }: { stacked?: boolean }) {
         <div
           key={c.label}
           style={{
-            border: '1px solid var(--ds-border-1)',
+            border: 0,
             borderRadius: 'var(--ds-radius-md)',
             padding: '10px 12px',
             background: 'var(--ds-surface-2)',
@@ -64,7 +64,7 @@ export default function S7Compliance() {
       <Wide>
         <AppFrame title="Permits and certificates" meta={<Caps>Nordvik Aurora · Oslo</Caps>}>
           <Summary />
-          <div style={{ marginTop: 14, border: '1px solid var(--ds-border-1)', borderRadius: 'var(--ds-radius-md)', overflow: 'hidden' }}>
+          <div style={{ marginTop: 14, border: 0, background: 'var(--ds-surface-2)', borderRadius: 'var(--ds-radius-md)', overflow: 'hidden' }}>
             <div style={{ display: 'grid', gridTemplateColumns: '1.8fr 1.3fr 1fr 1.1fr', padding: '9px 14px', background: 'var(--ds-surface-2)', borderBottom: '1px solid var(--ds-border-1)' }}>
               {['Document', 'Issued by', 'Valid to', 'State'].map((h) => <Caps key={h}>{h}</Caps>)}
             </div>
@@ -82,7 +82,7 @@ export default function S7Compliance() {
                 }}
               >
                 <span style={{ fontSize: 13, fontWeight: 500, color: 'var(--ds-text-1)' }}>{d.name}</span>
-                <span style={{ fontSize: 12.5, color: 'var(--ds-text-2)' }}>{d.issuer}</span>
+                <span style={{ fontSize: 13, color: 'var(--ds-text-2)' }}>{d.issuer}</span>
                 <Num style={{ color: 'var(--ds-text-2)' }}>{d.validTo}</Num>
                 <span><Pill tone={d.tone}>{d.state}</Pill></span>
               </div>
@@ -108,9 +108,9 @@ export default function S7Compliance() {
                   <span style={{ flexShrink: 0 }}><Pill tone={d.tone}>{d.state}</Pill></span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: 7, marginTop: 5, flexWrap: 'wrap' }}>
-                  <span style={{ fontSize: 11.5, color: 'var(--ds-text-3)' }}>{d.issuer}</span>
-                  <span style={{ color: 'var(--ds-text-3)', fontSize: 11 }}>·</span>
-                  <Num style={{ fontSize: 11.5, color: d.tone === 'warning' ? 'var(--ds-warning)' : 'var(--ds-text-3)', fontWeight: d.tone === 'warning' ? 600 : 400 }}>
+                  <span style={{ fontSize: 13, color: 'var(--ds-text-3)' }}>{d.issuer}</span>
+                  <span style={{ color: 'var(--ds-text-3)', fontSize: 13 }}>·</span>
+                  <Num style={{ fontSize: 13, color: d.tone === 'warning' ? 'var(--ds-warning)' : 'var(--ds-text-3)', fontWeight: d.tone === 'warning' ? 600 : 400 }}>
                     to {d.validTo}
                   </Num>
                 </div>

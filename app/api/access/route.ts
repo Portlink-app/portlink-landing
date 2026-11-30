@@ -71,6 +71,8 @@ interface AccessRequest {
   // Shared
   keyPorts?: string
   message?: string
+  /** Optional brand colour from the site's Your brand panel: exactly #rrggbb, or absent. */
+  brandColor?: string
 }
 
 /** Anything a caller can put on the wire. Nothing here is trusted to be a string. */
@@ -109,23 +111,23 @@ function refuse(error: string, status = 400) {
 const roleConfirmation: Record<PilotRole, { heading: string; context: string }> = {
   'Cruise Line': {
     heading: 'We got your request.',
-    context: 'We are building Portlink so cruise lines can see every port call across their deployment in one place. Status, agents, PDA, shore programmes, all of it. No more chasing people for updates. The pilot is how we make sure it actually fits the way your fleet operates before we open it up.',
+    context: 'Portlink gives a cruise line one view of every port call across its deployment: status, agents, PDA and shore programmes on the same record, so nobody has to chase people for updates. A pilot is scoped on your own operation, and commercial terms are agreed before work starts.',
   },
   'Port or Terminal': {
     heading: 'We got your request.',
-    context: 'We are building Portlink so a port or a terminal has one view of who is arriving, what they need and who is handling it, with the documents on the call record instead of attached to a message somebody has to forward. The pilot is how we make sure it fits the way your terminal actually runs a season.',
+    context: 'Portlink gives a port or a terminal one view of who is arriving, what they need and who is handling it, with the documents on the call record instead of in a message somebody has to forward. A pilot is scoped on your own operation, and commercial terms are agreed before work starts.',
   },
   'Port Agent': {
     heading: 'We got your request.',
-    context: 'We are building Portlink to get rid of the copy-paste, the conflicting spreadsheets, and the emails nobody can find. One workspace per port call, one login, full history across every cruise line you serve. The pilot is how we make sure it fits the way you actually work.',
+    context: 'Portlink replaces the copy-paste, the conflicting spreadsheets and the emails nobody can find: one workspace per port call, one login and the full history across every cruise line you serve. A pilot is scoped on your own operation, and commercial terms are agreed before work starts.',
   },
   'Tour Operator': {
     heading: 'We got your request.',
-    context: 'We are building Portlink to handle booking deadlines automatically, sync your tour data once across every cruise line format, and make sure nobody edits your programme without your sign-off. The pilot is how we make sure it works with your real volume.',
+    context: 'For tour operators, the work in progress is automatic booking deadlines, one copy of your tour data for every cruise line format, and your sign-off before anyone edits your programme. A pilot is scoped on your own operation, and commercial terms are agreed before work starts.',
   },
   'Something else': {
     heading: 'We got your request.',
-    context: 'We are building Portlink so every side of a port call works from the same record rather than from its own copy of it. You told us your operation does not fit the four boxes on the form, which is useful on its own: the pilot is how we find out what it does need.',
+    context: 'Portlink lets every side of a port call work from the same record rather than its own copy. You told us your operation does not fit the four options on the form, so the first conversation is about what it does need. A pilot is scoped on your own operation, and commercial terms are agreed before work starts.',
   },
 }
 
@@ -137,7 +139,7 @@ const roleConfirmation: Record<PilotRole, { heading: string; context: string }> 
  * the reader can go and check what we say, and the first checkable thing is the reply itself.
  */
 const buildConfirmation = {
-  heading: 'We got it, and one of us will read it.',
+  heading: 'Request received. Your contact will reply within 48 hours.',
   context: 'Thanks for writing. We build software for the cruise and port industry, so the useful part of your message is the part about how your operation actually runs, and that is the part we will answer.',
 }
 
@@ -146,9 +148,9 @@ const nextSteps: Record<ContactIntent, string[]> = {
   /* Since conversion Batch 1 (01.11.2026) the only `pilot` mount is the homepage's "Book a
      20-minute demo" section, so this mail answers a demo request, and the pilot is what follows. */
   pilot: [
-    'David or Kris replies within 48 hours with times for a 20-minute demo.',
+    'Within 48 hours you get proposed times for a walkthrough on your own operation.',
     'We spend the 20 minutes on your kind of port call, using what you told us about your operation.',
-    'If it fits, the pilot follows and we onboard you personally. No help articles, no self-serve.',
+    'If it fits, onboarding is led by Portlink with your team, on your own port calls.',
   ],
   /* Read from `lib/contact/promises.ts`, the same list `/contact/` and door B of TwoDoorsSection
      render. The page promising one thing and the mail promising another is the single most
@@ -177,7 +179,7 @@ function buildConfirmationEmail(data: AccessRequest): string {
       ${conf.heading}
     </h1>
     <p style="margin:0 0 20px;font-size:15px;color:#374151;line-height:1.7">
-      Hi ${firstName},
+      Hello ${firstName},
     </p>
     <p style="margin:0 0 20px;font-size:15px;color:#374151;line-height:1.7">
       ${opening}
@@ -194,10 +196,10 @@ function buildConfirmationEmail(data: AccessRequest): string {
     </div>
 
     <p style="margin:0 0 4px;font-size:15px;color:#374151;line-height:1.7">
-      If you have any questions in the meantime, just reply to this email.
+      Reply to this email to reach your contact directly.
     </p>
     <p style="margin:20px 0 0;font-size:15px;color:#374151;line-height:1.7">
-      Talk soon,<br>The Portlink team
+      Kind regards,<br>Portlink AS, product and operations
     </p>
   `)
 }
@@ -276,11 +278,10 @@ function buildAdminEmail(data: AccessRequest): string {
     : { label: 'Wants the pilot', color: '#2f6b46' }
   const mailto = `mailto:${esc(encodeURIComponent(data.email).replace(/%40/g, '@'))}`
 
-  /* Heading, divider and table only when a row exists. An empty labelled section is what a
+  /* Heading and table only when a row exists. An empty labelled section is what a
      `Something else` pilot request and a build enquiry with no optional answers both produce. */
   const detailBlock = detailRows || keyPortsRow
-    ? `<hr style="border:none;border-top:1px solid #e2e8f0;margin:16px 0">
-    <p style="margin:0 0 8px;font-size:12px;font-weight:600;color:#6b7280;text-transform:uppercase;letter-spacing:0.05em">${data.intent === 'build' ? 'Enquiry details' : 'Operation details'}</p>
+    ? `<p style="margin:24px 0 8px;font-size:12px;font-weight:600;color:#6b7280;text-transform:uppercase;letter-spacing:0.05em">${data.intent === 'build' ? 'Enquiry details' : 'Operation details'}</p>
     <table cellpadding="0" cellspacing="0" style="border-collapse:collapse;width:100%">
       ${detailRows}
       ${keyPortsRow}
@@ -292,10 +293,10 @@ function buildAdminEmail(data: AccessRequest): string {
       <h1 style="margin:0 0 8px;font-size:22px;font-weight:700;color:#111827;line-height:1.3">
         ${data.intent === 'build' ? 'New build enquiry' : 'New pilot access request'}
       </h1>
-      <span style="display:inline-block;background:${intentBadge.color};color:#ffffff;font-size:12px;font-weight:600;padding:4px 12px;border-radius:9999px;letter-spacing:0.02em;margin-right:6px">
+      <span style="display:inline-block;background:${intentBadge.color};color:#ffffff;font-size:12px;font-weight:600;padding:4px 12px;border-radius:4px;letter-spacing:0.02em;margin-right:6px">
         ${intentBadge.label}
       </span>
-      <span style="display:inline-block;background:${badgeColor};color:#ffffff;font-size:12px;font-weight:600;padding:4px 12px;border-radius:9999px;letter-spacing:0.02em">
+      <span style="display:inline-block;background:${badgeColor};color:#ffffff;font-size:12px;font-weight:600;padding:4px 12px;border-radius:4px;letter-spacing:0.02em">
         ${data.role}
       </span>
     </div>
@@ -314,6 +315,10 @@ function buildAdminEmail(data: AccessRequest): string {
         <td style="padding:8px 12px 8px 0;font-size:13px;color:#6b7280;white-space:nowrap;vertical-align:top">Company</td>
         <td style="padding:8px 0;font-size:14px;color:#111827">${esc(data.company)}</td>
       </tr>
+      ${data.brandColor ? `<tr>
+        <td style="padding:8px 12px 8px 0;font-size:13px;color:#6b7280;white-space:nowrap;vertical-align:top">Brand colour</td>
+        <td style="padding:8px 0;font-size:14px;color:#111827"><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:${data.brandColor};vertical-align:-1px;margin-right:6px"></span>${esc(data.brandColor)}</td>
+      </tr>` : ''}
     </table>
 
     ${detailBlock}
@@ -322,7 +327,7 @@ function buildAdminEmail(data: AccessRequest): string {
 
     <!-- Quick reply CTA -->
     <div style="margin:28px 0 0;text-align:center">
-      <a href="${mailto}?subject=${data.intent === 'build' ? 'Portlink%20-%20' : 'Portlink%20pilot%20-%20'}${esc(encodeURIComponent(data.company))}" style="display:inline-block;background:#3d7daf;color:#ffffff;padding:12px 28px;border-radius:9999px;font-size:14px;font-weight:600;text-decoration:none">
+      <a href="${mailto}?subject=${data.intent === 'build' ? 'Portlink%20-%20' : 'Portlink%20pilot%20-%20'}${esc(encodeURIComponent(data.company))}" style="display:inline-block;background:#3d7daf;color:#ffffff;padding:12px 28px;border-radius:4px;font-size:14px;font-weight:600;text-decoration:none">
         Reply to ${esc(data.name.split(' ')[0])}
       </a>
     </div>
@@ -401,6 +406,7 @@ export async function POST(request: Request) {
     existingSystems: optional(body.existingSystems, 200),
     keyPorts: optional(body.keyPorts, 200),
     message: block(body.message, 2000) || undefined,
+    brandColor: typeof body.brandColor === 'string' && /^#[0-9a-f]{6}$/i.test(body.brandColor.trim()) ? body.brandColor.trim().toLowerCase() : undefined,
   }
 
   // Nothing above this line can reach the network. The client is built only for a submission that

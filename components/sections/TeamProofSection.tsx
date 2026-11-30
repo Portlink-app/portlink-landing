@@ -20,104 +20,35 @@ import { useReveal } from '@/hooks/useReveal'
 import { everyone } from './team-members'
 import styles from './TeamProofSection.module.css'
 
+/** The condensed team strip on the home page and /contact/ (no eyebrow label: a Reflex default). */
 export default function TeamProofSection() {
   const sectionRef = useReveal()
 
   return (
-    <section
-      ref={sectionRef}
-      id="team-proof"
-      /* The scenes' rhythm, character for character. `section-pad` is gone with it: that class is a
-         `!important` override at 768 px and below, so it and a clamp cannot both be in charge. */
-      style={{ background: 'var(--ds-canvas)', padding: 'clamp(56px, 8vw, 96px) clamp(16px, 4vw, 24px)' }}
-    >
-      <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
-        <div style={{ textAlign: 'center', marginBottom: 'clamp(28px, 4vw, 44px)' }}>
-          <span
-            className="reveal"
-            style={{
-              display: 'inline-block',
-              fontSize: '12px',
-              textTransform: 'uppercase',
-              letterSpacing: '0.1em',
-              color: 'var(--ds-text-3)',
-              fontWeight: 600,
-            }}
-          >
-            Who is building it
-          </span>
-          <h2
-            className="reveal"
-            style={{
-              marginTop: '14px',
-              fontSize: 'clamp(1.5rem, 3.2vw, 2.125rem)',
-              lineHeight: 1.15,
-              letterSpacing: '-0.02em',
-              color: 'var(--ds-text-1)',
-            }}
-          >
-            Built by people who know the work.
-          </h2>
+    <section ref={sectionRef} id="team-proof" className={styles.section}>
+      <div className={styles.wrap}>
+        <div className={styles.head}>
+          <h2 className={`reveal ${styles.title}`}>Built by people who know the work.</h2>
         </div>
 
         <ul className={`${styles.grid} reveal`}>
           {everyone.map((m) => (
             <li key={m.name} className={styles.person}>
-              <img
-                src={m.photo}
-                alt=""
-                width={132}
-                height={132}
-                loading="lazy"
-                decoding="async"
-                className={styles.photo}
-              />
-              <div className={styles.bio}><div style={{ fontSize: '15px', fontWeight: 600, color: 'var(--ds-text-1)' }}>{m.name}</div>
-              <div style={{ fontSize: '12.5px', fontWeight: 600, color: 'var(--ds-accent-strong)', marginTop: '3px' }}>
-                {m.role}
+              <img src={m.photo} alt="" width={132} height={132} loading="lazy" decoding="async" className={styles.photo} />
+              <div className={styles.bio}>
+                <div className={styles.name}>{m.name}</div>
+                <div className={styles.role}>{m.role}</div>
+                <p className={styles.short}>{m.short}</p>
               </div>
-              <p
-                style={{
-                  margin: '9px auto 0',
-                  maxWidth: '230px',
-                  fontSize: '13px',
-                  lineHeight: 1.55,
-                  color: 'var(--ds-text-3)',
-                }}
-              >
-                {m.short}
-              </p></div>
             </li>
           ))}
         </ul>
 
-        <div id="mission" style={{ maxWidth: '680px', margin: 'clamp(28px, 4vw, 40px) auto 0', textAlign: 'center' }}>
-          <p
-            className="reveal"
-            style={{
-              margin: '0 auto 18px',
-              fontSize: '15px',
-              lineHeight: 1.6,
-              color: 'var(--ds-text-2, var(--ds-text-3))',
-            }}
-          >
-            <strong style={{ color: 'var(--ds-text-1)' }}>Our mission &amp; ethos:</strong> give every organisation in a port call and shore operation one shared, accountable record, where software prepares the facts and operators own every commitment.
+        <div id="mission" className={styles.mission}>
+          <p className="reveal">
+            <strong>Our mission &amp; ethos:</strong> give every organisation in a port call and shore operation one shared, accountable record, where software prepares the facts and operators own every commitment.
           </p>
-          <Link
-            href="/team/#mission"
-            className="reveal"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              minHeight: 44,
-              fontSize: '15px',
-              fontWeight: 600,
-              color: 'var(--ds-primary)',
-              textDecoration: 'none',
-              borderBottom: '1px solid var(--ds-border-2)',
-              paddingBottom: '2px',
-            }}
-          >
+          <Link href="/team/#mission" className={`reveal ${styles.more}`}>
             Read more about the team and our ethos
           </Link>
         </div>

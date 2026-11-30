@@ -20,7 +20,7 @@
  *   --quiet     suppress "in sync" success output
  */
 
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -78,6 +78,30 @@ if (existsSync(dsSiblingVersion)) {
     const msg = `vendored DS is ${vendored}, sibling repo has ${latest}`;
     if (STRICT) fail(msg);
     console.warn(`[ds-guard] WARN ${msg} (run \`npm run ds:release\` in the DS repo)`);
+  }
+}
+
+// ------------------------------------------------------------------
+// app/_ds/ds-styles.css is the DS base profile: it carries no component
+// styles. A DS component class in source would render unstyled, silently.
+// ------------------------------------------------------------------
+const read = (f) => readFileSync(path.join(VENDOR_DIR, f), "utf8");
+if (read("ds-styles.css").includes("BASE PROFILE")) {
+  const classes = (css) => new Set([...css.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/\.((?:ds|pl|wh|pp)-[\w-]+)/g)].map((m) => m[1]));
+  const kept = classes(read("ds-styles.css"));
+  const dropped = [...classes(read("ds-styles.bundle.css"))].filter((c) => !kept.has(c));
+  if (!dropped.length) fail("component-class check found no classes in ds-styles.bundle.css: parser is blind");
+  // Local stylesheets may define their own rule under the same prefix.
+  const files = ["app", "components", "lib"].flatMap((dir) =>
+    readdirSync(path.join(ROOT, dir), { recursive: true })
+      .map((f) => path.join(dir, String(f)))
+      .filter((f) => /\.(tsx?|jsx?|mjs|css)$/.test(f) && !f.startsWith("app/_ds")));
+  const sources = files.map((f) => [f, readFileSync(path.join(ROOT, f), "utf8")]);
+  const local = new Set(sources.filter(([f]) => f.endsWith(".css")).flatMap(([, t]) => [...classes(t)]));
+  const used = sources.filter(([f]) => !f.endsWith(".css")).flatMap(([f, t]) =>
+    dropped.filter((c) => !local.has(c) && new RegExp(`(?<![\\w-])${c}(?![\\w-])`).test(t)).map((c) => `${f}: .${c}`));
+  if (used.length) {
+    fail(`DS component classes used, but landing ships the base profile (change the profile in the DS repo):\n  ${used.join("\n  ")}`);
   }
 }
 

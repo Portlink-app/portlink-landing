@@ -7,6 +7,7 @@ import Story from '@/components/havn/Story'
 import Sporsmal from '@/components/havn/Sporsmal'
 import Modulkart from '@/components/havn/Modulkart'
 import Hilsen from '@/components/havn/Hilsen'
+import { robotsFor } from '@/lib/routes'
 
 /* Dated file, served immutable for a year like the site card: a re-cut lands at a new path. Built
    from scripts/og/havn-card.html. */
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: '/portlink+griegconnect/' },
-  robots: { index: false, follow: false },
+  robots: robotsFor('/portlink+griegconnect/'),
   openGraph: { ...ogDefaults, title, description, url: '/portlink+griegconnect/', locale: 'nb_NO', images: [{ url: ogHavn, width: 1200, height: 630, alt: 'Havna har Grieg Connect. Resten av anløpet har e-post.' }] },
   twitter: { ...twitterDefaults, title, description, images: [ogHavn] },
 }

@@ -4,6 +4,7 @@ import ShareBox from '@/components/seatrade/ShareBox'
 import { DRAW, PRIZE_NAME, REFERRAL_CAP, SAME_DOMAIN_CAP, TERMS_PATH, drawIsOpen, referralUrl } from '@/lib/seatrade/config'
 import { bandFor } from '@/lib/seatrade/scorecard'
 import { getLead, getStats, listLeads, tallyEntries, tallyFor } from '@/lib/seatrade/store'
+import { robotsFor } from '@/lib/routes'
 
 /**
  * portlink.app/seatrade/me/?t=<lead id> — one person's page: score, confirmation status, entries,
@@ -11,7 +12,7 @@ import { getLead, getStats, listLeads, tallyEntries, tallyFor } from '@/lib/seat
  * Rendered per request; never indexed.
  */
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'My entries · Seatrade Med draw · Portlink', robots: { index: false, follow: false } }
+export const metadata = { title: 'My entries · Seatrade Med draw · Portlink', robots: robotsFor('/seatrade/me/') }
 
 const BAND_TONE: Record<string, { fg: string; bg: string }> = {
   smooth: { fg: 'var(--ds-success)', bg: 'var(--ds-success-bg)' },
@@ -20,7 +21,7 @@ const BAND_TONE: Record<string, { fg: string; bg: string }> = {
 }
 
 const card: React.CSSProperties = { background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 'var(--ds-radius-xl)', padding: 'var(--ds-gap-6)' }
-const label: React.CSSProperties = { display: 'block', fontSize: 'var(--ds-text-xs)', color: 'var(--text-muted)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: 'var(--ds-track-caps)' }
+const label: React.CSSProperties = { display: 'block', fontSize: 'var(--ds-text-xs)', color: 'var(--text-muted)', fontWeight: 600 }
 
 export default async function MePage({ searchParams }: { searchParams: Promise<{ t?: string; confirmed?: string }> }) {
   const { t = '', confirmed } = await searchParams

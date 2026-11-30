@@ -1,0 +1,379 @@
+[data-unified] { min-height: 100vh; --pp-font-display: var(--acq-display); --pp-font-text: var(--acq-body); }
+[data-unified] :where(section, div, span)[id] { scroll-margin-top: 96px; }
+[data-unified] a { text-underline-offset: .2em; }
+[data-unified] button { cursor: pointer; min-height: 44px; }
+[data-unified] .unified-header { position: sticky; top: 0; z-index: 40; background: var(--ds-canvas); }
+[data-unified] .unified-header-inner { height: 72px; display: flex; align-items: center; gap: 32px; }
+[data-unified] .unified-wordmark { display: inline-flex; align-items: center; gap: 8px; font: 600 24px/1 var(--ds-font-display); letter-spacing: -.02em; text-decoration: none; }
+[data-unified] .unified-desktop-nav { margin-left: auto; display: flex; gap: 24px; align-items: center; }
+[data-unified] .unified-desktop-nav a { text-decoration: none; padding-block: 12px; }
+[data-unified] .unified-desktop-nav a:hover, [data-unified] a[aria-current="page"] { text-decoration: underline; }
+[data-unified] .unified-header button, [data-unified] .unified-footer button { border: 0; background: none; color: inherit; text-align: left; }
+[data-unified] .unified-header-action { display: inline-flex; min-height: 44px; align-items: center; padding: 0 16px; }
+[data-unified] .unified-menu-trigger { display: none; }
+/* Products menu (native disclosure). */
+[data-unified] .unified-products { position: relative; }
+[data-unified] .unified-products summary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; list-style: none; }
+[data-unified] .unified-products summary::-webkit-details-marker { display: none; }
+[data-unified] .unified-products summary::after { content: ''; width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; translate: 0 -2px; rotate: 45deg; transition: rotate 0.2s ease, translate 0.2s ease; }
+[data-unified] .unified-products[open] summary::after { rotate: 225deg; translate: 0 2px; }
+[data-unified] .unified-products summary[data-current], [data-unified] .unified-products summary:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+[data-unified] .unified-products-panel { position: absolute; top: calc(100% + 12px); left: 50%; translate: -50% 0; z-index: 50; display: grid; grid-template-columns: repeat(3, 248px); gap: 8px; padding: 12px; border-radius: var(--ds-radius-lg); background: var(--ds-surface-1); border: 1px solid var(--ds-surface-3); }
+/* A closed menu renders nothing: explicit, so no layout box of the hidden panel exists. */
+[data-unified] .unified-products:not([open]) .unified-products-panel { display: none; }
+[data-unified] .unified-products[open] .unified-products-panel { animation: u-fade-up 0.22s cubic-bezier(0.16, 1, 0.3, 1) both; }
+[data-unified] .unified-products-panel .unified-products-item { display: flex; flex-direction: column; }
+[data-unified] .unified-products-panel a.unified-products-main { display: grid; gap: 12px; padding: 8px; border-radius: var(--ds-radius-md); color: var(--ds-text-1); text-decoration: none; }
+[data-unified] .unified-products-panel a.unified-products-main:hover, [data-unified] .unified-products-panel a.unified-products-main[aria-current="page"] { background: var(--ds-surface-2); }
+[data-unified] .unified-products-sub { display: flex; flex-wrap: wrap; gap: 12px; padding: 4px 8px 8px; font-size: var(--type-small); }
+[data-unified] .unified-products-sub a { color: var(--ds-accent); text-decoration: none; padding-block: 0; }
+[data-unified] .unified-products-sub a:hover, [data-unified] .unified-products-sub a[aria-current="page"] { text-decoration: underline; }
+[data-unified] .unified-products-preview { display: block; height: 200px; overflow: hidden; border-radius: 8px; }
+/* The window edge belongs to the product fragment it frames (ProductSurface carries data-ui), so it is drawn on the surface itself. */
+[data-unified] .unified-products-preview > .ps { outline: 1px solid var(--ds-surface-3); outline-offset: -1px; }
+[data-unified] .unified-products-panel .unified-products-name { display: flex; font-weight: 600; }
+[data-unified] .unified-products-panel .unified-products-name img { width: 20px; height: 20px; background: none; }
+[data-unified] .unified-products-panel .unified-products-line { display: block; margin-top: 4px; font-size: var(--type-small); color: var(--ds-text-2); }
+@media (prefers-reduced-motion: reduce) { [data-unified] .unified-products[open] .unified-products-panel { animation: none; } }
+html[data-motion="off"] [data-unified] .unified-products[open] .unified-products-panel { animation: none; }
+[data-unified] .unified-menu { position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; border: 0; padding: 20px; background: var(--ds-canvas); color: var(--ds-text-1); }
+[data-unified] .unified-menu-top { display: flex; justify-content: space-between; align-items: center; }
+[data-unified] .unified-menu nav { display: grid; gap: 16px; padding-block: 48px; }
+[data-unified] .unified-menu nav a { font-size: 28px; padding-block: 8px; }
+[data-unified] .unified-menu nav .product-mark { gap: 12px; }
+[data-unified] .unified-hero { padding-block: 64px 96px; }
+[data-unified] .unified-hero-copy { max-width: 60ch; }
+[data-unified] .unified-hero-copy .lead { margin-top: 32px; color: var(--ds-text-1); }
+[data-unified] .unified-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin-top: 32px; }
+[data-unified] .unified-actions .commit-action { display: inline-flex; align-items: center; padding: 12px 20px; font-weight: 600; text-decoration: none; }
+[data-unified] .unified-hero-evidence { min-width: 0; margin-top: 48px; }
+[data-unified] .unified-hero-company { display: grid; grid-template-columns: var(--u-tracks); column-gap: var(--u-gap); row-gap: 40px; align-items: center; }
+[data-unified] .unified-hero-company > * { grid-column: 1 / -1; min-width: 0; }
+@media (min-width: 1024px) { [data-unified] .unified-hero-company > :first-child { grid-column: 1 / span 6; } [data-unified] .unified-hero-company > :nth-child(2) { grid-column: 7 / -1; } }
+[data-unified] .unified-hero-company .unified-hero-evidence { margin: 0; }
+[data-unified] .unified-evidence img { display: block; width: 100%; height: auto; object-fit: contain; border-radius: var(--ds-radius-lg); }
+[data-unified] .unified-evidence figcaption { margin-top: 12px; font-size: var(--type-small); color: var(--ds-text-2); }
+[data-unified] .unified-footer { padding-block: 80px; }
+[data-unified] .unified-footer-grid { display: grid; grid-template-columns: var(--u-tracks); column-gap: var(--u-gap); row-gap: 32px; }
+[data-unified] .unified-footer-grid > * { grid-column: span calc(var(--u-cols) / 4); }
+[data-unified] .unified-footer-grid > .unified-footer-note { grid-column: 1 / -1; padding-top: 32px; font-size: 14px; }
+[data-unified].unified-chrome { display: contents; }
+[data-unified] .unified-footer p { margin-top: 20px; }
+[data-unified] .unified-footer-lockup { gap: 12px; font-size: 32px; color: inherit; }
+[data-unified] .unified-footer nav { display: flex; flex-direction: column; align-items: start; gap: 16px; }
+@media (max-width: 1023px) {
+  [data-unified] .unified-header-inner { height: 64px; gap: 16px; }
+  [data-unified] .unified-desktop-nav { display: none; }
+  [data-unified] .unified-menu-trigger { display: block; margin-left: auto; }
+  [data-unified] .unified-header-action { margin-left: auto; padding-inline: 0; }
+  [data-unified] .unified-hero { padding-block: 40px 64px; }
+}
+/* Chapters. Space and one tone step separate sections; no rules, boxes or shadows (DIRECTION.md). */
+[data-unified] .u-chapter { padding-block: 96px; }
+[data-unified] .u-chapter[data-tone="surface"] { background: var(--ds-surface-1); }
+[data-unified] .u-chapter[data-ds-scope="brand"] .interactive-link { color: var(--ds-accent); }
+/* Splits sit on the column tracks (grid contract, ASSESSMENT F4): every block starts on a column line. */
+[data-unified] :is(.u-intro, .u-pair, .u-suite-row, .u-role-panel) { display: grid; grid-template-columns: var(--u-tracks); column-gap: var(--u-gap); }
+[data-unified] :is(.u-intro, .u-pair, .u-suite-row, .u-role-panel) > * { grid-column: 1 / -1; min-width: 0; }
+[data-unified] .u-intro { row-gap: 24px; align-items: end; margin-bottom: 48px; }
+[data-unified] .u-intro p { color: var(--ds-text-1); }
+[data-unified] .u-intro--stack { align-items: start; }
+[data-unified] .u-pair { row-gap: 32px; align-items: center; }
+[data-unified] .u-pair--even { align-items: start; }
+[data-unified] .u-copy > * + * { margin-top: 20px; }
+[data-unified] .u-copy h3 + p { margin-top: 12px; }
+[data-unified] .u-points { display: grid; gap: 24px; margin-top: 32px; list-style: none; padding: 0; }
+[data-unified] .u-points li { display: grid; gap: 4px; }
+[data-unified] .u-points strong { font-family: var(--ds-font-display); font-size: var(--type-h3); font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; }
+[data-unified] .u-points--cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px var(--u-gap); }
+/* Company suite: three paired product rows, alternating sides. */
+[data-unified] .u-suite { display: grid; gap: 96px; }
+[data-unified] .u-suite-row { row-gap: 32px; align-items: center; }
+[data-unified] .u-product-name { display: inline-flex; align-items: center; gap: 12px; font: 600 var(--type-h3)/1.2 var(--ds-font-display); letter-spacing: -0.015em; }
+[data-unified] .u-product-name img { width: 40px; height: 40px; }
+[data-unified] .unified-hero-product { margin-bottom: 24px; font: 600 20px/1 var(--ds-font-display); letter-spacing: -0.01em; }
+[data-unified] .unified-footer nav .product-mark { gap: 8px; }
+/* Company roles: a large link index, not cards. */
+[data-unified] .u-roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 64px; list-style: none; padding: 0; }
+[data-unified] .u-roles li { padding-block: 24px; }
+[data-unified] .u-roles a { font: 600 var(--type-h3)/1.2 var(--ds-font-display); letter-spacing: -0.015em; color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .22em; }
+[data-unified] .u-roles a:hover { color: var(--ds-accent); }
+[data-unified] .u-roles p { margin-top: 8px; color: var(--ds-text-1); }
+[data-unified] .u-pair .u-roles { grid-template-columns: minmax(0, 1fr); }
+[data-unified] .u-pair .u-roles li { padding-block: 16px; }
+/* Interactive samples: bounded product fragments (data-ui keeps their own bounds). */
+[data-unified] .u-sample { min-width: 0; }
+[data-unified] .u-sample-label { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; margin-bottom: 16px; font-size: var(--type-small); }
+[data-unified] .u-sample-label strong { font-weight: 700; }
+[data-unified] .pp, [data-unified] .u-sample .pp { background: transparent; }
+/* Phones start on a column line like every other block (grid contract); they are never centred in a gap. */
+[data-unified] .u-phone { width: min(100%, 390px); margin-inline: 0; }
+[data-unified] .u-phone img { display: block; width: 100%; height: auto; border-radius: var(--ds-radius-lg); }
+[data-unified] .u-phone figcaption { margin-top: 12px; font-size: var(--type-small); color: var(--ds-text-2); }
+[data-unified] .u-phone--scroll { width: min(100%, 320px); }
+[data-unified] .u-record-types { list-style: none; padding: 0; display: grid; gap: 4px; }
+[data-unified] .u-record-types li { font: 600 clamp(2rem, 1.2rem + 3vw, 4rem)/1.05 var(--ds-font-display); letter-spacing: -0.03em; }
+[data-unified] .u-figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 48px; }
+[data-unified] .u-figures > * { min-width: 0; }
+[data-unified] .u-pilot-list { columns: 2; column-gap: 64px; padding-left: 1.2em; }
+[data-unified] .u-pilot-list li { break-inside: avoid; padding-block: 8px; font-size: var(--type-body); line-height: 1.5; }
+[data-unified] .u-status { font-size: var(--type-small); font-weight: 700; }
+[data-unified] .u-figures-single { margin-top: 64px; }
+[data-unified] .u-next--row { margin-top: 48px; }
+[data-unified] .u-next { display: flex; flex-wrap: wrap; gap: 16px 32px; margin-top: 32px; }
+/* Wheelhouse illustrative workflow sample. */
+[data-unified] .wh-sample { background: var(--ds-surface-1); color: var(--ds-text-1); border-radius: var(--ds-radius-lg); padding: 32px; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px; }
+[data-unified] .wh-sample > * { min-width: 0; }
+[data-unified] .wh-controls { display: grid; gap: 12px; align-content: start; }
+[data-unified] .wh-controls p { font-size: var(--type-small); color: var(--ds-text-2); }
+[data-unified] .wh-label { justify-self: start; font-size: 13px; font-weight: 700; padding: 4px 8px; border-radius: var(--ds-radius-sm); background: var(--ds-surface-3); color: var(--ds-text-1); }
+[data-unified] .wh-departure { font: 600 var(--type-h3)/1.2 var(--ds-font-display); }
+[data-unified] .wh-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+[data-unified] .wh-buttons button { padding: 8px 16px; border-radius: var(--ds-radius-md); border: 1px solid var(--ds-border-strong); background: var(--ds-surface-1); color: var(--ds-text-1); font-weight: 600; }
+[data-unified] .wh-buttons button[aria-pressed="true"] { background: var(--ds-primary); color: var(--ds-on-primary); border-color: var(--ds-primary); }
+[data-unified] .wh-tasks { list-style: none; padding: 0; display: grid; gap: 8px; }
+[data-unified] .wh-tasks li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding: 12px 16px; border-radius: var(--ds-radius-md); background: var(--ds-surface-2); }
+[data-unified] .wh-tasks li[data-moved="true"] { background: var(--ds-accent-subtle, #e0f2f2); }
+[data-unified] .wh-tasks span { font-size: var(--type-small); color: var(--ds-text-2); }
+[data-unified] .wh-tasks time { font-weight: 600; font-variant-numeric: tabular-nums; }
+/* Platform roles: server-rendered panels; hydrated tabs show one at a time. */
+[data-unified] .u-role-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
+[data-unified] .u-role-tabs a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: var(--ds-radius-md); background: var(--ds-surface-1); color: var(--ds-text-1); font-weight: 600; text-decoration: none; }
+[data-unified] .u-role-tabs a[aria-selected="true"] { background: var(--ds-primary); color: var(--ds-on-primary); }
+[data-unified] .u-role-panels { display: grid; gap: 48px; }
+[data-unified] .u-role-panels[data-ready] > [hidden] { display: none; }
+[data-unified] .u-role-panel { row-gap: 24px; }
+@media (min-width: 1024px) {
+  /* intro 1-7 | 8-12; pair copy 1-5 | media 7-12 (flip: media 1-6 | copy 8-12; even 1-6 | 7-12);
+     suite copy 1-4 | media 6-12, even rows media 1-7 | copy 9-12; role panel 1-6 | 7-12. */
+  [data-unified] .u-intro:not(.u-intro--stack) > :first-child { grid-column: 1 / span 7; }
+  [data-unified] .u-intro:not(.u-intro--stack) > :nth-child(2) { grid-column: 8 / -1; }
+  [data-unified] .u-pair > :first-child { grid-column: 1 / span 5; grid-row: 1; }
+  [data-unified] .u-pair > :nth-child(2) { grid-column: 7 / -1; grid-row: 1; }
+  [data-unified] .u-pair--flip > :first-child { grid-column: 8 / -1; }
+  [data-unified] .u-pair--flip > :nth-child(2) { grid-column: 1 / span 6; }
+  [data-unified] .u-pair--even > :first-child { grid-column: 1 / span 6; }
+  [data-unified] .u-pair--even > :nth-child(2) { grid-column: 7 / -1; }
+  [data-unified] .u-suite-row > :first-child { grid-column: 1 / span 4; grid-row: 1; }
+  [data-unified] .u-suite-row > :nth-child(2) { grid-column: 6 / -1; grid-row: 1; }
+  [data-unified] .u-suite-row:nth-child(even) > :first-child { grid-column: 9 / -1; }
+  [data-unified] .u-suite-row:nth-child(even) > :nth-child(2) { grid-column: 1 / span 7; }
+  [data-unified] .u-role-panel > :first-child { grid-column: 1 / span 6; }
+  [data-unified] .u-role-panel > :nth-child(2) { grid-column: 7 / -1; }
+}
+@media (max-width: 1023px) {
+  [data-unified] .u-chapter { padding-block: 64px; }
+  [data-unified] .wh-sample { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  [data-unified] .u-suite { gap: 64px; }
+}
+@media (max-width: 767px) {
+  [data-unified] .u-chapter { padding-block: 48px; }
+  [data-unified] .u-intro { margin-bottom: 32px; }
+  [data-unified] .u-roles, [data-unified] .u-points--cols, [data-unified] .u-figures { grid-template-columns: minmax(0, 1fr); }
+  [data-unified] .u-roles li { padding-block: 16px; }
+  [data-unified] .u-pilot-list { columns: 1; }
+  [data-unified] .wh-sample { padding: 20px; }
+  [data-unified] .u-phone img { border-radius: var(--ds-radius-md); }
+}
+/* Topic bars (shared ProductTopicBar) on unified tokens: product.css colours them for its own chapters. */
+[data-unified] .pp-topic-bar { margin-top: 32px; background: var(--ds-surface-2); color: var(--ds-text-1); font-family: var(--ds-font-sans); }
+[data-unified] [data-tone="surface"] .pp-topic-bar { background: var(--ds-canvas); }
+[data-unified] [data-ds-scope="brand"] .pp-topic-bar { background: var(--ds-brand-raised); color: var(--ds-on-brand); }
+[data-unified] .pp-topic-bar-info { font-size: var(--type-small); }
+[data-unified] .pp-topic-link { border: 0; background: var(--ds-surface-1); color: var(--ds-text-1); font-size: 14px; text-decoration: none; min-height: 44px; }
+[data-unified] [data-ds-scope="brand"] .pp-topic-link { background: var(--ds-brand); color: var(--ds-on-brand); }
+[data-unified] .pp-topic-modal-btn { background: var(--ds-primary); color: var(--ds-on-primary); font-size: 14px; min-height: 44px; }
+[data-unified] .pp-topic-link:hover, [data-unified] .pp-topic-modal-btn:hover { text-decoration: underline; }
+/* Tiller values, unified routes only (topic pages and demo keep product.css):
+   surfaces separate by fill, no 1px box; readable text outside data-ui is 13px or more. */
+[data-unified] :is(.pp-sample-controls, .pp-callout-pill, .pp-stage-frame, .pp-gangway-stage,
+  .pp-topic-bar, .pp-sibling-card, .pp-bridge-controls, .pp-segmented) { border: 0; }
+[data-unified] .pp-diff-card { border: 2px solid transparent; }
+[data-unified] .pp-diff-cards { gap: var(--u-gap); }
+@media (min-width: 1024px) {
+  [data-unified] .pp-embark-sample-grid { grid-template-columns: var(--u-tracks); column-gap: var(--u-gap); }
+  [data-unified] .pp-embark-sample-grid > :first-child { grid-column: 1 / span 8; }
+  [data-unified] .pp-embark-sample-grid > :nth-child(2) { grid-column: 9 / -1; }
+}
+[data-unified] .pp-diff-card.is-active { border: 2px solid #0F766E; }
+[data-unified] .pp-callout-pill .pp-callout-pill-meta,
+[data-unified] :is(.pp-brand-badge, .pp-brand-badge span, .pp-chip):not([data-ui] *) { font-size: 13px; }
+/* Gangway photo: data-focus="78 70" (the bow mast). These positions centre that point in each crop. */
+@media (max-width: 1023px) { [data-unified] .pp-gangway-back-img { object-position: 94% 40%; } }
+@media (max-width: 767px) {
+  [data-unified] .pp-gangway-back-img { object-position: 84% 40%; }
+  /* Keep the sample workspace a cropped fragment on phones, under 1.6 screens. */
+  [data-unified] #workspace .pp-ui-hd { padding-block: 12px; row-gap: 8px; }
+  [data-unified] #workspace .pp-ui-summary-strip { grid-template-columns: 1fr; gap: 8px; padding-block: 12px; }
+  [data-unified] #workspace .pp-ui-kpis { grid-template-columns: 1fr 1fr; gap: 8px; }
+  [data-unified] #workspace .pp-ui-row { padding-block: 4px; row-gap: 4px; }
+  [data-unified] :where(section, div, span)[id] { scroll-margin-top: 88px; }
+  [data-unified] .unified-header-action { display: none; }
+  [data-unified] .unified-hero { padding-block: 24px 48px; }
+  [data-unified] .unified-hero-copy .lead { margin-top: 24px; }
+  [data-unified] .unified-actions { gap: 16px; margin-top: 24px; }
+  [data-unified] .unified-hero-evidence { margin-top: 32px; }
+  [data-unified] .unified-evidence img { border-radius: var(--ds-radius-md); }
+  [data-unified] .unified-footer { padding-block: 48px; }
+  [data-unified] .unified-footer-grid > * { grid-column: span 2; }
+  [data-unified] .unified-footer-grid > :is(:first-child, .unified-footer-note) { grid-column: 1 / -1; }
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * Motion (DIRECTION.md, Storyboard & Motion Spine, ruling 27.11.2026).
+ * Everything here is keyed on html[data-intro] (set before paint only when motion is allowed) or on
+ * attributes the motion island sets, so the static page is the default and is always complete.
+ * ------------------------------------------------------------------------------------------- */
+@keyframes u-rise { from { transform: translate3d(0, 108%, 0); } to { transform: none; } }
+@keyframes u-fade-up { from { opacity: 0; transform: translate3d(0, 24px, 0); } to { opacity: 1; transform: none; } }
+@keyframes u-drop { from { transform: translate3d(0, -100%, 0); } to { transform: none; } }
+@keyframes u-open { from { clip-path: inset(10% 7% 10% 7% round 24px); transform: scale(1.04); } to { clip-path: inset(0 0 0 0 round 0); transform: none; } }
+
+[data-unified] .u-w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+[data-unified] .u-w > span { display: inline-block; will-change: transform; }
+
+/* Staged entrance: header, headline words, lead, actions, hero picture. Done by 1.2 s. */
+html[data-intro] [data-unified] .unified-header { animation: u-drop 0.7s cubic-bezier(0.2, 0.7, 0, 1) both; }
+html[data-intro] [data-unified] .unified-hero h1 .u-w > span { animation: u-rise 0.62s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(0.12s + var(--i, 0) * 0.06s); }
+html[data-intro] [data-unified] .unified-hero .lead { animation: u-fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.36s both; }
+html[data-intro] [data-unified] .unified-hero .unified-actions { animation: u-fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.46s both; }
+html[data-intro] [data-unified] .unified-hero-evidence { animation: u-open 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both; }
+
+/* Scroll progress under the header (moved by the motion island). */
+[data-unified] .u-progress { position: fixed; inset: 0 0 auto; height: 3px; z-index: 60; pointer-events: none; }
+[data-unified] .u-progress span { display: block; height: 100%; background: var(--ds-accent); transform: scaleX(0); transform-origin: 0 50%; }
+
+/* Hover and press. */
+[data-unified] .commit-action { transition: transform 0.18s ease, background-color 0.2s ease; }
+[data-unified] .commit-action:active { transform: scale(0.97); }
+[data-unified] .interactive-link { text-decoration-thickness: 1px; transition: text-decoration-thickness 0.18s ease, text-underline-offset 0.18s ease, color 0.18s ease; }
+[data-unified] .interactive-link:hover { text-decoration-thickness: 2px; text-underline-offset: 0.28em; }
+[data-unified] .unified-evidence picture { display: block; overflow: hidden; border-radius: inherit; }
+/* The hover lift uses the independent `scale` property, so it composes with the scroll reveal's transform. */
+[data-unified] .unified-evidence picture img { transition: scale 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+@media (hover: hover) { [data-unified] .unified-evidence:hover picture img { scale: 1.015; } [data-unified] .u-camera .unified-evidence:hover picture img { scale: none; } }
+[data-unified] .u-roles a { transition: color 0.18s ease, text-decoration-thickness 0.18s ease; }
+
+/* Product marquee (company page). Moves only with the visitor's scroll (UnifiedMotion scrub), never on its
+   own (WCAG 2.2.2, ASSESSMENT C4); a static row of the same names without motion. */
+[data-unified] .u-marquee { overflow: hidden; padding-block: 40px; background: var(--ds-brand); color: var(--ds-on-brand, #f2f5f9); }
+[data-unified] .u-marquee-track { display: flex; width: max-content; gap: 48px; font: 600 clamp(1.75rem, 1.2rem + 2vw, 3rem)/1.1 var(--ds-font-display); letter-spacing: -0.025em; white-space: nowrap; padding-inline: 24px; }
+[data-unified] .u-marquee-track > span, [data-unified] .u-marquee-track > span > span { display: inline-flex; align-items: center; gap: 48px; }
+[data-unified] .u-marquee-track > span > span::after { content: ''; width: 18px; height: 18px; background: var(--ds-accent-on-brand, #5fd1e0); border-radius: 4px; }
+
+/* Camera stage (product heroes). Static: the capture at readable scale (CaptureFrame) on step 1's
+   region, with the three steps listed below; phones get the coded surface. */
+/* Steps on the column tracks: thirds of 12 from 1024 px, two per row on 8, stacked on 4. */
+[data-unified] .u-camera-steps { display: grid; grid-template-columns: var(--u-tracks); gap: 24px var(--u-gap); margin: 24px 0 0; padding: 0; list-style: none; }
+[data-unified] .u-camera-steps li { grid-column: span 4; }
+[data-unified] .u-camera-steps li { display: grid; gap: 8px; align-content: start; }
+[data-unified] .u-camera-steps .u-step-count { font-size: var(--type-small); color: var(--ds-text-2); font-variant-numeric: tabular-nums; }
+[data-unified] .u-camera-steps strong { font: 600 var(--type-h3)/1.2 var(--ds-font-display); letter-spacing: -0.015em; }
+[data-unified] .u-camera-steps p { margin: 0; color: var(--ds-text-1); }
+[data-unified] .u-camera-bar { display: none; }
+/* Live (fine pointer, 1024px and up, motion allowed): decided before paint by html[data-intro] (set
+   only when motion is allowed) so the reserved height is in the first layout (no shift on hydration).
+   The camera pans at a fixed readable scale; the note docks beside it (1200px and up) or below it. */
+@media (pointer: fine) and (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  html[data-intro]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] { height: calc(100vh + var(--steps, 3) * 75vh); }
+  html[data-intro]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-sticky { position: sticky; top: 88px; }
+  html[data-intro]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-frame { position: relative; max-width: calc((100vh - 200px) * 1.6); margin-inline: auto; }
+  html[data-intro]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-steps { grid-template-columns: minmax(0, 1fr); }
+  html[data-intro]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-steps li { grid-area: 1 / 1; align-self: center; opacity: 0; visibility: hidden; }
+  html[data-intro]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-steps li:first-child { opacity: 1; visibility: visible; }
+  html[data-intro]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-bar { display: block; position: absolute; left: 0; right: 0; top: -12px; height: 3px; z-index: 2; border-radius: 4px; overflow: hidden; background: var(--ds-surface-3); }
+  html[data-intro]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-bar span { display: block; height: 100%; background: var(--ds-accent); transform: scaleX(0); transform-origin: 0 50%; }
+}
+@media (pointer: fine) and (min-width: 1200px) and (prefers-reduced-motion: no-preference) {
+  html[data-intro]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-frame { display: grid; grid-template-columns: var(--u-tracks); column-gap: var(--u-gap); align-items: center; max-width: calc((100vh - 200px) * 1.6 * 12 / 9); margin-inline: 0; }
+  html[data-intro]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-frame > .cap { grid-column: 4 / -1; grid-row: 1; }
+  html[data-intro]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-steps { grid-column: 1 / span 3; grid-row: 1; margin: 0; }
+}
+@media (max-width: 767px) { [data-unified] .u-camera-steps { row-gap: 16px; } [data-unified] .u-camera-steps li { grid-column: 1 / -1; } }
+
+/* Safety net: no CSS motion for reduced motion or Motion off, whatever the attributes say. */
+@media (prefers-reduced-motion: reduce) {
+  html[data-intro] [data-unified] * { animation: none !important; }
+}
+html[data-motion="off"] [data-unified] * { animation: none !important; }
+
+
+/* ---- Fix plan step 5: the pages rebuilt on the shell (team, contact, privacy, topic pages, 404) and
+   the shells restyled around their own bodies (Seatrade, Grieg Connect). Everything sits on the grid
+   contract's tracks; no container of its own. ---- */
+[data-unified] .u-chapter--first { padding-block-start: 64px; }
+[data-unified] .u-intro > .u-points { margin-top: 0; }
+
+/* Privacy: one reading column starting on column 1. */
+[data-unified] .u-prose { max-width: 68ch; }
+[data-unified] .u-prose .lead { margin-top: 24px; color: var(--ds-text-1); }
+[data-unified] .u-prose h2 { margin: 48px 0 12px; font-size: var(--type-h3); }
+[data-unified] .u-prose p { margin: 0 0 16px; color: var(--ds-text-1); }
+[data-unified] .u-prose-note { margin-top: 40px; color: var(--ds-text-2); }
+
+/* Contact: head and promises on 1 to 5, the form on 7 to 12; source order (head, form, promises) is the phone order. */
+[data-unified] .u-contact { display: grid; grid-template-columns: var(--u-tracks); column-gap: var(--u-gap); row-gap: 40px; }
+[data-unified] .u-contact > * { grid-column: 1 / -1; min-width: 0; }
+[data-unified] .u-contact-head .lead { margin-top: 24px; color: var(--ds-text-1); }
+[data-unified] .u-contact-promises { display: grid; gap: 24px; margin: 0; padding: 0; list-style: none; }
+[data-unified] .u-contact-promises li { display: flex; gap: 16px; }
+[data-unified] .u-contact-promises li > span:last-child { flex: 1; min-width: 0; }
+[data-unified] .u-step { flex: none; }
+[data-unified] .u-contact-promises strong { display: block; font-weight: 600; }
+[data-unified] .u-contact-promises li > span > span { color: var(--ds-text-2); }
+[data-unified] .u-step { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--ds-surface-1); border: 1px solid var(--ds-border-1); font-size: var(--type-small); font-weight: 700; }
+
+/* Team: four people on 3-column spans, 2x2 on tablets, a stack on phones; the ethos on 4-column spans. */
+[data-unified] .u-people, [data-unified] .u-pillars, [data-unified] .u-topic-index { display: grid; grid-template-columns: var(--u-tracks); column-gap: var(--u-gap); row-gap: 48px; margin: 0; padding: 0; list-style: none; }
+[data-unified] :is(.u-people, .u-pillars, .u-topic-index) > li { grid-column: 1 / -1; min-width: 0; }
+[data-unified] .u-person img { display: block; width: 128px; height: 128px; object-fit: cover; border-radius: 50%; background: var(--ds-surface-1); }
+[data-unified] .u-person h3 { margin-top: 24px; }
+[data-unified] .u-person p { margin-top: 8px; color: var(--ds-text-2); }
+[data-unified] .u-person .u-person-role { margin-top: 4px; color: var(--ds-text-1); font-weight: 600; }
+[data-unified] .u-person .u-person-affiliation { margin-top: 4px; font-size: var(--type-small); }
+[data-unified] .u-pillars p { margin-top: 12px; color: var(--ds-text-2); }
+
+/* Topic pages: the task beside its record; the topic index as rows of links. */
+[data-unified] .u-task { display: grid; grid-template-columns: var(--u-tracks); column-gap: var(--u-gap); row-gap: 32px; align-items: start; }
+[data-unified] .u-task > * { grid-column: 1 / -1; min-width: 0; }
+[data-unified] .u-task-record { padding: 32px; border-radius: var(--ds-radius-lg); background: var(--ds-canvas); }
+[data-unified] .u-task-record h3 { margin-top: 8px; }
+[data-unified] .u-task-owner { margin-top: 8px; color: var(--ds-text-2); }
+[data-unified] .u-task-record dl { margin: 24px 0 0; }
+[data-unified] .u-task-record[data-ui] dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding-block: 12px; border-top: 1px solid var(--ds-border-1); }
+[data-unified] .u-task-record dd { margin: 0; font-weight: 700; }
+[data-unified] .u-task-copy [role="status"] { font-size: var(--type-lead); }
+[data-unified] .u-task-copy button { font: inherit; cursor: pointer; }
+[data-unified] .u-task-copy button:disabled { cursor: default; opacity: 0.6; }
+[data-unified] .u-topic-index a { display: grid; gap: 8px; color: inherit; text-decoration: none; }
+[data-unified] .u-topic-index strong { font: 600 var(--type-h3)/1.2 var(--ds-font-display); letter-spacing: -0.015em; }
+[data-unified] .u-topic-index a:hover strong { text-decoration: underline; text-underline-offset: .22em; }
+[data-unified] .u-topic-index span { color: var(--ds-text-2); }
+[data-unified] .u-topic-anchors { margin-top: 48px; color: var(--ds-text-2); max-width: 68ch; }
+[data-unified] .u-fragment { display: grid; gap: 32px; }
+[data-unified] .u-fragment-pair { display: grid; grid-template-columns: var(--u-tracks); column-gap: var(--u-gap); row-gap: 32px; }
+[data-unified] .u-fragment-pair > * { grid-column: 1 / -1; min-width: 0; }
+
+/* Seatrade: the campaign column on the tracks. */
+[data-unified] .u-event { margin-bottom: 32px; font-size: var(--type-small); font-weight: 600; color: var(--ds-text-2); }
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  [data-unified] :is(.u-people, .u-topic-index) > li { grid-column: span 4; }
+}
+@media (min-width: 1024px) {
+  [data-unified] .u-contact-head { grid-column: 1 / span 5; grid-row: 1; }
+  [data-unified] .u-contact-form { grid-column: 7 / -1; grid-row: 1 / span 2; }
+  [data-unified] .u-contact-promises { grid-column: 1 / span 5; grid-row: 2; }
+  [data-unified] :is(.u-people, .u-topic-index) > li { grid-column: span 3; }
+  [data-unified] .u-pillars > li { grid-column: span 4; }
+  [data-unified] .u-task > :first-child { grid-column: 1 / span 7; }
+  [data-unified] .u-task > :nth-child(2) { grid-column: 8 / -1; }
+  [data-unified] .u-fragment-pair > :first-child { grid-column: 1 / span 6; }
+  [data-unified] .u-fragment-pair > :nth-child(2) { grid-column: 7 / -1; }
+  [data-unified] .u-column { width: calc((100% - 11 * var(--u-gap)) / 12 * 7 + 6 * var(--u-gap)); }
+  [data-unified] .u-column--wide { width: calc((100% - 11 * var(--u-gap)) / 12 * 9 + 8 * var(--u-gap)); }
+}
+@media (max-width: 767px) {
+  [data-unified] .u-chapter--first { padding-block-start: 40px; }
+  [data-unified] .u-task-record { padding: 24px; }
+}

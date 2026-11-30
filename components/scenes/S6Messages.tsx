@@ -9,10 +9,15 @@
  */
 
 import { AppFrame, Caps, Narrow, Num, Pill, Wide } from './ui'
+import { useBrand } from '@/components/brand/useBrand'
+import VisitorName from '@/components/brand/VisitorName'
+
+/** The visitor's own organisation in the sample thread: their company name from Your brand, or the sample line. */
+const useOwnOrg = () => useBrand().brand.companyName || 'Nordvik Line'
 
 type Message = { org: string; who: string; when: string; body: string; attachment?: string; own?: boolean }
 
-const thread: Message[] = [
+const threadFor = (OWN_ORG: string): Message[] => [
   {
     org: 'Havnegata Agency',
     who: 'Agent desk',
@@ -20,7 +25,7 @@ const thread: Message[] = [
     body: 'Berth 4 is held for 08:00. Pilot boards at the pilot station, 06:40.',
   },
   {
-    org: 'Nordvik Line',
+    org: OWN_ORG,
     who: 'Marine Ops',
     when: '18 Sep 09:31',
     body: 'Understood. Passenger count is up 140 on the last manifest. Does that change the gangway plan?',
@@ -35,13 +40,14 @@ const thread: Message[] = [
   },
 ]
 
-const participants = ['Nordvik Line · Marine Ops', 'Havnegata Agency', 'Fjord Excursions AS']
+const participantsFor = (OWN_ORG: string) => [`${OWN_ORG} · Marine Ops`, 'Havnegata Agency', 'Fjord Excursions AS']
 
 function ContextCard({ compact = false }: { compact?: boolean }) {
+  const ownOrg = useOwnOrg()
   return (
     <div
       style={{
-        border: '1px solid var(--ds-border-1)',
+        border: 0,
         borderRadius: 'var(--ds-radius-md)',
         padding: compact ? '10px 12px' : '12px 14px',
         background: 'var(--ds-surface-2)',
@@ -58,16 +64,16 @@ function ContextCard({ compact = false }: { compact?: boolean }) {
         <div style={{ marginTop: 12 }}>
           <Caps>Participants</Caps>
           <div style={{ marginTop: 7, display: 'flex', flexDirection: 'column', gap: 7 }}>
-            {participants.map((p) => (
-              <span key={p} style={{ fontSize: 12, color: 'var(--ds-text-2)', display: 'flex', alignItems: 'center', gap: 7 }}>
+            {participantsFor(ownOrg).map((p) => (
+              <span key={p} style={{ fontSize: 13, color: 'var(--ds-text-2)', display: 'flex', alignItems: 'center', gap: 7 }}>
                 <span
                   style={{
-                    width: 22,
-                    height: 22,
+                    width: 24,
+                    height: 24,
                     borderRadius: '50%',
                     background: 'var(--ds-primary-faint)',
                     color: 'var(--ds-primary)',
-                    fontSize: 11,
+                    fontSize: 13,
                     fontWeight: 700,
                     display: 'inline-flex',
                     alignItems: 'center',
@@ -77,7 +83,7 @@ function ContextCard({ compact = false }: { compact?: boolean }) {
                 >
                   {p.slice(0, 2).toUpperCase()}
                 </span>
-                {p}
+                {p.startsWith(`${ownOrg} · `) ? <span style={{ minWidth: 0 }}><VisitorName fallback="Nordvik Line" /> · Marine Ops</span> : p}
               </span>
             ))}
           </div>
@@ -88,25 +94,26 @@ function ContextCard({ compact = false }: { compact?: boolean }) {
 }
 
 function Thread() {
+  const ownOrg = useOwnOrg()
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-      {thread.map((m) => (
+      {threadFor(ownOrg).map((m) => (
         <div
           key={m.when}
           style={{
-            border: '1px solid var(--ds-border-1)',
+            border: 0,
             borderLeft: `3px solid ${m.own ? 'var(--ds-primary)' : 'var(--ds-border-2)'}`,
             borderRadius: 'var(--ds-radius-md)',
             padding: '10px 12px',
-            background: 'var(--ds-surface-1)',
+            background: 'var(--ds-surface-2)',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
-            <span style={{ fontSize: 12.5, fontWeight: 700, color: 'var(--ds-text-1)' }}>
-              {m.org}
+            <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--ds-text-1)' }}>
+              {m.own ? <VisitorName fallback="Nordvik Line" /> : m.org}
               <span style={{ fontWeight: 500, color: 'var(--ds-text-3)' }}> · {m.who}</span>
             </span>
-            <Num style={{ fontSize: 11, color: 'var(--ds-text-3)' }}>{m.when}</Num>
+            <Num style={{ fontSize: 13, color: 'var(--ds-text-3)' }}>{m.when}</Num>
           </div>
           <p style={{ fontSize: 13, color: 'var(--ds-text-2)', lineHeight: 1.5, margin: '7px 0 0' }}>{m.body}</p>
           {m.attachment && (
@@ -118,9 +125,9 @@ function Thread() {
                 marginTop: 9,
                 padding: '5px 10px',
                 borderRadius: 'var(--ds-radius-sm)',
-                border: '1px solid var(--ds-border-1)',
-                background: 'var(--ds-surface-2)',
-                fontSize: 11.5,
+                border: 0,
+                background: 'var(--ds-surface-1)',
+                fontSize: 13,
                 color: 'var(--ds-text-2)',
                 maxWidth: '100%',
                 overflow: 'hidden',
@@ -143,20 +150,20 @@ function Composer() {
     <div
       style={{
         marginTop: 10,
-        border: '1px solid var(--ds-border-1)',
+        border: 0,
         borderRadius: 'var(--ds-radius-md)',
         padding: '10px 12px',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
         gap: 10,
-        background: 'var(--ds-surface-1)',
+        background: 'var(--ds-surface-2)',
       }}
     >
-      <span style={{ fontSize: 12.5, color: 'var(--ds-text-3)' }}>Reply on this port call…</span>
+      <span style={{ fontSize: 13, color: 'var(--ds-text-3)' }}>Reply on this port call…</span>
       <span
         style={{
-          fontSize: 11.5,
+          fontSize: 13,
           fontWeight: 600,
           color: 'var(--ds-primary-ink)',
           background: 'var(--ds-primary)',

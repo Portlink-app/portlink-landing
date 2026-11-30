@@ -1,0 +1,24 @@
+import type { CSSProperties, ReactNode } from 'react'
+import ProductMark from '@/components/brand/ProductMark'
+import type { ProductKey } from '@/lib/brand/product-marks'
+
+export default function Hero({ title, description, explore, children, company = false, product, access = '#access', more }: {
+  title: string; description: string; explore: { href: string; label: string }; children?: ReactNode; company?: boolean; product?: ProductKey
+  /** Where "Book a walkthrough" goes; /#access on a page without its own access section. */
+  access?: string
+  /** Further links in the action row (a topic page's way back to its product). */
+  more?: ReactNode
+}) {
+  return (
+    <section id="hero" className={`unified-wrap unified-hero ${company ? 'unified-hero-company' : ''}`}>
+      <div className="unified-hero-copy">
+        {product && <p className="unified-hero-product"><ProductMark product={product} size={32} /></p>}
+        {/* Words in masks for the staged entrance; the text and its wrapping are unchanged. */}
+        <h1>{title.split(' ').map((word, i, words) => <span key={i}><span className="u-w" style={{ '--i': i } as CSSProperties}><span>{word}</span></span>{i < words.length - 1 ? ' ' : ''}</span>)}</h1>
+        <p className="lead">{description}</p>
+        <div className="unified-actions"><a href={access} className="commit-action" data-unified-primary>Book a walkthrough</a><a href={explore.href} className="interactive-link">{explore.label}</a>{more}</div>
+      </div>
+      {children && <div className="unified-hero-evidence">{children}</div>}
+    </section>
+  )
+}

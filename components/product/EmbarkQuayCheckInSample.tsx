@@ -7,8 +7,12 @@
  */
 import { useState } from 'react'
 import { Check, Plus } from 'lucide-react'
-import { useOptionalProductSession } from '@/components/acquisition/ProductSession'
 import { customerBrand } from '@/lib/customer-brand'
+import VisitorName from '@/components/brand/VisitorName'
+
+/** Embark's designed sample colour and operator: shown until the visitor sets a brand (brand contract). */
+const EMBARK_DEFAULT = customerBrand('#be4412')
+const OPERATOR = 'Fjordland Adventures AS'
 
 type BoatId = 'havorn' | 'fjordsyn'
 type GuideId = 'marte' | 'erik'
@@ -117,7 +121,6 @@ const DMC_BLOCK_ROW: GuestRow = {
 }
 
 export function EmbarkQuayCheckInSample() {
-  const session = useOptionalProductSession()
   const [boatId, setBoatId] = useState<BoatId>('havorn')
   const [guideId, setGuideId] = useState<GuideId>('marte')
   const [dmcAccepted, setDmcAccepted] = useState<boolean>(false)
@@ -129,8 +132,6 @@ export function EmbarkQuayCheckInSample() {
     dmc210: true,
   })
 
-  const brand = customerBrand(session?.preferences.brandColor || '#be4412')
-  const operatorName = session?.preferences.companyName || 'Fjordland Adventures AS'
 
   const activeRows = dmcAccepted ? [...BASE_GUESTS, DMC_BLOCK_ROW] : BASE_GUESTS
   const boat = BOATS[boatId]
@@ -176,7 +177,7 @@ export function EmbarkQuayCheckInSample() {
   }
 
   return (
-    <div className="pp-sample-shell" data-testid="embark-quay-checkin-sample">
+    <div className="pp-sample-shell" data-testid="embark-quay-checkin-sample" data-brand-scope="">
       {/* Interactive controls bar */}
       <div className="pp-sample-controls">
         <div className="pp-control-block">
@@ -246,7 +247,7 @@ export function EmbarkQuayCheckInSample() {
         <div
           className="pp-ui-card"
           data-ui
-          style={{ borderTop: `4px solid ${brand.effective}` }}
+          style={{ borderTop: `4px solid var(--visitor-surface, ${EMBARK_DEFAULT.surface})` }}
         >
           <div className="pp-ui-hd">
             <div>
@@ -257,9 +258,9 @@ export function EmbarkQuayCheckInSample() {
                 <span className="pp-sep" aria-hidden="true">·</span>
                 <span
                   className="pp-brand-badge"
-                  style={{ backgroundColor: brand.effective, color: brand.foreground }}
+                  style={{ backgroundColor: `var(--visitor-fill, ${EMBARK_DEFAULT.fill})`, color: `var(--visitor-on-fill, ${EMBARK_DEFAULT.onFill})` }}
                 >
-                  {operatorName}
+                  <VisitorName fallback={OPERATOR} />
                 </span>
               </div>
               <h3 className="pp-ui-title">10.00 Icefjord &amp; Fjord RIB Safari</h3>
@@ -332,7 +333,7 @@ export function EmbarkQuayCheckInSample() {
 
           <div className="pp-ui-footer-bar">
             <span className="pp-ui-footer-note">
-              Offline-ready on the quay: changes sync immediately to the dispatch board and Portlink DMC record.
+              Check-ins update the departure manifest and Portlink DMC record in real time.
             </span>
             <div className="pp-ui-footer-actions">
               <button
@@ -361,13 +362,13 @@ export function EmbarkQuayCheckInSample() {
             <div className="pp-phone-notch" aria-hidden="true" />
             <div className="pp-phone-screen" data-ui>
               <div className="pp-phone-top">
-                <span className="pp-mono pp-phone-time">kl. 09.54 · Offline Sync Ready</span>
+                <span className="pp-mono pp-phone-time">kl. 09.54 · Live manifest</span>
                 <span className="pp-phone-guide">Guide: {guide.shortName}</span>
               </div>
               <div className="pp-phone-title-block">
                 <strong>10.00 RIB Safari</strong>
                 <span>
-                  {operatorName} · {boat.name} · {guide.langs}
+                  <VisitorName fallback={OPERATOR} /> · {boat.name} · {guide.langs}
                 </span>
               </div>
               <div className="pp-phone-counter" aria-live="polite">
@@ -419,15 +420,12 @@ export function EmbarkQuayCheckInSample() {
 }
 
 export function EmbarkCruiseTradeBridge() {
-  const session = useOptionalProductSession()
   const [confirmed, setConfirmed] = useState<boolean>(true)
-  const brand = customerBrand(session?.preferences.brandColor || '#be4412')
-  const operatorName = session?.preferences.companyName || 'Fjordland Adventures AS'
 
   return (
-    <div className="pp-bridge-shell" data-testid="embark-cruise-trade-bridge">
+    <div className="pp-bridge-shell" data-testid="embark-cruise-trade-bridge" data-brand-scope="">
       <div className="pp-bridge-controls">
-        <span className="pp-control-label">Simulate live Portlink-to-Embark trade sync (api/trade/v1/requests)</span>
+        <span className="pp-control-label">Request state</span>
         <div className="pp-segmented" role="group" aria-label="Trade request state">
           <button
             type="button"
@@ -435,7 +433,7 @@ export function EmbarkCruiseTradeBridge() {
             aria-pressed={!confirmed}
             onClick={() => setConfirmed(false)}
           >
-            1. Incoming DMC Request (Pending)
+            Incoming request
           </button>
           <button
             type="button"
@@ -443,7 +441,7 @@ export function EmbarkCruiseTradeBridge() {
             aria-pressed={confirmed}
             onClick={() => setConfirmed(true)}
           >
-            2. Confirmed &amp; Synced to Portlink Call
+            Allocation confirmed
           </button>
         </div>
       </div>
@@ -495,7 +493,7 @@ export function EmbarkCruiseTradeBridge() {
         <div
           className="pp-ui-card pp-bridge-card"
           data-ui
-          style={{ borderTop: `4px solid ${brand.effective}` }}
+          style={{ borderTop: `4px solid var(--visitor-surface, ${EMBARK_DEFAULT.surface})` }}
         >
           <div className="pp-ui-hd">
             <div>
@@ -504,12 +502,12 @@ export function EmbarkCruiseTradeBridge() {
                 <span className="pp-sep" aria-hidden="true">·</span>
                 <span
                   className="pp-brand-badge"
-                  style={{ backgroundColor: brand.effective, color: brand.foreground }}
+                  style={{ backgroundColor: `var(--visitor-fill, ${EMBARK_DEFAULT.fill})`, color: `var(--visitor-on-fill, ${EMBARK_DEFAULT.onFill})` }}
                 >
-                  {operatorName}
+                  <VisitorName fallback={OPERATOR} />
                 </span>
               </div>
-              <h3 className="pp-ui-title">{operatorName} · Trade Inbox</h3>
+              <h3 className="pp-ui-title"><VisitorName fallback={OPERATOR} /> · Trade Inbox</h3>
             </div>
             <span className="pp-chip pp-chip--info">Visible in Bergen · Flåm · Ålesund</span>
           </div>
@@ -534,7 +532,7 @@ export function EmbarkCruiseTradeBridge() {
           <div className="pp-ui-footer-bar">
             <span className="pp-ui-footer-note">
               {confirmed
-                ? 'Synced to Portlink call BGO-2026-0806 and deducted from public web widget inventory.'
+                ? 'Allocation confirmed for call BGO-2026-0806. These seats leave public widget inventory.'
                 : 'Prices are only ever shared on request; confirming locks quota on your departure board.'}
             </span>
             <button
@@ -544,7 +542,7 @@ export function EmbarkCruiseTradeBridge() {
             >
               {confirmed ? (
                 <>
-                  Confirmed &amp; Synced <Check className="pp-inline-icon" size={14} strokeWidth={2.5} aria-hidden="true" /> (Click to reset)
+                  Confirmed <Check className="pp-inline-icon" size={14} strokeWidth={2.5} aria-hidden="true" /> Reset
                 </>
               ) : (
                 'Confirm allocation & pricing'

@@ -71,7 +71,7 @@ export default function DrawSection() {
               fontSize: '12px',
               textTransform: 'uppercase',
               letterSpacing: '0.1em',
-              borderRadius: '9999px',
+              borderRadius: 'var(--ds-radius-md)',
               padding: '4px 14px',
               fontWeight: 500,
               marginBottom: '20px',

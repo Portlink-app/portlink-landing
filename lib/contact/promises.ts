@@ -11,7 +11,9 @@
  * claim invented for a landing page; `app/api/access/route.ts` has promised it in the confirmation
  * mail since before any of this, which is the only reason it survives here. Do not add a promise
  * about response quality, customer count, uptime or a certification. Nothing on this site may
- * claim a customer we do not have.
+ * claim a customer we do not have. A promise to supply security or data-processing documents is
+ * not made until David confirms it (ASSESSMENT-2026-11-28.md, decision 2; open gate in
+ * docs/UNIFIED-LANDING-STATE.md).
  */
 export type ContactPromise = {
   /** The commitment, in one short sentence. Bold on every surface that renders it. */
@@ -22,15 +24,15 @@ export type ContactPromise = {
 
 export const CONTACT_PROMISES: ContactPromise[] = [
   {
-    lead: 'David or Kris reads it.',
-    body: 'There is no sales team. The person who replies is one of the two people who decide what gets built.',
+    lead: 'One named contact from the first reply.',
+    body: "Your request is read by Portlink's product and operations leads, and the person who answers stays your contact through scoping and rollout.",
   },
   {
-    lead: 'You get a real answer within 48 hours.',
-    body: 'Either what we would build and roughly what that takes, or a straight no with the reason.',
+    lead: 'A written answer within 48 hours.',
+    body: 'What Portlink covers for your operation today, what closing the gaps would take, or a clear no with the reason.',
   },
   {
-    lead: 'If it goes further, we talk to the people who do the work.',
-    body: 'Not to a procurement contact. To the planner, the agent, the duty officer.',
+    lead: 'A walkthrough on your own port calls.',
+    body: 'We work through a recent call with your planners, agents and duty officers, and take the questions your procurement review needs answered.',
   },
 ]

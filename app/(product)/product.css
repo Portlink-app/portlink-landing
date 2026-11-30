@@ -424,19 +424,6 @@
   background-repeat: no-repeat;
 }
 
-.pp-hero-back-scrim {
-  position: absolute;
-  inset: 0;
-}
-
-.pp-hero-back-scrim--dark {
-  background: linear-gradient(90deg, rgba(8, 19, 31, 0.96) 0%, rgba(8, 19, 31, 0.92) 52%, rgba(8, 19, 31, 0.42) 100%), linear-gradient(180deg, rgba(8, 19, 31, 0.36) 0%, rgba(8, 19, 31, 0.12) 58%, #08131F 100%); /* signature-ok: Flexport neutral atmospheric scrim over maritime hero photo */
-}
-
-.pp-hero-back-scrim--light {
-  background: linear-gradient(90deg, rgba(244, 243, 238, 0.97) 0%, rgba(244, 243, 238, 0.93) 54%, rgba(244, 243, 238, 0.46) 100%), linear-gradient(180deg, rgba(244, 243, 238, 0.30) 0%, rgba(244, 243, 238, 0.12) 58%, #F4F3EE 100%); /* signature-ok: Flexport neutral daylight scrim over maritime hero photo */
-}
-
 .pp-hero-back-grid {
   position: relative;
   z-index: 2;
@@ -1455,15 +1442,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: right 40%;
   z-index: 1;
-}
-
-.pp-gangway-back-scrim {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  background: linear-gradient(90deg, rgba(8, 19, 31, 0.94) 0%, rgba(8, 19, 31, 0.84) 52%, rgba(8, 19, 31, 0.34) 100%); /* signature-ok: Flexport neutral scrim on maritime gangway stage */
 }
 
 .pp-gangway-stage-grid {
@@ -1575,12 +1554,6 @@
    ========================================================================== */
 
 @media (max-width: 1120px) {
-  .pp-hero-back-scrim--light {
-    background: linear-gradient(180deg, rgba(244, 243, 238, 0.90) 0%, rgba(244, 243, 238, 0.86) 55%, #F4F3EE 100%); /* signature-ok: Flexport neutral daylight scrim on narrow viewports */
-  }
-  .pp-hero-back-scrim--dark {
-    background: linear-gradient(180deg, rgba(8, 19, 31, 0.88) 0%, rgba(8, 19, 31, 0.84) 55%, #08131F 100%); /* signature-ok: Flexport neutral atmospheric scrim on narrow viewports */
-  }
   .pp-chapter-nav {
     display: none;
   }
@@ -1601,6 +1574,16 @@
 @media (max-width: 767px) {
   .pp-hero-back {
     background-image: url('/product/fjord-cruise-800.webp');
+  }
+  .pp-gangway-back-img {
+    position: relative;
+    inset: auto;
+    display: block;
+    width: calc(100% + 2 * clamp(28px, 4vw, 48px));
+    max-width: none;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    margin: calc(-1 * clamp(28px, 4vw, 48px)) calc(-1 * clamp(28px, 4vw, 48px)) 24px;
   }
   .pp-header-inner {
     flex-direction: column;
@@ -1662,7 +1645,7 @@ html[data-motion="off"] .pp *::after {
 }
 
 /* ==========================================================================
-   D14 Integrated Personalisation Bar ("Make it yours") & Topic Deep-Link Bar
+   D14 Topic Deep-Link Bar (the "Make it yours" bar was removed 27.11.2026; see BrandPanel)
    ========================================================================== */
 
 .pp :is(button, a, input, select) {
@@ -1700,193 +1683,6 @@ html[data-motion="off"] .pp *::after {
   line-height: 1.2;
   border: 1px solid rgba(15, 23, 42, 0.18);
   white-space: nowrap;
-}
-
-.pp-personalise-bar {
-  margin-bottom: 32px;
-  padding: 20px 24px;
-  border-radius: var(--pp-r-card);
-  background: #FFFFFF;
-  border: 1px solid #CBD5E1;
-  color: #0F172A;
-}
-
-.pp-personalise-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 16px;
-  padding-bottom: 4px;
-}
-
-.pp-personalise-title-group {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-}
-
-.pp-personalise-title {
-  font-family: var(--pp-display);
-  font-size: 18px;
-  font-weight: 700;
-  color: #0F172A;
-  letter-spacing: -0.01em;
-}
-
-.pp-personalise-note {
-  font-size: 13.5px;
-  color: #475569;
-}
-
-.pp-personalise-grid {
-  display: grid;
-  grid-template-columns: minmax(180px, 1.15fr) minmax(240px, 1.5fr) minmax(170px, 1fr) auto;
-  gap: 16px;
-  align-items: end;
-}
-
-.pp-personalise-field {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.pp-personalise-label {
-  font-size: 12.5px;
-  font-weight: 700;
-  color: #334155;
-}
-
-.pp-personalise-input,
-.pp-personalise-select {
-  height: 42px;
-  padding: 6px 12px;
-  border-radius: 8px;
-  border: 1px solid #94A3B8;
-  background: #F8FAFC;
-  color: #0F172A;
-  font-size: 14px;
-  font-weight: 600;
-  width: 100%;
-}
-
-.pp-personalise-colour-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-}
-
-.pp-swatch-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 36px;
-  padding: 0 10px;
-  border-radius: 8px;
-  border: 1px solid #CBD5E1;
-  background: #F8FAFC;
-  color: #1E293B;
-  font-size: 12.5px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.pp-swatch-btn[aria-pressed="true"] {
-  border-color: #0F172A;
-  background: #E2E8F0;
-  font-weight: 700;
-}
-
-.pp-swatch-dot {
-  width: 14px;
-  height: 14px;
-  border-radius: 4px;
-  border: 1px solid rgba(15, 23, 42, 0.25);
-  flex-shrink: 0;
-}
-
-.pp-color-picker {
-  width: 36px;
-  height: 36px;
-  padding: 2px;
-  border-radius: 8px;
-  border: 1px solid #94A3B8;
-  background: #FFFFFF;
-  cursor: pointer;
-}
-
-.pp-hex-input {
-  width: 96px;
-  height: 36px;
-  padding: 4px 8px;
-  border-radius: 8px;
-  border: 1px solid #94A3B8;
-  background: #F8FAFC;
-  color: #0F172A;
-  font-family: var(--pp-figures);
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.pp-personalise-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
-.pp-personalise-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 42px;
-  padding: 0 14px;
-  border-radius: 10px;
-  border: 1px solid #334155;
-  background: #FFFFFF;
-  color: #0F172A;
-  font-size: 13.5px;
-  font-weight: 700;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.pp-personalise-btn:hover {
-  background: #F1F5F9;
-}
-
-.pp-personalise-reset {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 42px;
-  padding: 0 12px;
-  border-radius: 10px;
-  border: 1px solid #CBD5E1;
-  background: transparent;
-  color: #475569;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.pp-personalise-status {
-  margin-top: 10px;
-  font-size: 12.5px;
-  color: #475569;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.pp-personalise-error {
-  color: #881337;
-  font-weight: 600;
 }
 
 .pp-topic-bar {
@@ -1990,23 +1786,28 @@ html[data-motion="off"] .pp *::after {
 }
 
 @media (max-width: 1120px) {
-  .pp-personalise-grid {
-    grid-template-columns: 1fr 1fr;
-  }
   .pp-topic-nav-grid {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 767px) {
-  .pp-personalise-grid {
-    grid-template-columns: 1fr;
-  }
-  .pp-personalise-bar {
-    padding: 16px;
-  }
   .pp-topic-bar {
     flex-direction: column;
     align-items: stretch;
   }
 }
+
+/* ==========================================================================
+   Visitor brand (brand contract, fix plan step 6). A coded sample root carries data-brand-scope; the
+   --visitor-* values live on <html> (components/brand/visitor-script.ts, useBrand.ts applyVisitorBrand)
+   only once the visitor picks a colour, flagged by html[data-visitor-brand]; otherwise none of this
+   applies and each sample keeps its designed colours. Small fills (the name badge) use the requested
+   colour (--visitor-fill) with its measured text colour; accents and selected states use --visitor-ink
+   (>= 4.5:1 on white and tint). :is(.pp, [data-unified]) lifts these above the unified-route overrides.
+   ========================================================================== */
+[data-visitor-brand] :is(.pp, [data-unified]) [data-brand-scope] :is(.pp-seg-btn.is-active, .pp-ui-tab.is-active) { background: var(--visitor-ink); color: var(--visitor-on-ink); }
+[data-visitor-brand] :is(.pp, [data-unified]) [data-brand-scope] :is(.pp-ui-meter i.is-filled, .pp-role-dot) { background: var(--visitor-ink); }
+[data-visitor-brand] :is(.pp, [data-unified]) [data-brand-scope] .pp-diff-card.is-active { border-color: var(--visitor-ink); }
+[data-visitor-brand] :is(.pp, [data-unified]) [data-brand-scope] .pp-action-primary:not(:disabled) { background: var(--visitor-ink); border-color: var(--visitor-ink); color: var(--visitor-on-ink); }
+[data-visitor-brand] :is(.pp, [data-unified]) [data-brand-scope] .pp-brand-badge { background: var(--visitor-fill); color: var(--visitor-on-fill); outline: 1px solid rgb(0 0 0 / 0.12); outline-offset: -1px; }

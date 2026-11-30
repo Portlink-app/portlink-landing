@@ -41,6 +41,7 @@
 import { useId, useRef, useState, type FormEvent } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { reportIdentity, send } from '@/lib/intel/client'
+import { useBrand } from '@/components/brand/useBrand'
 import { CheckCircle, ChevronRight, ChevronLeft, Hammer, Ship } from 'lucide-react'
 import {
   ORG_TYPE_LABEL,
@@ -120,8 +121,8 @@ const inputBase: React.CSSProperties = {
   background: 'var(--surface)',
   border: '1px solid var(--border)',
   color: 'var(--text-primary)',
-  borderRadius: '10px',
-  padding: '13px 16px',
+  borderRadius: 8,
+  padding: '12px 16px',
   /* 16 px, not 15. See the header: below 16 px iOS Safari zooms the viewport on focus. */
   fontSize: '16px',
   fontFamily: 'inherit',
@@ -134,7 +135,7 @@ const labelStyle: React.CSSProperties = {
   fontSize: 13,
   fontWeight: 500,
   color: 'var(--text-secondary)',
-  marginBottom: 6,
+  marginBottom: 8,
 }
 
 const stepHeading: React.CSSProperties = {
@@ -148,7 +149,7 @@ const stepHeading: React.CSSProperties = {
 const stepLede: React.CSSProperties = {
   fontSize: 15,
   color: 'var(--text-secondary)',
-  marginBottom: 28,
+  marginBottom: 24,
   lineHeight: 1.5,
 }
 
@@ -160,7 +161,7 @@ const primaryButton: React.CSSProperties = {
   gap: 8,
   background: 'var(--brand)',
   color: 'var(--ds-primary-ink)',
-  borderRadius: 9999,
+  borderRadius: 8,
   padding: '12px 24px',
   fontWeight: 600,
   fontSize: 15,
@@ -173,11 +174,11 @@ const primaryButton: React.CSSProperties = {
 const backButton: React.CSSProperties = {
   display: 'flex',
   alignItems: 'center',
-  gap: 6,
+  gap: 8,
   background: 'transparent',
   border: '1px solid var(--border)',
   color: 'var(--text-secondary)',
-  borderRadius: 9999,
+  borderRadius: 8,
   padding: '12px 20px',
   cursor: 'pointer',
   fontFamily: 'inherit',
@@ -259,7 +260,7 @@ function SelectField({
           backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E")`,
           backgroundRepeat: 'no-repeat',
           backgroundPosition: 'right 14px center',
-          paddingRight: '36px',
+          paddingRight: '40px',
           cursor: 'pointer',
         }}
       >
@@ -310,9 +311,11 @@ type ContactFormProps = {
   intent: ContactIntent
   /** When true the question is not asked and `intent` stands as the answer. */
   lockIntent?: boolean
+  /** Presentation only. The pilot payload, validation and mail transport are unchanged. */
+  walkthrough?: boolean
 }
 
-export default function ContactForm({ intent, lockIntent = false }: ContactFormProps) {
+export default function ContactForm({ intent, lockIntent = false, walkthrough = false }: ContactFormProps) {
   /* Unique per mount, so two mounts on one document cannot collide on an input id. The homepage has
      one today, but a duplicate id silently breaks every `label for=`, which is the kind of defect
      that only shows up in a screen reader. */
@@ -332,6 +335,13 @@ export default function ContactForm({ intent, lockIntent = false }: ContactFormP
 
   const set = <K extends keyof FormData>(key: K, value: FormData[K]) =>
     setData((d) => ({ ...d, [key]: value }))
+
+  // Your brand (components/brand/BrandPanel.tsx) arrives filled in: the company name until the
+  // visitor edits the field, and the brand colour, which is sent with the request (optional).
+  const { brand } = useBrand()
+  const [companyEdited, setCompanyEdited] = useState(false)
+  const company = companyEdited ? data.company : data.company || brand.companyName
+  const request = { ...data, company, ...(brand.brandColor ? { brandColor: brand.brandColor } : {}) }
 
   const go = (next: StepId, direction: number) => {
     pendingFocus.current = next
@@ -364,13 +374,13 @@ export default function ContactForm({ intent, lockIntent = false }: ContactFormP
       const res = await fetch('/api/access', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+        body: JSON.stringify(request),
       })
       const payload = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null
       if (!res.ok || !payload?.ok) throw new Error(payload?.error || 'Something went wrong. Please try again.')
       // Visitor intelligence: link this visitor's pages to the person, only if they switched on
       // "Remember me". Without it this does nothing. docs/VISITOR-INTELLIGENCE.md.
-      reportIdentity({ email: data.email, name: data.name, company: data.company, role: data.role })
+      reportIdentity({ email: data.email, name: data.name, company, role: data.role })
       // The funnel's last step: a request the API accepted, as opposed to a submit attempt, which
       // VisitorTracker already records for every step. Same first-party tracker, same refusals.
       send({ t: 'form', p: location.pathname, formId: `sent-${data.intent}` })
@@ -411,9 +421,9 @@ export default function ContactForm({ intent, lockIntent = false }: ContactFormP
             <p style={{ fontSize: 16, color: 'var(--text-secondary)', lineHeight: 1.65, marginBottom: 8 }}>
               We have sent a confirmation to{' '}
               <strong style={{ color: 'var(--text-primary)' }}>{data.email}</strong>.{' '}
-              {buildIntent
-                ? 'David or Kris will read it and reply within 48 hours.'
-                : 'David or Kris will reply within 48 hours to set a time.'}
+              {walkthrough ? 'The team will follow up to arrange a walkthrough.' : buildIntent
+                ? 'You will get a written reply within 48 hours from the person who will be your contact.'
+                : 'Within 48 hours you get proposed times for a walkthrough on your own operation.'}
             </p>
             <p style={{ fontSize: 14, color: 'var(--text-muted)', lineHeight: 1.55 }}>
               Check your spam folder if you do not see it.
@@ -431,11 +441,11 @@ export default function ContactForm({ intent, lockIntent = false }: ContactFormP
                     {step === 'who' ? 'About you' : buildIntent ? 'What you need' : 'Your operation'}
                   </span>
                 </div>
-                <div style={{ height: 3, background: 'var(--border)', borderRadius: 9999, overflow: 'hidden' }}>
+                <div style={{ height: 3, background: 'var(--border)', borderRadius: 4, overflow: 'hidden' }}>
                   <motion.div
                     animate={{ width: `${((stepIndex + 1) / totalSteps) * 100}%` }}
                     transition={{ duration: 0.4, ease: 'easeOut' }}
-                    style={{ height: '100%', background: 'var(--brand)', borderRadius: 9999 }}
+                    style={{ height: '100%', background: 'var(--brand)', borderRadius: 4 }}
                   />
                 </div>
               </div>
@@ -449,7 +459,7 @@ export default function ContactForm({ intent, lockIntent = false }: ContactFormP
                   onAnimationComplete={(animation) => focusStep('who', animation)}
                   custom={dir}
                   variants={stepVariants}
-                  initial="enter"
+                  initial={walkthrough ? false : 'enter'}
                   animate="center"
                   exit="exit"
                   transition={stepTransition}
@@ -462,12 +472,12 @@ export default function ContactForm({ intent, lockIntent = false }: ContactFormP
                       : 'Your contact details, then what you need.'}
                   </p>
 
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
                     {/* The intent question, asked only where it has not already been answered. */}
                     {!lockIntent && (
                       <fieldset style={{ border: 'none', padding: 0, margin: 0 }}>
-                        <legend style={{ ...labelStyle, marginBottom: 10 }}>What brings you here?</legend>
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                        <legend style={{ ...labelStyle, marginBottom: 8 }}>What brings you here?</legend>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                           {intentOptions.map((opt) => {
                             const Icon = opt.icon
                             const selected = data.intent === opt.value
@@ -477,9 +487,9 @@ export default function ContactForm({ intent, lockIntent = false }: ContactFormP
                                 style={{
                                   display: 'flex',
                                   alignItems: 'center',
-                                  gap: 14,
-                                  padding: '16px 18px',
-                                  borderRadius: 14,
+                                  gap: 12,
+                                  padding: '16px 20px',
+                                  borderRadius: 12,
                                   border: `1.5px solid ${selected ? 'var(--brand)' : 'var(--border)'}`,
                                   background: selected ? 'var(--brand-faint)' : 'var(--surface)',
                                   cursor: 'pointer',
@@ -543,15 +553,21 @@ export default function ContactForm({ intent, lockIntent = false }: ContactFormP
                         aria-describedby={emailHint ? fid('email-hint') : undefined}
                       />
                       {emailHint && (
-                        <p id={fid('email-hint')} role="alert" style={{ color: 'var(--alert)', fontSize: 13, margin: '6px 0 0', lineHeight: 1.5 }}>
+                        <p id={fid('email-hint')} role="alert" style={{ color: 'var(--alert)', fontSize: 13, margin: '8px 0 0', lineHeight: 1.5 }}>
                           {emailHint}
                         </p>
                       )}
                     </div>
 
-                    <Field id={fid('company')} label="Company" value={data.company}
-                      onChange={(v) => set('company', v)} placeholder="Your company name"
+                    <Field id={fid('company')} label="Company" value={company}
+                      onChange={(v) => { setCompanyEdited(true); set('company', v) }} placeholder="Your company name"
                       autoComplete="organization" required />
+                    {brand.brandColor && (
+                      <p data-testid="access-brand-colour" style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, margin: '-4px 0 0', lineHeight: 1.5, color: 'var(--ink-2, #4a5260)' }}>
+                        <span aria-hidden="true" style={{ width: 14, height: 14, borderRadius: 4, background: brand.brandColor, boxShadow: 'inset 0 0 0 1px rgb(0 0 0 / 0.16)' }} />
+                        Your brand colour, {brand.brandColor}, is sent with this request.
+                      </p>
+                    )}
 
                     {/* Honeypot: off-screen, tab-skipped, never filled by people. */}
                     <label aria-hidden style={{ position: 'absolute', left: -9999, top: 0, width: 1, height: 1, overflow: 'hidden' }}>
@@ -565,7 +581,7 @@ export default function ContactForm({ intent, lockIntent = false }: ContactFormP
                     </label>
                   </div>
 
-                  <div style={{ display: 'flex', gap: 12, marginTop: 28 }}>
+                  <div style={{ display: 'flex', gap: 12, marginTop: 24 }}>
                     <button
                       type="submit"
                       style={primaryButton}
@@ -593,12 +609,12 @@ export default function ContactForm({ intent, lockIntent = false }: ContactFormP
                 >
                   <h3 ref={headingRef} tabIndex={-1} style={stepHeading}>{buildIntent ? 'What do you need built?' : 'Your operation'}</h3>
                   <p style={stepLede}>
-                    {buildIntent
+                    {walkthrough ? 'Tell us about the work you would like to explore.' : buildIntent
                       ? 'The more concrete this is, the more useful our first reply will be.'
-                      : 'So the 20 minutes are spent on your kind of port call.'}
+                      : 'So we can spend the walkthrough on your kind of port call.'}
                   </p>
 
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
                     {buildIntent ? (
                       <>
                         <TextareaField
@@ -703,7 +719,7 @@ export default function ContactForm({ intent, lockIntent = false }: ContactFormP
                     </p>
                   )}
 
-                  <div style={{ display: 'flex', gap: 12, marginTop: 28 }}>
+                  <div style={{ display: 'flex', gap: 12, marginTop: 24 }}>
                     <button type="button" onClick={() => go('who', -1)} disabled={submitting}
                       style={{ ...backButton, opacity: submitting ? 0.5 : 1 }}>
                       <ChevronLeft size={15} /> Back
@@ -719,7 +735,7 @@ export default function ContactForm({ intent, lockIntent = false }: ContactFormP
                       onMouseEnter={(e) => { if (!submitting) e.currentTarget.style.background = 'var(--brand-bright)' }}
                       onMouseLeave={(e) => { if (!submitting) e.currentTarget.style.background = 'var(--brand)' }}
                     >
-                      {submitting ? 'Sending' : buildIntent ? 'Send it' : 'Request the demo'}
+                      {submitting ? 'Sending' : walkthrough ? 'Request a walkthrough' : buildIntent ? 'Send it' : 'Request a walkthrough'}
                       {!submitting && <ChevronRight size={15} />}
                     </button>
                   </div>

@@ -1,5 +1,23 @@
-.grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
-.person { text-align: center; min-width: 0; }
-.photo { width: 66px; height: 66px; object-fit: cover; border-radius: 50%; border: 1px solid var(--ds-border-1); background: var(--ds-surface-3); display: block; margin: 0 auto 14px; }
-@media (max-width: 900px) and (min-width: 601px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; } }
-@media (max-width: 600px) { .grid { grid-template-columns: 1fr; gap: 0; } .person { display: flex; align-items: flex-start; gap: 18px; text-align: left; padding: 20px 0; } .photo { flex-shrink: 0; width: 56px; height: 56px; margin: 0; } .bio { min-width: 0; } }
+/* On the grid contract (app/master-palette.css, ASSESSMENT F3): the heading starts on column 1, four people
+   take 3-column spans from 1024 px, 4 of 8 columns (2x2) from 768 px and stack below. The fallbacks keep the
+   same layout on /contact/ until step 5 moves that page onto the unified shell. */
+.section { background: var(--ds-canvas); padding-block: var(--u-section, 96px); }
+.wrap { width: min(var(--ds-container, 80rem), 100% - 2 * var(--u-gutter, 32px)); margin-inline: auto; }
+.head { margin-bottom: var(--pl-space-9); }
+.title { margin: 0; font-size: clamp(1.5rem, 3.2vw, 2.125rem); line-height: 1.15; letter-spacing: -0.02em; color: var(--ds-text-1); }
+.grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: var(--u-tracks, repeat(12, minmax(0, 1fr))); column-gap: var(--u-gap, 24px); row-gap: var(--pl-space-8); }
+.person { grid-column: 1 / -1; min-width: 0; display: flex; align-items: flex-start; gap: 16px; }
+.photo { flex: none; width: 56px; height: 56px; object-fit: cover; border-radius: 50%; border: 1px solid var(--ds-border-1); background: var(--ds-surface-3); display: block; }
+.bio { min-width: 0; }
+.name { font-size: 15px; font-weight: 600; color: var(--ds-text-1); }
+.role { margin-top: 4px; font-size: 13px; font-weight: 600; color: var(--ds-accent-strong); }
+.short { margin: 8px 0 0; font-size: var(--type-body, 15px); line-height: 1.55; color: var(--ds-text-3); }
+.mission { margin-top: var(--pl-space-9); max-width: 680px; }
+.mission p { margin: 0 0 16px; font-size: var(--type-body, 15px); line-height: 1.6; color: var(--ds-text-2, var(--ds-text-3)); }
+.mission strong { color: var(--ds-text-1); }
+.more { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; color: var(--ds-primary); text-decoration: underline; text-underline-offset: 0.2em; }
+@media (min-width: 768px) and (max-width: 1023px) { .person { grid-column: span 4; } }
+@media (min-width: 1024px) {
+  .person { grid-column: span 3; display: block; }
+  .photo { width: 64px; height: 64px; margin-bottom: 16px; }
+}

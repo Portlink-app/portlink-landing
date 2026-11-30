@@ -47,5 +47,5 @@ render() {
   echo "build-og-card: OK ${OUT} ${W}x${H} $(wc -c < "$OUT" | tr -d ' ') byte, fonts loaded"
 }
 
-render scripts/og/card.html      public/og/portlink-2026-10-02.png
+render scripts/og/card.html      public/og/portlink-2026-11-28.png
 render scripts/og/havn-card.html public/og/havn-2026-10-02.png

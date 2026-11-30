@@ -1,7 +1,7 @@
 import { ogDefaults, twitterDefaults } from '@/lib/metadata'
-import PageNav from '@/components/PageNav'
+import UnifiedShell from '@/components/unified/UnifiedShell'
 import InnovasjonNorgeSection from '@/components/sections/InnovasjonNorgeSection'
-import Footer from '@/components/sections/Footer'
+import { robotsFor } from '@/lib/routes'
 
 const title = 'Det unike ved løsningen · Portlink'
 const description =
@@ -14,21 +14,18 @@ export const metadata = {
   title,
   description,
   alternates: { canonical: '/innovasjon-norge/' },
+  robots: robotsFor('/innovasjon-norge/'),
   openGraph: { ...ogDefaults, title, description, url: '/innovasjon-norge/', locale: 'nb_NO' },
   twitter: { ...twitterDefaults, title, description },
 }
 
 /* A standalone route, linked from the Oppstartstilskudd 1 application rather than from the site's
-   own navigation. PageNav carries the homepage destinations as real links back to `/`, because a
-   homepage anchor clicked from this route would dead-end. */
+   own navigation. Its shell is the new design's (fix plan step 5, H15); the body is the application
+   text as submitted. Indexing stays as it is: noindex is a founders' decision (assessment decision 3). */
 export default function InnovasjonNorgePage() {
   return (
-    <>
-      <PageNav />
-      <main id="main" tabIndex={-1} lang="nb">
-        <InnovasjonNorgeSection />
-      </main>
-      <Footer />
-    </>
+    <UnifiedShell access="/#access" lang="nb">
+      <InnovasjonNorgeSection />
+    </UnifiedShell>
   )
 }

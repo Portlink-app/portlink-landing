@@ -39,39 +39,39 @@ const pilotTerms = [
     body: 'Pilot participants work directly with our team. Your operational reality drives the roadmap, not a feature backlog written by people who have never done a port call.',
   },
   {
-    title: 'Founding pricing, permanent',
-    body: 'Pilot participants lock in pricing that will not be available at public launch. No promotional asterisk.',
+    title: 'Pricing agreed up front',
+    body: 'Commercial terms for the pilot are agreed before work starts.',
   },
   {
     title: 'Onboarding that actually works',
-    body: 'We set you up, migrate your existing data, and stay until your team is running. Not a help article.',
+    body: 'Portlink sets your team up, brings in your existing data and stays with you until the team is running.',
   },
 ]
 
-export default function AccessSection() {
+export default function AccessSection({ walkthrough }: { walkthrough?: { heading: string; description: string } }) {
   const sectionRef = useReveal()
 
   return (
-    <section ref={sectionRef} id="access" className={styles.section} aria-labelledby="access-title">
-      <div className={styles.layout}>
+    <section ref={sectionRef} id="access" className={styles.section} data-walkthrough={walkthrough ? '' : undefined} aria-labelledby="access-title">
+      <div className={`unified-wrap ${styles.layout}`}>
         <div className={`reveal ${styles.intro}`}>
-          <h2 id="access-title">Book a 20-minute demo</h2>
-          <p>Tell us how your port calls run today. David or Kris replies within 48 hours to set a time.</p>
+          <h2 id="access-title">{walkthrough?.heading ?? 'Book a walkthrough'}</h2>
+          <p>{walkthrough?.description ?? 'Tell us how your port calls run today. Within 48 hours you get proposed times for a walkthrough on your own operation.'}</p>
         </div>
 
         <div className={`reveal ${styles.form}`}>
-          <MotionProvider><ContactForm intent="pilot" lockIntent /></MotionProvider>
+          <MotionProvider><ContactForm intent="pilot" lockIntent walkthrough={!!walkthrough} /></MotionProvider>
         </div>
 
         <div className={`reveal ${styles.aside}`}>
           <div id="pilot" className={styles.pilot}>
-            <h3>After the demo, the pilot</h3>
-            <ol>
+            <h3>{walkthrough ? 'Shape the next step.' : 'After the walkthrough, the pilot'}</h3>
+            {walkthrough ? <p>Scope a pilot on your own operation. Commercial terms are agreed before work starts.</p> : <ol>
               {pilotTerms.map((term) => (
                 <li key={term.title}><strong>{term.title}.</strong> {term.body}</li>
               ))}
-            </ol>
-            {selfServeUrl && (
+            </ol>}
+            {!walkthrough && selfServeUrl && (
               <a href={`${selfServeUrl}/start`} className={styles.link} data-cta="trial-access">
                 Or start a 90-day trial <ArrowUpRight size={16} aria-hidden="true" />
               </a>

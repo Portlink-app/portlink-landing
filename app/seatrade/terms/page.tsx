@@ -1,8 +1,9 @@
 import Link from 'next/link'
 import SeatradeShell from '@/components/seatrade/Shell'
 import { DRAW, EVENT, PRIZE_NAME, REFERRAL_CAP, SAME_DOMAIN_CAP } from '@/lib/seatrade/config'
+import { robotsFor } from '@/lib/routes'
 
-export const metadata = { title: 'Draw terms · Seatrade Med · Portlink', description: `Terms of the Portlink Seatrade Cruise Med 2026 draw for ${PRIZE_NAME}.` }
+export const metadata = { robots: robotsFor('/seatrade/terms/'), title: 'Draw terms · Seatrade Med · Portlink', description: `Terms of the Portlink Seatrade Cruise Med 2026 draw for ${PRIZE_NAME}.` }
 
 const h: React.CSSProperties = { fontSize: '1.05rem', fontWeight: 700, margin: 'var(--ds-gap-6) 0 6px' }
 const p: React.CSSProperties = { margin: '0 0 10px', color: 'var(--text-secondary)', lineHeight: 1.65, fontSize: 'var(--ds-text-sm)' }
@@ -11,7 +12,7 @@ const p: React.CSSProperties = { margin: '0 0 10px', color: 'var(--text-secondar
 export default function TermsPage() {
   return (
     <SeatradeShell>
-      <p style={{ fontSize: 'var(--ds-text-xs)', textTransform: 'uppercase', letterSpacing: 'var(--ds-track-caps)', color: 'var(--text-muted)', fontWeight: 600, margin: '0 0 8px' }}>Draw terms</p>
+      <p style={{ fontSize: 'var(--ds-text-xs)', color: 'var(--text-muted)', fontWeight: 600, margin: '0 0 8px' }}>Draw terms</p>
       <h1 style={{ fontSize: 'clamp(1.6rem, 6vw, 2.2rem)', fontWeight: 700, lineHeight: 1.15, margin: '0 0 var(--ds-gap-4)' }}>The Portlink draw at {EVENT.name}</h1>
       <p style={p}>Short version: score your port calls, confirm your work email, invite colleagues, and you may win {PRIZE_NAME}. The details, in plain language:</p>
 

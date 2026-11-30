@@ -1,0 +1,199 @@
+/*
+ * Company home showreel (DIRECTION.md, "Company home: the showreel").
+ * Two layouts from one markup. Static is the default: no JavaScript, reduced motion, Motion off.
+ * html[data-showreel] (set before first paint only when motion is allowed) switches to the
+ * showreel, so the track height and the sticky stage exist from the first frame: no layout shift.
+ * Inside the stage, lengths are container units of the stage (cqw, cqh, cqmin), which is the same
+ * box ShowreelDriver measures.
+ */
+
+/* ---------- Static layout ---------- */
+[data-unified] .sr { width: min(var(--ds-container), 100% - 2 * var(--u-gutter)); margin-inline: auto; padding-top: 24px; }
+[data-unified] .sr-track, [data-unified] .sr-stage, [data-unified] .sr-scene, [data-unified] .sr-rig, [data-unified] .sr-carousel { position: relative; }
+[data-unified] .sr-backdrop, [data-unified] .sr-glow, [data-unified] .sr-marquee, [data-unified] .sr-side,
+[data-unified] .sr-finale, [data-unified] .sr-carousel-cta, [data-unified] .sr-rail, [data-unified] .sr-panel-turned, [data-unified] .sr-hero-light { display: none; }
+
+[data-unified] .sr-hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; align-items: center; padding: 64px 48px; border-radius: var(--ds-radius-lg); background: var(--ds-brand); color: var(--ds-on-brand); overflow: hidden; }
+[data-unified] .sr-hero-copy { position: relative; z-index: 3; min-width: 0; }
+[data-unified] .sr-hero h1 { color: var(--ds-on-brand); max-width: 14ch; }
+[data-unified] .sr-lead { margin-top: 24px; max-width: 46ch; font-size: var(--type-lead); color: var(--ds-on-brand-muted); }
+[data-unified] .sr-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 24px; }
+[data-unified] .sr-primary { display: inline-flex; align-items: center; min-height: 44px; padding: 12px 20px; border-radius: var(--ds-radius-md); background: var(--ds-on-brand); color: var(--ds-brand); font-weight: 600; text-decoration: none; transition: transform 0.18s ease; }
+[data-unified] .sr-primary:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+[data-unified] .sr-primary:active { transform: scale(0.97); }
+[data-unified] .sr-secondary { display: inline-flex; align-items: center; min-height: 44px; color: var(--ds-on-brand); text-decoration: underline; text-underline-offset: 0.2em; }
+/* Display lines are paragraphs (the decorative layers carry no headings); they take their card's colour. */
+[data-unified] .sr :is(.sr-record-title, .sr-finale-title, .sr-side-lead, .sr-rail-title, .sr-rail-tags) { color: inherit; }
+[data-unified] .sr-word { display: inline-block; white-space: nowrap; }
+[data-unified] .sr-l { display: inline-block; }
+[data-unified] .sr-slider-wrap { position: relative; z-index: 2; min-width: 0; }
+[data-unified] .sr-panel { display: flex; flex-direction: column; gap: 12px; }
+[data-unified] .sr-panel.sr-panel-turned { display: none; }
+[data-unified] .sr-chip { align-self: flex-start; padding: 4px 12px; border-radius: var(--ds-radius-md); background: var(--ds-brand-raised); color: var(--ds-on-brand); font-size: var(--type-small); font-weight: 600; }
+[data-unified] .sr-chip-soft { font-weight: 400; color: var(--ds-on-brand-muted); background: none; padding-inline: 0; }
+[data-unified] .sr-frame { min-width: 0; min-height: 0; overflow: hidden; border-radius: 12px; background: var(--ds-surface-1); }
+/* Readable surfaces (components/product/ProductSurface.tsx) in portrait boxes: 4:5 when the box has no height of its own. */
+[data-unified] .sr-frame-surface { aspect-ratio: 4 / 5; max-height: 72vh; }
+[data-unified] .sr-frame > img, [data-unified] .sr-phone > img { display: block; width: 100%; height: auto; object-fit: contain; }
+
+@media (max-width: 1023px) {
+  [data-unified] .sr-hero { grid-template-columns: minmax(0, 1fr); padding: 40px 32px; gap: 32px; }
+}
+@media (max-width: 767px) {
+  [data-unified] .sr { width: calc(100% - 40px); padding-top: 16px; }
+  [data-unified] .sr-hero { padding: 32px 20px; border-radius: var(--ds-radius-md); }
+  [data-unified] .sr-frame { border-radius: 8px; }
+}
+
+/* ---------- Showreel layout ---------- */
+html[data-showreel] [data-unified] .u-marquee { display: none; }
+html[data-showreel] [data-unified] .sr { width: auto; margin: 0; padding: 0; }
+html[data-showreel] [data-unified] .sr-track { height: 1110vh; }
+html[data-showreel] [data-unified] .sr-stage {
+  --sr-light: var(--ds-canvas); /* resolved here, outside the brand scope, for frames drawn inside it */
+  --sr-top: 72px; --sr-cw: 37; --sr-ch: 54; --sr-r: 23; --sr-fb: 40;
+  position: sticky; top: var(--sr-top); height: calc(100vh - var(--sr-top)); overflow: hidden; container-type: size; background: var(--ds-brand);
+}
+@media (max-width: 1023px) { html[data-showreel] [data-unified] .sr-stage { --sr-top: 64px; } }
+@media (orientation: portrait) and (max-width: 1024px) { html[data-showreel] [data-unified] .sr-stage { --sr-cw: 48; --sr-ch: 72; --sr-r: 31; --sr-fb: 48; } }
+@media (orientation: portrait) and (max-width: 639px) {
+  html[data-showreel] [data-unified] .sr-track { height: 942vh; }
+  html[data-showreel] [data-unified] .sr-stage { --sr-cw: 64; --sr-ch: 94; --sr-r: 41; --sr-fb: 60; }
+}
+
+html[data-showreel] [data-unified] .sr-backdrop { display: block; position: absolute; inset: 0; background: var(--ds-canvas); }
+html[data-showreel] [data-unified] .sr-glow { display: block; position: absolute; inset: 0; z-index: 1; opacity: 0; pointer-events: none; }
+/* Beneath the carousel (plan: "the marquee of product words runs beneath"), in front of the scene. The
+   front card stands at the carousel radius, nearer the camera, so it reads up to about 20% larger: the band
+   starts below that, and the carousel CTA keeps its own band at the bottom. */
+html[data-showreel] [data-unified] .sr-marquee { display: block; position: absolute; left: 0; right: 0; top: calc(50% + (var(--sr-ch) * 0.6 + 3) * 1cqmin); z-index: 3; opacity: 0; visibility: hidden; overflow: hidden; pointer-events: none; }
+/* Moved by the driver from scroll progress only, never on its own (WCAG 2.2.2, ASSESSMENT C4). */
+html[data-showreel] [data-unified] .sr-marquee-track { display: flex; width: max-content; will-change: transform; }
+html[data-showreel] [data-unified] .sr-marquee-track > span { display: flex; align-items: center; }
+html[data-showreel] [data-unified] .sr-marquee-track > span > span { display: inline-flex; align-items: center; gap: 3cqw; padding-inline: 1.5cqw; font: 600 clamp(22px, 3.2cqw, 52px)/1.05 var(--ds-font-display); letter-spacing: -0.03em; color: var(--ds-brand); white-space: nowrap; }
+html[data-showreel] [data-unified] .sr-marquee-track > span > span::after { content: ''; width: 1.4cqw; height: 1.4cqw; border: 2px solid var(--ds-accent); border-radius: 50%; }
+
+html[data-showreel] [data-unified] .sr-scene { position: absolute; inset: 0; z-index: 2; perspective: 1500px; }
+html[data-showreel] [data-unified] .sr-rig, html[data-showreel] [data-unified] .sr-carousel { position: absolute; inset: 0; transform-style: preserve-3d; }
+/* The camera's depth (--rz) is added by each flying layer, never by the rig: a rig plane pushed past
+   the perspective lies behind the camera, and Chrome then stops hit-testing everything inside it. */
+html[data-showreel] [data-unified] .sr-rig { --rz: 0px; }
+html[data-showreel] [data-unified] .sr-carousel { display: flex; align-items: center; justify-content: center; }
+html[data-showreel] [data-unified] .sr-card { position: absolute; }
+/* A card turned past 90 degrees shows nothing, never its mirrored back (ASSESSMENT B3). */
+html[data-showreel] [data-unified] :is(.sr-card, .sr-card *) { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+
+/* Hero card: the whole stage less 4cqmin; it shrinks by clip, never by size. */
+html[data-showreel] [data-unified] .sr-hero { display: block; inset: 4cqmin; padding: 0; gap: 0; border-radius: 2.2cqmin; background: var(--ds-brand); }
+html[data-showreel] [data-unified] .sr-hero-light { display: block; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+html[data-showreel] [data-unified] .sr-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 0.8s ease; }
+html[data-showreel] [data-unified] [data-gl="ready"] > .sr-canvas, html[data-showreel] [data-unified] .sr-glow > .sr-canvas { opacity: 1; }
+html[data-showreel] [data-unified] .sr-hero-copy { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; justify-content: space-between; padding: 3.4cqmin 3.6cqmin; pointer-events: none; }
+/* The copy layer lets the pointer reach the card for tilt; its text itself stays the top hit target. */
+html[data-showreel] [data-unified] .sr-hero-copy :is(h1, .sr-lead, .sr-actions) { pointer-events: auto; }
+html[data-showreel] [data-unified] .sr-hero h1 { font-size: clamp(30px, 3.6cqw, 72px); max-width: 30cqw; line-height: 0.98; }
+html[data-showreel] [data-unified] .sr-hero-foot { max-width: 28cqw; pointer-events: auto; }
+html[data-showreel] [data-unified] .sr-lead { margin-top: 0; font-size: clamp(15px, 1.15cqw, 19px); color: var(--ds-on-brand); }
+html[data-showreel] [data-unified] .sr-actions { margin-top: 20px; }
+
+html[data-showreel] [data-unified] .sr-slider-wrap { position: absolute; inset: 0; z-index: 2; perspective: 1400px; pointer-events: none; }
+html[data-showreel] [data-unified] .sr-slider {
+  --sr-w0: min(90cqw, 46cqh); --sr-h0: calc(var(--sr-h0f, 0.62) * 100cqh); --sr-bw: max(var(--sr-w0), calc((var(--sr-ch) + 4) * 1cqmin)); --sr-bh: max(var(--sr-h0), calc((var(--sr-cw) + 4) * 1cqmin));
+  position: absolute; left: 50%; top: 50%; width: var(--sr-bw); height: var(--sr-bh); overflow: hidden; transform: translate(-50%, -50%);
+  clip-path: inset(calc((var(--sr-bh) - var(--sr-h0)) / 2) calc((var(--sr-bw) - var(--sr-w0)) / 2) round 1.6cqmin);
+}
+html[data-showreel] [data-unified] .sr-panel { position: absolute; inset: 0; justify-content: center; gap: 1.6cqmin; background: var(--ds-brand-raised); padding-block: calc((var(--sr-bh) - var(--sr-h0)) / 2 + 2.4cqmin); padding-inline: calc((var(--sr-bw) - var(--sr-w0)) / 2 + 2.4cqmin); }
+html[data-showreel] [data-unified] .sr-panel .sr-chip { font-size: clamp(13px, 1.3cqmin, 15px); }
+html[data-showreel] [data-unified] .sr-panel .sr-frame { border-radius: 1.1cqmin; }
+html[data-showreel] [data-unified] :is(.sr-panel, .sr-side) .sr-frame-surface { flex: 1; aspect-ratio: auto; max-height: none; min-height: 0; }
+html[data-showreel] [data-unified] .sr-panel.sr-panel-turned { display: block; left: 100%; right: auto; width: 100%; padding: 0; }
+html[data-showreel] [data-unified] .sr-panel-upright { position: absolute; left: 50%; top: 50%; width: calc((var(--sr-cw) + 4) * 1cqmin); height: calc((var(--sr-ch) + 4) * 1cqmin); translate: -50% -50%; rotate: -90deg; display: flex; flex-direction: column; align-items: center; gap: 1.4cqmin; padding: 2.4cqmin; }
+html[data-showreel] [data-unified] .sr-panel-upright .sr-chip { align-self: center; }
+html[data-showreel] [data-unified] .sr-label { font-size: clamp(13px, 1.6cqmin, 16px); }
+html[data-showreel] [data-unified] .sr-phone { position: relative; flex: 1; align-self: stretch; min-height: 0; }
+html[data-showreel] [data-unified] .sr-phone .ps { position: absolute; inset: 0; margin: auto; width: auto; height: 100%; max-width: 100%; aspect-ratio: 10 / 16; }
+html[data-showreel] [data-unified] .sr-phone > img { position: absolute; inset: 0; margin: auto; width: auto; height: 100%; max-width: 100%; object-fit: contain; border-radius: 1.4cqmin; }
+
+/* Side cards. */
+html[data-showreel] [data-unified] .sr-side { display: flex; flex-direction: column; gap: 1.8cqmin; width: calc(var(--sr-cw) * 1cqmin); height: calc(var(--sr-ch) * 1cqmin); padding: 3cqmin; border-radius: 2.2cqmin; visibility: hidden; overflow: hidden; }
+html[data-showreel] [data-unified] .sr-side-dark { background: var(--ds-brand); color: var(--ds-on-brand); }
+html[data-showreel] [data-unified] .sr-side-light { background: var(--ds-surface-1); color: var(--ds-text-1); border: 1px solid var(--ds-surface-3); }
+html[data-showreel] [data-unified] .sr-side-top { display: flex; justify-content: space-between; align-items: center; font-size: clamp(13px, 1.45cqmin, 15px); opacity: 0.85; }
+html[data-showreel] [data-unified] .sr-side-mark { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; opacity: 1; }
+html[data-showreel] [data-unified] .sr-side-mark img { width: clamp(18px, 3cqmin, 28px); height: clamp(18px, 3cqmin, 28px); }
+html[data-showreel] [data-unified] .sr-side .sr-frame { margin-block: auto; border-radius: 1.2cqmin; border: 1px solid var(--ds-surface-3); }
+html[data-showreel] [data-unified] .sr-side-lead { font: 400 clamp(16px, 3.2cqmin, 34px)/1.08 var(--ds-font-display); letter-spacing: -0.02em; }
+html[data-showreel] [data-unified] .sr-side-lead strong { font-weight: 700; }
+html[data-showreel] [data-unified] .sr-side-company { overflow: visible; justify-content: space-between; background: var(--ds-surface-2); color: var(--ds-text-1); border: 1px solid var(--ds-surface-3); }
+html[data-showreel] [data-unified] .sr-company-panel { position: absolute; left: 50%; top: 50%; z-index: 1; width: 100cqw; height: 100cqh; transform: translate(-50%, -50%); pointer-events: none; }
+html[data-showreel] [data-unified] .sr-mask { position: absolute; inset: 0; overflow: visible; }
+html[data-showreel] [data-unified] .sr-mask-fill { fill: var(--ds-brand); }
+html[data-showreel] [data-unified] .sr-record { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3cqmin; padding: 6cqmin; text-align: center; color: var(--ds-on-brand); }
+html[data-showreel] [data-unified] .sr-record-title { display: flex; flex-direction: column; font: 600 clamp(40px, 11cqmin, 150px)/0.95 var(--ds-font-display); letter-spacing: -0.035em; }
+html[data-showreel] [data-unified] .sr-faded { opacity: 0.5; }
+html[data-showreel] [data-unified] .sr-record [data-l] { opacity: 0; }
+html[data-showreel] [data-unified] .sr-record-body { max-width: 52cqmin; font-size: clamp(15px, 2.3cqmin, 22px); line-height: 1.4; color: var(--ds-on-brand-muted); opacity: 0; }
+html[data-showreel] [data-unified] .sr-panel-upright [data-l] { opacity: 0; }
+
+/* Carousel call to action. */
+html[data-showreel] [data-unified] .sr-carousel-cta { display: inline-flex; position: absolute; left: 50%; bottom: 1.6cqmin; z-index: 4; align-items: center; min-height: 44px; padding: 1.8cqmin 4cqmin; border-radius: var(--ds-radius-md); background: var(--ds-brand); color: var(--ds-on-brand); font-weight: 600; text-decoration: none; opacity: 0; pointer-events: none; transform: translate(-50%, 2.5cqh); }
+
+/* Products rail. */
+html[data-showreel] [data-unified] .sr-rail { display: flex; position: absolute; inset: 0; z-index: 5; padding: 7cqmin 0 6cqmin; transform: translateY(100%); visibility: hidden; overflow: hidden; }
+html[data-showreel] [data-unified] .sr-rail-track { display: flex; gap: 3cqmin; height: 100%; padding-left: 3cqmin; }
+html[data-showreel] [data-unified] .sr-rail-card { flex: 0 0 62cqw; display: flex; flex-direction: column; gap: 1.8cqmin; padding: 3.2cqmin; border-radius: 2.6cqmin; background: var(--ds-brand-raised); color: var(--ds-on-brand); }
+html[data-showreel] [data-unified] .sr-rail-tags { display: flex; gap: 1.4cqmin; font-size: clamp(13px, 1.7cqmin, 17px); font-weight: 600; }
+html[data-showreel] [data-unified] .sr-rail-tags span + span { color: var(--ds-on-brand-muted); font-weight: 400; }
+html[data-showreel] [data-unified] .sr-rail .sr-frame { flex: 1; display: flex; align-items: center; justify-content: center; background: #0d2440; border-radius: 1.4cqmin; }
+html[data-showreel] [data-unified] .sr-rail .sr-rail-surface { display: block; padding: 0; background: none; aspect-ratio: auto; max-height: none; }
+html[data-showreel] [data-unified] .sr-rail-title { font: 600 clamp(28px, 4.6cqw, 84px)/0.95 var(--ds-font-display); letter-spacing: -0.03em; }
+
+
+/* Finale: the frame the camera arrives in. */
+html[data-showreel] [data-unified] .sr-finale {
+  display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr); align-items: center; gap: 4cqmin; position: absolute; left: 50%; top: 50%;
+  width: 100cqw; height: 100cqh; padding: 9cqmin; overflow: hidden; opacity: 0; border-radius: var(--ds-radius-xl); background: var(--ds-brand); color: var(--ds-on-brand);
+  transform: translate(calc(-50% + 250cqw), calc(-50% + 100cqh)) translateZ(calc(-2250px + var(--rz)));
+}
+html[data-showreel] [data-unified] .sr-finale-copy { order: -1; display: flex; flex-direction: column; align-items: flex-start; gap: 2.5cqmin; opacity: 0; }
+html[data-showreel] [data-unified] .sr-finale-title { display: flex; flex-direction: column; font: 600 clamp(32px, 4.6cqw, 96px)/0.95 var(--ds-font-display); white-space: nowrap; letter-spacing: -0.035em; }
+html[data-showreel] [data-unified] .sr-finale-sub { max-width: 40ch; font-size: clamp(15px, 2.1cqmin, 21px); line-height: 1.4; color: var(--ds-on-brand-muted); }
+html[data-showreel] [data-unified] .sr-sculpture { position: relative; width: 100%; aspect-ratio: 1; max-height: 70cqh; justify-self: center; }
+html[data-showreel] [data-unified] .sr-sculpture svg { position: absolute; inset: 22%; width: 56%; height: 56%; transition: opacity 0.6s ease; }
+html[data-showreel] [data-unified] .sr-sculpture[data-gl="ready"] svg { opacity: 0; }
+html[data-showreel] [data-unified] .sr-finale-ink { fill: var(--ds-on-brand); }
+html[data-showreel] [data-unified] .sr-finale-frame { position: absolute; inset: -4cqmin; border: 8cqmin solid var(--sr-light); border-radius: 11cqmin; opacity: 0; pointer-events: none; }
+
+/* Phones: the same story; copy stacks, the rail cards fill the width, the finale stacks. */
+@media (orientation: portrait) and (max-width: 639px) {
+  html[data-showreel] [data-unified] .sr-hero h1 { font-size: clamp(28px, 8.4cqw, 40px); max-width: 90cqw; }
+  html[data-showreel] [data-unified] .sr-hero-foot { max-width: none; }
+  html[data-showreel] [data-unified] .sr-lead { font-size: 15px; line-height: 1.4; }
+  html[data-showreel] [data-unified] .sr-actions { margin-top: 0; gap: 8px 16px; }
+  html[data-showreel] [data-unified] .sr-rail { align-items: center; }
+  html[data-showreel] [data-unified] .sr-rail-track { height: auto; align-items: center; }
+  html[data-showreel] [data-unified] .sr-rail-card { flex-basis: 84cqw; }
+  /* The hero window is shorter on phones so the lead fits under it (ASSESSMENT B13); ShowreelDriver reads --sr-h0f. */
+  html[data-showreel] [data-unified] .sr-stage { --sr-rail-snap: 1; --sr-h0f: 0.48; }
+  html[data-showreel] [data-unified] .sr-rail-track { position: relative; }
+  html[data-showreel] [data-unified] .sr-rail .sr-rail-surface { flex: none; aspect-ratio: 4 / 5; max-height: 54cqh; }
+  /* One whole card at a time; a neighbour peeks in without its text (ASSESSMENT B9). */
+  html[data-showreel] [data-unified] .sr-rail-card :is(.sr-rail-tags, .sr-rail-title, .ps-in) { transition: opacity 0.25s ease; }
+  html[data-showreel] [data-unified] .sr-rail-card:not([data-active]) :is(.sr-rail-tags, .sr-rail-title, .ps-in) { opacity: 0; }
+  html[data-showreel] [data-unified] .sr-rail-title { font-size: 8cqw; }
+  html[data-showreel] [data-unified] .sr-finale { grid-template-columns: minmax(0, 1fr); align-content: center; padding: 7cqmin; gap: 3cqmin; }
+  html[data-showreel] [data-unified] .sr-finale-copy { order: 0; }
+  html[data-showreel] [data-unified] .sr-sculpture { width: 70%; max-height: 34cqh; }
+  html[data-showreel] [data-unified] .sr-finale-title { font-size: 8.2cqw; }
+}
+
+/* Entrance, keyed like the rest of the unified routes on html[data-intro]. */
+/* The headline is readable at first paint: the words only settle, they never fade in (ASSESSMENT C2). */
+@keyframes sr-word-in { from { transform: translateY(0.28em); } }
+@keyframes sr-pop { from { opacity: 0; transform: scale(0.94); } }
+html[data-intro] [data-unified] .sr-hero h1 .sr-word { animation: sr-word-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--w, 0) * 0.04s); }
+html[data-intro] [data-unified] .sr-hero-foot { animation: u-fade-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both; }
+html[data-intro] [data-unified] .sr-slider-wrap { animation: sr-pop 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both; }
+@media (prefers-reduced-motion: reduce) {
+  [data-unified] .sr-marquee-track { animation: none; }
+}

@@ -152,3 +152,52 @@ export const indexRobots = (docs: Doc[]) => docRobots(docs.some((d) => d.status 
 export function formatDate(iso: string): string {
   return new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
 }
+
+export interface DocHeading {
+  id: string
+  text: string
+}
+
+export function slugifyHeading(text: string): string {
+  return text
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9\s-]/g, '')
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '')
+}
+
+export function createHeadingSlugger(): (text: string) => string {
+  const seen = new Map<string, number>()
+  return (text: string): string => {
+    const base = slugifyHeading(text) || 'section'
+    const n = (seen.get(base) ?? 0) + 1
+    seen.set(base, n)
+    return n === 1 ? base : `${base}-${n}`
+  }
+}
+
+export function extractHeadings(body: string): DocHeading[] {
+  const nextId = createHeadingSlugger()
+  const out: DocHeading[] = []
+  let inFence = false
+  for (const raw of body.split('\n')) {
+    const line = raw.trimEnd()
+    if (/^```/.test(line.trimStart())) {
+      inFence = !inFence
+      continue
+    }
+    if (inFence) continue
+    const m = /^##\s+(.+?)\s*#*$/.exec(line)
+    if (!m) continue
+    const text = m[1].trim()
+    out.push({ id: nextId(text), text })
+  }
+  return out
+}
+
+export function firstShotSrc(body: string): string | null {
+  const m = /<Shot\b[^>]*\bsrc="([^"]+)"/.exec(body)
+  return m?.[1] ?? null
+}

@@ -3,7 +3,7 @@
 /**
  * Shared primitives for the seven coded feature scenes.
  *
- * These echo the product surfaces in the landing film: hairline borders,
+ * These echo the product surfaces in the landing film: fill-separated surfaces,
  * letterspaced small-caps column headers, pill states, tabular numerals.
  * Every colour is a semantic DS variable — no literal colours — so the
  * Consolidated palette lands later as a change of token values, not markup.
@@ -23,7 +23,7 @@ const toneFg: Record<Tone, string> = {
 }
 
 const toneBg: Record<Tone, string> = {
-  neutral: 'var(--ds-surface-2)',
+  neutral: 'var(--ds-surface-3, var(--ds-surface-2))',
   primary: 'var(--ds-primary-faint)',
   success: 'var(--ds-success-bg)',
   warning: 'var(--ds-warning-bg)',
@@ -31,15 +31,13 @@ const toneBg: Record<Tone, string> = {
   info: 'var(--ds-info-bg)',
 }
 
-/** Letterspaced small-caps label — the product's column-header treatment. */
+/** Column-header label, sentence case. Used by the home scenes only. */
 export function Caps({ children, style }: { children: React.ReactNode; style?: React.CSSProperties }) {
   return (
     <span
       style={{
-        fontSize: 11,
+        fontSize: 13,
         fontWeight: 600,
-        letterSpacing: '0.09em',
-        textTransform: 'uppercase',
         color: 'var(--ds-text-3)',
         ...style,
       }}
@@ -49,7 +47,7 @@ export function Caps({ children, style }: { children: React.ReactNode; style?: R
   )
 }
 
-/** Status pill. 11 px is the floor anywhere on this page. */
+/** Status pill. 13 px is the floor for readable text on this page. */
 export function Pill({ tone = 'neutral', children }: { tone?: Tone; children: React.ReactNode }) {
   return (
     <span
@@ -61,8 +59,7 @@ export function Pill({ tone = 'neutral', children }: { tone?: Tone; children: Re
         borderRadius: 'var(--ds-radius-pill)',
         background: toneBg[tone],
         color: toneFg[tone],
-        border: `1px solid ${tone === 'neutral' ? 'var(--ds-border-1)' : 'transparent'}`,
-        fontSize: 11,
+        fontSize: 13,
         fontWeight: 600,
         lineHeight: 1.45,
         whiteSpace: 'nowrap',
@@ -96,7 +93,7 @@ export function Num({ children, style }: { children: React.ReactNode; style?: Re
       style={{
         fontFamily: 'var(--ds-font-sans)',
         fontVariantNumeric: 'tabular-nums',
-        fontSize: 12,
+        fontSize: 13,
         color: 'var(--ds-text-1)',
         ...style,
       }}
@@ -125,9 +122,8 @@ export function AppFrame({
     <div
       style={{
         background: 'var(--ds-surface-1)',
-        border: '1px solid var(--ds-border-1)',
+        border: 0,
         borderRadius: 'var(--ds-radius-lg)',
-        boxShadow: 'var(--ds-shadow-2)',
         overflow: 'hidden',
         width: '100%',
       }}
@@ -139,12 +135,11 @@ export function AppFrame({
           justifyContent: 'space-between',
           gap: 12,
           padding: '10px 14px',
-          borderBottom: '1px solid var(--ds-border-1)',
           background: 'var(--ds-surface-2)',
           minHeight: 40,
         }}
       >
-        <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--ds-text-2)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+        <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--ds-text-2)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
           {title}
         </span>
         {meta ? <span style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>{meta}</span> : null}

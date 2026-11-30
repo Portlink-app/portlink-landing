@@ -264,7 +264,8 @@ console.log('accept: the build enquiry')
   await check('the visitor is promised the same 48 hours the page promises', () => {
     const visitor = bodies.find(b => String(b.to).includes('nordicportagency'))
     assert.match(visitor.html, /within 48 hours/)
-    assert.match(visitor.html, /David or Kris reads it/)
+    assert.match(visitor.html, /One named contact from the first reply/)
+    assert.doesNotMatch(visitor.html, /David or Kris|one of us/)
     /* The pilot's cohort language must not reach somebody who asked for a bespoke build. */
     assert.doesNotMatch(visitor.html, /current cohort/)
   })
@@ -299,7 +300,7 @@ console.log('accept: ports and terminals, the fourth audience')
   await check('it gets confirmation copy of its own, not the cruise line default', () => {
     const visitor = bodies.find(b => String(b.to).includes('lasp.example.com'))
     assert.match(visitor.html, /port or a terminal/)
-    assert.doesNotMatch(visitor.html, /across their deployment/)
+    assert.doesNotMatch(visitor.html, /across its deployment/)
   })
   delete process.env.RESEND_API_KEY
 }
@@ -332,6 +333,39 @@ console.log('accept: the catch-all, and the absent intent')
     const admin = legacy.sent.map(c => c.payload).find(b => String(b.to).includes('admin@portlink.test'))
     assert.match(admin.subject, /^Pilot request: /)
     assert.match(admin.html, /Wants the pilot/)
+  })
+  delete process.env.RESEND_API_KEY
+}
+
+// ALLOW: the Your brand colour (components/brand/BrandPanel.tsx) arrives with the lead, validated.
+console.log('accept: brand colour from the Your brand panel')
+{
+  process.env.RESEND_API_KEY = 're_dummy_never_sent'
+  const r = await post({ ...VALID, company: 'Hurtigruten', brandColor: '#C8102E' })
+  const admin = r.sent.map(c => c.payload).find(b => String(b.to).includes('admin@portlink.test'))
+  await check('a submission with a brand colour is accepted, two messages, same subject', () => {
+    assert.equal(r.status, 200, JSON.stringify(r.json))
+    assert.equal(r.sent.length, 2)
+    assert.match(admin.subject, /^Pilot request: /)
+  })
+  await check('the admin mail carries the brand colour, normalised to lower case', () => {
+    assert.match(admin.html, /Brand colour/)
+    assert.match(admin.html, /#c8102e/)
+    assert.match(admin.html, /Hurtigruten/)
+  })
+  for (const [label, brandColor] of [['a CSS payload', 'red;background:url(https://evil.test)'], ['markup', '<b>#c8102e</b>'], ['a short hex', '#c81'], ['a number', 13111342]]) {
+    const bad = await post({ ...VALID, brandColor })
+    const mail = bad.sent.map(c => c.payload).find(b => String(b.to).includes('admin@portlink.test'))
+    await check(`a brand colour that is ${label} is dropped, the lead still arrives`, () => {
+      assert.equal(bad.status, 200, JSON.stringify(bad.json))
+      assert.doesNotMatch(mail.html, /Brand colour/)
+      assert.doesNotMatch(mail.html, /evil\.test|<b>/)
+    })
+  }
+  const none = await post({ ...VALID })
+  await check('without a brand colour the admin mail has no brand row', () => {
+    const mail = none.sent.map(c => c.payload).find(b => String(b.to).includes('admin@portlink.test'))
+    assert.doesNotMatch(mail.html, /Brand colour/)
   })
   delete process.env.RESEND_API_KEY
 }

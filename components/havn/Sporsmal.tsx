@@ -206,7 +206,7 @@ export default function Sporsmal() {
       <div className={styles.formInner}>
         <div className={styles.formHeading}>
           <h2 id="sporsmal-title">{total} spørsmål til dere som bruker Grieg Connect hver dag.</h2>
-          <p>Velg et tema og svar på det dere kan best. Stikkord holder, vi leser alt. De fem første er de viktigste.</p>
+          <p>Velg et tema og svar på det dere kan best. Stikkord holder, og alt blir lest. De fem første er de viktigste.</p>
         </div>
 
         <div className={styles.progress} role="status" aria-live="polite">

@@ -1,7 +1,9 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import DocArticle from '@/components/embark-docs/DocArticle'
-import { docRobots, findDoc, helpDocs } from '@/lib/embark-docs'
+import { findDoc, firstShotSrc, helpDocs } from '@/lib/embark-docs'
+import { ogDefaults, twitterDefaults } from '@/lib/metadata'
+import { robotsFor } from '@/lib/routes'
 
 export const dynamicParams = false
 
@@ -15,12 +17,15 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { category, slug } = await params
   const doc = findDoc(`/embark/help/${category}/${slug}/`)
   if (!doc) return {}
+  const shot = firstShotSrc(doc.body)
+  const images = shot ? [{ url: shot, alt: doc.title }] : ogDefaults.images
   return {
     title: `${doc.title} · Embark help`,
     description: doc.description,
     alternates: { canonical: doc.href },
-    robots: docRobots(doc.status),
-    openGraph: { title: doc.title, description: doc.description, type: 'article', url: doc.href },
+    robots: robotsFor(doc.href),
+    openGraph: { ...ogDefaults, title: doc.title, description: doc.description, type: 'article', url: doc.href, images },
+    twitter: { ...twitterDefaults, title: doc.title, description: doc.description, images: shot ? [shot] : twitterDefaults.images },
   }
 }
 

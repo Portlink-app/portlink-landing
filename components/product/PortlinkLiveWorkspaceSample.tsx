@@ -12,6 +12,10 @@ import { useState } from 'react'
 import { useOptionalProductSession } from '@/components/acquisition/ProductSession'
 import type { AcquisitionAudience } from '@/lib/acquisition-preferences'
 import { customerBrand } from '@/lib/customer-brand'
+import VisitorName from '@/components/brand/VisitorName'
+
+/** Platform's designed sample colour: shown until the visitor sets a brand (brand contract). */
+const PLATFORM_DEFAULT = customerBrand('')
 
 export type PortlinkSeatId = 'cl' | 'pa' | 'dmc' | 'ship'
 export type PortlinkStageId = 't48' | 'berth' | 'shorex' | 'settlement'
@@ -362,8 +366,6 @@ export function PortlinkLiveWorkspaceSample() {
   const seat = SEATS.find((s) => s.id === seatId) ?? SEATS[1]
   const stage = STAGES.find((st) => st.id === stageId) ?? STAGES[0]
   const activeTabId = stage.activeTabBySeat[seatId]
-  const brand = customerBrand(session?.preferences.brandColor ?? '')
-  const activeOrg = session?.preferences.companyName || seat.org
 
   function selectSeat(nextSeat: PortlinkSeatId) {
     if (nextSeat === 'ship') {
@@ -380,11 +382,11 @@ export function PortlinkLiveWorkspaceSample() {
   }
 
   return (
-    <div className="pp-sample-shell" data-testid="portlink-live-workspace-sample">
+    <div className="pp-sample-shell" data-testid="portlink-live-workspace-sample" data-brand-scope="">
       {/* Top interactive controls bar */}
       <div className="pp-sample-controls">
         <div className="pp-control-block">
-          <span className="pp-control-label">1. Choose your seat (role-scoped SECTION_VIS)</span>
+          <span className="pp-control-label">Choose your seat</span>
           <div className="pp-segmented" role="group" aria-label="Choose your seat">
             {SEATS.map((s) => (
               <button
@@ -401,7 +403,7 @@ export function PortlinkLiveWorkspaceSample() {
         </div>
 
         <div className="pp-control-block">
-          <span className="pp-control-label">2. Scrub the port-call timeline</span>
+          <span className="pp-control-label">Move along the call</span>
           <div className="pp-segmented pp-segmented--timeline" role="group" aria-label="Scrub the call timeline">
             {STAGES.map((st) => (
               <button
@@ -423,16 +425,16 @@ export function PortlinkLiveWorkspaceSample() {
         <div className="pp-role-banner-main">
           <span className="pp-role-dot" aria-hidden="true" />
           <strong>
-            {session?.preferences.companyName
-              ? `Viewing as ${activeOrg} (${seat.label})`
-              : seat.roleBadge}
+            {/* Both variants render on the server; html[data-visitor-named] shows one from first paint. */}
+            <span data-if-named="">Viewing as <VisitorName fallback={seat.org} /> ({seat.label})</span>
+            <span data-if-anonymous="">{seat.roleBadge}</span>
           </strong>
           <span className="pp-role-person">{seat.person}</span>
           <span
             className="pp-brand-badge"
-            style={{ backgroundColor: brand.effective, color: brand.foreground }}
+            style={{ backgroundColor: `var(--visitor-fill, ${PLATFORM_DEFAULT.fill})`, color: `var(--visitor-on-fill, ${PLATFORM_DEFAULT.onFill})` }}
           >
-            {activeOrg}
+            <VisitorName fallback={seat.org} />
           </span>
         </div>
         <p className="pp-role-note">{seat.accessNote}</p>
@@ -442,7 +444,7 @@ export function PortlinkLiveWorkspaceSample() {
       <div
         className="pp-ui-card"
         data-ui
-        style={{ borderTop: `4px solid ${brand.effective}` }}
+        style={{ borderTop: `4px solid var(--visitor-surface, ${PLATFORM_DEFAULT.surface})` }}
       >
         <div className="pp-ui-hd">
           <div>
@@ -451,7 +453,7 @@ export function PortlinkLiveWorkspaceSample() {
               <span className="pp-sep" aria-hidden="true">·</span>
               <span className="pp-mono">Bergen, Skolten North (Berth 3)</span>
               <span className="pp-sep" aria-hidden="true">·</span>
-              <span className="pp-mono">{activeOrg}</span>
+              <span className="pp-mono"><VisitorName fallback={seat.org} /></span>
             </div>
             <h3 className="pp-ui-title">{stage.headline}</h3>
           </div>
@@ -583,13 +585,10 @@ const LEDGER_LINES: LedgerLine[] = [
 ]
 
 export function PortlinkPdaFdaDiffSample() {
-  const session = useOptionalProductSession()
   const [diffMode, setDiffMode] = useState<DiffStageId>('fda')
-  const brand = customerBrand(session?.preferences.brandColor ?? '')
-  const activeCompany = session?.preferences.companyName || 'Nordkyst Cruise Line'
 
   return (
-    <div className="pp-diff-shell" data-testid="portlink-pda-fda-diff">
+    <div className="pp-diff-shell" data-testid="portlink-pda-fda-diff" data-brand-scope="">
       {/* Three-card interactive ledger selector */}
       <div className="pp-diff-cards" role="group" aria-label="Select disbursement account stage">
         <button
@@ -603,7 +602,7 @@ export function PortlinkPdaFdaDiffSample() {
             <span className="pp-chip pp-chip--info">T-48h Approved</span>
           </div>
           <div className="pp-diff-amount">412 380,00 kr</div>
-          <p className="pp-diff-sub">Pre-arrival estimate approved by {activeCompany} before berth confirmation.</p>
+          <p className="pp-diff-sub">Pre-arrival estimate approved by <VisitorName fallback="Nordkyst Cruise Line" /> before berth confirmation.</p>
         </button>
 
         <button
@@ -639,7 +638,7 @@ export function PortlinkPdaFdaDiffSample() {
       <div
         className="pp-ui-card pp-diff-table-card"
         data-ui
-        style={{ borderTop: `4px solid ${brand.effective}` }}
+        style={{ borderTop: `4px solid var(--visitor-surface, ${PLATFORM_DEFAULT.surface})` }}
       >
         <div className="pp-ui-hd">
           <div>
@@ -648,9 +647,9 @@ export function PortlinkPdaFdaDiffSample() {
               <span className="pp-sep" aria-hidden="true">·</span>
               <span
                 className="pp-brand-badge"
-                style={{ backgroundColor: brand.effective, color: brand.foreground }}
+                style={{ backgroundColor: `var(--visitor-fill, ${PLATFORM_DEFAULT.fill})`, color: `var(--visitor-on-fill, ${PLATFORM_DEFAULT.onFill})` }}
               >
-                {activeCompany}
+                <VisitorName fallback="Nordkyst Cruise Line" />
               </span>
             </div>
             <h3 className="pp-ui-title">

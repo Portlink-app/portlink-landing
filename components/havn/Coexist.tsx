@@ -50,7 +50,7 @@ export default function Coexist() {
       <div className={styles.coexistInner}>
         <div className={styles.coexistHeading}>
           <div>
-            <h2 id="sammen-title">To systemer.<br />Ett anløp.</h2>
+            <h2 id="sammen-title">To systemer i samme anløp.</h2>
           </div>
           <p>
             Grieg Connect eier kaiplanen, fakturaen, ISPS og meldingen til SafeSeaNet. Portlink eier det

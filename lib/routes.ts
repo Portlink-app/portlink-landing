@@ -26,6 +26,7 @@
 import type { MetadataRoute } from 'next'
 import { topics } from '@/components/acquisition/journey-content'
 import { loadAll } from '@/lib/embark-docs'
+import { PUBLISHED_VERTICALS, verticalHref } from '@/lib/embark-verticals/registry'
 import { isProduction } from '@/lib/site'
 
 type Frequency = NonNullable<MetadataRoute.Sitemap[number]['changeFrequency']>
@@ -59,6 +60,8 @@ export const SITE_ROUTES: readonly SiteRoute[] = [
   page('/wheelhouse/', 'weekly', 0.9),
   ...topics.platform.map(t => page(`/portlink/${t.id}/`, 'monthly', 0.7)),
   ...topics.embark.map(t => page(`/embark/${t.id}/`, 'monthly', 0.7)),
+  page('/embark/for/', 'weekly', 0.8),
+  ...PUBLISHED_VERTICALS.map(v => page(verticalHref(v.slug), 'monthly', 0.8)),
   { path: '/embark/help/', index: approvedHelp, follow: approvedHelp, status: 200, changeFrequency: 'weekly', priority: 0.7 },
   { path: '/embark/guides/', index: approvedGuides, follow: approvedGuides, status: 200, changeFrequency: 'weekly', priority: 0.7 },
   ...docs.map(d => ({

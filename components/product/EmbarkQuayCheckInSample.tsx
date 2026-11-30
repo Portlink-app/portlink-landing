@@ -1,148 +1,166 @@
 'use client'
 
 /**
- * Phase B.2 Interactive Free Sample for /embark:
- *   1. <EmbarkQuayCheckInSample /> (Chapter 2: Quay Check-In 6/12 → 12/12, Boat/Guide Capacity Swap, Cruise DMC Allocation)
- *   2. <EmbarkCruiseTradeBridge /> (Chapter 5: Two-Sided Portlink DMC Request ⇄ Embark Operator Confirmation)
+ * Interactive Embark Operational Samples:
+ *   1. <EmbarkQuayCheckInSample scenario? /> (Quay/Dock/Meeting-Point Check-In, Resource/Guide Swap, Trade/Group Allocation)
+ *   2. <EmbarkCruiseTradeBridge scenario? /> (Two-Sided Portlink DMC Request <-> Embark Operator Confirmation)
+ *
+ * When `scenario` is omitted, both components render the exact Bergen RIB Fjordland Adventures defaults used on /embark/.
  */
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Check, Plus } from 'lucide-react'
 import { customerBrand } from '@/lib/customer-brand'
 import VisitorName from '@/components/brand/VisitorName'
+import type { VerticalOperationsScenario, VerticalTradeScenario } from '@/lib/embark-verticals/types'
 
-/** Embark's designed sample colour and operator: shown until the visitor sets a brand (brand contract). */
-const EMBARK_DEFAULT = customerBrand('#be4412')
-const OPERATOR = 'Fjordland Adventures AS'
-
-type BoatId = 'havorn' | 'fjordsyn'
-type GuideId = 'marte' | 'erik'
-
-interface BoatSpec {
-  id: BoatId
-  name: string
-  capacity: number
-  berth: string
-  typeLabel: string
-}
-
-const BOATS: Record<BoatId, BoatSpec> = {
-  havorn: {
-    id: 'havorn',
-    name: 'RIB Havørn',
-    capacity: 12,
-    berth: 'Pontoon B2 · Zachariasbryggen',
-    typeLabel: '12-seat High-Speed RIB',
+const DEFAULT_OPERATIONS_SCENARIO: VerticalOperationsScenario = {
+  operatorFallback: 'Fjordland Adventures AS',
+  defaultAccentHex: '#be4412',
+  resourceControlLabel: '1. Assign vessel (live capacity & conflict lock)',
+  resourceAriaLabel: 'Assign vessel',
+  guideControlLabel: '2. Assign certified guide',
+  guideAriaLabel: 'Assign guide',
+  allocationControlLabel: '3. Incoming Portlink DMC allocation',
+  allocationOffLabel: 'Accept MS Aster Brisa DMC allocation (+12 cruise guests)',
+  allocationOnLabel: 'Accepted: MS Aster Brisa (+12 cruise guests on MS Fjordsyn)',
+  dateTimeLabel: '06.08.2026 kl. 10.00',
+  departureTitle: '10.00 Icefjord & Fjord RIB Safari',
+  phoneShortTitle: '10.00 RIB Safari',
+  phoneTimeLabel: 'kl. 09.54 · Live manifest',
+  boardingMeterLabel: 'Live Quay Boarding',
+  unitLabelPlural: 'seats',
+  resourceKpiLabel: 'Assigned Vessel',
+  guideKpiLabel: 'Assigned Guide',
+  checkedInBadgeLabel: 'Aboard',
+  allCheckedLabel: 'Ready to Cast Off',
+  phoneAllCheckedLabel: '100% Aboard · Ready to Cast Off',
+  footerNote: 'Check-ins update the departure manifest and Portlink DMC record in real time.',
+  resources: {
+    primary: {
+      id: 'primary',
+      name: 'RIB Havørn',
+      capacity: 12,
+      location: 'Pontoon B2 · Zachariasbryggen',
+      typeLabel: '12-seat High-Speed RIB',
+      buttonLabel: 'RIB Havørn (12 seats)',
+    },
+    expanded: {
+      id: 'expanded',
+      name: 'MS Fjordsyn',
+      capacity: 24,
+      location: 'Quay C1 · Torget Harbour',
+      typeLabel: '24-seat Heated Fjord Cruiser',
+      buttonLabel: 'MS Fjordsyn (24 seats)',
+    },
   },
-  fjordsyn: {
-    id: 'fjordsyn',
-    name: 'MS Fjordsyn',
-    capacity: 24,
-    berth: 'Quay C1 · Torget Harbour',
-    typeLabel: '24-seat Heated Fjord Cruiser',
+  guides: {
+    lead: {
+      id: 'lead',
+      name: 'Marte Lind',
+      shortName: 'Marte L.',
+      langs: 'NO / EN / DE',
+      cert: 'STCW Crowd & High-Speed Craft',
+    },
+    backup: {
+      id: 'backup',
+      name: 'Erik Solberg',
+      shortName: 'Erik S.',
+      langs: 'NO / EN',
+      cert: 'STCW Master <24m & Rescue',
+    },
   },
-}
-
-interface GuideSpec {
-  id: GuideId
-  name: string
-  shortName: string
-  langs: string
-  cert: string
-}
-
-const GUIDES: Record<GuideId, GuideSpec> = {
-  marte: {
-    id: 'marte',
-    name: 'Marte Lind',
-    shortName: 'Marte L.',
-    langs: 'NO / EN / DE',
-    cert: 'STCW Crowd & High-Speed Craft',
-  },
-  erik: {
-    id: 'erik',
-    name: 'Erik Solberg',
-    shortName: 'Erik S.',
-    langs: 'NO / EN',
-    cert: 'STCW Master <24m & Rescue',
-  },
-}
-
-interface GuestRow {
-  id: string
-  label: string
-  pax: number
-  channel: string
-  payment: string
-  defaultChecked: boolean
-}
-
-const BASE_GUESTS: GuestRow[] = [
-  {
-    id: 'hansen',
-    label: 'Hansen Party #74',
-    pax: 4,
-    channel: 'Direct Web (/w/fjordland)',
-    payment: 'Paid 5 960,00 kr (Vipps)',
+  baseGuests: [
+    {
+      id: 'hansen',
+      label: 'Hansen Party #74',
+      pax: 4,
+      channel: 'Direct Web (/w/fjordland)',
+      payment: 'Paid 5 960,00 kr (Vipps)',
+      defaultChecked: true,
+    },
+    {
+      id: 'bergmann',
+      label: 'Bergmann #81',
+      pax: 2,
+      channel: 'Direct Web (/w/fjordland)',
+      payment: 'Paid 2 980,00 kr (Stripe)',
+      defaultChecked: true,
+    },
+    {
+      id: 'cruisepax104',
+      label: 'Cruisepax #104 (MS Aster Brisa)',
+      pax: 4,
+      channel: 'Fjordhaven Shorex DMC',
+      payment: 'Trade Voucher #BGO-104',
+      defaultChecked: false,
+    },
+    {
+      id: 'booking88',
+      label: 'Direct Booking #88 (Lindqvist)',
+      pax: 2,
+      channel: 'Direct Web (/w/fjordland)',
+      payment: 'Paid 2 980,00 kr (Vipps)',
+      defaultChecked: false,
+    },
+  ],
+  extraAllocationRow: {
+    id: 'dmc210',
+    label: 'Fjordhaven DMC Block #210 (MS Aster Brisa)',
+    pax: 12,
+    channel: 'Portlink Trade API (Skolten Berth 3)',
+    payment: 'Net Contract · 14 280,00 kr',
     defaultChecked: true,
   },
-  {
-    id: 'bergmann',
-    label: 'Bergmann #81',
-    pax: 2,
-    channel: 'Direct Web (/w/fjordland)',
-    payment: 'Paid 2 980,00 kr (Stripe)',
-    defaultChecked: true,
-  },
-  {
-    id: 'cruisepax104',
-    label: 'Cruisepax #104 (MS Aster Brisa)',
-    pax: 4,
-    channel: 'Fjordhaven Shorex DMC',
-    payment: 'Trade Voucher #BGO-104',
-    defaultChecked: false,
-  },
-  {
-    id: 'booking88',
-    label: 'Direct Booking #88 (Lindqvist)',
-    pax: 2,
-    channel: 'Direct Web (/w/fjordland)',
-    payment: 'Paid 2 980,00 kr (Vipps)',
-    defaultChecked: false,
-  },
-]
-
-const DMC_BLOCK_ROW: GuestRow = {
-  id: 'dmc210',
-  label: 'Fjordhaven DMC Block #210 (MS Aster Brisa)',
-  pax: 12,
-  channel: 'Portlink Trade API (Skolten Berth 3)',
-  payment: 'Net Contract · 14 280,00 kr',
-  defaultChecked: true,
 }
 
-export function EmbarkQuayCheckInSample() {
-  const [boatId, setBoatId] = useState<BoatId>('havorn')
-  const [guideId, setGuideId] = useState<GuideId>('marte')
-  const [dmcAccepted, setDmcAccepted] = useState<boolean>(false)
-  const [checkedMap, setCheckedMap] = useState<Record<string, boolean>>({
-    hansen: true,
-    bergmann: true,
-    cruisepax104: false,
-    booking88: false,
-    dmc210: true,
-  })
+const DEFAULT_TRADE_SCENARIO: VerticalTradeScenario = {
+  operatorFallback: 'Fjordland Adventures AS',
+  defaultAccentHex: '#be4412',
+  sideATitle: 'Fjordhaven Shorex DMC · Bergen Call',
+  sideASubtitle: 'Side A · Shorex DMC in Portlink',
+  arrivalLabel: 'Vessel & Berth Arrival',
+  arrivalSub: 'MS Aster Brisa (IMO 9842114) · Skolten North Berth 3',
+  arrivalTime: '06.08.2026 kl. 08.00',
+  excursions: [
+    { title: '09.30 Mount Fløyen & Bryggen Walk', sub: 'Coach #4 + Certified Guide (DE / EN)', seats: '48 seats' },
+    { title: '10.00 Icefjord & Fjord RIB Safari', sub: 'High-speed fjord run · Zachariasbryggen', seats: '12 seats' },
+  ],
+  sideBSubtitle: 'Side B · Local Tour Operator in Embark',
+  portsBadge: 'Visible in Bergen · Flåm · Ålesund',
+  requestTitle: 'Trade Request #TR-2026-806',
+  requestSub: 'From Fjordhaven Shorex DMC · 60 seats total across 2 departures',
+  requestAmount: '60 000,00 kr net',
+  allocationSub: 'MS Fjordsyn + Coach #4 · Guides Marte L. & Erik S.',
+  confirmedNote: 'Allocation confirmed for call BGO-2026-0806. These seats leave public widget inventory.',
+  pendingNote: 'Prices are only ever shared on request; confirming locks quota on your departure board.',
+}
 
+function buildInitialChecked(s: VerticalOperationsScenario): Record<string, boolean> {
+  const map: Record<string, boolean> = {}
+  for (const row of s.baseGuests) map[row.id] = row.defaultChecked
+  map[s.extraAllocationRow.id] = s.extraAllocationRow.defaultChecked
+  return map
+}
 
-  const activeRows = dmcAccepted ? [...BASE_GUESTS, DMC_BLOCK_ROW] : BASE_GUESTS
-  const boat = BOATS[boatId]
-  const guide = GUIDES[guideId]
+export function EmbarkQuayCheckInSample({ scenario }: { scenario?: VerticalOperationsScenario }) {
+  const s = scenario ?? DEFAULT_OPERATIONS_SCENARIO
+  const defaultBrand = useMemo(() => customerBrand(s.defaultAccentHex), [s.defaultAccentHex])
+
+  const [resourceId, setResourceId] = useState<'primary' | 'expanded'>('primary')
+  const [guideId, setGuideId] = useState<'lead' | 'backup'>('lead')
+  const [extraAccepted, setExtraAccepted] = useState<boolean>(false)
+  const [checkedMap, setCheckedMap] = useState<Record<string, boolean>>(() => buildInitialChecked(s))
+
+  const activeRows = extraAccepted ? [...s.baseGuests, s.extraAllocationRow] : s.baseGuests
+  const resource = s.resources[resourceId]
+  const guide = s.guides[guideId]
 
   const bookedSeats = activeRows.reduce((sum, r) => sum + r.pax, 0)
   const aboardSeats = activeRows.reduce((sum, r) => sum + (checkedMap[r.id] ? r.pax : 0), 0)
   const remainingCheckIn = bookedSeats - aboardSeats
-  const openQuota = Math.max(0, boat.capacity - bookedSeats)
+  const openQuota = Math.max(0, resource.capacity - bookedSeats)
   const allAboard = aboardSeats === bookedSeats && bookedSeats > 0
-  const progressPct = Math.min(100, Math.round((aboardSeats / boat.capacity) * 100))
+  const progressPct = Math.min(100, Math.round((aboardSeats / resource.capacity) * 100))
 
   function toggleRow(id: string) {
     setCheckedMap((prev) => ({ ...prev, [id]: !prev[id] }))
@@ -161,124 +179,122 @@ export function EmbarkQuayCheckInSample() {
     setCheckedMap(next)
   }
 
-  function handleBoatChange(nextBoat: BoatId) {
-    setBoatId(nextBoat)
-    if (nextBoat === 'havorn' && dmcAccepted) {
-      setDmcAccepted(false)
+  function handleResourceChange(nextResource: 'primary' | 'expanded') {
+    setResourceId(nextResource)
+    if (nextResource === 'primary' && extraAccepted) {
+      setExtraAccepted(false)
     }
   }
 
-  function handleToggleDmc() {
-    const next = !dmcAccepted
-    setDmcAccepted(next)
-    if (next && boatId === 'havorn') {
-      setBoatId('fjordsyn')
+  function handleToggleExtra() {
+    const next = !extraAccepted
+    setExtraAccepted(next)
+    if (next && resourceId === 'primary') {
+      setResourceId('expanded')
     }
   }
 
   return (
     <div className="pp-sample-shell" data-testid="embark-quay-checkin-sample" data-brand-scope="">
-      {/* Interactive controls bar */}
       <div className="pp-sample-controls">
         <div className="pp-control-block">
-          <span className="pp-control-label">1. Assign vessel (live capacity &amp; conflict lock)</span>
-          <div className="pp-segmented" role="group" aria-label="Assign vessel">
+          <span className="pp-control-label">{s.resourceControlLabel}</span>
+          <div className="pp-segmented" role="group" aria-label={s.resourceAriaLabel}>
             <button
               type="button"
-              className={`pp-seg-btn ${boatId === 'havorn' ? 'is-active' : ''}`}
-              aria-pressed={boatId === 'havorn'}
-              onClick={() => handleBoatChange('havorn')}
+              className={`pp-seg-btn ${resourceId === 'primary' ? 'is-active' : ''}`}
+              aria-pressed={resourceId === 'primary'}
+              onClick={() => handleResourceChange('primary')}
             >
-              RIB Havørn (12 seats)
+              {s.resources.primary.buttonLabel}
             </button>
             <button
               type="button"
-              className={`pp-seg-btn ${boatId === 'fjordsyn' ? 'is-active' : ''}`}
-              aria-pressed={boatId === 'fjordsyn'}
-              onClick={() => handleBoatChange('fjordsyn')}
+              className={`pp-seg-btn ${resourceId === 'expanded' ? 'is-active' : ''}`}
+              aria-pressed={resourceId === 'expanded'}
+              onClick={() => handleResourceChange('expanded')}
             >
-              MS Fjordsyn (24 seats)
-            </button>
-          </div>
-        </div>
-
-        <div className="pp-control-block">
-          <span className="pp-control-label">2. Assign certified guide</span>
-          <div className="pp-segmented" role="group" aria-label="Assign guide">
-            <button
-              type="button"
-              className={`pp-seg-btn ${guideId === 'marte' ? 'is-active' : ''}`}
-              aria-pressed={guideId === 'marte'}
-              onClick={() => setGuideId('marte')}
-            >
-              Marte Lind (NO / EN / DE)
-            </button>
-            <button
-              type="button"
-              className={`pp-seg-btn ${guideId === 'erik' ? 'is-active' : ''}`}
-              aria-pressed={guideId === 'erik'}
-              onClick={() => setGuideId('erik')}
-            >
-              Erik Solberg (NO / EN)
+              {s.resources.expanded.buttonLabel}
             </button>
           </div>
         </div>
 
         <div className="pp-control-block">
-          <span className="pp-control-label">3. Incoming Portlink DMC allocation</span>
+          <span className="pp-control-label">{s.guideControlLabel}</span>
+          <div className="pp-segmented" role="group" aria-label={s.guideAriaLabel}>
+            <button
+              type="button"
+              className={`pp-seg-btn ${guideId === 'lead' ? 'is-active' : ''}`}
+              aria-pressed={guideId === 'lead'}
+              onClick={() => setGuideId('lead')}
+            >
+              {s.guides.lead.name} ({s.guides.lead.langs})
+            </button>
+            <button
+              type="button"
+              className={`pp-seg-btn ${guideId === 'backup' ? 'is-active' : ''}`}
+              aria-pressed={guideId === 'backup'}
+              onClick={() => setGuideId('backup')}
+            >
+              {s.guides.backup.name} ({s.guides.backup.langs})
+            </button>
+          </div>
+        </div>
+
+        <div className="pp-control-block">
+          <span className="pp-control-label">{s.allocationControlLabel}</span>
           <button
             type="button"
-            className={`pp-dmc-toggle-btn ${dmcAccepted ? 'is-active' : ''}`}
-            aria-pressed={dmcAccepted}
-            onClick={handleToggleDmc}
+            className={`pp-dmc-toggle-btn ${extraAccepted ? 'is-active' : ''}`}
+            aria-pressed={extraAccepted}
+            onClick={handleToggleExtra}
           >
             <span className="pp-dmc-dot" aria-hidden="true" />
-            <span>
-              {dmcAccepted
-                ? 'Accepted: MS Aster Brisa (+12 cruise guests on MS Fjordsyn)'
-                : 'Accept MS Aster Brisa DMC allocation (+12 cruise guests)'}
-            </span>
+            <span>{extraAccepted ? s.allocationOnLabel : s.allocationOffLabel}</span>
           </button>
         </div>
       </div>
 
-      {/* Main split stage: Left Dispatch & Manifest Console, Right Guide's On-Tour Phone */}
       <div className="pp-embark-sample-grid">
         <div
           className="pp-ui-card"
           data-ui
-          style={{ borderTop: `4px solid var(--visitor-surface, ${EMBARK_DEFAULT.surface})` }}
+          style={{ borderTop: `4px solid var(--visitor-surface, ${defaultBrand.surface})` }}
         >
           <div className="pp-ui-hd">
             <div>
               <div className="pp-ui-meta">
-                <span className="pp-mono">06.08.2026 kl. 10.00</span>
+                <span className="pp-mono">{s.dateTimeLabel}</span>
                 <span className="pp-sep" aria-hidden="true">·</span>
-                <span>{boat.berth}</span>
+                <span>{resource.location}</span>
                 <span className="pp-sep" aria-hidden="true">·</span>
                 <span
                   className="pp-brand-badge"
-                  style={{ backgroundColor: `var(--visitor-fill, ${EMBARK_DEFAULT.fill})`, color: `var(--visitor-on-fill, ${EMBARK_DEFAULT.onFill})` }}
+                  style={{
+                    backgroundColor: `var(--visitor-fill, ${defaultBrand.fill})`,
+                    color: `var(--visitor-on-fill, ${defaultBrand.onFill})`,
+                  }}
                 >
-                  <VisitorName fallback={OPERATOR} />
+                  <VisitorName fallback={s.operatorFallback} />
                 </span>
               </div>
-              <h3 className="pp-ui-title">10.00 Icefjord &amp; Fjord RIB Safari</h3>
+              <h3 className="pp-ui-title">{s.departureTitle}</h3>
             </div>
             <span className={`pp-chip ${allAboard ? 'pp-chip--ok' : 'pp-chip--info'}`}>
-              {allAboard ? `${aboardSeats}/${boat.capacity} Aboard · Ready to Cast Off` : `${aboardSeats} of ${bookedSeats} Checked In`}
+              {allAboard
+                ? `${aboardSeats}/${resource.capacity} ${s.checkedInBadgeLabel} · ${s.allCheckedLabel}`
+                : `${aboardSeats} of ${bookedSeats} Checked In`}
             </span>
           </div>
 
-          {/* Vessel, Guide & Quota Strip */}
           <div className="pp-ui-summary-strip">
             <div className="pp-ui-meter-wrap">
               <div className="pp-ui-meter-top">
                 <span className="pp-ui-meter-label">
-                  Live Quay Boarding ({aboardSeats} aboard · {bookedSeats} booked · {openQuota} open seats)
+                  {s.boardingMeterLabel} ({aboardSeats} {s.checkedInBadgeLabel.toLowerCase()} · {bookedSeats} booked · {openQuota} open {s.unitLabelPlural})
                 </span>
                 <span className="pp-mono pp-ui-meter-frac">
-                  {aboardSeats}/{boat.capacity} seats
+                  {aboardSeats}/{resource.capacity} {s.unitLabelPlural}
                 </span>
               </div>
               <div className="pp-progress-bar" aria-hidden="true">
@@ -287,19 +303,18 @@ export function EmbarkQuayCheckInSample() {
             </div>
             <div className="pp-ui-kpis">
               <div className="pp-ui-kpi">
-                <span className="pp-ui-kpi-label">Assigned Vessel</span>
+                <span className="pp-ui-kpi-label">{s.resourceKpiLabel}</span>
                 <strong className="pp-mono pp-ui-kpi-val">
-                  {boat.name} ({boat.capacity}p)
+                  {resource.name} ({resource.capacity}p)
                 </strong>
               </div>
               <div className="pp-ui-kpi">
-                <span className="pp-ui-kpi-label">Assigned Guide ({guide.langs})</span>
+                <span className="pp-ui-kpi-label">{s.guideKpiLabel} ({guide.langs})</span>
                 <strong className="pp-ui-kpi-val">{guide.name}</strong>
               </div>
             </div>
           </div>
 
-          {/* Interactive Passenger Manifest Rows */}
           <div className="pp-ui-rows">
             {activeRows.map((row) => {
               const isChecked = Boolean(checkedMap[row.id])
@@ -320,7 +335,7 @@ export function EmbarkQuayCheckInSample() {
                   >
                     {isChecked ? (
                       <>
-                        Aboard <Check className="pp-inline-icon" size={14} strokeWidth={2.5} aria-hidden="true" />
+                        {s.checkedInBadgeLabel} <Check className="pp-inline-icon" size={14} strokeWidth={2.5} aria-hidden="true" />
                       </>
                     ) : (
                       `Check in (+${row.pax})`
@@ -332,9 +347,7 @@ export function EmbarkQuayCheckInSample() {
           </div>
 
           <div className="pp-ui-footer-bar">
-            <span className="pp-ui-footer-note">
-              Check-ins update the departure manifest and Portlink DMC record in real time.
-            </span>
+            <span className="pp-ui-footer-note">{s.footerNote}</span>
             <div className="pp-ui-footer-actions">
               <button
                 type="button"
@@ -350,31 +363,30 @@ export function EmbarkQuayCheckInSample() {
                 disabled={remainingCheckIn === 0}
                 onClick={checkInAll}
               >
-                {remainingCheckIn > 0 ? `Check in remaining ${remainingCheckIn} guests` : 'All guests aboard'}
+                {remainingCheckIn > 0 ? `Check in remaining ${remainingCheckIn} guests` : 'All guests checked in'}
               </button>
             </div>
           </div>
         </div>
 
-        {/* Right: Upright Guide's On-Tour Phone (zero 3D tilt) */}
         <div className="pp-phone-column">
           <div className="pp-phone-shell" aria-label="Guide on-tour mobile check-in preview">
             <div className="pp-phone-notch" aria-hidden="true" />
             <div className="pp-phone-screen" data-ui>
               <div className="pp-phone-top">
-                <span className="pp-mono pp-phone-time">kl. 09.54 · Live manifest</span>
+                <span className="pp-mono pp-phone-time">{s.phoneTimeLabel}</span>
                 <span className="pp-phone-guide">Guide: {guide.shortName}</span>
               </div>
               <div className="pp-phone-title-block">
-                <strong>10.00 RIB Safari</strong>
+                <strong>{s.phoneShortTitle}</strong>
                 <span>
-                  <VisitorName fallback={OPERATOR} /> · {boat.name} · {guide.langs}
+                  <VisitorName fallback={s.operatorFallback} /> · {resource.name} · {guide.langs}
                 </span>
               </div>
               <div className="pp-phone-counter" aria-live="polite">
                 <span className="pp-mono pp-phone-count-num">{aboardSeats}</span>
                 <span className="pp-phone-count-sub">
-                  {' '}of {bookedSeats} aboard ({boat.capacity} cap)
+                  {' '}of {bookedSeats} {s.checkedInBadgeLabel.toLowerCase()} ({resource.capacity} cap)
                 </span>
               </div>
               <div className="pp-phone-list">
@@ -408,7 +420,7 @@ export function EmbarkQuayCheckInSample() {
                   disabled={remainingCheckIn === 0}
                   onClick={checkInAll}
                 >
-                  {remainingCheckIn > 0 ? `Check in all (${remainingCheckIn} left)` : '100% Aboard · Ready to Cast Off'}
+                  {remainingCheckIn > 0 ? `Check in all (${remainingCheckIn} left)` : s.phoneAllCheckedLabel}
                 </button>
               </div>
             </div>
@@ -419,7 +431,9 @@ export function EmbarkQuayCheckInSample() {
   )
 }
 
-export function EmbarkCruiseTradeBridge() {
+export function EmbarkCruiseTradeBridge({ scenario }: { scenario?: VerticalTradeScenario }) {
+  const s = scenario ?? DEFAULT_TRADE_SCENARIO
+  const defaultBrand = useMemo(() => customerBrand(s.defaultAccentHex), [s.defaultAccentHex])
   const [confirmed, setConfirmed] = useState<boolean>(true)
 
   return (
@@ -447,12 +461,11 @@ export function EmbarkCruiseTradeBridge() {
       </div>
 
       <div className="pp-bridge-grid">
-        {/* Left Card: Shorex DMC in Portlink */}
         <div className="pp-ui-card pp-bridge-card" data-ui>
           <div className="pp-ui-hd">
             <div>
-              <span className="pp-ui-meta pp-mono">Side A · Shorex DMC in Portlink</span>
-              <h3 className="pp-ui-title">Fjordhaven Shorex DMC · Bergen Call</h3>
+              <span className="pp-ui-meta pp-mono">{s.sideASubtitle}</span>
+              <h3 className="pp-ui-title">{s.sideATitle}</h3>
             </div>
             <span className={`pp-chip ${confirmed ? 'pp-chip--ok' : 'pp-chip--warn'}`}>
               {confirmed ? 'Programme Confirmed' : 'Awaiting Operator'}
@@ -461,68 +474,62 @@ export function EmbarkCruiseTradeBridge() {
           <div className="pp-ui-rows">
             <div className="pp-ui-row">
               <div className="pp-ui-row-main">
-                <strong className="pp-ui-row-title">Vessel &amp; Berth Arrival</strong>
-                <span className="pp-ui-row-sub">MS Aster Brisa (IMO 9842114) · Skolten North Berth 3</span>
+                <strong className="pp-ui-row-title">{s.arrivalLabel}</strong>
+                <span className="pp-ui-row-sub">{s.arrivalSub}</span>
               </div>
-              <span className="pp-mono pp-ui-row-metric">06.08.2026 kl. 08.00</span>
+              <span className="pp-mono pp-ui-row-metric">{s.arrivalTime}</span>
             </div>
-            <div className="pp-ui-row">
-              <div className="pp-ui-row-main">
-                <strong className="pp-ui-row-title">09.30 Mount Fløyen &amp; Bryggen Walk</strong>
-                <span className="pp-ui-row-sub">Coach #4 + Certified Guide (DE / EN)</span>
+            {s.excursions.map((ex) => (
+              <div className="pp-ui-row" key={ex.title}>
+                <div className="pp-ui-row-main">
+                  <strong className="pp-ui-row-title">{ex.title}</strong>
+                  <span className="pp-ui-row-sub">{ex.sub}</span>
+                </div>
+                <span className="pp-mono pp-ui-row-metric">{ex.seats}</span>
+                <span className={`pp-chip ${confirmed ? 'pp-chip--ok' : 'pp-chip--warn'}`}>
+                  {confirmed ? 'Locked' : 'Requested'}
+                </span>
               </div>
-              <span className="pp-mono pp-ui-row-metric">48 seats</span>
-              <span className={`pp-chip ${confirmed ? 'pp-chip--ok' : 'pp-chip--warn'}`}>
-                {confirmed ? 'Locked' : 'Requested'}
-              </span>
-            </div>
-            <div className="pp-ui-row">
-              <div className="pp-ui-row-main">
-                <strong className="pp-ui-row-title">10.00 Icefjord &amp; Fjord RIB Safari</strong>
-                <span className="pp-ui-row-sub">High-speed fjord run · Zachariasbryggen</span>
-              </div>
-              <span className="pp-mono pp-ui-row-metric">12 seats</span>
-              <span className={`pp-chip ${confirmed ? 'pp-chip--ok' : 'pp-chip--warn'}`}>
-                {confirmed ? 'Locked' : 'Requested'}
-              </span>
-            </div>
+            ))}
           </div>
         </div>
 
-        {/* Right Card: Tour Operator in Embark */}
         <div
           className="pp-ui-card pp-bridge-card"
           data-ui
-          style={{ borderTop: `4px solid var(--visitor-surface, ${EMBARK_DEFAULT.surface})` }}
+          style={{ borderTop: `4px solid var(--visitor-surface, ${defaultBrand.surface})` }}
         >
           <div className="pp-ui-hd">
             <div>
               <div className="pp-ui-meta pp-mono">
-                <span>Side B · Local Tour Operator in Embark</span>
+                <span>{s.sideBSubtitle}</span>
                 <span className="pp-sep" aria-hidden="true">·</span>
                 <span
                   className="pp-brand-badge"
-                  style={{ backgroundColor: `var(--visitor-fill, ${EMBARK_DEFAULT.fill})`, color: `var(--visitor-on-fill, ${EMBARK_DEFAULT.onFill})` }}
+                  style={{
+                    backgroundColor: `var(--visitor-fill, ${defaultBrand.fill})`,
+                    color: `var(--visitor-on-fill, ${defaultBrand.onFill})`,
+                  }}
                 >
-                  <VisitorName fallback={OPERATOR} />
+                  <VisitorName fallback={s.operatorFallback} />
                 </span>
               </div>
-              <h3 className="pp-ui-title"><VisitorName fallback={OPERATOR} /> · Trade Inbox</h3>
+              <h3 className="pp-ui-title"><VisitorName fallback={s.operatorFallback} /> · Trade Inbox</h3>
             </div>
-            <span className="pp-chip pp-chip--info">Visible in Bergen · Flåm · Ålesund</span>
+            <span className="pp-chip pp-chip--info">{s.portsBadge}</span>
           </div>
           <div className="pp-ui-rows">
             <div className="pp-ui-row">
               <div className="pp-ui-row-main">
-                <strong className="pp-ui-row-title">Trade Request #TR-2026-806</strong>
-                <span className="pp-ui-row-sub">From Fjordhaven Shorex DMC · 60 seats total across 2 departures</span>
+                <strong className="pp-ui-row-title">{s.requestTitle}</strong>
+                <span className="pp-ui-row-sub">{s.requestSub}</span>
               </div>
-              <span className="pp-mono pp-ui-row-metric">60 000,00 kr net</span>
+              <span className="pp-mono pp-ui-row-metric">{s.requestAmount}</span>
             </div>
             <div className="pp-ui-row">
               <div className="pp-ui-row-main">
                 <strong className="pp-ui-row-title">Resource &amp; Guide Allocation</strong>
-                <span className="pp-ui-row-sub">MS Fjordsyn + Coach #4 · Guides Marte L. &amp; Erik S.</span>
+                <span className="pp-ui-row-sub">{s.allocationSub}</span>
               </div>
               <span className={`pp-chip ${confirmed ? 'pp-chip--ok' : 'pp-chip--info'}`}>
                 {confirmed ? 'Quota Reserved' : 'Available'}
@@ -530,11 +537,7 @@ export function EmbarkCruiseTradeBridge() {
             </div>
           </div>
           <div className="pp-ui-footer-bar">
-            <span className="pp-ui-footer-note">
-              {confirmed
-                ? 'Allocation confirmed for call BGO-2026-0806. These seats leave public widget inventory.'
-                : 'Prices are only ever shared on request; confirming locks quota on your departure board.'}
-            </span>
+            <span className="pp-ui-footer-note">{confirmed ? s.confirmedNote : s.pendingNote}</span>
             <button
               type="button"
               className="pp-action-primary"

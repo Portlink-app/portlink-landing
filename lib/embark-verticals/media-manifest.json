@@ -1,0 +1,240 @@
+{
+  "version": 1,
+  "quality": 82,
+  "assets": {
+    "rib-boat-tours-hero": {
+      "id": "rib-boat-tours-hero",
+      "vertical": "rib-boat-tours",
+      "slot": "hero",
+      "src": "/embark-verticals/responsive/rib-boat-tours-hero-1264.webp",
+      "originalSrc": "/embark-verticals/originals/rib-boat-tours-hero.jpg",
+      "width": 1264,
+      "height": 848,
+      "sha256": "54d449639e45c1f82b729d07bcfa31251ae08ea2f238665629e85c87ba891f14",
+      "alt": "Rigid inflatable boat cutting through deep blue Norwegian fjord water beneath steep misty granite cliffs",
+      "caption": "RIB safari crossing a Norwegian fjord.",
+      "focus": {
+        "x": 0.58,
+        "y": 0.56
+      },
+      "provenance": {
+        "source": "Bespoke editorial photography generated for Portlink Embark (Wave 1 pilot)",
+        "creator": "Portlink AS (generated editorial asset)",
+        "license": "Owned by Portlink AS for commercial publication",
+        "generatedAt": "2026-11-30"
+      },
+      "derivatives": [
+        {
+          "src": "/embark-verticals/responsive/rib-boat-tours-hero-640.webp",
+          "width": 640,
+          "height": 429
+        },
+        {
+          "src": "/embark-verticals/responsive/rib-boat-tours-hero-960.webp",
+          "width": 960,
+          "height": 644
+        },
+        {
+          "src": "/embark-verticals/responsive/rib-boat-tours-hero-1264.webp",
+          "width": 1264,
+          "height": 848
+        }
+      ]
+    },
+    "rib-boat-tours-experience": {
+      "id": "rib-boat-tours-experience",
+      "vertical": "rib-boat-tours",
+      "slot": "experience",
+      "src": "/embark-verticals/responsive/rib-boat-tours-experience-1264.webp",
+      "originalSrc": "/embark-verticals/originals/rib-boat-tours-experience.jpg",
+      "width": 1264,
+      "height": 848,
+      "sha256": "a9e6ce93a758a1e249b9d365962faab0a05bb6a2a283f36b78684b3f3640c476",
+      "alt": "Passengers in flotation suits boarding a rigid inflatable boat at a timber harbour pontoon with a skipper checking the manifest",
+      "caption": "Skipper checking guests aboard at the pontoon.",
+      "focus": {
+        "x": 0.5,
+        "y": 0.48
+      },
+      "provenance": {
+        "source": "Bespoke editorial photography generated for Portlink Embark (Wave 1 pilot)",
+        "creator": "Portlink AS (generated editorial asset)",
+        "license": "Owned by Portlink AS for commercial publication",
+        "generatedAt": "2026-11-30"
+      },
+      "derivatives": [
+        {
+          "src": "/embark-verticals/responsive/rib-boat-tours-experience-640.webp",
+          "width": 640,
+          "height": 429
+        },
+        {
+          "src": "/embark-verticals/responsive/rib-boat-tours-experience-960.webp",
+          "width": 960,
+          "height": 644
+        },
+        {
+          "src": "/embark-verticals/responsive/rib-boat-tours-experience-1264.webp",
+          "width": 1264,
+          "height": 848
+        }
+      ]
+    },
+    "floating-saunas-hero": {
+      "id": "floating-saunas-hero",
+      "vertical": "floating-saunas",
+      "slot": "hero",
+      "src": "/embark-verticals/responsive/floating-saunas-hero-1264.webp",
+      "originalSrc": "/embark-verticals/originals/floating-saunas-hero.jpg",
+      "width": 1264,
+      "height": 848,
+      "sha256": "6daae15d7241f0e996a8ac71b4dda3e66751b54783ae546ac5bd04b0b61e1915",
+      "alt": "Dark charred-timber floating sauna with warm interior light and swim deck moored on calm Nordic fjord water",
+      "caption": "Floating timber sauna moored on calm fjord water.",
+      "focus": {
+        "x": 0.52,
+        "y": 0.52
+      },
+      "provenance": {
+        "source": "Bespoke editorial photography generated for Portlink Embark (Wave 1 pilot)",
+        "creator": "Portlink AS (generated editorial asset)",
+        "license": "Owned by Portlink AS for commercial publication",
+        "generatedAt": "2026-11-30"
+      },
+      "derivatives": [
+        {
+          "src": "/embark-verticals/responsive/floating-saunas-hero-640.webp",
+          "width": 640,
+          "height": 429
+        },
+        {
+          "src": "/embark-verticals/responsive/floating-saunas-hero-960.webp",
+          "width": 960,
+          "height": 644
+        },
+        {
+          "src": "/embark-verticals/responsive/floating-saunas-hero-1264.webp",
+          "width": 1264,
+          "height": 848
+        }
+      ]
+    },
+    "floating-saunas-experience": {
+      "id": "floating-saunas-experience",
+      "vertical": "floating-saunas",
+      "slot": "experience",
+      "src": "/embark-verticals/responsive/floating-saunas-experience-1264.webp",
+      "originalSrc": "/embark-verticals/originals/floating-saunas-experience.jpg",
+      "width": 1264,
+      "height": 848,
+      "sha256": "d001388b3f76c599b8c254faa00b90af9133ac5ac30b2d43d424782bd093ab26",
+      "alt": "Cedar sauna benches looking out through a floor-to-ceiling glass window onto a wet plunge deck and Nordic fjord horizon",
+      "caption": "Panoramic fjord view from inside a floating sauna.",
+      "focus": {
+        "x": 0.5,
+        "y": 0.48
+      },
+      "provenance": {
+        "source": "Bespoke editorial photography generated for Portlink Embark (Wave 1 pilot)",
+        "creator": "Portlink AS (generated editorial asset)",
+        "license": "Owned by Portlink AS for commercial publication",
+        "generatedAt": "2026-11-30"
+      },
+      "derivatives": [
+        {
+          "src": "/embark-verticals/responsive/floating-saunas-experience-640.webp",
+          "width": 640,
+          "height": 429
+        },
+        {
+          "src": "/embark-verticals/responsive/floating-saunas-experience-960.webp",
+          "width": 960,
+          "height": 644
+        },
+        {
+          "src": "/embark-verticals/responsive/floating-saunas-experience-1264.webp",
+          "width": 1264,
+          "height": 848
+        }
+      ]
+    },
+    "food-tours-hero": {
+      "id": "food-tours-hero",
+      "vertical": "food-tours",
+      "slot": "hero",
+      "src": "/embark-verticals/responsive/food-tours-hero-1264.webp",
+      "originalSrc": "/embark-verticals/originals/food-tours-hero.jpg",
+      "width": 1264,
+      "height": 848,
+      "sha256": "81a7ad96122e096e5af059a8ac86009e789fd5c8cc3eea38baf7c9b8967f5e31",
+      "alt": "Nordic culinary tasting spread with smoked salmon on rye, brown cheese and fjord oysters on crushed ice in a harbour food hall",
+      "caption": "Nordic tasting table inside a harbourfront food hall.",
+      "focus": {
+        "x": 0.5,
+        "y": 0.52
+      },
+      "provenance": {
+        "source": "Bespoke editorial photography generated for Portlink Embark (Wave 1 pilot)",
+        "creator": "Portlink AS (generated editorial asset)",
+        "license": "Owned by Portlink AS for commercial publication",
+        "generatedAt": "2026-11-30"
+      },
+      "derivatives": [
+        {
+          "src": "/embark-verticals/responsive/food-tours-hero-640.webp",
+          "width": 640,
+          "height": 429
+        },
+        {
+          "src": "/embark-verticals/responsive/food-tours-hero-960.webp",
+          "width": 960,
+          "height": 644
+        },
+        {
+          "src": "/embark-verticals/responsive/food-tours-hero-1264.webp",
+          "width": 1264,
+          "height": 848
+        }
+      ]
+    },
+    "food-tours-experience": {
+      "id": "food-tours-experience",
+      "vertical": "food-tours",
+      "slot": "experience",
+      "src": "/embark-verticals/responsive/food-tours-experience-1264.webp",
+      "originalSrc": "/embark-verticals/originals/food-tours-experience.jpg",
+      "width": 1264,
+      "height": 848,
+      "sha256": "ab02b9988287af1a176ced5a8ce42e534b9c2df92d1a792487643c09381b38b6",
+      "alt": "Small group of five travellers gathered around an oak tasting counter while a local culinary guide introduces Nordic dishes",
+      "caption": "Small-group tasting stop led by a local culinary guide.",
+      "focus": {
+        "x": 0.5,
+        "y": 0.44
+      },
+      "provenance": {
+        "source": "Bespoke editorial photography generated for Portlink Embark (Wave 1 pilot)",
+        "creator": "Portlink AS (generated editorial asset)",
+        "license": "Owned by Portlink AS for commercial publication",
+        "generatedAt": "2026-11-30"
+      },
+      "derivatives": [
+        {
+          "src": "/embark-verticals/responsive/food-tours-experience-640.webp",
+          "width": 640,
+          "height": 429
+        },
+        {
+          "src": "/embark-verticals/responsive/food-tours-experience-960.webp",
+          "width": 960,
+          "height": 644
+        },
+        {
+          "src": "/embark-verticals/responsive/food-tours-experience-1264.webp",
+          "width": 1264,
+          "height": 848
+        }
+      ]
+    }
+  }
+}

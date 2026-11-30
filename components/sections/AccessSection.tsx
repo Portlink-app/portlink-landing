@@ -30,6 +30,8 @@ import { ArrowUpRight } from 'lucide-react'
 import { useReveal } from '@/hooks/useReveal'
 import ContactForm from '@/components/contact/ContactForm'
 import { selfServeUrl } from '@/lib/site'
+import type { ContactProduct } from '@/lib/access/eligibility'
+import type { ApprovedVerticalSlug } from '@/lib/embark-verticals/types'
 import styles from './AccessSection.module.css'
 
 /** The pilot's terms. One copy, on one page, in one place (moved here from TwoDoorsSection). */
@@ -48,7 +50,15 @@ const pilotTerms = [
   },
 ]
 
-export default function AccessSection({ walkthrough }: { walkthrough?: { heading: string; description: string } }) {
+export default function AccessSection({
+  walkthrough,
+  vertical,
+  defaultProduct,
+}: {
+  walkthrough?: { heading: string; description: string }
+  vertical?: ApprovedVerticalSlug
+  defaultProduct?: ContactProduct
+}) {
   const sectionRef = useReveal()
 
   return (
@@ -60,7 +70,15 @@ export default function AccessSection({ walkthrough }: { walkthrough?: { heading
         </div>
 
         <div className={`reveal ${styles.form}`}>
-          <MotionProvider><ContactForm intent="pilot" lockIntent walkthrough={!!walkthrough} /></MotionProvider>
+          <MotionProvider>
+            <ContactForm
+              intent="pilot"
+              lockIntent
+              walkthrough={!!walkthrough}
+              vertical={vertical}
+              defaultProduct={defaultProduct}
+            />
+          </MotionProvider>
         </div>
 
         <div className={`reveal ${styles.aside}`}>

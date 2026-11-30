@@ -1,10 +1,10 @@
 /**
- * wrap — the ONE HTML shell every email sent from portlink.app uses.
+ * wrap - the ONE HTML shell every email sent from portlink.app uses.
  *
  * Email clients do not resolve CSS variables, so this is the single place on the site where
- * literal hex values are allowed. They are the DS v4.1.1 mist + navy palette flattened by hand:
- *   #f4f7fa canvas · #ffffff surface · #e2e8f0 border · #111827 text-1 · #374151 text-2
- *   #94a3b8 text-3 · #3d7daf accent · #1e4a6e primary · #f0f6fb primary-faint
+ * literal hex values are allowed. They match Portlink's unified light palette flattened by hand:
+ *   #eef0f4 canvas · #ffffff surface · #f7f8fa footer surface · #d6d9de border
+ *   #111418 ink · #5a5e65 muted · #0a2342 navy · #176d7a teal accent
  * Shared by /api/access (pilot form) and /api/seatrade (Seatrade scorecard funnel). Do not
  * fork it per flow; pass `footerNote` for anything flow-specific (an unsubscribe line, etc.).
  */
@@ -30,30 +30,30 @@ export function wrap(body: string, opts: WrapOptions = {}): string {
     ? `<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent">${escapeHtml(opts.preheader)}</div>`
     : ''
   const footerNote = opts.footerNote
-    ? `<p style="margin:10px 0 0;font-size:12px;color:#94a3b8;line-height:1.5">${opts.footerNote}</p>`
+    ? `<p style="margin:10px 0 0;font-size:12px;color:#5a5e65;line-height:1.5">${opts.footerNote}</p>`
     : ''
 
   return `
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
-<body style="margin:0;padding:0;background:#f4f7fa;font-family:'Plus Jakarta Sans','Inter',Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased">
+<body style="margin:0;padding:0;background:#eef0f4;color:#111418;font-family:'Manrope','Inter',Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased">
 ${preheader}
-<table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f7fa;padding:40px 16px">
+<table width="100%" cellpadding="0" cellspacing="0" style="background:#eef0f4;padding:40px 16px">
 <tr><td align="center">
-<table width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #e2e8f0">
+<table width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #d6d9de">
   <!-- Header bar -->
-  <tr><td style="padding:28px 36px;border-bottom:1px solid #e2e8f0">
-    <img src="https://portlink.app/portlink-logo.png" alt="Portlink" width="120" height="32" style="display:block;width:120px;height:auto;border:0" />
+  <tr><td style="padding:28px 36px;border-bottom:1px solid #d6d9de">
+    <img src="https://portlink.app/brand/marks/portlink-wordmark.svg" alt="Portlink" width="122" height="32" style="display:block;width:122px;height:auto;border:0" />
   </td></tr>
   <!-- Body -->
-  <tr><td style="padding:36px 36px 40px">
+  <tr><td style="padding:36px 36px 40px;color:#111418">
     ${body}
   </td></tr>
   <!-- Footer -->
-  <tr><td style="padding:20px 36px;border-top:1px solid #e2e8f0;background:#f8fafc">
-    <p style="margin:0;font-size:12px;color:#94a3b8;line-height:1.5">
-      Portlink &middot; Port call coordination, simplified.<br>
-      <a href="https://portlink.app" style="color:#3d7daf;text-decoration:none">portlink.app</a>
+  <tr><td style="padding:20px 36px;border-top:1px solid #d6d9de;background:#f7f8fa">
+    <p style="margin:0;font-size:12px;color:#5a5e65;line-height:1.5">
+      Portlink AS &middot; Connected software for maritime operations.<br>
+      <a href="https://portlink.app" style="color:#176d7a;text-decoration:none">portlink.app</a>
     </p>
     ${footerNote}
   </td></tr>
@@ -63,9 +63,9 @@ ${preheader}
 </body></html>`
 }
 
-/** A pill-shaped CTA button that renders in every major client. */
+/** A rectangular CTA button matching the unified 8 px radius that renders across email clients. */
 export function ctaButton(href: string, label: string): string {
   return `<div style="margin:28px 0 0;text-align:center">
-      <a href="${href}" style="display:inline-block;background:#3d7daf;color:#ffffff;padding:12px 28px;border-radius:9999px;font-size:14px;font-weight:600;text-decoration:none">${label}</a>
+      <a href="${href}" style="display:inline-block;background:#0a2342;color:#ffffff;padding:12px 24px;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none">${label}</a>
     </div>`
 }

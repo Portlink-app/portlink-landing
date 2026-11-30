@@ -24,11 +24,14 @@ import { NextResponse } from 'next/server'
 import { Resend } from 'resend'
 import { escapeHtml as esc, wrap } from '@/lib/email/wrap'
 import {
+  CONTACT_PRODUCT_LABEL,
   isContactIntent,
+  isContactProduct,
   isPilotRole,
   pilotEmailProblem,
   recipientKey,
   type ContactIntent,
+  type ContactProduct,
   type PilotRole,
 } from '@/lib/access/eligibility'
 import { clientIp, rateLimit } from '@/lib/rateLimit'
@@ -71,6 +74,8 @@ interface AccessRequest {
   // Shared
   keyPorts?: string
   message?: string
+  /** Optional product selection from /contact/?product=embark|platform|wheelhouse. */
+  product?: ContactProduct
   /** Optional brand colour from the site's Your brand panel: exactly #rrggbb, or absent. */
   brandColor?: string
 }
@@ -315,6 +320,10 @@ function buildAdminEmail(data: AccessRequest): string {
         <td style="padding:8px 12px 8px 0;font-size:13px;color:#6b7280;white-space:nowrap;vertical-align:top">Company</td>
         <td style="padding:8px 0;font-size:14px;color:#111827">${esc(data.company)}</td>
       </tr>
+      ${data.product ? `<tr>
+        <td style="padding:8px 12px 8px 0;font-size:13px;color:#6b7280;white-space:nowrap;vertical-align:top">Product</td>
+        <td style="padding:8px 0;font-size:14px;color:#111827">${esc(CONTACT_PRODUCT_LABEL[data.product])}</td>
+      </tr>` : ''}
       ${data.brandColor ? `<tr>
         <td style="padding:8px 12px 8px 0;font-size:13px;color:#6b7280;white-space:nowrap;vertical-align:top">Brand colour</td>
         <td style="padding:8px 0;font-size:14px;color:#111827"><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:${data.brandColor};vertical-align:-1px;margin-right:6px"></span>${esc(data.brandColor)}</td>
@@ -383,12 +392,16 @@ export async function POST(request: Request) {
     return refuse('We have already sent a confirmation to that address. Please check your inbox.', 429)
   }
 
+  const rawProduct = line(body.product, 20)
+  const product = isContactProduct(rawProduct) ? rawProduct : undefined
+
   const data: AccessRequest = {
     intent,
     role,
     name,
     email,
     company,
+    product,
     fleetSize: optional(body.fleetSize, 40),
     portCallsPerYear: optional(body.portCallsPerYear, 40),
     currentPdaTool: optional(body.currentPdaTool, 60),

@@ -38,16 +38,21 @@
  * it, which is what they did.
  */
 
-import { useId, useRef, useState, type FormEvent } from 'react'
+import { Suspense, useCallback, useEffect, useId, useRef, useState, type FormEvent } from 'react'
+import { useSearchParams } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
 import { reportIdentity, send } from '@/lib/intel/client'
 import { useBrand } from '@/components/brand/useBrand'
 import { CheckCircle, ChevronRight, ChevronLeft, Hammer, Ship } from 'lucide-react'
 import {
+  CONTACT_PRODUCTS,
+  CONTACT_PRODUCT_LABEL,
   ORG_TYPE_LABEL,
   PILOT_ROLES,
+  isContactProduct,
   pilotEmailProblem,
   type ContactIntent,
+  type ContactProduct,
   type PilotRole,
 } from '@/lib/access/eligibility'
 
@@ -55,6 +60,7 @@ type StepId = 'who' | 'detail' | 'done'
 
 interface FormData {
   intent: ContactIntent
+  product: ContactProduct | ''
   role: string
   name: string
   email: string
@@ -91,7 +97,7 @@ interface FormData {
    then overrode. A second place an intent could come from, and a silent winner the day anyone
    dropped the override. There is one source of the intent now, and it is the caller. */
 const EMPTY: Omit<FormData, 'intent'> = {
-  role: '', name: '', email: '', company: '',
+  product: '', role: '', name: '', email: '', company: '',
   fleetSize: '', portCallsPerYear: '', currentPdaTool: '',
   cruiseCallsPerYear: '', berths: '', currentSystem: '',
   portsOperated: '', cruiseLinesServed: '', agentSoftware: '',
@@ -101,7 +107,7 @@ const EMPTY: Omit<FormData, 'intent'> = {
 }
 
 const intentOptions: { value: ContactIntent; label: string; desc: string; icon: typeof Ship }[] = [
-  { value: 'pilot', label: 'We want to use Portlink', desc: 'The port call platform, in pilot now', icon: Ship },
+  { value: 'pilot', label: 'We want to use Portlink', desc: 'Portlink Platform, Embark or Wheelhouse', icon: Ship },
   { value: 'build', label: 'We need something built', desc: 'Software for your own operation', icon: Hammer },
 ]
 
@@ -306,6 +312,15 @@ function TextareaField({
 
 // ── The form ──────────────────────────────────────────────────────────────────
 
+function ContactProductQuerySync({ onProduct }: { onProduct: (product: ContactProduct) => void }) {
+  const searchParams = useSearchParams()
+  const raw = searchParams.get('product')?.trim().toLowerCase() ?? ''
+  useEffect(() => {
+    if (isContactProduct(raw)) onProduct(raw)
+  }, [raw, onProduct])
+  return null
+}
+
 type ContactFormProps = {
   /** Which option is selected when the form opens. Required on purpose. See the header. */
   intent: ContactIntent
@@ -313,9 +328,11 @@ type ContactFormProps = {
   lockIntent?: boolean
   /** Presentation only. The pilot payload, validation and mail transport are unchanged. */
   walkthrough?: boolean
+  /** When true, reads `?product=embark|platform|wheelhouse` on /contact/ to pre-select product context. */
+  readProductQuery?: boolean
 }
 
-export default function ContactForm({ intent, lockIntent = false, walkthrough = false }: ContactFormProps) {
+export default function ContactForm({ intent, lockIntent = false, walkthrough = false, readProductQuery = false }: ContactFormProps) {
   /* Unique per mount, so two mounts on one document cannot collide on an input id. The homepage has
      one today, but a duplicate id silently breaks every `label for=`, which is the kind of defect
      that only shows up in a screen reader. */
@@ -330,8 +347,19 @@ export default function ContactForm({ intent, lockIntent = false, walkthrough = 
   const headingRef = useRef<HTMLHeadingElement>(null)
   const emailRef = useRef<HTMLInputElement>(null)
   const pendingFocus = useRef<StepId | null>(null)
+  const userSelectionRef = useRef(false)
   /* No `??` tail. The caller decided, and the type made it decide. */
   const [data, setData] = useState<FormData>({ ...EMPTY, intent })
+
+  const applyQueryProduct = useCallback((product: ContactProduct) => {
+    if (userSelectionRef.current) return
+    setData((d) => ({
+      ...d,
+      intent: 'pilot',
+      product,
+      role: product === 'embark' && !d.role ? 'Tour Operator' : d.role,
+    }))
+  }, [])
 
   const set = <K extends keyof FormData>(key: K, value: FormData[K]) =>
     setData((d) => ({ ...d, [key]: value }))
@@ -400,7 +428,12 @@ export default function ContactForm({ intent, lockIntent = false, walkthrough = 
   const buildIntent = data.intent === 'build'
 
   return (
-    <div style={{ maxWidth: '540px', margin: '0 auto', width: '100%' }}>
+    <div style={{ maxWidth: '540px', margin: '0 auto', width: '100%', overflowX: 'clip' }}>
+      {readProductQuery && !lockIntent && (
+        <Suspense fallback={null}>
+          <ContactProductQuerySync onProduct={applyQueryProduct} />
+        </Suspense>
+      )}
       <AnimatePresence mode="wait" custom={dir}>
         {step === 'done' ? (
           <motion.div
@@ -451,7 +484,7 @@ export default function ContactForm({ intent, lockIntent = false, walkthrough = 
               </div>
             )}
 
-            <AnimatePresence mode="wait" custom={dir}>
+            <AnimatePresence mode="wait" custom={dir} initial={false}>
               {step === 'who' && (
                 <motion.form
                   key="who"
@@ -459,7 +492,7 @@ export default function ContactForm({ intent, lockIntent = false, walkthrough = 
                   onAnimationComplete={(animation) => focusStep('who', animation)}
                   custom={dir}
                   variants={stepVariants}
-                  initial={walkthrough ? false : 'enter'}
+                  initial="enter"
                   animate="center"
                   exit="exit"
                   transition={stepTransition}
@@ -501,7 +534,7 @@ export default function ContactForm({ intent, lockIntent = false, walkthrough = 
                                   name={fid('intent')}
                                   value={opt.value}
                                   checked={selected}
-                                  onChange={() => set('intent', opt.value)}
+                                  onChange={() => { userSelectionRef.current = true; set('intent', opt.value) }}
                                   style={{ width: 18, height: 18, accentColor: 'var(--brand)', flexShrink: 0, margin: 0 }}
                                 />
                                 <Icon size={18} color="var(--brand)" style={{ flexShrink: 0 }} aria-hidden="true" />
@@ -518,11 +551,38 @@ export default function ContactForm({ intent, lockIntent = false, walkthrough = 
                       </fieldset>
                     )}
 
+                    {!lockIntent && data.intent === 'pilot' && (readProductQuery || data.product) && (
+                      <>
+                        <SelectField
+                          id={fid('product')}
+                          label="Which product?"
+                          value={data.product}
+                          onChange={(v) => {
+                            userSelectionRef.current = true
+                            const next = v as ContactProduct
+                            setData((d) => ({
+                              ...d,
+                              product: next,
+                              role: next === 'embark' && !d.role ? 'Tour Operator' : d.role,
+                            }))
+                          }}
+                          options={CONTACT_PRODUCTS}
+                          labelFor={(v) => CONTACT_PRODUCT_LABEL[v as ContactProduct]}
+                          optional
+                        />
+                        {data.product && (
+                          <p data-testid="contact-product-context" style={{ margin: 0, fontSize: 13, color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+                            Pre-selected for <strong>{CONTACT_PRODUCT_LABEL[data.product]}</strong>.
+                          </p>
+                        )}
+                      </>
+                    )}
+
                     <SelectField
                       id={fid('orgType')}
                       label="What kind of organisation?"
                       value={data.role}
-                      onChange={(v) => set('role', v)}
+                      onChange={(v) => { userSelectionRef.current = true; set('role', v) }}
                       options={PILOT_ROLES}
                       labelFor={(v) => ORG_TYPE_LABEL[v as PilotRole]}
                       required

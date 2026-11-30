@@ -14,6 +14,7 @@ import { UNIFIED_MEDIA } from '@/lib/unified-media'
 import ProductEvidence from './ProductEvidence'
 import ProductMark from '@/components/brand/ProductMark'
 import CaptureFrame from '@/components/unified/CaptureFrame'
+import EmbarkStartLink from '@/components/acquisition/EmbarkStartLink'
 
 /* Each chapter is its own export: a topic page renders the one chapter its topic lives in, with
    `bar={false}` so it never links to itself (components/unified/TopicPage.tsx). */
@@ -125,7 +126,7 @@ export function TasksPricingChapter() {
         <p>Transparent Nordic pricing with no per-seat fees. Tell us about your season and we will show you what it costs.</p>
         <div className="u-next">
           <a href="#access" className="interactive-link">Ask for pricing</a>
-          <a href="/start/?product=embark&audience=operator" className="interactive-link">Talk to the team</a>
+          <EmbarkStartLink />
         </div>
       </article>
     </div>

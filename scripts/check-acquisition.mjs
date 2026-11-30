@@ -3,8 +3,9 @@ import assert from 'node:assert/strict'
 // Exercise the real route with a fixture origin; no network or commercial action is performed.
 process.env.NEXT_PUBLIC_SELF_SERVE_URL = 'https://platform.portlink.test'
 const { GET } = await import('../app/start/route.ts')
-const { resolveAcquisitionEntry } = await import('../lib/acquisition.ts')
+const { resolveAcquisitionEntry, resolveBrandHandoff, resolveBrandHandoffForm } = await import('../lib/acquisition.ts')
 const origin = 'https://platform.portlink.test'
+const embarkOrigin = 'https://embark.portlink.test'
 let cases = 0
 function route(query, expected) {
   const response = GET(new Request(`https://portlink.test/start${query}`))
@@ -44,4 +45,39 @@ for (const config of [null, undefined, '', 'garbage', '//evil.test', 'javascript
 assert.equal(resolveAcquisitionEntry(new URLSearchParams('audience=tour'), `${origin}/`).href,
   `${origin}/start?segment=dmc`)
 cases++
+
+// Embark self-serve handoff & bounded "Your brand" preference projection behind embarkOrigin.
+assert.deepEqual(resolveAcquisitionEntry(new URLSearchParams('product=embark'), origin, embarkOrigin), {
+  kind: 'trial',
+  href: `${embarkOrigin}/admin/start`,
+  product: 'embark',
+  audience: 'operator',
+  preferencesUrl: `${embarkOrigin}/api/signup`,
+})
+assert.deepEqual(resolveAcquisitionEntry(new URLSearchParams('product=embark&audience=tour'), origin, embarkOrigin), {
+  kind: 'trial',
+  href: `${embarkOrigin}/admin/start`,
+  product: 'embark',
+  audience: 'tour',
+  preferencesUrl: `${embarkOrigin}/api/signup`,
+})
+assert.deepEqual(resolveAcquisitionEntry(new URLSearchParams('product=embark&audience=cruise'), origin, embarkOrigin), {
+  kind: 'assisted',
+  href: '/#access',
+})
+assert.deepEqual(resolveBrandHandoff({ companyName: '  Hurtigruten ', brandColor: '#D52B1E', tenantId: 'forged' }), {
+  intent: 'preferences',
+  company: 'Hurtigruten',
+  brand_primary: '#d52b1e',
+})
+assert.equal(resolveBrandHandoff({ companyName: '', brandColor: '' }), null)
+assert.equal(resolveBrandHandoff({ companyName: '<script>x</script>', brandColor: '#d52b1e' }), null)
+assert.deepEqual(resolveBrandHandoffForm('embark', { companyName: 'Hurtigruten', brandColor: '#d52b1e' }, embarkOrigin), {
+  action: `${embarkOrigin}/api/signup`,
+  method: 'POST',
+  fields: { intent: 'preferences', company: 'Hurtigruten', brand_primary: '#d52b1e' },
+})
+assert.equal(resolveBrandHandoffForm('embark', { companyName: 'Hurtigruten', brandColor: '#d52b1e' }, null), null)
+assert.equal(resolveBrandHandoffForm('platform', { companyName: 'Hurtigruten', brandColor: '#d52b1e' }, embarkOrigin), null)
+cases += 9
 console.log(`check:acquisition clean: ${cases} handoff cases; no network, mail or billing calls.`)

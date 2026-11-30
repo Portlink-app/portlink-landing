@@ -73,6 +73,19 @@ export function isContactIntent(value: string): value is ContactIntent {
   return (CONTACT_INTENTS as readonly string[]).includes(value)
 }
 
+export const CONTACT_PRODUCTS = ['platform', 'embark', 'wheelhouse'] as const
+export type ContactProduct = (typeof CONTACT_PRODUCTS)[number]
+
+export const CONTACT_PRODUCT_LABEL: Record<ContactProduct, string> = {
+  platform: 'Portlink Platform',
+  embark: 'Embark',
+  wheelhouse: 'Wheelhouse',
+}
+
+export function isContactProduct(value: string): value is ContactProduct {
+  return (CONTACT_PRODUCTS as readonly string[]).includes(value)
+}
+
 /**
  * The mailbox an address actually reaches, for use as a rate-limit key.
  *

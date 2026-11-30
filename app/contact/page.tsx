@@ -81,10 +81,9 @@ export default function ContactPage() {
             </p>
           </div>
           <div className="u-contact-form">
-            {/* `build` selected on arrival: this route is the build door in the site's own
-                navigation. The question is still asked, and the pilot option sits directly under it
-                for anyone who wants the other door. */}
-            <MotionProvider><ContactForm intent="build" /></MotionProvider>
+            {/* `build` selected on arrival for plain /contact/; `?product=embark|platform|wheelhouse`
+                pre-selects the product walkthrough context cleanly in ContactForm. */}
+            <MotionProvider><ContactForm intent="build" readProductQuery /></MotionProvider>
           </div>
           <ol className="u-contact-promises">
             {CONTACT_PROMISES.map((item, i) => (

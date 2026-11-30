@@ -43,7 +43,8 @@
     "check:grid-live": "node scripts/check-grid.mjs --selftest-live && node scripts/check-grid.mjs --live",
     "check:sitemap": "tsx scripts/check-sitemap.mjs --selftest && tsx scripts/check-sitemap.mjs",
     "check:routes": "tsx scripts/check-route-coverage.mjs",
-    "check:copy-voice": "node scripts/check-copy-voice.mjs --selftest && node scripts/check-copy-voice.mjs"
+    "check:copy-voice": "node scripts/check-copy-voice.mjs --selftest && node scripts/check-copy-voice.mjs",
+    "check:funnel-e2e": "node scripts/check-funnel-e2e.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

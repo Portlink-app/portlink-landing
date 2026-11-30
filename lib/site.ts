@@ -42,3 +42,9 @@ export const isProduction = process.env.CONTEXT === 'production'
  * live (portlink-platform `docs/BILLING_GO_LIVE.md`). Read at build time, like every NEXT_PUBLIC_ value.
  */
 export const selfServeUrl: string | null = process.env.NEXT_PUBLIC_SELF_SERVE_URL?.replace(/\/$/, '') || null
+
+/**
+ * The self-serve sign-up on Embark (`embark.portlink.app/admin/start`), or null while invite-gated.
+ * Set NEXT_PUBLIC_EMBARK_SELF_SERVE_URL to enable direct Embark onboarding and "Your brand" form handoff.
+ */
+export const embarkSelfServeUrl: string | null = process.env.NEXT_PUBLIC_EMBARK_SELF_SERVE_URL?.replace(/\/$/, '') || null

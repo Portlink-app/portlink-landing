@@ -25,7 +25,7 @@
 .ps-bar [data-tone='warn'] { background: var(--ds-warning); }
 .ps-list-title { margin-top: 4px; font-weight: 600; }
 .ps-rows { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
-.ps-rows li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: calc(var(--ps-f) * 0.55); border-top: 1px solid var(--ds-border-1); }
+.ps[data-ui] .ps-rows li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: calc(var(--ps-f) * 0.55); border-top: 1px solid var(--ds-border-1); }
 .ps-row-text { display: flex; flex-direction: column; min-width: 0; }
 .ps-row-lead { font-weight: 600; }
 [data-unified] .ps .ps-row-sub { color: var(--ds-text-2); font-size: max(12px, calc(var(--ps-f) * 0.86)); }

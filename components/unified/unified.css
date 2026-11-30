@@ -336,7 +336,7 @@ html[data-motion="off"] [data-unified] * { animation: none !important; }
 [data-unified] .u-task-record h3 { margin-top: 8px; }
 [data-unified] .u-task-owner { margin-top: 8px; color: var(--ds-text-2); }
 [data-unified] .u-task-record dl { margin: 24px 0 0; }
-[data-unified] .u-task-record dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding-block: 12px; border-top: 1px solid var(--ds-border-1); }
+[data-unified] .u-task-record[data-ui] dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding-block: 12px; border-top: 1px solid var(--ds-border-1); }
 [data-unified] .u-task-record dd { margin: 0; font-weight: 700; }
 [data-unified] .u-task-copy [role="status"] { font-size: var(--type-lead); }
 [data-unified] .u-task-copy button { font: inherit; cursor: pointer; }

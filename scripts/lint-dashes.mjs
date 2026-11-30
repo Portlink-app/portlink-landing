@@ -74,14 +74,14 @@ const DASH_RE = new RegExp(`[${EM}${EN}]`, "g");
 const ALLOW_DIRECTIVE = "lint-allow-style";
 const MARK = { [EM]: "[U+2014]", [EN]: "[U+2013]" };
 
-export const INCLUDE_DIRS = ["app", "components", "hooks"];
+export const INCLUDE_DIRS = ["app", "components", "hooks", "content"];
 export const EXCLUDE_PREFIXES = [
   "app/_ds/",
   "app/seatrade/",
   "app/api/",
   "components/seatrade/",
 ];
-const EXTS = [".ts", ".tsx", ".css"];
+const EXTS = [".ts", ".tsx", ".css", ".mdx"];
 
 const relPath = (p) => path.relative(ROOT, p).split(path.sep).join("/");
 
@@ -154,7 +154,13 @@ export function scan(files) {
   for (const file of files) {
     const rel = relPath(file);
     const css = file.endsWith(".css");
-    for (const { n, raw, code } of codeLines(fs.readFileSync(file, "utf8"), { css })) {
+    const source = fs.readFileSync(file, "utf8");
+    // MDX is prose a visitor reads, not code: every line is graded whole. Stripping comments
+    // would treat everything after the `//` in a URL as a comment and hide a dash behind it.
+    const lines = file.endsWith(".mdx")
+      ? source.split("\n").map((raw, i) => ({ n: i + 1, raw, code: raw }))
+      : codeLines(source, { css });
+    for (const { n, raw, code } of lines) {
       // The dash is graded on the stripped line; the directive is read on the whole one, because
       // the directive is itself a comment. See codeLines' header.
       if (!code || raw.includes(ALLOW_DIRECTIVE)) continue;

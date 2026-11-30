@@ -33,6 +33,11 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   trailingSlash: true,
+  // Netlify sets CONTEXT during the build only, not in the function that renders force-dynamic
+  // pages. Inlined here, so `isProduction` (lib/site.ts) is the build's answer on every page; read
+  // at request time it was false, and /seatrade/report/ answered nofollow on production (30.11.2026).
+  // Held by scripts/check-sitemap.mjs.
+  env: { CONTEXT: process.env.CONTEXT ?? '' },
   images: {
     // Only the acquisition phone crops use optimisation. Keep candidates within their native width.
     localPatterns: [

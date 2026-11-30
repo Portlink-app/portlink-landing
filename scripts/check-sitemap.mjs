@@ -30,6 +30,7 @@ const { guideDocs, helpDocs } = await import('../lib/embark-docs.ts')
 const { siteUrl } = await import('../lib/site.ts')
 const sitemap = (await import('../app/sitemap.ts')).default
 const robots = (await import('../app/robots.ts')).default
+const nextConfig = (await import('../next.config.ts')).default
 
 const ISOLATED = { 'app/harbour/page.tsx': '/harbour/' }
 const DYNAMIC = {
@@ -64,8 +65,10 @@ function literalRobots(src) {
   return m ? { index: m[1] === 'true', follow: m[2] === 'true' } : null
 }
 
-export function audit({ files, read, routes, listed, disallow, base }) {
+export function audit({ files, read, routes, listed, disallow, base, inlined }) {
   const problems = []
+  // force-dynamic pages read `isProduction` per request, where Netlify has no CONTEXT.
+  if (inlined !== 'production') problems.push('next.config.ts: env.CONTEXT must inline the build CONTEXT, or force-dynamic pages get preview robots on production')
   const byPath = new Map(routes.map(r => [r.path, r]))
   const covered = new Set([NOT_FOUND_PATH])
   for (const file of files) {
@@ -105,10 +108,11 @@ export function audit({ files, read, routes, listed, disallow, base }) {
 const files = pageFiles(join(root, 'app'))
 const read = f => readFileSync(join(root, f), 'utf8')
 const disallow = robots().rules.flatMap(r => [].concat(r.disallow ?? []))
-const real = { files, read, routes: SITE_ROUTES, listed: sitemap().map(e => e.url), disallow, base: siteUrl }
+const real = { files, read, routes: SITE_ROUTES, listed: sitemap().map(e => e.url), disallow, base: siteUrl, inlined: nextConfig.env?.CONTEXT }
 
 if (process.argv.includes('--selftest')) {
   const cases = [
+    ['a build CONTEXT that is not inlined', { ...real, inlined: undefined }],
     ['a page without robotsFor', { ...real, read: f => (f === 'app/team/page.tsx' ? 'export const metadata = {}' : read(f)) }],
     ['a page with hand-set robots', { ...real, read: f => (f === 'app/privacy/page.tsx' ? read(f) + "\nconst x = { robots: { index: false } }" : read(f)) }],
     ['a page file with no registry entry', { ...real, files: [...files, 'app/pricing/page.tsx'], read: f => (f === 'app/pricing/page.tsx' ? "robotsFor('/pricing/')" : read(f)) }],

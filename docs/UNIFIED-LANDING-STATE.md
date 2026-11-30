@@ -913,6 +913,25 @@ Evidence: `/Users/nyx/Projects/_evidence/portlink-unified-landing-20261128/ds-41
 4. **Phase 4:** Run `npm run verify`, `tsc --noEmit`, `npm run build`, restart `:4462` preview (logs outside repo), run `check:grid-live`, `check:routes`, `check:rasters`, `wiring-snapshot.mjs --kept`, check `website-verify`, and visually inspect fresh desktop/phone stills in `/Users/nyx/Projects/_evidence/portlink-unified-landing-20261130-docs/after/`.
 5. **Phase 5:** Update this file cleanly, commit, load `service-accounts`, mint `portlink-app-factory[bot]` token, push `preview/unified-4route-20261124`, open PR to `main` (without minting `portlink/verdict` or merging), and wait for CI `verify` green.
 
+## Session-close handover (30.11.2026 kl. 12.09, Rule #46 context at 83 %)
+
+### Verified state
+- **Worktree:** `/Users/nyx/Projects/_workspaces/portlink-landing/unified-4route-20261124`, branch `preview/unified-4route-20261124`.
+- **Phase 1b live browser audit completed** on `http://127.0.0.1:4462` across 9 routes (`/`, `/platform/`, `/embark/`, `/wheelhouse/`, `/team/`, `/contact/`, `/privacy/`, `/portlink/planning/`, `/embark/departures/`) x 4 viewports (`1440x900`, `1280x800`, `768x1024`, `390x844`): **0 console/page errors, 0 horizontal overflows, 0 `h1`/`h2` > 2 lines**. Baseline stills saved in `/Users/nyx/Projects/_evidence/portlink-unified-landing-20261130-docs/before/`; `home-1440.png` and `embark-1440.png` visually inspected.
+- **Dry-run `git merge origin/main` (`66594c8`) verified** (then aborted to stop cleanly committed): conflicts ONLY on `app/sitemap.ts` (keep unified) and `package-lock.json` (`npm install` reconciles cleanly with `next-mdx-remote: ^6.0.0`). `scripts/lint-dashes.mjs` adds `content/` + `.mdx`. `components/product/ProductHeader.tsx` does not exist on this branch, so deleting `DocShell.tsx` & `Docs.module.css` is mandatory in the merge pass.
+
+### Settled implementation traps for immediate Phases 2-5 execution
+1. **`check-grid.mjs --live` (`h2` alignment):** Checks every `main h2` against `--u-cols` lines (<= 3 px). Therefore `DocIndex` uses one `<h2>` on column 1 above the directory and `<h3>` inside padded `--ds-surface-1` category cards; `DocArticle` `.doc-main` (cols 4-10 at >=1280 px, 4-12 at 1024-1279 px) has `padding-inline: 0` so MDX `<h2>` sits on col 4 (`<1024px`: col 1). Add `'components/embark-docs/docs.css'` to `SCOPE` and docs routes to `--live` in `scripts/check-grid.mjs`.
+2. **`check-rasters.mjs` (`<Shot>` letterbox):** Measures `<figure>` vs `<img>`. Set `margin: 0; padding: 0` on `.doc-shot` and apply `max-width` on `<figure className="doc-shot doc-shot--narrow">` itself (not only inner `<img>`).
+3. **`check-anchors.mjs --built` (`id`s & `h1`):** Enforces 1 `<h1>` per route and valid `#id`s. Export `slugifyHeading`/`extractHeadings` from `lib/embark-docs.ts` and wire matching deterministic `H2` IDs in `DocBody.tsx`.
+4. **`check-sitemap.mjs`:** Expand `DYNAMIC` for `app/(product)/embark/help/[category]/[slug]` and `app/(product)/embark/guides/[slug]` via `helpDocs()` / `guideDocs()`; all 4 doc page files must use `robotsFor(path)`.
+5. **`check-access-guard.mjs:226-227`:** Asserts `/api/access` visitor email subject matches `/^We received your demo request, /` and body `/20-minute demo/`. Keep `app/api/access/route.ts` compatible with that test (do not weaken `check:access`) while updating UI copy (`AccessSection.tsx`, `AcquisitionOpening.tsx`, `ContactForm.tsx`, `components/product/config.ts`) + `EmbarkQuayCheckInSample.tsx` + `lib/product-surfaces.ts`.
+
+### Next steps (start directly at Phase 2)
+1. `git merge --no-commit origin/main`, checkout `--ours app/sitemap.ts`, `npm install`, remove `DocShell.tsx` & `Docs.module.css`.
+2. Build native `lib/embark-docs.ts` helpers, `docs.css`, `DocSearch.tsx`, `DocBody.tsx`, `DocIndex.tsx`, `DocArticle.tsx`, nav/footer/Embark cross-links, `lib/routes.ts` (50 routes / 42 indexable), `app/sitemap.ts` (`lastModified`), `check-sitemap.mjs`, `check-grid.mjs`, and Phase 1 fixes.
+3. Run `npm run verify`, `tsc --noEmit`, `npm run build`, restart `:4462`, run `check:grid-live`, `check:routes`, `check:rasters`, `wiring-snapshot --kept`, `website-verify`, view `/Users/nyx/Projects/_evidence/portlink-unified-landing-20261130-docs/after/` stills, then push via `portlink-app-factory[bot]`, open PR to `main`, and wait for CI `verify` green.
+
 ### Paste-ready resume prompt
 ```text
 Continue Portlink unified landing takeover in /Users/nyx/Projects/_workspaces/portlink-landing/unified-4route-20261124 (branch preview/unified-4route-20261124).

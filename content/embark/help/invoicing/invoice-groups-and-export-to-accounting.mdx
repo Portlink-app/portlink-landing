@@ -1,0 +1,86 @@
+---
+title: Invoice groups and export to Fiken, Tripletex or e-conomic
+description: Send one invoice per customer for everything they owe, take payment by card, Vipps or bank transfer, follow up what is late, and get every invoice into Fiken, Tripletex, e-conomic or a file for your accountant.
+keyword: tour operator invoicing
+status: draft
+updated: 2026-11-30
+related: [/embark/help/payments/accept-card-payments-with-stripe/, /embark/help/payments/accept-vipps-mobilepay/, /embark/guides/sell-shore-excursions-to-cruise-passengers/]
+---
+
+Invoicing in Embark starts from what you have delivered. When a cruise line, DMC or agency has had departures run and nobody has billed them yet, Embark gathers those bookings into one ready invoice per customer. Guests who chose to pay later get a pay link. You check, send, and Embark follows up until it is paid. Quotes, credit notes and reminders live in the same place, and the result goes to your accounting system or to a file for your accountant.
+
+## Before you start
+
+Go to **Settings** and open **Invoicing**. Fill in:
+
+- **On every invoice**: the company name, org number and address printed on each invoice, and where replies go.
+- **Bank accounts**: where customers pay by bank transfer, one per currency. Without one, invoices can only be paid by card or Vipps.
+- **Terms and VAT**: payment terms for organisations and for guests, how long quotes are valid, and the VAT rate on bookings.
+- **Reminders**: switch on **Send reminders automatically** and choose when the first goes and how often after that.
+
+To let customers pay invoices online, [connect Stripe](/embark/help/payments/accept-card-payments-with-stripe/) for cards and, in Norway, Denmark and Finland, [Vipps MobilePay](/embark/help/payments/accept-vipps-mobilepay/).
+
+## 1. Send what is ready to invoice
+
+Go to **Invoices**. The page opens on **To invoice**: **Delivered and not billed**, with the total and how old the oldest booking is.
+
+<Shot src="/embark-help/invoice-groups-to-invoice.webp" alt="The Invoices page in Embark with a To invoice card totalling NOK 22,220.80 for one cruise line, and a group card for Aurora Cruise Lines listing two Whale Safari bookings with Look first and Send buttons." caption="Invoices, To invoice. Each card is one invoice: every delivered booking for that customer, on their agreed terms." width="2200" height="1130" />
+
+Embark builds the groups by these rules:
+
+- An organisation's bookings whose departure has started, that are not cancelled and not on an invoice yet, become one invoice per organisation, with each booking as a line. The card shows how it is sent, for example **Email · 45 days · agreed rate**.
+- Guests who booked with pay later get one card, **Pay-later guests**, and each of them gets a pay link by email.
+
+If you use **Deposit and balance** under **Settings**, **Invoicing**, bookings far ahead also show up here as a deposit on confirmation and a balance before departure.
+
+Click **Look first** to open the invoice and check it, or **Send** to send it as it is. **Send the 1 ready** (the number follows what is ready) sends every group that has somewhere to go. A group that cannot be sent says what it lacks, such as **No invoice email on the organisation**.
+
+## 2. Make a quote or an invoice by hand
+
+On **Invoices**, click **New invoice** or **New quote**. Type the customer under **Bill to**, add lines, or drag a booking onto the paper. **See it as** shows the invoice as paper, as the email and on a phone. Click **Send invoice** or **Send quote**. Embark gives it a number and emails it with the PDF.
+
+A quote has a **Valid until** date. The customer opens it from the email and clicks **View and accept**. A quote made from bookings holds their seats while the customer decides; **Release seats** frees them if the answer is no.
+
+Any invoice can be saved as a template with **Save as template**, and shows up under **Templates** next time.
+
+## 3. How customers pay
+
+The email has a **View and pay** button that opens the invoice online. There the customer can pay by card through your Stripe account, with Vipps or MobilePay if you have connected it, or by bank transfer. For a Norwegian krone invoice, the bank details carry a KID, so the payment can be matched. **Copy pay link** on a sent invoice gives you the same link to paste anywhere.
+
+Card and Vipps payments register themselves. For money you see in the bank or take in cash, open the invoice and click **Register payment**, enter the amount and choose **How**: **Bank transfer** or **Cash or other**. A part payment leaves the rest as **Outstanding**.
+
+## 4. Follow up what is late
+
+The tabs **Awaiting payment**, **Overdue** and **Paid** show where each invoice stands. When customers owe you money, **Owed, by age** splits it into **Not due**, **1-30 days**, **31-60 days** and **Over 60 days**.
+
+<Shot src="/embark-help/invoice-groups-owed-by-age.webp" alt="The Invoices page showing NOK 32,340 awaiting payment and NOK 13,940 overdue, an Owed, by age bar split into not due, 1 to 30 days and 31 to 60 days, and a list of invoices with Sent and Overdue status." caption="Invoices, All. Owed, by age shows how old the money you are waiting for is; overdue due dates are in red." width="2200" height="1530" />
+
+Automatic reminders go out on the schedule you set. To send one yourself, open the invoice and click **Send reminder**.
+
+## 5. Credit an invoice
+
+To cancel all or part of a sent invoice, open it and choose **Credit note**. Embark makes a draft credit note against it. Check the lines and click **Send credit note**.
+
+## 6. Get it into your accounting
+
+Embark connects to three accounting systems today. Go to **Settings**, open **Integrations** and choose **Accounting**. Only admins see this page.
+
+- **Fiken** (Norway): every invoice and credit note Embark sends is booked in Fiken under its own number, with the PDF. Card payments are booked too, and bank payments in Fiken show up in Embark. Needs Fiken's API add-on, at Fiken.
+- **Tripletex** (Norway): invoices are made in Tripletex when you press Send. Tripletex numbers them and sends EHF to businesses, email to everyone else. Payments in Tripletex show up in Embark. Needs the Tripletex Integrations module.
+- **e-conomic** (Denmark, Greenland, Faroe Islands): every invoice and credit note goes into your e-conomic daybook under its own number, ready to book, with card and Vipps payments. You or your accountant book the daybook.
+
+Click **Connect** and follow the steps: log in, match your income accounts and VAT codes under **Accounts and VAT**, then **Test**. Embark lets you book one invoice you have already sent so you can look at it in the accounting system before you choose **Turn on for all invoices**. Each invoice's page then says where it is booked, under **Accounting**.
+
+Other accounting systems on the Integrations page are not connected yet. They have a **Notify me** button instead of **Connect**.
+
+<Note title="Accounting sync is a paid add-on on Start">
+Connecting Fiken, Tripletex or e-conomic is included in the Pro and Premium plans. On the Start plan it is an add-on you pay for, and the card says **In Pro and Premium** with **See plans** until you add it. The export below works on every plan.
+</Note>
+
+## 7. Export for your accountant
+
+On **Invoices**, click **Export**. Choose the **Period** (**This month**, **Last month**, **This year** or **Choose dates**), what to include (**Invoices and credit notes**, **Payments**, and if you like **The PDFs together in one zip file**), and **Excel** or **CSV**. Click **Download**.
+
+<Shot src="/embark-help/invoice-groups-export.webp" alt="The Export for accounting or your accountant dialog with period choices, checkboxes for invoices and credit notes, payments and PDFs in a zip file, and a choice of Excel or CSV." caption="Export. One row per invoice, with net, VAT per rate, total, paid and where it is booked." width="1040" height="1220" narrow="true" />
+
+The file has one sheet per type and one row per invoice: number, dates, customer, org number, net, VAT per rate, total, paid, status and which accounting system it is booked in.

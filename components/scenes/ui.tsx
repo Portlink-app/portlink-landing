@@ -3,10 +3,9 @@
 /**
  * Shared primitives for the seven coded feature scenes.
  *
- * These echo the product surfaces in the landing film: fill-separated surfaces,
- * letterspaced small-caps column headers, pill states, tabular numerals.
- * Every colour is a semantic DS variable — no literal colours — so the
- * Consolidated palette lands later as a change of token values, not markup.
+ * These echo the product surfaces: fill-separated surfaces, tabular numerals,
+ * semantic status pills, and token-driven roles. Every colour is a semantic DS
+ * variable so light, dark and visitor-brand scopes apply cleanly.
  */
 
 import React from 'react'
@@ -17,7 +16,7 @@ const toneFg: Record<Tone, string> = {
   neutral: 'var(--ds-text-2)',
   primary: 'var(--ds-primary)',
   success: 'var(--ds-success)',
-  warning: 'var(--ds-warning)',
+  warning: 'color-mix(in srgb, var(--ds-warning) 30%, var(--ds-text-1))',
   danger: 'var(--ds-danger)',
   info: 'var(--ds-info)',
 }
@@ -25,10 +24,10 @@ const toneFg: Record<Tone, string> = {
 const toneBg: Record<Tone, string> = {
   neutral: 'var(--ds-surface-3, var(--ds-surface-2))',
   primary: 'var(--ds-primary-faint)',
-  success: 'var(--ds-success-bg)',
-  warning: 'var(--ds-warning-bg)',
-  danger: 'var(--ds-danger-bg)',
-  info: 'var(--ds-info-bg)',
+  success: 'color-mix(in srgb, var(--ds-success) 12%, var(--ds-surface-1))',
+  warning: 'color-mix(in srgb, var(--ds-warning) 18%, var(--ds-surface-1))',
+  danger: 'color-mix(in srgb, var(--ds-danger) 12%, var(--ds-surface-1))',
+  info: 'color-mix(in srgb, var(--ds-info) 12%, var(--ds-surface-1))',
 }
 
 /** Column-header label, sentence case. Used by the home scenes only. */
@@ -86,7 +85,7 @@ export function Dot({ tone = 'neutral', size = 7 }: { tone?: Tone; size?: number
   )
 }
 
-/** Tabular numerals — times, distances and money stay in column. */
+/** Tabular numerals: times, distances and money stay in column. */
 export function Num({ children, style }: { children: React.ReactNode; style?: React.CSSProperties }) {
   return (
     <span
@@ -104,8 +103,8 @@ export function Num({ children, style }: { children: React.ReactNode; style?: Re
 }
 
 /**
- * The window the scene lives in. Reads as a product surface without
- * pretending to be a screenshot: a title strip, then the composition.
+ * The window the scene lives in. Carries data-ui so automated page checks treat
+ * its interior as a product interface fragment rather than marketing chrome.
  */
 export function AppFrame({
   title,
@@ -120,9 +119,10 @@ export function AppFrame({
 }) {
   return (
     <div
+      data-ui=""
       style={{
         background: 'var(--ds-surface-1)',
-        border: 0,
+        border: '1px solid var(--ds-border-1)',
         borderRadius: 'var(--ds-radius-lg)',
         overflow: 'hidden',
         width: '100%',
@@ -136,6 +136,7 @@ export function AppFrame({
           gap: 12,
           padding: '10px 14px',
           background: 'var(--ds-surface-2)',
+          borderBottom: '1px solid var(--ds-border-1)',
           minHeight: 40,
         }}
       >
@@ -175,12 +176,12 @@ export function Row({
   )
 }
 
-/** Wide composition — desktop only. Its narrow sibling is authored separately. */
+/** Wide composition: desktop only. Its narrow sibling is authored separately. */
 export function Wide({ children }: { children: React.ReactNode }) {
   return <div className="scene-wide">{children}</div>
 }
 
-/** Narrow composition — phone only. Same truth, different authoring. */
+/** Narrow composition: phone only. Same truth, different authoring. */
 export function Narrow({ children }: { children: React.ReactNode }) {
   return <div className="scene-narrow">{children}</div>
 }

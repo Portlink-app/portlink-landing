@@ -1,26 +1,33 @@
 'use client'
 
 /**
- * S1 — overview / workdesk. "You decide what your Dashboard looks like."
+ * S1: overview / widget board. Matches portlink-platform's WidgetBoard
+ * (src/modules/dashboard/widget-dashboard.tsx, widgets/registry.ts): role-aware
+ * operational widgets that users drag-reorder and add from the widget catalogue.
  *
- * Wide: the dashboard canvas, with one widget picked up and a rail of widgets
- * waiting to be added. Narrow: the same widgets as a single column in edit
- * mode, because a drag-and-drop canvas is not a phone gesture worth miming.
+ * Wide: active widget board with one tile picked up in layout edit mode beside
+ * the real Add widget catalogue. Narrow: single-column reorder view for phones.
  */
 
-import { AppFrame, Caps, Narrow, Num, Wide } from './ui'
+import { AppFrame, Caps, Narrow, Num, Pill, Wide } from './ui'
 
 type Widget = { title: string; value: string; note: string; span: number }
 
 const widgets: Widget[] = [
-  { title: 'Next port calls', value: '6',        note: 'next 7 days',        span: 2 },
-  { title: 'Open tasks',      value: '14',       note: '3 due today',        span: 1 },
-  { title: 'Cost vs estimate', value: '+1,9 %',  note: 'across 4 open calls', span: 1 },
-  { title: 'Berth occupancy', value: '78 %',     note: 'Oslo, this week',    span: 1 },
-  { title: 'Unread on records', value: '9',      note: '4 records',          span: 1 },
+  { title: 'Arrivals, next 72 h',      value: '6',     note: '4 ready · 2 need action', span: 2 },
+  { title: 'Your board',               value: '9',     note: '3 due today',             span: 1 },
+  { title: 'PDAs by status',           value: '4',     note: '2 awaiting approval',     span: 1 },
+  { title: 'Arrival readiness',        value: '84 %',  note: 'across next 7 days',      span: 1 },
+  { title: 'The fleet, next 14 days',  value: '5',     note: 'vessels scheduled',       span: 1 },
 ]
 
-const rail = ['Certificates expiring', 'Shorex capacity', 'Sea days', 'Fuel plan', 'Agent response time']
+const catalog = [
+  'Certificates',
+  'The season ahead',
+  'Where PDA money goes',
+  'Sails unapproved in 48 h',
+  'Your next move',
+]
 
 function Tile({ w, picked = false }: { w: Widget; picked?: boolean }) {
   return (
@@ -28,37 +35,22 @@ function Tile({ w, picked = false }: { w: Widget; picked?: boolean }) {
       style={{
         gridColumn: `span ${w.span}`,
         background: picked ? 'var(--ds-primary-faint)' : 'var(--ds-surface-2)',
-        border: 0,
+        border: picked ? '1px solid var(--ds-primary)' : '1px solid var(--ds-border-1)',
         borderRadius: 'var(--ds-radius-md)',
         padding: '12px 14px',
-        transform: picked ? 'translateY(-3px)' : 'none',
-        position: 'relative',
+        transform: picked ? 'translateY(-2px)' : 'none',
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
         <Caps>{w.title}</Caps>
-        <span style={{ color: picked ? 'var(--ds-primary)' : 'var(--ds-text-3)', fontSize: 13, letterSpacing: '0.12em', lineHeight: 1 }}>
+        <span aria-hidden="true" style={{ color: picked ? 'var(--ds-primary)' : 'var(--ds-text-3)', fontSize: 13, letterSpacing: '0.12em', lineHeight: 1 }}>
           ⠿
         </span>
       </div>
-      <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginTop: 8 }}>
-        <span style={{ fontSize: 22, fontWeight: 700, color: 'var(--ds-text-1)', letterSpacing: '-0.02em' }}>{w.value}</span>
-        <span style={{ fontSize: 13, color: 'var(--ds-text-3)' }}>{w.note}</span>
+      <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginTop: 8, flexWrap: 'wrap' }}>
+        <span style={{ fontSize: 22, fontWeight: 700, color: 'var(--ds-text-1)', letterSpacing: '-0.02em', fontVariantNumeric: 'tabular-nums' }}>{w.value}</span>
+        <span style={{ fontSize: 13, color: 'var(--ds-text-2)' }}>{w.note}</span>
       </div>
-      {picked && (
-        <span
-          style={{
-            position: 'absolute',
-            right: 6,
-            bottom: 6,
-            width: 10,
-            height: 10,
-            borderRight: '2px solid var(--ds-primary)',
-            borderBottom: '2px solid var(--ds-primary)',
-            borderBottomRightRadius: 2,
-          }}
-        />
-      )}
     </div>
   )
 }
@@ -68,17 +60,15 @@ export default function S1Overview() {
     <>
       <Wide>
         <AppFrame
-          title="Dashboard"
+          title="Overview · widget board"
           meta={
-            <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-              <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--ds-primary)', background: 'var(--ds-primary-faint)', padding: '3px 9px', borderRadius: 'var(--ds-radius-pill)' }}>
-                Editing layout
-              </span>
-              <Caps>Saved 13:37</Caps>
+            <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <Pill tone="primary">Editing layout</Pill>
+              <Caps>Drag to reorder</Caps>
             </span>
           }
         >
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 220px', gap: 14, alignItems: 'start' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 240px', gap: 14, alignItems: 'start' }}>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10 }}>
               {widgets.map((w, i) => (
                 <Tile key={w.title} w={w} picked={i === 2} />
@@ -92,7 +82,7 @@ export default function S1Overview() {
                   alignItems: 'center',
                   justifyContent: 'center',
                   minHeight: 76,
-                  color: 'var(--ds-text-3)',
+                  color: 'var(--ds-text-2)',
                   fontSize: 13,
                   fontWeight: 600,
                 }}
@@ -101,14 +91,14 @@ export default function S1Overview() {
               </div>
             </div>
 
-            <div style={{ border: 0, background: 'var(--ds-surface-2)', borderRadius: 'var(--ds-radius-md)', overflow: 'hidden' }}>
+            <div style={{ border: '1px solid var(--ds-border-1)', background: 'var(--ds-surface-2)', borderRadius: 'var(--ds-radius-md)', overflow: 'hidden' }}>
               <div style={{ padding: '9px 12px', borderBottom: '1px solid var(--ds-border-1)', background: 'var(--ds-surface-2)' }}>
-                <Caps>Add a widget</Caps>
+                <Caps>Add widget</Caps>
               </div>
               <div style={{ padding: '4px 12px 8px' }}>
-                {rail.map((r, i) => (
+                {catalog.map((item, i) => (
                   <div
-                    key={r}
+                    key={item}
                     style={{
                       display: 'flex',
                       alignItems: 'center',
@@ -117,11 +107,11 @@ export default function S1Overview() {
                       padding: '9px 0',
                       borderTop: i === 0 ? 'none' : '1px solid var(--ds-border-1)',
                       fontSize: 13,
-                      color: 'var(--ds-text-2)',
+                      color: 'var(--ds-text-1)',
                     }}
                   >
-                    {r}
-                    <span style={{ color: 'var(--ds-primary)', fontSize: 15, fontWeight: 600, lineHeight: 1 }}>+</span>
+                    <span>{item}</span>
+                    <span aria-hidden="true" style={{ color: 'var(--ds-primary)', fontSize: 15, fontWeight: 600, lineHeight: 1 }}>+</span>
                   </div>
                 ))}
               </div>
@@ -131,14 +121,14 @@ export default function S1Overview() {
       </Wide>
 
       <Narrow>
-        <AppFrame title="Dashboard" meta={<Caps>Editing</Caps>} padded={false}>
+        <AppFrame title="Overview · widget board" meta={<Caps>Editing</Caps>} padded={false}>
           <div style={{ padding: 12, display: 'flex', flexDirection: 'column', gap: 10 }}>
             {widgets.slice(0, 4).map((w, i) => (
               <div
                 key={w.title}
                 style={{
-                  background: i === 1 ? 'var(--ds-primary-faint)' : 'var(--ds-surface-2)',
-                  border: 0,
+                  background: i === 2 ? 'var(--ds-primary-faint)' : 'var(--ds-surface-2)',
+                  border: i === 2 ? '1px solid var(--ds-primary)' : '1px solid var(--ds-border-1)',
                   borderRadius: 'var(--ds-radius-md)',
                   padding: '12px 14px',
                   display: 'flex',
@@ -149,12 +139,12 @@ export default function S1Overview() {
               >
                 <span style={{ minWidth: 0 }}>
                   <Caps>{w.title}</Caps>
-                  <span style={{ display: 'flex', alignItems: 'baseline', gap: 7, marginTop: 6 }}>
-                    <span style={{ fontSize: 20, fontWeight: 700, color: 'var(--ds-text-1)' }}>{w.value}</span>
-                    <span style={{ fontSize: 13, color: 'var(--ds-text-3)' }}>{w.note}</span>
+                  <span style={{ display: 'flex', alignItems: 'baseline', gap: 7, marginTop: 6, flexWrap: 'wrap' }}>
+                    <span style={{ fontSize: 20, fontWeight: 700, color: 'var(--ds-text-1)', fontVariantNumeric: 'tabular-nums' }}>{w.value}</span>
+                    <span style={{ fontSize: 13, color: 'var(--ds-text-2)' }}>{w.note}</span>
                   </span>
                 </span>
-                <span style={{ display: 'flex', flexDirection: 'column', gap: 6, alignItems: 'center', color: i === 1 ? 'var(--ds-primary)' : 'var(--ds-text-3)', flexShrink: 0 }}>
+                <span aria-hidden="true" style={{ display: 'flex', flexDirection: 'column', gap: 6, alignItems: 'center', color: i === 2 ? 'var(--ds-primary)' : 'var(--ds-text-3)', flexShrink: 0 }}>
                   <span style={{ fontSize: 13, lineHeight: 1 }}>▲</span>
                   <span style={{ fontSize: 13, lineHeight: 1 }}>▼</span>
                 </span>
@@ -169,13 +159,13 @@ export default function S1Overview() {
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                color: 'var(--ds-text-2)',
+                color: 'var(--ds-text-1)',
                 fontSize: 13,
                 fontWeight: 600,
               }}
             >
-              Add a widget
-              <Num style={{ color: 'var(--ds-text-3)' }}>5 available</Num>
+              Add widget
+              <Num style={{ color: 'var(--ds-text-2)' }}>5 available</Num>
             </div>
           </div>
         </AppFrame>

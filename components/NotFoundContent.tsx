@@ -1,18 +1,18 @@
 import Link from 'next/link'
-import type { Metadata } from 'next'
 import UnifiedShell from '@/components/unified/UnifiedShell'
 import Hero from '@/components/unified/Hero'
 import ProductMark from '@/components/brand/ProductMark'
-import { NOT_FOUND_PATH, robotsFor } from '@/lib/routes'
-
-export const metadata: Metadata = { title: 'Page not found · Portlink', robots: robotsFor(NOT_FOUND_PATH) }
 
 /* Every unknown URL lands here, on the new design (finding E2): one way back to each product. */
-export default function NotFound() {
+export default function NotFoundContent() {
   return (
     <UnifiedShell access="/#access">
-      <Hero access="/#access" title="This page is not here." explore={{ href: '/', label: 'Go to the home page' }}
-        description="The link may be old, or the page may have moved. These are the places most visitors are looking for." />
+      <Hero
+        access="/#access"
+        title="This page is not here."
+        explore={{ href: '/', label: 'Go to the home page' }}
+        description="The link may be old, or the page may have moved. These are the places most visitors are looking for."
+      />
       <section className="u-chapter" data-tone="surface" aria-labelledby="lost-title">
         <div className="unified-wrap">
           <div className="u-intro"><h2 id="lost-title">Where to go next.</h2></div>

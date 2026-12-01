@@ -15,6 +15,7 @@ import { selfServeUrl } from '@/lib/site'
 import { UNIFIED_MEDIA } from '@/lib/unified-media'
 import PlatformRoles, { type Role } from './PlatformRoles'
 import ProductEvidence from './ProductEvidence'
+import ContextualGallery from './ContextualGallery'
 import CaptureFrame from '@/components/unified/CaptureFrame'
 
 const trial = (audience: 'cruise' | 'agent' | 'tour') =>
@@ -178,11 +179,35 @@ export function CostPilotChapter() {
   </section>
 }
 
+export function PlatformContextChapter() {
+  return (
+    <ContextualGallery
+      id="in-context"
+      tone="surface"
+      heading="From the operations desk to the fjord."
+      lead="Fleet planners and port teams stay aligned across the office and the vessel approach."
+      items={[
+        {
+          id: 'platform-ops-ots',
+          role: 'Fleet operations desk',
+          caption: 'Check readiness items, agent confirmations and proforma disbursements on one live call record.',
+        },
+        {
+          id: 'platform-bridge-env',
+          role: 'Coastal vessel approach',
+          caption: 'Berth slots, pilot boarding windows and shore services stay linked to the ship arriving.',
+        },
+      ]}
+    />
+  )
+}
+
 export default function PlatformChapters() {
   return <>
     <RolesChapter />
     <WorkspaceChapter />
     <PlanningChapter />
+    <PlatformContextChapter />
     <MemoryChapter />
     <FinanceChapter />
     <CostPilotChapter />

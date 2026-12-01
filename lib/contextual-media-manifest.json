@@ -1,0 +1,380 @@
+{
+  "version": 1,
+  "quality": 82,
+  "assets": {
+    "platform-ops-ots": {
+      "id": "platform-ops-ots",
+      "kind": "ots",
+      "persona": "Cruise line operations",
+      "src": "/contextual/responsive/platform-ops-ots-1440.webp",
+      "originalSrc": "/contextual/originals/platform-ops-ots.jpg",
+      "width": 3500,
+      "height": 2338,
+      "sha256": "059cb1925c4d369ad400356f5b69d1ad71c67df92cde11d94d6116a8d106e622",
+      "alt": "Over-the-shoulder view of a fleet operations planner at a wooden office desk reviewing the MS Aster Brisa Bergen port-call readiness record in Portlink on a laptop",
+      "caption": "Fleet planner reviewing the 7-step Bergen port-call readiness checklist and approved proforma account.",
+      "focus": {
+        "x": 0.42,
+        "y": 0.56
+      },
+      "provenance": {
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Man_at_a_laptop_in_an_office_(Unsplash).jpg",
+        "creator": "Bench Accounting",
+        "camera": "SONY ILCE-7S · 55mm · f/2.2 · ISO 320",
+        "license": "CC0 1.0 Universal",
+        "uiScreenSource": "/product-pages/d14/portlink-ch1-hero-readiness-2880x1800.webp",
+        "verifiedAt": "2026-12-01"
+      },
+      "derivatives": [
+        {
+          "src": "/contextual/responsive/platform-ops-ots-640.webp",
+          "width": 640,
+          "height": 427
+        },
+        {
+          "src": "/contextual/responsive/platform-ops-ots-960.webp",
+          "width": 960,
+          "height": 641
+        },
+        {
+          "src": "/contextual/responsive/platform-ops-ots-1440.webp",
+          "width": 1440,
+          "height": 962
+        }
+      ]
+    },
+    "platform-bridge-env": {
+      "id": "platform-bridge-env",
+      "kind": "environment",
+      "persona": "Cruise vessel & fjord approach",
+      "src": "/contextual/responsive/platform-bridge-env-1440.webp",
+      "originalSrc": "/contextual/originals/platform-bridge-env.jpg",
+      "width": 4896,
+      "height": 2996,
+      "sha256": "0adaf0b03cf0fed15865e0eff8bf730ce999bd6892920379afcf08cbc998a7bb",
+      "alt": "Cruise ship approaching through a calm Norwegian fjord beneath snow-dusted coastal peaks and overcast maritime skies",
+      "caption": "Cruise vessel on a Norwegian fjord approach where berth timing, pilotage and shore services meet.",
+      "focus": {
+        "x": 0.38,
+        "y": 0.6
+      },
+      "provenance": {
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Independence_of_the_Seas_(Unsplash).jpg",
+        "creator": "Steinar Engeland",
+        "camera": "FUJIFILM X-T1 · 37mm · f/5.6 · ISO 200",
+        "license": "CC0 1.0 Universal",
+        "verifiedAt": "2026-12-01"
+      },
+      "derivatives": [
+        {
+          "src": "/contextual/responsive/platform-bridge-env-640.webp",
+          "width": 698,
+          "height": 427
+        },
+        {
+          "src": "/contextual/responsive/platform-bridge-env-960.webp",
+          "width": 1046,
+          "height": 640
+        },
+        {
+          "src": "/contextual/responsive/platform-bridge-env-1440.webp",
+          "width": 1569,
+          "height": 960
+        }
+      ]
+    },
+    "agent-gangway-ots": {
+      "id": "agent-gangway-ots",
+      "kind": "ots",
+      "persona": "Port agent on the quay",
+      "src": "/contextual/responsive/agent-gangway-ots-1440.webp",
+      "originalSrc": "/contextual/originals/agent-gangway-ots.jpg",
+      "width": 3169,
+      "height": 2109,
+      "sha256": "bfe610b692079a549df821dd65fd57515053955252b840c5ea146e3f584de895",
+      "alt": "Over-the-shoulder view along a coastal waterfront holding a smartphone showing the signed Portlink On-Board Departure Report with agent and master signatures",
+      "caption": "Port agent confirming pilotage, towage and dual gangway signatures alongside before departure.",
+      "focus": {
+        "x": 0.48,
+        "y": 0.5
+      },
+      "provenance": {
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Headland_(Unsplash).jpg",
+        "creator": "Ian Robinson",
+        "camera": "NIKON D700 · 24mm · f/2.8 · ISO 200",
+        "license": "CC0 1.0 Universal",
+        "uiScreenSource": "/product-pages/d14/portlink-ch4-gangway-signoff-mobile-780x1688.webp",
+        "verifiedAt": "2026-12-01"
+      },
+      "derivatives": [
+        {
+          "src": "/contextual/responsive/agent-gangway-ots-640.webp",
+          "width": 642,
+          "height": 427
+        },
+        {
+          "src": "/contextual/responsive/agent-gangway-ots-960.webp",
+          "width": 962,
+          "height": 640
+        },
+        {
+          "src": "/contextual/responsive/agent-gangway-ots-1440.webp",
+          "width": 1443,
+          "height": 960
+        }
+      ]
+    },
+    "agent-harbour-env": {
+      "id": "agent-harbour-env",
+      "kind": "environment",
+      "persona": "Commercial harbour berth",
+      "src": "/contextual/responsive/agent-harbour-env-1440.webp",
+      "originalSrc": "/contextual/originals/agent-harbour-env.jpg",
+      "width": 5464,
+      "height": 3070,
+      "sha256": "8c6f5a40a4e0f4e45c48b901ee624db01c0541664f5b356e91c8506db4744bdc",
+      "alt": "Overhead documentary view of a working commercial harbour quay with berth cranes, service craft and cargo staging beside deep teal water",
+      "caption": "Working commercial berth where agency requests, mooring schedules and terminal handovers converge.",
+      "focus": {
+        "x": 0.52,
+        "y": 0.56
+      },
+      "provenance": {
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Docks_in_St._Peter_Port,_Guernsey_(Unsplash).jpg",
+        "creator": "Enrapture Media",
+        "camera": "DJI FC6310 · 8.8mm · f/4.5 · ISO 500",
+        "license": "CC0 1.0 Universal",
+        "verifiedAt": "2026-12-01"
+      },
+      "derivatives": [
+        {
+          "src": "/contextual/responsive/agent-harbour-env-640.webp",
+          "width": 760,
+          "height": 427
+        },
+        {
+          "src": "/contextual/responsive/agent-harbour-env-960.webp",
+          "width": 1139,
+          "height": 640
+        },
+        {
+          "src": "/contextual/responsive/agent-harbour-env-1440.webp",
+          "width": 1709,
+          "height": 960
+        }
+      ]
+    },
+    "wheelhouse-desk-ots": {
+      "id": "wheelhouse-desk-ots",
+      "kind": "ots",
+      "persona": "Maritime operations coordinator",
+      "src": "/contextual/responsive/wheelhouse-desk-ots-1440.webp",
+      "originalSrc": "/contextual/originals/wheelhouse-desk-ots.jpg",
+      "width": 5245,
+      "height": 3497,
+      "sha256": "75b9c4d0a1593b7e05a3e03ed4e0fa312ce35c193508cd6ace0d695a3f851eb7",
+      "alt": "Over-the-shoulder view of an operations coordinator typing on a laptop displaying the dark-mode Portlink Wheelhouse board with linked maritime tasks across lanes",
+      "caption": "Coordinator sorting berth confirmations, pilotage renewals and agency follow-ups on Wheelhouse.",
+      "focus": {
+        "x": 0.38,
+        "y": 0.48
+      },
+      "provenance": {
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Man_typing_on_laptop_(Unsplash).jpg",
+        "creator": "Alejandro Escamilla",
+        "camera": "Canon EOS 5D Mark II · 50mm · f/6.3 · ISO 100",
+        "license": "CC0 1.0 Universal",
+        "uiScreenSource": "/wheelhouse/A09-cl-cl-wheelhouse-1440-dark-portlink.jpg",
+        "verifiedAt": "2026-12-01"
+      },
+      "derivatives": [
+        {
+          "src": "/contextual/responsive/wheelhouse-desk-ots-640.webp",
+          "width": 641,
+          "height": 427
+        },
+        {
+          "src": "/contextual/responsive/wheelhouse-desk-ots-960.webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "src": "/contextual/responsive/wheelhouse-desk-ots-1440.webp",
+          "width": 1440,
+          "height": 960
+        }
+      ]
+    },
+    "embark-office-ots": {
+      "id": "embark-office-ots",
+      "kind": "ots",
+      "persona": "Tour operator office",
+      "src": "/contextual/responsive/embark-office-ots-1440.webp",
+      "originalSrc": "/contextual/originals/embark-office-ots.jpg",
+      "width": 5184,
+      "height": 3456,
+      "sha256": "b10325f56b0435c1640208c8e0c82fa577facb0cfa5e4787330cf08a08028d6c",
+      "alt": "Tour operations manager at a sunlit wooden desk taking notes beside a laptop running Embark daily departures, boat capacity and quay manifests",
+      "caption": "Operations manager balancing daily departures, boat capacity and direct bookings in Embark.",
+      "focus": {
+        "x": 0.52,
+        "y": 0.5
+      },
+      "provenance": {
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Taking_notes_at_a_coffee_table_(Unsplash).jpg",
+        "creator": "Tran Mau Tri Tam",
+        "camera": "Canon EOS 60D · 50mm · f/2.2 · ISO 640",
+        "license": "CC0 1.0 Universal",
+        "uiScreenSource": "/product-pages/d14/embark-ch1-hero-departures-2880x1800.webp",
+        "verifiedAt": "2026-12-01"
+      },
+      "derivatives": [
+        {
+          "src": "/contextual/responsive/embark-office-ots-640.webp",
+          "width": 641,
+          "height": 427
+        },
+        {
+          "src": "/contextual/responsive/embark-office-ots-960.webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "src": "/contextual/responsive/embark-office-ots-1440.webp",
+          "width": 1440,
+          "height": 960
+        }
+      ]
+    },
+    "embark-pier-ots": {
+      "id": "embark-pier-ots",
+      "kind": "ots",
+      "persona": "Guide on the pier",
+      "src": "/contextual/responsive/embark-pier-ots-1440.webp",
+      "originalSrc": "/contextual/originals/embark-pier-ots.jpg",
+      "width": 4543,
+      "height": 3407,
+      "sha256": "0f3b3bef10e47a47d96f5f92f73c8081df9e24683dc37f11486086c53af01af5",
+      "alt": "Guide on a wooden waterfront pier holding a smartphone displaying the Embark On Tour guest check-in list and tour log for Fjord Cruise",
+      "caption": "Guide checking guests in on the pier with live seat counts and an on-tour log on mobile.",
+      "focus": {
+        "x": 0.42,
+        "y": 0.48
+      },
+      "provenance": {
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Henley_Park_hangouts_(Unsplash).jpg",
+        "creator": "Jamie Street",
+        "camera": "Panasonic DMC-GH4 · 7.0mm · f/2.8 · ISO 200",
+        "license": "CC0 1.0 Universal",
+        "uiScreenSource": "/embark-help/check-in-guests-with-qr-tickets-on-tour.webp",
+        "verifiedAt": "2026-12-01"
+      },
+      "derivatives": [
+        {
+          "src": "/contextual/responsive/embark-pier-ots-640.webp",
+          "width": 640,
+          "height": 480
+        },
+        {
+          "src": "/contextual/responsive/embark-pier-ots-960.webp",
+          "width": 960,
+          "height": 720
+        },
+        {
+          "src": "/contextual/responsive/embark-pier-ots-1440.webp",
+          "width": 1440,
+          "height": 1080
+        }
+      ]
+    },
+    "embark-skipper-env": {
+      "id": "embark-skipper-env",
+      "kind": "environment",
+      "persona": "Harbour boat operators",
+      "src": "/contextual/responsive/embark-skipper-env-1440.webp",
+      "originalSrc": "/contextual/originals/embark-skipper-env.jpg",
+      "width": 3669,
+      "height": 2446,
+      "sha256": "d534a38dc643e0343fce71283601c840f44cab299ab7407b6bc0b80ecc8591d7",
+      "alt": "Open harbour sightseeing boat carrying seated passengers departing a Nordic waterfront canal flanked by wooden sailing vessels",
+      "caption": "Sightseeing boat clearing a Nordic harbour quay on a scheduled waterfront departure.",
+      "focus": {
+        "x": 0.5,
+        "y": 0.54
+      },
+      "provenance": {
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Boat_Tours_at_Nyhavn,_Copenhagen_(Unsplash).jpg",
+        "creator": "Nick Karvounis",
+        "camera": "Canon EOS 5D Mark III · 70mm · f/4 · ISO 100",
+        "license": "CC0 1.0 Universal",
+        "verifiedAt": "2026-12-01"
+      },
+      "derivatives": [
+        {
+          "src": "/contextual/responsive/embark-skipper-env-640.webp",
+          "width": 641,
+          "height": 427
+        },
+        {
+          "src": "/contextual/responsive/embark-skipper-env-960.webp",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "src": "/contextual/responsive/embark-skipper-env-1440.webp",
+          "width": 1440,
+          "height": 960
+        }
+      ]
+    },
+    "embark-guides-env": {
+      "id": "embark-guides-env",
+      "kind": "environment",
+      "persona": "Outdoor guides & shore crew",
+      "src": "/contextual/responsive/embark-guides-env-1440.webp",
+      "originalSrc": "/contextual/originals/embark-guides-env.jpg",
+      "width": 4288,
+      "height": 2848,
+      "sha256": "cf9c401174177e6292d3fbda66dfc6721f07a22b4780a9cbede31f756c7c94aa",
+      "alt": "Outdoor kayak guide briefing a group of guests wearing life vests and holding paddles behind a row of staged sea kayaks on the shore",
+      "caption": "Guides briefing guests beside staged sea kayaks before launching a scheduled coastal trip.",
+      "focus": {
+        "x": 0.54,
+        "y": 0.5
+      },
+      "provenance": {
+        "source": "Wikimedia Commons",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_group_of_kayaks_resting_on_the_shore_and_a_people_getting_a_safety_talk_before_heading_out_to_the_sea_caves._(1bdb50e6-9d44-44e8-919d-fd0226f2ba93).JPG",
+        "creator": "National Park Service",
+        "camera": "NIKON D90 · 52mm · f/10 · ISO 200",
+        "license": "Public Domain (PDM)",
+        "verifiedAt": "2026-12-01"
+      },
+      "derivatives": [
+        {
+          "src": "/contextual/responsive/embark-guides-env-640.webp",
+          "width": 643,
+          "height": 427
+        },
+        {
+          "src": "/contextual/responsive/embark-guides-env-960.webp",
+          "width": 964,
+          "height": 640
+        },
+        {
+          "src": "/contextual/responsive/embark-guides-env-1440.webp",
+          "width": 1445,
+          "height": 960
+        }
+      ]
+    }
+  }
+}

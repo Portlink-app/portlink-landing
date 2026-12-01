@@ -12,6 +12,7 @@ import { EmbarkCruiseTradeBridge, EmbarkQuayCheckInSample } from '@/components/p
 import { ProductTopicBar } from '@/components/product/ProductTopicBar'
 import { UNIFIED_MEDIA } from '@/lib/unified-media'
 import ProductEvidence from './ProductEvidence'
+import ContextualGallery from './ContextualGallery'
 import ProductMark from '@/components/brand/ProductMark'
 import CaptureFrame from '@/components/unified/CaptureFrame'
 import EmbarkStartLink from '@/components/acquisition/EmbarkStartLink'
@@ -151,11 +152,34 @@ export function HelpGuidesChapter() {
   </section>
 }
 
+export function EmbarkContextChapter() {
+  return (
+    <ContextualGallery
+      id="in-context"
+      heading="From the booking desk to the pier."
+      lead="Office dispatch and waterfront check-in stay on the same manifest all day."
+      items={[
+        {
+          id: 'embark-office-ots',
+          role: 'Dispatch and booking office',
+          caption: 'Track live seat counts, vessel assignments and daily revenue from one calm operations view.',
+        },
+        {
+          id: 'embark-pier-ots',
+          role: 'Guide on the pier',
+          caption: 'Check guests in on mobile, add walk-ins and record tour notes right at the dock.',
+        },
+      ]}
+    />
+  )
+}
+
 export default function EmbarkChapters() {
   return <>
     <BookingsChapter />
     <DispatchChapter />
     <QuayCheckinChapter />
+    <EmbarkContextChapter />
     <PaymentsChapter />
     <TradeChapter />
     <TasksPricingChapter />

@@ -16,6 +16,7 @@ import { UNIFIED_MEDIA } from '@/lib/unified-media'
 import PlatformRoles, { type Role } from './PlatformRoles'
 import ProductEvidence from './ProductEvidence'
 import ContextualGallery from './ContextualGallery'
+import InlineBrandBar from '@/components/brand/InlineBrandBar'
 import CaptureFrame from '@/components/unified/CaptureFrame'
 
 const trial = (audience: 'cruise' | 'agent' | 'tour') =>
@@ -33,7 +34,7 @@ function roleAction(audience: 'cruise' | 'agent' | 'tour' | 'vessel') {
 const roles: Role[] = [
   {
     id: 'cruise', label: 'Cruise line', title: 'Own the call end to end.',
-    body: 'Plan the voyage, request an agent for each port and review the estimate on the same record. Shore programme and costs stay with the roles that need them.',
+    body: 'Plan the voyage, request an agent for each port and review the Proforma Disbursement Account (PDA) on the same record. Shore programme and costs stay with the roles that need them.',
     action: <>{roleAction('cruise')}<a href="#live-record" className="interactive-link">Try the workspace</a></>,
   },
   {
@@ -62,6 +63,11 @@ export function RolesChapter() {
         <h2 id="roles-title">Your role, in context.</h2>
         <p>Switch roles to see what each team does on the same call.</p>
       </div>
+      <p className="u-suite-note">
+        Part of the Portlink suite: Platform includes{' '}
+        <Link href="/wheelhouse/">Wheelhouse</Link> task boards and connects with tour operators running{' '}
+        <Link href="/embark/">Embark</Link>.
+      </p>
       <PlatformRoles roles={roles} />
     </div>
   </section>
@@ -75,6 +81,7 @@ export function WorkspaceChapter() {
         <h2 id="workspace-title">Work from the same call.</h2>
         <p>Readiness, services, messages and tasks stay connected. Switch the seat and the timeline to see who sees what.</p>
       </div>
+      <InlineBrandBar placeholder="Nordkyst Cruise Line" label="Preview with your company name" />
       <div className="u-sample pp pp--portlink">
         <p className="u-sample-label"><strong>Interactive example</strong><span>Sample data, not a live account.</span></p>
         <PortlinkLiveWorkspaceSample />

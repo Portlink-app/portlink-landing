@@ -11,15 +11,18 @@ import { focusAttribute, focusObjectPosition, getVerticalPhoto, verticalPhotoSrc
 import { getVertical, verticalHref } from '@/lib/embark-verticals/registry'
 import './verticals.css'
 
-function formatTemplateName(template: string): string {
-  return template.charAt(0).toUpperCase() + template.slice(1)
-}
-
 export default function VerticalHubPage() {
   return (
     <UnifiedShell>
       <section className="ev-hero" aria-labelledby="hub-title">
         <div className="unified-wrap">
+          <nav aria-label="Breadcrumb">
+            <ol className="ev-breadcrumb">
+              <li><Link href="/embark/">Embark</Link></li>
+              <li aria-hidden="true">/</li>
+              <li aria-current="page">By tour type</li>
+            </ol>
+          </nav>
           <div className="ev-hero-head">
             <div className="ev-hero-copy">
               <p className="unified-hero-product">
@@ -33,6 +36,13 @@ export default function VerticalHubPage() {
                 <a href="#access" className="commit-action" data-unified-primary="">Book a walkthrough</a>
                 <Link href="/embark/" className="interactive-link">Back to Embark overview</Link>
               </div>
+              <nav aria-label="Jump to tour category" className="ev-cluster-jumps">
+                {VERTICAL_CLUSTERS.map((cluster) => (
+                  <a key={cluster.id} href={`#cluster-${cluster.id}`} className="ev-cluster-jump">
+                    {cluster.label}
+                  </a>
+                ))}
+              </nav>
             </div>
           </div>
         </div>
@@ -109,7 +119,6 @@ export default function VerticalHubPage() {
                           <Link href={verticalHref(item.slug)} className="interactive-link">
                             Explore {cfg.shortLabel}
                           </Link>
-                          <span className="ev-status-tag">Template: {formatTemplateName(item.template)}</span>
                         </div>
                       </div>
                     </li>

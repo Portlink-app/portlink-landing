@@ -33,8 +33,8 @@ const suite = [
   },
   {
     product: 'wheelhouse', cta: 'See Wheelhouse',
-    title: 'Tasks tied to the work they belong to.',
-    body: 'Boards, timelines and a pipeline where a card can link to a port call, voyage, vessel, deal or contact.',
+    title: 'Boards and pipeline for port calls.',
+    body: 'Project boards, timelines and commercial pipeline where every card links to a port call, voyage, vessel or deal.',
     asset: UNIFIED_MEDIA.wheelhouseBoard,
   },
 ] as const
@@ -43,7 +43,7 @@ const roles = [
   ['Cruise line', '/platform/#cruise', 'Plan the voyage, request an agent and review the estimate on the call.'],
   ['Port agent', '/platform/#agent', 'Accept the call and send your estimate on the shared record.'],
   ['Shorex DMC', '/platform/#dmc', 'Shore requests arrive on the call they belong to, marked as requests.'],
-  ['Vessel', '/platform/#vessel', 'Pick up the call when it is handed over to the ship.'],
+  ['Vessel (Roadmap)', '/platform/#vessel', 'Planned vessel handover view, shaped with pilot partners.'],
   ['Tour operator', '/embark/', 'Run departures, guides and direct bookings in Embark.'],
 ] as const
 
@@ -51,6 +51,27 @@ export default function Home() {
   return <UnifiedShell>
     {/* The showreel (DIRECTION.md, "Company home: the showreel"): the hero card carries the h1, lead and actions in server HTML. */}
     <Showreel />
+
+    <section id="start-here" className="u-router-band" aria-label="Choose your path">
+      <div className="unified-wrap u-pair u-pair--even">
+        <div className="u-router-card">
+          <h2>Maritime &amp; Cruise Operations</h2>
+          <p>Shared port-call records, voyage planning, PDA to FDA review and maritime task boards.</p>
+          <div className="u-router-links">
+            <Link href="/platform/" className="interactive-link">Explore Platform</Link>
+            <Link href="/wheelhouse/" className="interactive-link">Explore Wheelhouse</Link>
+          </div>
+        </div>
+        <div className="u-router-card">
+          <h2>Tour &amp; Activity Operators</h2>
+          <p>Direct bookings, Vipps and card checkout, fleet rosters and live quay check-in.</p>
+          <div className="u-router-links">
+            <Link href="/embark/" className="interactive-link">Explore Embark</Link>
+            <Link href="/embark/for/" className="interactive-link">Browse 20 tour types</Link>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <section id="suite" className="u-chapter" data-tone="surface" aria-labelledby="suite-title">
       {/* Legacy fragments kept as landing targets: Nav and Footer on neighbouring pages link /#pain ("Problem") and /#ecosystem ("How it connects"). */}

@@ -14,6 +14,7 @@ import { UNIFIED_MEDIA } from '@/lib/unified-media'
 import ProductEvidence from './ProductEvidence'
 import ContextualGallery from './ContextualGallery'
 import ProductMark from '@/components/brand/ProductMark'
+import InlineBrandBar from '@/components/brand/InlineBrandBar'
 import CaptureFrame from '@/components/unified/CaptureFrame'
 import EmbarkStartLink from '@/components/acquisition/EmbarkStartLink'
 
@@ -71,6 +72,7 @@ export function QuayCheckinChapter({ bar = true }: { bar?: boolean }) {
         <h2 id="checkin-title">Check guests in on the pier.</h2>
         <p>Board a group, swap in a bigger boat when seats run short, and see the change on the departure.</p>
       </div>
+      <InlineBrandBar placeholder="Fjordland Adventures AS" label="Preview with your company name" />
       <div className="u-sample pp pp--embark">
         <p className="u-sample-label"><strong>Interactive example</strong><span>Sample departures, not a live account.</span></p>
         <EmbarkQuayCheckInSample />

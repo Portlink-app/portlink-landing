@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { ArrowRight, LayoutDashboard, Anchor, GitBranch, Receipt, ListChecks, MessagesSquare, ShieldCheck } from 'lucide-react'
+import InlineBrandBar from '@/components/brand/InlineBrandBar'
 import { chapters } from './chapters'
 import styles from './PlatformExplorer.module.css'
 
@@ -59,6 +60,7 @@ export default function PlatformExplorer() {
           <h2 className={styles.title}>Inside the platform</h2>
           <span className={styles.instruction}>Choose a surface. Previews use illustrative data.</span>
         </div>
+        <InlineBrandBar placeholder="Nordkyst Cruise Line" label="Preview with your company name" />
         <div className={styles.tabsWrap}>
           <div className={styles.tabs} role="tablist" aria-label="Platform surfaces">
             {chapters.map((chapter, index) => {

@@ -32,7 +32,7 @@ export const CONTACT_PROMISES: ContactPromise[] = [
     body: 'What Portlink covers for your operation today, what closing the gaps would take, or a clear no with the reason.',
   },
   {
-    lead: 'A walkthrough on your own port calls.',
-    body: 'We work through a recent call with your planners, agents and duty officers, and take the questions your procurement review needs answered.',
+    lead: 'A walkthrough on your own operation.',
+    body: 'We work through a real port call or daily tour departure schedule with your team, and answer the questions your rollout requires.',
   },
 ]

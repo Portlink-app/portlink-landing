@@ -96,8 +96,10 @@ export default function AccessSection({
             )}
           </div>
           <p className={styles.build}>
-            Need something built rather than the platform?{' '}
-            <a href="/contact/" className={styles.link} data-cta="build-access">
+            {defaultProduct === 'embark'
+              ? 'Need a custom integration or bespoke workflow? '
+              : 'Need something built rather than the platform? '}
+            <a href="/contact/?intent=build" className={styles.link} data-cta="build-access">
               Tell us what you need <ArrowUpRight size={16} aria-hidden="true" />
             </a>
           </p>

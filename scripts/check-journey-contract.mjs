@@ -121,7 +121,6 @@ for (const token of [
 }
 
 const embarkPage = composed(['embark'], 'Embark') + code('components/unified/Hero.tsx')
-assert.ok(/departures: d14\(\{ \.\.\.EMBARK_D14_ASSETS\.ch1Hero,/.test(media), 'departures must stay the Embark ch1Hero asset')
 for (const token of [
   'id="hero"',
   'id="quay-checkin"',
@@ -131,22 +130,25 @@ for (const token of [
   'id="demo"',
   '<ProductMark product="embark"',
   '<EmbarkQuayCheckInSample />',
-  'asset={UNIFIED_MEDIA.departures}',
-  'EMBARK_D14_ASSETS.ch3DispatchRoster.filmBase',
-  'asset={UNIFIED_MEDIA.bookings}',
+  'liveSurface="embark-departures"',
+  '<EmbarkDispatchSurface />',
+  '<EmbarkWidgetInvoicesSurface />',
   'id="bookings"',
   'id="payments"',
   'id="trade"',
   'id="tasks"',
   'id="pricing"',
   '<EmbarkCruiseTradeBridge />',
-  'asset={UNIFIED_MEDIA.operator}',
+  '<EmbarkSeasonSurface />',
   'topicId="capacity"',
   'topicId="departures"',
   'topicId="bookings"',
 ]) {
-  assert.ok(embarkPage.includes(token), `Embark composition missing required D14 token: ${token}`)
+  assert.ok(embarkPage.includes(token), `Embark composition missing required live surface token: ${token}`)
 }
+assert.ok(homePage.includes('<EmbarkDeparturesSurface'), 'app/page.tsx must mount live EmbarkDeparturesSurface in the suite row')
+assert.ok(code('components/embark-surfaces/LiveAppShell.tsx').includes('<VisitorName'), 'LiveAppShell must render VisitorName')
+assert.ok(code('components/embark-surfaces/EmbarkWidgetInvoicesSurface.tsx').includes('data-brand-scope=""') && code('components/embark-surfaces/EmbarkWidgetInvoicesSurface.tsx').includes('<VisitorName'), 'EmbarkWidgetInvoicesSurface must opt its booking widget into data-brand-scope and VisitorName')
 
 const wheelhouseRoute = code('app/(product)/wheelhouse/page.tsx')
 assert.ok(wheelhouseRoute.includes("import WheelhousePage from '@/components/unified/WheelhousePage'") && wheelhouseRoute.includes('export default WheelhousePage'), 'app/(product)/wheelhouse/page.tsx must mount WheelhousePage')
@@ -159,16 +161,17 @@ assert.ok(code('components/product/WheelhouseAutomationSample.tsx').includes('Il
 const fragmentSrc = read('components/acquisition/ProductFragment.tsx')
 for (const token of [
   'PORTLINK_D14_ASSETS',
-  'EMBARK_D14_ASSETS',
   'PortlinkLiveWorkspaceSample',
   'PortlinkPdaFdaDiffSample',
   'EmbarkQuayCheckInSample',
   'EmbarkCruiseTradeBridge',
   'EmbarkDepartureStudio',
+  'EmbarkDispatchSurface',
+  'EmbarkWidgetInvoicesSurface',
   'EmbarkWidgetPreview',
   'PlatformCoordinationStudio',
 ]) {
-  assert.ok(fragmentSrc.includes(token), `ProductFragment.tsx missing D14 stage integration: ${token}`)
+  assert.ok(fragmentSrc.includes(token), `ProductFragment.tsx missing stage integration: ${token}`)
 }
 const signupTransitionSrc = read('components/acquisition/DemoSignupTransition.tsx')
 for (const token of [

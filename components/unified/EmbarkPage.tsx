@@ -2,9 +2,9 @@ import Link from 'next/link'
 import UnifiedShell from './UnifiedShell'
 import Hero from './Hero'
 import AccessSection from '@/components/sections/AccessSection'
+import InlineBrandBar from '@/components/brand/InlineBrandBar'
 import EmbarkChapters from './EmbarkChapters'
 import CameraStage from './CameraStage'
-import { UNIFIED_MEDIA } from '@/lib/unified-media'
 
 const quickTourTypes = [
   { label: 'RIB & Speedboat Safaris', href: '/embark/for/rib-boat-tours/' },
@@ -17,7 +17,8 @@ const quickTourTypes = [
 export default function EmbarkPage() {
   return <UnifiedShell>
     <div id="overview"><Hero product="embark" title="Bookings meet the quay." description="Direct bookings, Vipps and card checkout, and live quay check-in for tour and activity operators." explore={{ href: '#dispatch', label: "See today's departures" }}>
-      <CameraStage asset={UNIFIED_MEDIA.departures} steps={[
+      <InlineBrandBar placeholder="Fjordland Adventures AS" label="Preview with your company name" />
+      <CameraStage liveSurface="embark-departures" caption="Embark departures board. Live interactive preview." steps={[
         { title: 'Check-in on the quay.', body: 'Guests checked in against bookings, with the departure boarding now.', region: { x: 0.24, y: 0.21, w: 0.42, h: 0.19 } },
         { title: 'Boats and guides for the day.', body: 'The fleet and guide capacity behind every departure, in one line.', region: { x: 0.495, y: 0.21, w: 0.245, h: 0.19 } },
         { title: 'Every departure and its manifest.', body: 'Boat, guide, languages, seats taken and where the bookings came from.', region: { x: 0.18, y: 0.41, w: 0.69, h: 0.58 } },

@@ -6,16 +6,14 @@
  * (#quay-checkin, #paid-before, #cruise-bridge, #demo) stay as landing targets.
  */
 import Link from 'next/link'
-import Film from '@/components/clone/Film'
-import { EMBARK_D14_ASSETS } from '@/components/product/d14Assets'
 import { EmbarkCruiseTradeBridge, EmbarkQuayCheckInSample } from '@/components/product/EmbarkQuayCheckInSample'
 import { ProductTopicBar } from '@/components/product/ProductTopicBar'
-import { UNIFIED_MEDIA } from '@/lib/unified-media'
-import ProductEvidence from './ProductEvidence'
+import EmbarkDispatchSurface from '@/components/embark-surfaces/EmbarkDispatchSurface'
+import EmbarkSeasonSurface from '@/components/embark-surfaces/EmbarkSeasonSurface'
+import EmbarkWidgetInvoicesSurface from '@/components/embark-surfaces/EmbarkWidgetInvoicesSurface'
 import ContextualGallery from './ContextualGallery'
 import ProductMark from '@/components/brand/ProductMark'
 import InlineBrandBar from '@/components/brand/InlineBrandBar'
-import CaptureFrame from '@/components/unified/CaptureFrame'
 import EmbarkStartLink from '@/components/acquisition/EmbarkStartLink'
 
 /* Each chapter is its own export: a topic page renders the one chapter its topic lives in, with
@@ -33,7 +31,10 @@ export function BookingsChapter({ bar = true }: { bar?: boolean }) {
           <li><strong>Templates when you want a new site.</strong><span>Website templates come with the website option, styled to your business.</span></li>
         </ul>
       </div>
-      <ProductEvidence asset={UNIFIED_MEDIA.bookings} span={6} />
+      <figure className="unified-evidence">
+        <EmbarkWidgetInvoicesSurface />
+        <figcaption>Embark direct booking widget and settlement ledger. Live interactive preview.</figcaption>
+      </figure>
     </div>
     {bar && <div className="unified-wrap"><ProductTopicBar topicId="bookings" title="Direct bookings" summary="Keep website bookings, group arrangements and payments explicit." /></div>}
   </section>
@@ -48,17 +49,8 @@ export function DispatchChapter({ bar = true, base = '' }: { bar?: boolean; base
         <p>Departures, boats, guides and check-in in one operational view. {base ? <Link href="/embark/#quay-checkin" className="interactive-link">Try quay check-in</Link> : <a href="#quay-checkin" className="interactive-link">Try quay check-in</a>}</p>
       </div>
       <figure className="unified-evidence">
-        <CaptureFrame asset={UNIFIED_MEDIA.dispatch}>
-          <Film
-            src={EMBARK_D14_ASSETS.ch3DispatchRoster.filmBase}
-            poster={EMBARK_D14_ASSETS.ch3DispatchRoster.desktop}
-            alt={UNIFIED_MEDIA.dispatch.alt}
-            width={EMBARK_D14_ASSETS.ch3DispatchRoster.width}
-            height={EMBARK_D14_ASSETS.ch3DispatchRoster.height}
-            className="u-film-media"
-          />
-        </CaptureFrame>
-        <figcaption>Embark dispatch. Historical demonstration data.</figcaption>
+        <EmbarkDispatchSurface />
+        <figcaption>Embark dispatch, fleet and guide roster. Live interactive preview.</figcaption>
       </figure>
       {bar && <ProductTopicBar topicId="departures" title="Departures and guides" summary="Bring booked guests, boats and guide assignments together." />}
     </div>
@@ -95,7 +87,10 @@ export function PaymentsChapter() {
         </ul>
         <p className="u-status">Each method is active once it is configured for your account.</p>
       </div>
-      <ProductEvidence asset={UNIFIED_MEDIA.operator} span={6} />
+      <figure className="unified-evidence">
+        <EmbarkSeasonSurface />
+        <figcaption>Embark Nordic payments, accounting exports and season overview. Live interactive preview.</figcaption>
+      </figure>
     </div>
   </section>
 }

@@ -14,17 +14,12 @@
 export type CaptureName = { x: number; y: number; w: number; h: number; text: number; bg: string; fg: string; sample: string }
 
 const PLATFORM: CaptureName = { x: 56, y: 104, w: 428, h: 40, text: 26, bg: '#0e284a', fg: '#afbdca', sample: 'Nordkyst Cruise Line' }
-const EMBARK: CaptureName = { x: 144, y: 96, w: 340, h: 40, text: 26, bg: '#0e284a', fg: '#a3aec2', sample: 'Fjordland Adventures AS' }
 
 /** Keyed by the master's file name (ProductEvidence.src basename). */
 export const CAPTURE_NAMES: Record<string, CaptureName> = {
   'portlink-ch1-hero-readiness-2880x1800.webp': PLATFORM,
   'portlink-ch3-voyage-ais-2880x1800.webp': PLATFORM,
   'portlink-ch6-season-deployment-2880x1800.webp': PLATFORM,
-  'embark-ch1-hero-departures-2880x1800.webp': EMBARK,
-  'embark-ch3-dispatch-roster-2880x1800.webp': EMBARK,
-  'embark-ch4-widget-invoicing-2880x1800.webp': EMBARK,
-  'embark-ch6-operator-overview-2880x1800.webp': EMBARK,
 }
 
 export function captureName(src: string): CaptureName | undefined {

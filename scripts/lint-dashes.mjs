@@ -77,7 +77,7 @@ const MARK = { [EM]: "[U+2014]", [EN]: "[U+2013]" };
 export const INCLUDE_DIRS = ["app", "components", "hooks", "content"];
 export const EXCLUDE_PREFIXES = [
   "app/_ds/",
-  "app/seatrade/",
+  "app/(default)/seatrade/",
   "app/api/",
   "components/seatrade/",
 ];

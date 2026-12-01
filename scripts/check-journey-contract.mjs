@@ -50,11 +50,11 @@ assert.equal(brandScope(''), undefined, 'no chosen colour leaves every sample on
 assert.equal(brandScope('url(x)'), undefined)
 
 // Verify Stage 1 D14 restoration + topic deep-links (the personalisation section became the Your brand panel, below)
-const homePage = read('app/page.tsx')
+const homePage = read('app/(default)/page.tsx')
 for (const token of ['<Showreel />', 'id="suite"', 'id="roles"', 'id="company"', 'id="pain"', 'id="ecosystem"', '<PlatformExplorer />', '<TeamProofSection />', '<AccessSection']) {
-  assert.ok(homePage.includes(token), `app/page.tsx missing required composition token: ${token}`)
+  assert.ok(homePage.includes(token), `app/(default)/page.tsx missing required composition token: ${token}`)
 }
-assert.ok(!homePage.includes('<AcquisitionOpening'), 'app/page.tsx must not mount <AcquisitionOpening />')
+assert.ok(!homePage.includes('<AcquisitionOpening'), 'app/(default)/page.tsx must not mount <AcquisitionOpening />')
 // The showreel must keep the reader-facing hero in server HTML: a real h1, the primary action and both
 // in-page destinations, and its decorative layers out of the accessibility tree (DIRECTION.md showreel).
 const showreel = read('components/showreel/Showreel.tsx')
@@ -70,8 +70,8 @@ assert.ok(!/<h[2-6]/.test(showreel), 'Showreel decorative layers must not add he
 const code = (rel) => read(rel).replace(/\/\*[\s\S]*?\*\//g, '')
 function composed(routes, name) {
   for (const route of routes) {
-    const src = code(`app/(product)/${route}/page.tsx`)
-    assert.ok(src.includes(`import ${name}Page from '@/components/unified/${name}Page'`) && src.includes(`export default ${name}Page`), `app/(product)/${route}/page.tsx must mount ${name}Page`)
+    const src = code(`app/(default)/(product)/${route}/page.tsx`)
+    assert.ok(src.includes(`import ${name}Page from '@/components/unified/${name}Page'`) && src.includes(`export default ${name}Page`), `app/(default)/(product)/${route}/page.tsx must mount ${name}Page`)
   }
   const page = code(`components/unified/${name}Page.tsx`)
   assert.ok(page.includes(`<${name}Chapters />`), `${name}Page must mount its chapters`)
@@ -150,8 +150,8 @@ assert.ok(homePage.includes('<EmbarkDeparturesSurface'), 'app/page.tsx must moun
 assert.ok(code('components/embark-surfaces/LiveAppShell.tsx').includes('<VisitorName'), 'LiveAppShell must render VisitorName')
 assert.ok(code('components/embark-surfaces/EmbarkWidgetInvoicesSurface.tsx').includes('data-brand-scope=""') && code('components/embark-surfaces/EmbarkWidgetInvoicesSurface.tsx').includes('<VisitorName'), 'EmbarkWidgetInvoicesSurface must opt its booking widget into data-brand-scope and VisitorName')
 
-const wheelhouseRoute = code('app/(product)/wheelhouse/page.tsx')
-assert.ok(wheelhouseRoute.includes("import WheelhousePage from '@/components/unified/WheelhousePage'") && wheelhouseRoute.includes('export default WheelhousePage'), 'app/(product)/wheelhouse/page.tsx must mount WheelhousePage')
+const wheelhouseRoute = code('app/(default)/(product)/wheelhouse/page.tsx')
+assert.ok(wheelhouseRoute.includes("import WheelhousePage from '@/components/unified/WheelhousePage'") && wheelhouseRoute.includes('export default WheelhousePage'), 'app/(default)/(product)/wheelhouse/page.tsx must mount WheelhousePage')
 const wheelhousePage = code('components/unified/WheelhousePage.tsx')
 for (const token of ['id="today"', 'id="automation"', 'id="records"', 'id="views"', 'id="pipeline"', 'id="iphone"', '<WheelhouseAutomationSample />', 'asset={UNIFIED_MEDIA.wheelhouseBoard}', '<AccessSection']) {
   assert.ok(wheelhousePage.includes(token), `Wheelhouse composition missing required token: ${token}`)
@@ -188,7 +188,7 @@ assert.ok(read('components/acquisition/DemoShell.tsx').includes('<ProductMark pr
 
 // The Your brand personalisation bar sits inline above each interactive demo (01.12.2026):
 // no old "Make it yours" page section, no BrandPanel crowding SiteHeader, and every demo mounts InlineBrandBar.
-for (const rel of ['components/unified/PlatformChapters.tsx', 'components/unified/EmbarkChapters.tsx', 'components/unified/TopicPage.tsx', 'components/unified/WheelhousePage.tsx', 'app/page.tsx']) {
+for (const rel of ['components/unified/PlatformChapters.tsx', 'components/unified/EmbarkChapters.tsx', 'components/unified/TopicPage.tsx', 'components/unified/WheelhousePage.tsx', 'app/(default)/page.tsx']) {
   const src = code(rel)
   assert.ok(!src.includes('ProductPersonalisationBar') && !/Make it yours/i.test(src), `${rel} must not mount the old personalisation section`)
 }
@@ -205,10 +205,10 @@ for (const token of ['autoComplete="organization"', 'type="color"', 'aria-presse
 // Topic pages are the product chapter for one job, on the new shell (fix plan step 5): each route
 // mounts TopicPage, which renders inside UnifiedShell and so carries the header panel.
 for (const [route, product] of [['portlink', 'platform'], ['embark', 'embark']]) {
-  assert.ok(code(`app/(product)/${route}/[topic]/page.tsx`).includes(`<TopicPage product="${product}" topicId={topic} />`), `app/(product)/${route}/[topic]/page.tsx must mount TopicPage`)
+  assert.ok(code(`app/(default)/(product)/${route}/[topic]/page.tsx`).includes(`<TopicPage product="${product}" topicId={topic} />`), `app/(default)/(product)/${route}/[topic]/page.tsx must mount TopicPage`)
 }
 assert.ok(!fs.existsSync(path.join(ROOT, 'components/acquisition/ProductJourney.tsx')), 'the old topic page component is retired')
-for (const page of ['app/page.tsx', 'components/unified/PlatformPage.tsx', 'components/unified/EmbarkPage.tsx', 'components/unified/WheelhousePage.tsx', 'components/unified/TopicPage.tsx']) {
+for (const page of ['app/(default)/page.tsx', 'components/unified/PlatformPage.tsx', 'components/unified/EmbarkPage.tsx', 'components/unified/WheelhousePage.tsx', 'components/unified/TopicPage.tsx']) {
   assert.ok(code(page).includes('<UnifiedShell'), `${page} must render inside UnifiedShell, so it carries the header panel`)
 }
 const panelSrc = code('components/brand/BrandPanel.tsx')
@@ -243,7 +243,7 @@ console.log('journey contract: audience/topic authority, contrast, 6-chapter D14
   for (const [rel, token] of [
     ['components/unified/SiteHeader.tsx', '<ProductMark product={p.product}'],
     ['components/unified/SiteHeader.tsx', '<PortlinkWordmark'],
-    ['app/page.tsx', '<ProductMark product={product.product}'],
+    ['app/(default)/page.tsx', '<ProductMark product={product.product}'],
     ['components/showreel/Showreel.tsx', '<ProductMark product={side.product}'],
     ['components/showreel/Showreel.tsx', '<PortlinkWordmark'],
     ['components/unified/EmbarkChapters.tsx', '<ProductMark product="embark"'],

@@ -56,7 +56,7 @@ import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = join(fileURLToPath(new URL('.', import.meta.url)), '..')
-const PAGE = 'app/page.tsx'
+const PAGE = 'app/(default)/page.tsx'
 const CHAPTERS = 'components/scenes/chapters.ts'
 const UI = 'components/scenes/ui.tsx'
 const CSS = 'app/globals.css'

@@ -15,7 +15,7 @@ const inheritedEdges = [
   ['app/layout.tsx', /import\s+['"]\.\/globals\.css['"]/, 'app/globals.css'],
   ['app/globals.css', /@import\s+['"]\.\/_ds\/ds-styles\.css['"]/, 'app/_ds/ds-styles.css'],
   ['app/globals.css', /@import\s+['"]\.\/_ds\/portlink-tokens\.dist\.css['"]/, 'app/_ds/portlink-tokens.dist.css'],
-  ['app/(product)/layout.tsx', /import\s+['"]\.\/product\.css['"]/, 'app/(product)/product.css'],
+  ['app/(default)/(product)/layout.tsx', /import\s+['"]\.\/product\.css['"]/, 'app/(default)/(product)/product.css'],
 ]
 const imports = inheritedEdges.map(([file, expression, target]) => {
   const source = readFileSync(resolve(root, file), 'utf8')
@@ -28,7 +28,7 @@ const imports = inheritedEdges.map(([file, expression, target]) => {
 // A retained baseline build is not evidence for newly added route entries.
 // Exact framework IDs are deliberate: this is a presence check, not a route resolver
 // or proof that the build is current, served, or qualified.
-const expectedPages = ['/page', '/(product)/platform/page', '/(product)/embark/page', '/(product)/wheelhouse/page']
+const expectedPages = ['/(default)/page', '/(default)/(product)/platform/page', '/(default)/(product)/embark/page', '/(default)/(product)/wheelhouse/page']
 let buildPrerequisites
 try {
   const manifestPath = resolve(root, '.next/server/app-paths-manifest.json')

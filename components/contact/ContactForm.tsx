@@ -343,8 +343,10 @@ type ContactFormProps = {
   readProductQuery?: boolean
   /** Optional Embark vertical slug when mounted on /embark/for/[slug]/. */
   vertical?: string
-  /** Optional product pre-selection when mounted on a product-specific vertical page. */
+  /** Optional product pre-selection when mounted on a product-specific vertical page or demo handoff. */
   defaultProduct?: ContactProduct
+  /** Optional organisation role pre-selection (e.g. from the interactive demo role switcher). */
+  defaultRole?: PilotRole
 }
 
 function readFirstPartyUtms(): Record<string, string> {
@@ -370,6 +372,7 @@ export default function ContactForm({
   readProductQuery = false,
   vertical,
   defaultProduct,
+  defaultRole,
 }: ContactFormProps) {
   /* Unique per mount, so two mounts on one document cannot collide on an input id. The homepage has
      one today, but a duplicate id silently breaks every `label for=`, which is the kind of defect
@@ -391,7 +394,7 @@ export default function ContactForm({
     ...EMPTY,
     intent,
     product: defaultProduct ?? '',
-    role: defaultProduct === 'embark' ? 'Tour Operator' : '',
+    role: defaultRole ?? (defaultProduct === 'embark' ? 'Tour Operator' : ''),
   })
 
   const applyQueryProduct = useCallback((product: ContactProduct) => {

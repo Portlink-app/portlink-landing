@@ -157,7 +157,104 @@ try {
   const storedBrand = await page.evaluate(() => JSON.parse(localStorage.getItem('portlink:acquisition:v1:brand') || 'null'))
   assert.equal(storedBrand?.brand?.companyName, 'Hurtigruten')
   assert.equal(storedBrand?.brand?.brandColor, '#d52b1e')
+
+  // 2b. Interactive Embark demo (#demo-departures) -> interact -> bookings widget -> smooth transition to Account setup
+  await page.goto(`${base}/embark/#demo-departures`, { waitUntil: 'load' })
+  const demoDialog = page.locator('[data-testid="product-demo-dialog"]')
+  await demoDialog.waitFor({ state: 'visible' })
+  const departureStudio = demoDialog.locator('[data-testid="embark-departure-studio"]')
+  await departureStudio.waitFor({ state: 'visible' })
+  await departureStudio.getByRole('button', { name: /10-seat Coastal Kayaks/i }).click()
+  await departureStudio.locator('[data-testid="dispatch-capacity-warning"]').waitFor({ state: 'visible' })
+  await departureStudio.getByRole('button', { name: /MS Fjordsyn \(24 seats\)/i }).click()
+  assert.equal(await departureStudio.locator('[data-testid="dispatch-capacity-warning"]').count(), 0, 'Upgrading vessel should resolve capacity conflict')
+
+  await demoDialog.locator('button[data-topic="bookings"]').click()
+  const demoWidget = demoDialog.locator('[data-testid="embark-widget-preview"]')
+  await demoWidget.waitFor({ state: 'visible' })
+  await demoWidget.locator('.ev-widget-cta').click()
+  assert.match(await demoWidget.locator('.ev-widget-status').textContent(), /Sample hold active/i)
+
+  await demoDialog.locator('[data-testid="demo-header-signup-cta"]').click()
+  const signupPanel = demoDialog.locator('[data-testid="demo-signup-transition"]')
+  await signupPanel.waitFor({ state: 'visible' })
+  const signupCompany = signupPanel.locator('form[name="contact-who"] input[autocomplete="organization"]')
+  assert.equal(await signupCompany.inputValue(), 'Hurtigruten', 'Demo signup form should prefill visitor company name')
+  const signupOrg = signupPanel.locator('form[name="contact-who"] select:has(option[value="Tour Operator"])')
+  assert.equal(await signupOrg.inputValue(), 'Tour Operator', 'Embark demo signup form should preselect Tour Operator')
+
+  // 2c. Interactive Platform demo (#demo-planning) -> role switcher -> coordination -> Account setup
+  await page.goto(`${base}/platform/#demo-planning`, { waitUntil: 'load' })
+  await demoDialog.waitFor({ state: 'visible' })
+  await demoDialog.locator('[data-testid="portlink-live-workspace-sample"]').waitFor({ state: 'visible' })
+  await demoDialog.locator('button[data-topic="coordination"]').click()
+  await demoDialog.locator('[data-testid="platform-coordination-studio"]').waitFor({ state: 'visible' })
+  await demoDialog.locator('[data-testid="demo-nav-signup"]').click()
+  await signupPanel.waitFor({ state: 'visible' })
   await desktop.close()
+
+  // 2d. Non-reduced-motion desktop (1440x900, Lenis active): real mouse.wheel scroll inside demo dialog + restore on close
+  const motionDesktop = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' })
+  await motionDesktop.addCookies([{ name: 'pl_consent', value: 'v4.1.analytics-0_remember-0', url: base }])
+  const motionPage = await motionDesktop.newPage()
+  attachListeners(motionPage)
+
+  await motionPage.goto(`${base}/embark/#demo-departures`, { waitUntil: 'load' })
+  const motionDialog = motionPage.locator('[data-testid="product-demo-dialog"]')
+  await motionDialog.waitFor({ state: 'visible' })
+  await motionDialog.locator('[data-testid="embark-departure-studio"]').waitFor({ state: 'visible' })
+  await motionPage.waitForFunction(() => document.documentElement.classList.contains('lenis'), null, { timeout: 5000 })
+
+  const departuresBefore = await motionPage.evaluate(() => {
+    const dlg = document.querySelector('[data-testid="product-demo-dialog"]')
+    return { scrollTop: dlg?.scrollTop ?? 0, scrollHeight: dlg?.scrollHeight ?? 0, clientHeight: dlg?.clientHeight ?? 0, windowScrollY: window.scrollY }
+  })
+  assert.ok(departuresBefore.scrollHeight > departuresBefore.clientHeight, `Expected #demo-departures to overflow vertically (${departuresBefore.scrollHeight} <= ${departuresBefore.clientHeight})`)
+
+  await motionPage.mouse.move(720, 450)
+  await motionPage.mouse.wheel(0, 600)
+  await motionPage.waitForTimeout(300)
+
+  const departuresAfter = await motionPage.evaluate(() => {
+    const dlg = document.querySelector('[data-testid="product-demo-dialog"]')
+    return { scrollTop: dlg?.scrollTop ?? 0, windowScrollY: window.scrollY }
+  })
+  assert.ok(departuresAfter.scrollTop > 100, `#demo-departures dialog should scroll on mouse.wheel with Lenis active (got scrollTop=${departuresAfter.scrollTop})`)
+  assert.equal(departuresAfter.windowScrollY, 0, `Background page should stay locked while #demo-departures is open (got window.scrollY=${departuresAfter.windowScrollY})`)
+
+  // Switch to #demo-signup and verify scrolling when content exceeds viewport
+  await motionDialog.locator('[data-testid="demo-header-signup-cta"]').click()
+  await motionDialog.locator('[data-testid="demo-signup-transition"]').waitFor({ state: 'visible' })
+  await motionPage.waitForTimeout(150)
+
+  const signupMetrics = await motionPage.evaluate(() => {
+    const dlg = document.querySelector('[data-testid="product-demo-dialog"]')
+    return { scrollTop: dlg?.scrollTop ?? 0, scrollHeight: dlg?.scrollHeight ?? 0, clientHeight: dlg?.clientHeight ?? 0 }
+  })
+  if (signupMetrics.scrollHeight > signupMetrics.clientHeight) {
+    await motionPage.mouse.move(720, 450)
+    await motionPage.mouse.wheel(0, 600)
+    await motionPage.waitForTimeout(300)
+    const signupAfter = await motionPage.evaluate(() => {
+      const dlg = document.querySelector('[data-testid="product-demo-dialog"]')
+      return { scrollTop: dlg?.scrollTop ?? 0, windowScrollY: window.scrollY }
+    })
+    const expectedMin = Math.min(100, signupMetrics.scrollHeight - signupMetrics.clientHeight - 4)
+    assert.ok(signupAfter.scrollTop >= expectedMin, `#demo-signup dialog should scroll on mouse.wheel with Lenis active (got scrollTop=${signupAfter.scrollTop}, expected >=${expectedMin})`)
+    assert.equal(signupAfter.windowScrollY, 0, `Background page should stay locked while #demo-signup is open (got window.scrollY=${signupAfter.windowScrollY})`)
+  }
+
+  // Close dialog and verify normal page scrolling via Lenis is restored
+  await motionDialog.locator('button[aria-label="Close demo"]').click()
+  await motionDialog.waitFor({ state: 'detached' })
+  await motionPage.waitForTimeout(150)
+
+  await motionPage.mouse.move(720, 450)
+  await motionPage.mouse.wheel(0, 600)
+  await motionPage.waitForFunction(() => window.scrollY > 100, null, { timeout: 3000 })
+  const restoredScrollY = await motionPage.evaluate(() => window.scrollY)
+  assert.ok(restoredScrollY > 100, `Page scroll should be restored after closing demo dialog (got window.scrollY=${restoredScrollY})`)
+  await motionDesktop.close()
 
   // 3. HTTP checks: /start/?product=embark default 307 -> /#access and /api/access/ empty 400 validation
   const startRes = await fetch(`${base}/start/?product=embark`, { redirect: 'manual', signal: AbortSignal.timeout(5000) })

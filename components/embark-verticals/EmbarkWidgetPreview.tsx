@@ -5,6 +5,7 @@ import { Check, Minus, Plus } from 'lucide-react'
 import VisitorName from '@/components/brand/VisitorName'
 import { customerBrand } from '@/lib/customer-brand'
 import type { VerticalWidgetScenario } from '@/lib/embark-verticals/types'
+import './verticals.css'
 
 function formatMoney(amount: number, currency: 'NOK' | 'EUR'): string {
   const [intPart, decPart] = amount.toFixed(2).split('.')

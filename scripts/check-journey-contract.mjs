@@ -164,9 +164,24 @@ for (const token of [
   'PortlinkPdaFdaDiffSample',
   'EmbarkQuayCheckInSample',
   'EmbarkCruiseTradeBridge',
+  'EmbarkDepartureStudio',
+  'EmbarkWidgetPreview',
+  'PlatformCoordinationStudio',
 ]) {
   assert.ok(fragmentSrc.includes(token), `ProductFragment.tsx missing D14 stage integration: ${token}`)
 }
+const signupTransitionSrc = read('components/acquisition/DemoSignupTransition.tsx')
+for (const token of [
+  'resolveAcquisitionEntry(',
+  'resolveBrandHandoffForm(',
+  '<ContactForm',
+  'intent="pilot"',
+  'lockIntent',
+  'data-brand-scope=""',
+]) {
+  assert.ok(signupTransitionSrc.includes(token), `DemoSignupTransition.tsx missing required handoff token: ${token}`)
+}
+assert.ok(read('components/acquisition/DemoShell.tsx').includes('<ProductMark product={s.product}'), 'DemoShell must render ProductMark in the studio header')
 
 // The Your brand personalisation bar sits inline above each interactive demo (01.12.2026):
 // no old "Make it yours" page section, no BrandPanel crowding SiteHeader, and every demo mounts InlineBrandBar.

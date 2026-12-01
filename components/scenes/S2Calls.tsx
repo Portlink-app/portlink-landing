@@ -4,7 +4,7 @@
  * S2: port calls queue. Matches portlink-platform's CallsListParley and queue helpers
  * (src/modules/port-calls/components/calls-list-parley.tsx, src/lib/port-calls/queue.helpers.ts,
  * src/lib/port-calls/list-metrics.ts): real queue filters (All, Needs agent, Berth pending, Ready),
- * separate Berth status, 5-point Readiness tally, real call Status (In port, Confirmed, Draft),
+ * separate Berth status, 5-point Readiness tally, real call Status (In port, Confirmed, Planned),
  * and Agent appointment.
  *
  * Fictional lines, vessels and agencies; public Norwegian ports.
@@ -21,7 +21,7 @@ type Call = {
   berth: string
   berthTone: Tone
   readiness: string
-  status: 'In port' | 'Confirmed' | 'Draft'
+  status: 'In port' | 'Confirmed' | 'Planned'
   statusTone: Tone
   agent: string
 }
@@ -32,7 +32,7 @@ const calls: Call[] = [
   { vessel: 'Fjordway Maris',  line: 'Fjordway',        port: 'Bergen',    eta: '21 Sep 12:00', berth: 'Tentative',     berthTone: 'warning', readiness: '4/5', status: 'Confirmed', statusTone: 'primary', agent: 'Vestkyst Agency' },
   { vessel: 'Nordvik Polaris', line: 'Nordvik Line',    port: 'Ålesund',   eta: '22 Sep 07:30', berth: 'Confirmed',     berthTone: 'success', readiness: '4/5', status: 'Confirmed', statusTone: 'primary', agent: 'Nordvest Agency' },
   { vessel: 'Saltvik Vela',    line: 'Saltvik Cruises', port: 'Trondheim', eta: '23 Sep 09:00', berth: 'Requested',     berthTone: 'warning', readiness: '2/5', status: 'Confirmed', statusTone: 'primary', agent: 'Needs agent' },
-  { vessel: 'Fjordway Lyra',   line: 'Fjordway',        port: 'Stavanger', eta: '24 Sep 06:45', berth: 'Not requested', berthTone: 'neutral', readiness: '1/5', status: 'Draft',     statusTone: 'neutral', agent: 'Rogaland Port Services' },
+  { vessel: 'Fjordway Lyra',   line: 'Fjordway',        port: 'Stavanger', eta: '24 Sep 06:45', berth: 'Not requested', berthTone: 'neutral', readiness: '1/5', status: 'Planned',   statusTone: 'neutral', agent: 'Rogaland Port Services' },
 ]
 
 const filters = [
@@ -153,7 +153,9 @@ export default function S2Calls() {
                   <Caps style={{ fontSize: 13 }}>{lineOf(c)}</Caps>
                   <span style={{ color: 'var(--ds-text-3)', fontSize: 13 }}>·</span>
                   <span style={{ fontSize: 13, color: 'var(--ds-text-2)' }}>Berth: {c.berth}</span>
-                  <span style={{ color: 'var(--ds-text-3)', fontSize: 13 }}>·</span>
+                </div>
+
+                <div style={{ marginTop: 4 }}>
                   <span style={{ fontSize: 13, color: c.agent === 'Needs agent' ? 'var(--ds-danger)' : 'var(--ds-text-2)', fontWeight: c.agent === 'Needs agent' ? 600 : 400 }}>
                     {c.agent}
                   </span>

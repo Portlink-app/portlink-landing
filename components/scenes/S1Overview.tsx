@@ -15,7 +15,7 @@ type Widget = { title: string; value: string; note: string; span: number }
 
 const widgets: Widget[] = [
   { title: 'Arrivals, next 72 h',      value: '6',     note: '4 ready · 2 need action', span: 2 },
-  { title: 'Your tasks today',         value: '9',     note: '3 due today',             span: 1 },
+  { title: 'Your board',               value: '9',     note: '3 due today',             span: 1 },
   { title: 'PDAs by status',           value: '4',     note: '2 awaiting approval',     span: 1 },
   { title: 'Arrival readiness',        value: '84 %',  note: 'across next 7 days',      span: 1 },
   { title: 'The fleet, next 14 days',  value: '5',     note: 'vessels scheduled',       span: 1 },
@@ -25,7 +25,7 @@ const catalog = [
   'Certificates',
   'The season ahead',
   'Where PDA money goes',
-  'Departure reports to sign',
+  'Sails unapproved in 48 h',
   'Your next move',
 ]
 

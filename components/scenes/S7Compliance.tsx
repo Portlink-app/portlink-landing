@@ -96,7 +96,7 @@ export default function S7Compliance() {
               >
                 <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--ds-text-1)', display: 'inline-flex', alignItems: 'center', gap: 6, minWidth: 0 }}>
                   <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{c.name}</span>
-                  {c.isPandI ? <Pill tone="danger">P&amp;I</Pill> : null}
+                  {c.isPandI ? <Pill tone="info">P&amp;I</Pill> : null}
                 </span>
                 <span style={{ fontSize: 13, color: 'var(--ds-text-2)' }}>{c.vessel}</span>
                 <span style={{ fontSize: 13, color: 'var(--ds-text-2)' }}>{c.issuer}</span>
@@ -122,7 +122,10 @@ export default function S7Compliance() {
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 10 }}>
-                  <span style={{ fontSize: 13.5, fontWeight: 600, color: 'var(--ds-text-1)', lineHeight: 1.35 }}>{c.name}</span>
+                  <span style={{ fontSize: 13.5, fontWeight: 600, color: 'var(--ds-text-1)', lineHeight: 1.35, display: 'inline-flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                    <span>{c.name}</span>
+                    {c.isPandI ? <Pill tone="info">P&amp;I</Pill> : null}
+                  </span>
                   <span style={{ flexShrink: 0 }}><Pill tone={c.tone}>{c.status}</Pill></span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: 7, marginTop: 5, flexWrap: 'wrap' }}>

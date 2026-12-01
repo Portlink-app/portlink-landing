@@ -59,42 +59,46 @@ export default function PlatformExplorer() {
           <h2 className={styles.title}>Inside the platform</h2>
           <span className={styles.instruction}>Choose a surface. Previews use illustrative data.</span>
         </div>
-        <div className={styles.tabs} role="tablist" aria-label="Platform surfaces">
+        <div className={styles.tabsWrap}>
+          <div className={styles.tabs} role="tablist" aria-label="Platform surfaces">
+            {chapters.map((chapter, index) => {
+              const Icon = icons[index]
+              return (
+                <button key={chapter.id} ref={(node) => { tabs.current[index] = node }}
+                  id={`platform-tab-${chapter.id}`} role="tab" type="button"
+                  aria-selected={active === index} aria-controls={`platform-panel-${chapter.id}`}
+                  tabIndex={active === index ? 0 : -1} onClick={() => select(index)}
+                  onKeyDown={(event) => keyDown(event, index)}>
+                  <Icon size={16} aria-hidden="true" /><span>{chapter.label}</span>
+                </button>
+              )
+            })}
+          </div>
+        </div>
+        <div className={styles.shell}>
           {chapters.map((chapter, index) => {
-            const Icon = icons[index]
+            const Scene = chapter.component
             return (
-              <button key={chapter.id} ref={(node) => { tabs.current[index] = node }}
-                id={`platform-tab-${chapter.id}`} role="tab" type="button"
-                aria-selected={active === index} aria-controls={`platform-panel-${chapter.id}`}
-                tabIndex={active === index ? 0 : -1} onClick={() => select(index)}
-                onKeyDown={(event) => keyDown(event, index)}>
-                <Icon size={18} aria-hidden="true" /><span>{chapter.label}</span>
-              </button>
+              <div key={chapter.id} id={`platform-panel-${chapter.id}`} role="tabpanel" data-platform-panel
+                aria-labelledby={`platform-tab-${chapter.id}`} tabIndex={0}
+                hidden={active !== index} className={styles.panel}>
+                {/* Legacy section fragments remain real targets even before JavaScript is available. */}
+                {chapter.id !== 'dashboard' && <span id={chapter.id} className={styles.anchor} />}
+                <div className={styles.copy}>
+                  <div><h3>{chapter.title}</h3></div>
+                  <p>{chapter.body}</p>
+                </div>
+                <div className={styles.stage} data-brand-scope=""><Scene /></div>
+              </div>
             )
           })}
-        </div>
-        {chapters.map((chapter, index) => {
-          const Scene = chapter.component
-          return (
-            <div key={chapter.id} id={`platform-panel-${chapter.id}`} role="tabpanel" data-platform-panel
-              aria-labelledby={`platform-tab-${chapter.id}`} tabIndex={0}
-              hidden={active !== index} className={styles.panel}>
-              {/* Legacy section fragments remain real targets even before JavaScript is available. */}
-              {chapter.id !== 'dashboard' && <span id={chapter.id} className={styles.anchor} />}
-              <div className={styles.copy}>
-                <div><h3>{chapter.title}</h3></div>
-                <p>{chapter.body}</p>
-              </div>
-              <div className={styles.stage} data-brand-scope=""><Scene /></div>
-            </div>
-          )
-        })}
-        <div className={styles.footer}>
-          <span>Product interface preview <span aria-hidden="true">·</span> Illustrative data</span>
-          <button type="button" data-platform-next onClick={() => select((active + 1) % chapters.length, true)}>
-            {active === chapters.length - 1 ? 'Back to overview' : `Explore ${chapters[active + 1].label.toLowerCase()}`}
-            <ArrowRight size={16} aria-hidden="true" />
-          </button>
+          <div className={styles.footer}>
+            <span>Product interface preview <span aria-hidden="true">·</span> Illustrative data</span>
+            <button type="button" data-platform-next onClick={() => select((active + 1) % chapters.length, true)}>
+              {active === chapters.length - 1 ? 'Back to overview' : `Explore ${chapters[active + 1].label.toLowerCase()}`}
+              <ArrowRight size={16} aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </div>
     </section>

@@ -1,28 +1,39 @@
 'use client'
 
 /**
- * S7 — record / split. "Keep track of permits, certificates and compliance."
+ * S7: compliance / vessel certificates register. Matches portlink-platform's
+ * CertificatesView and certificate queries (src/modules/fleet/components/certificates-view.tsx,
+ * src/lib/queries/certificates.ts): schema-backed vessel_certificates register with
+ * SMC, ISSC, PSSC, MARPOL and flagged P&I rows, sorted soonest-expiry-first, with
+ * computed Expired / Expires in Nd (<=30d) / Valid / Replaced states.
  *
- * Wide: the register, with what expires when. Narrow: what needs attention
- * first, then the register — a phone reader wants the exception, not the list.
+ * No fabricated counter-signature workflow or automated renewal filing is shown.
  */
 
 import { AppFrame, Caps, Narrow, Num, Pill, Wide, type Tone } from './ui'
 
-type Doc = { name: string; issuer: string; validTo: string; state: string; tone: Tone }
+type CertRow = {
+  name: string
+  vessel: string
+  issuer: string
+  expires: string
+  status: string
+  tone: Tone
+  isPandI?: boolean
+}
 
-const docs: Doc[] = [
-  { name: 'Ship Sanitation Certificate', issuer: 'Port health, Oslo',   validTo: '14 Mar 2027', state: 'Valid',        tone: 'success' },
-  { name: 'Waste delivery receipt',      issuer: 'Havnegata Agency',    validTo: 'Per call',    state: 'Filed',        tone: 'success' },
-  { name: 'Pilot exemption certificate', issuer: 'Kystverket',          validTo: '06 Oct 2026', state: 'Expires soon', tone: 'warning' },
-  { name: 'Shorex operator insurance',   issuer: 'Fjord Excursions AS', validTo: '31 Dec 2026', state: 'Valid',        tone: 'success' },
-  { name: 'Security declaration (DoS)',  issuer: 'Port facility, Oslo', validTo: '19 Sep 2026', state: 'Renewal filed', tone: 'info' },
+const certs: CertRow[] = [
+  { name: 'P&I Certificate of Entry',                 vessel: 'Nordvik Aurora',  issuer: 'Gard P&I',     expires: '15 Sep 2026', status: 'Expired 4d ago', tone: 'danger',  isPandI: true },
+  { name: 'Safety Management Certificate (SMC)',      vessel: 'Nordvik Aurora',  issuer: 'DNV',          expires: '07 Oct 2026', status: 'Expires in 18d', tone: 'warning' },
+  { name: 'International Ship Security Cert (ISSC)',  vessel: 'Nordvik Polaris', issuer: 'DNV',          expires: '14 Mar 2027', status: 'Valid',          tone: 'success' },
+  { name: 'Passenger Ship Safety Cert (PSSC)',        vessel: 'Nordvik Aurora',  issuer: 'NMA',          expires: '19 May 2027', status: 'Valid',          tone: 'success' },
+  { name: 'IOPP Certificate (MARPOL Annex I)',        vessel: 'Nordvik Aurora',  issuer: 'DNV',          expires: '12 Aug 2026', status: 'Replaced',       tone: 'neutral' },
 ]
 
 const counts = [
-  { label: 'Valid', value: 3, tone: 'success' as Tone },
+  { label: 'Valid',              value: 2, tone: 'success' as Tone },
   { label: 'Expiring in 30 days', value: 1, tone: 'warning' as Tone },
-  { label: 'Awaiting counter-signature', value: 1, tone: 'info' as Tone },
+  { label: 'Expired',            value: 1, tone: 'danger'  as Tone },
 ]
 
 function Summary({ stacked = false }: { stacked?: boolean }) {
@@ -38,7 +49,7 @@ function Summary({ stacked = false }: { stacked?: boolean }) {
         <div
           key={c.label}
           style={{
-            border: 0,
+            border: '1px solid var(--ds-border-1)',
             borderRadius: 'var(--ds-radius-md)',
             padding: '10px 12px',
             background: 'var(--ds-surface-2)',
@@ -62,29 +73,35 @@ export default function S7Compliance() {
   return (
     <>
       <Wide>
-        <AppFrame title="Permits and certificates" meta={<Caps>Nordvik Aurora · Oslo</Caps>}>
+        <AppFrame title="Compliance · Vessel certificates" meta={<Caps>Soonest expiry first</Caps>}>
           <Summary />
-          <div style={{ marginTop: 14, border: 0, background: 'var(--ds-surface-2)', borderRadius: 'var(--ds-radius-md)', overflow: 'hidden' }}>
-            <div style={{ display: 'grid', gridTemplateColumns: '1.8fr 1.3fr 1fr 1.1fr', padding: '9px 14px', background: 'var(--ds-surface-2)', borderBottom: '1px solid var(--ds-border-1)' }}>
-              {['Document', 'Issued by', 'Valid to', 'State'].map((h) => <Caps key={h}>{h}</Caps>)}
+          <div style={{ marginTop: 14, border: '1px solid var(--ds-border-1)', background: 'var(--ds-surface-2)', borderRadius: 'var(--ds-radius-md)', overflow: 'hidden' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '2fr 1.1fr 0.85fr 0.95fr 1.1fr', gap: 8, padding: '9px 14px', background: 'var(--ds-surface-2)', borderBottom: '1px solid var(--ds-border-1)' }}>
+              {['Certificate', 'Vessel', 'Issuer', 'Expires', 'Status'].map((h) => <Caps key={h}>{h}</Caps>)}
             </div>
-            {docs.map((d, i) => (
+            {certs.map((c, i) => (
               <div
-                key={d.name}
+                key={`${c.name}-${c.expires}`}
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: '1.8fr 1.3fr 1fr 1.1fr',
+                  gridTemplateColumns: '2fr 1.1fr 0.85fr 0.95fr 1.1fr',
+                  gap: 8,
                   alignItems: 'center',
-                  padding: '11px 14px',
-                  paddingLeft: d.tone === 'warning' ? 11 : 14,
-                  borderBottom: i === docs.length - 1 ? 'none' : '1px solid var(--ds-border-1)',
-                  borderLeft: d.tone === 'warning' ? '3px solid var(--ds-warning)' : 'none',
+                  padding: '10px 14px',
+                  paddingLeft: c.tone === 'danger' || c.tone === 'warning' ? 11 : 14,
+                  borderBottom: i === certs.length - 1 ? 'none' : '1px solid var(--ds-border-1)',
+                  borderLeft: c.tone === 'danger' ? '3px solid var(--ds-danger)' : c.tone === 'warning' ? '3px solid var(--ds-warning)' : 'none',
+                  opacity: c.tone === 'neutral' ? 0.72 : 1,
                 }}
               >
-                <span style={{ fontSize: 13, fontWeight: 500, color: 'var(--ds-text-1)' }}>{d.name}</span>
-                <span style={{ fontSize: 13, color: 'var(--ds-text-2)' }}>{d.issuer}</span>
-                <Num style={{ color: 'var(--ds-text-2)' }}>{d.validTo}</Num>
-                <span><Pill tone={d.tone}>{d.state}</Pill></span>
+                <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--ds-text-1)', display: 'inline-flex', alignItems: 'center', gap: 6, minWidth: 0 }}>
+                  <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{c.name}</span>
+                  {c.isPandI ? <Pill tone="danger">P&amp;I</Pill> : null}
+                </span>
+                <span style={{ fontSize: 13, color: 'var(--ds-text-2)' }}>{c.vessel}</span>
+                <span style={{ fontSize: 13, color: 'var(--ds-text-2)' }}>{c.issuer}</span>
+                <Num style={{ color: 'var(--ds-text-2)' }}>{c.expires}</Num>
+                <span><Pill tone={c.tone}>{c.status}</Pill></span>
               </div>
             ))}
           </div>
@@ -92,26 +109,29 @@ export default function S7Compliance() {
       </Wide>
 
       <Narrow>
-        <AppFrame title="Permits and certificates" meta={<Caps>Nordvik Aurora</Caps>}>
+        <AppFrame title="Compliance · Certificates" meta={<Caps>Soonest first</Caps>}>
           <Summary stacked />
           <div style={{ marginTop: 14 }}>
-            {docs.map((d, i) => (
+            {certs.map((c, i) => (
               <div
-                key={d.name}
+                key={`${c.name}-${c.expires}`}
                 style={{
                   padding: '12px 0',
                   borderTop: i === 0 ? 'none' : '1px solid var(--ds-border-1)',
+                  opacity: c.tone === 'neutral' ? 0.72 : 1,
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 10 }}>
-                  <span style={{ fontSize: 13.5, fontWeight: 600, color: 'var(--ds-text-1)', lineHeight: 1.35 }}>{d.name}</span>
-                  <span style={{ flexShrink: 0 }}><Pill tone={d.tone}>{d.state}</Pill></span>
+                  <span style={{ fontSize: 13.5, fontWeight: 600, color: 'var(--ds-text-1)', lineHeight: 1.35 }}>{c.name}</span>
+                  <span style={{ flexShrink: 0 }}><Pill tone={c.tone}>{c.status}</Pill></span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: 7, marginTop: 5, flexWrap: 'wrap' }}>
-                  <span style={{ fontSize: 13, color: 'var(--ds-text-3)' }}>{d.issuer}</span>
+                  <span style={{ fontSize: 13, color: 'var(--ds-text-2)' }}>{c.vessel}</span>
                   <span style={{ color: 'var(--ds-text-3)', fontSize: 13 }}>·</span>
-                  <Num style={{ fontSize: 13, color: d.tone === 'warning' ? 'var(--ds-warning)' : 'var(--ds-text-3)', fontWeight: d.tone === 'warning' ? 600 : 400 }}>
-                    to {d.validTo}
+                  <span style={{ fontSize: 13, color: 'var(--ds-text-2)' }}>{c.issuer}</span>
+                  <span style={{ color: 'var(--ds-text-3)', fontSize: 13 }}>·</span>
+                  <Num style={{ fontSize: 13, color: c.tone === 'danger' ? 'var(--ds-danger)' : 'var(--ds-text-2)', fontWeight: c.tone === 'danger' ? 600 : 400 }}>
+                    {c.expires}
                   </Num>
                 </div>
               </div>

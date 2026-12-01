@@ -40,7 +40,7 @@
 [data-unified] .unified-products-resources { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 12px 16px; border-radius: var(--ds-radius-md); background: var(--ds-surface-2); font-size: 14px; }
 [data-unified] .unified-products-resources a { padding: 4px 0; color: var(--ds-text-2); font-weight: 500; text-decoration: none; }
 [data-unified] .unified-products-resources a:hover, [data-unified] .unified-products-resources a[aria-current="page"] { color: var(--ds-accent); text-decoration: underline; }
-@media (prefers-reduced-motion: reduce) { [data-unified] .unified-products[open] .unified-products-panel { animation: none; } }
+@media (prefers-reduced-motion: reduce) { html:not([data-motion="on"]) [data-unified] .unified-products[open] .unified-products-panel { animation: none; } }
 html[data-motion="off"] [data-unified] .unified-products[open] .unified-products-panel { animation: none; }
 [data-unified] .unified-menu { position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; border: 0; padding: 20px; background: var(--ds-canvas); color: var(--ds-text-1); overflow-y: auto; }
 [data-unified] .unified-menu-top { display: flex; justify-content: space-between; align-items: center; }
@@ -87,8 +87,8 @@ html[data-motion="off"] [data-unified] .unified-products[open] .unified-products
 [data-unified] .u-chapter[data-tone="surface"] { background: var(--ds-surface-1); }
 [data-unified] .u-chapter[data-ds-scope="brand"] .interactive-link { color: var(--ds-accent); }
 /* Splits sit on the column tracks (grid contract, ASSESSMENT F4): every block starts on a column line. */
-[data-unified] :is(.u-intro, .u-pair, .u-suite-row, .u-role-panel) { display: grid; grid-template-columns: var(--u-tracks); column-gap: var(--u-gap); }
-[data-unified] :is(.u-intro, .u-pair, .u-suite-row, .u-role-panel) > * { grid-column: 1 / -1; min-width: 0; }
+[data-unified] :is(.u-intro, .u-pair, .u-suite-head, .u-role-panel) { display: grid; grid-template-columns: var(--u-tracks); column-gap: var(--u-gap); }
+[data-unified] :is(.u-intro, .u-pair, .u-suite-head, .u-role-panel) > * { grid-column: 1 / -1; min-width: 0; }
 [data-unified] .u-intro { row-gap: 24px; align-items: end; margin-bottom: 48px; }
 [data-unified] .u-intro p { color: var(--ds-text-1); }
 [data-unified] .u-intro--stack { align-items: start; }
@@ -97,18 +97,21 @@ html[data-motion="off"] [data-unified] .unified-products[open] .unified-products
 [data-unified] .u-copy > * + * { margin-top: 20px; }
 [data-unified] .u-copy h3 + p { margin-top: 12px; }
 [data-unified] .u-points { display: grid; gap: 24px; margin-top: 32px; list-style: none; padding: 0; }
-[data-unified] .u-points li { display: grid; gap: 4px; }
+[data-unified] .u-points li { display: grid; gap: 4px; align-content: start; }
 [data-unified] .u-points strong { font-family: var(--ds-font-display); font-size: var(--type-h3); font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; }
 [data-unified] .u-points--cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px var(--u-gap); }
-/* Company suite: three paired product rows, alternating sides. */
+[data-unified] .u-points--tri { grid-template-columns: var(--u-tracks); gap: 32px var(--u-gap); }
+[data-unified] .u-points--tri li { grid-column: 1 / -1; }
+/* Company suite: three full-width product rows, header band above complete 16:10 evidence. */
 [data-unified] .u-suite { display: grid; gap: 96px; }
-[data-unified] .u-suite-row { row-gap: 32px; align-items: center; }
+[data-unified] .u-suite-row { display: grid; gap: 32px; }
+[data-unified] .u-suite-head { row-gap: 20px; align-items: end; }
 [data-unified] .u-product-name { display: inline-flex; align-items: center; gap: 12px; font: 600 var(--type-h3)/1.2 var(--ds-font-display); letter-spacing: -0.015em; }
 [data-unified] .u-product-name img { width: 40px; height: 40px; }
 [data-unified] .unified-hero-product { margin-bottom: 24px; font: 600 20px/1 var(--ds-font-display); letter-spacing: -0.01em; }
 [data-unified] .unified-footer nav .product-mark { gap: 8px; }
-/* Company roles: a large link index, not cards. */
-[data-unified] .u-roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 64px; list-style: none; padding: 0; }
+/* Company roles: a large link index on exact column tracks, not cards. */
+[data-unified] .u-roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--u-gap); list-style: none; padding: 0; }
 [data-unified] .u-roles li { padding-block: 24px; }
 [data-unified] .u-roles a { font: 600 var(--type-h3)/1.2 var(--ds-font-display); letter-spacing: -0.015em; color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .22em; }
 [data-unified] .u-roles a:hover { color: var(--ds-accent); }
@@ -132,6 +135,7 @@ html[data-motion="off"] [data-unified] .unified-products[open] .unified-products
 [data-unified] .u-pilot-list { columns: 2; column-gap: 64px; padding-left: 1.2em; }
 [data-unified] .u-pilot-list li { break-inside: avoid; padding-block: 8px; font-size: var(--type-body); line-height: 1.5; }
 [data-unified] .u-status { font-size: var(--type-small); font-weight: 700; }
+[data-unified] .u-status--after { margin-top: 24px; }
 [data-unified] .u-figures-single { margin-top: 64px; }
 [data-unified] .u-next--row { margin-top: 48px; }
 [data-unified] .u-next { display: flex; flex-wrap: wrap; gap: 16px 32px; margin-top: 32px; }
@@ -159,7 +163,7 @@ html[data-motion="off"] [data-unified] .unified-products[open] .unified-products
 [data-unified] .u-role-panel { row-gap: 24px; }
 @media (min-width: 1024px) {
   /* intro 1-7 | 8-12; pair copy 1-5 | media 7-12 (flip: media 1-6 | copy 8-12; even 1-6 | 7-12);
-     suite copy 1-4 | media 6-12, even rows media 1-7 | copy 9-12; role panel 1-6 | 7-12. */
+     suite head title 1-5 | copy 7-12 above full-width 12-col evidence; role panel 1-6 | 7-12. */
   [data-unified] .u-intro:not(.u-intro--stack) > :first-child { grid-column: 1 / span 7; }
   [data-unified] .u-intro:not(.u-intro--stack) > :nth-child(2) { grid-column: 8 / -1; }
   [data-unified] .u-pair > :first-child { grid-column: 1 / span 5; grid-row: 1; }
@@ -168,10 +172,9 @@ html[data-motion="off"] [data-unified] .unified-products[open] .unified-products
   [data-unified] .u-pair--flip > :nth-child(2) { grid-column: 1 / span 6; }
   [data-unified] .u-pair--even > :first-child { grid-column: 1 / span 6; }
   [data-unified] .u-pair--even > :nth-child(2) { grid-column: 7 / -1; }
-  [data-unified] .u-suite-row > :first-child { grid-column: 1 / span 4; grid-row: 1; }
-  [data-unified] .u-suite-row > :nth-child(2) { grid-column: 6 / -1; grid-row: 1; }
-  [data-unified] .u-suite-row:nth-child(even) > :first-child { grid-column: 9 / -1; }
-  [data-unified] .u-suite-row:nth-child(even) > :nth-child(2) { grid-column: 1 / span 7; }
+  [data-unified] .u-suite-head > :first-child { grid-column: 1 / span 5; }
+  [data-unified] .u-suite-head > :nth-child(2) { grid-column: 7 / -1; }
+  [data-unified] .u-points--tri li { grid-column: span 4; }
   [data-unified] .u-role-panel > :first-child { grid-column: 1 / span 6; }
   [data-unified] .u-role-panel > :nth-child(2) { grid-column: 7 / -1; }
 }
@@ -280,8 +283,8 @@ html[data-intro] [data-unified] .unified-hero-evidence { animation: u-open 0.95s
    region, with the three steps listed below; phones get the coded surface. */
 /* Steps on the column tracks: thirds of 12 from 1024 px, two per row on 8, stacked on 4. */
 [data-unified] .u-camera-steps { display: grid; grid-template-columns: var(--u-tracks); gap: 24px var(--u-gap); margin: 24px 0 0; padding: 0; list-style: none; }
-[data-unified] .u-camera-steps li { grid-column: span 4; }
-[data-unified] .u-camera-steps li { display: grid; gap: 8px; align-content: start; }
+[data-unified] .u-camera-steps li { grid-column: span 4; display: grid; gap: 8px; align-content: start; }
+[data-unified] .u-camera-steps .u-step-head { display: grid; gap: 4px; align-content: start; }
 [data-unified] .u-camera-steps .u-step-count { font-size: var(--type-small); color: var(--ds-text-2); font-variant-numeric: tabular-nums; }
 [data-unified] .u-camera-steps strong { font: 600 var(--type-h3)/1.2 var(--ds-font-display); letter-spacing: -0.015em; }
 [data-unified] .u-camera-steps p { margin: 0; color: var(--ds-text-1); }
@@ -290,29 +293,31 @@ html[data-intro] [data-unified] .unified-hero-evidence { animation: u-open 0.95s
 [data-unified] .u-step-trigger[aria-pressed="true"] { border-color: var(--ds-accent); background: var(--ds-surface-1); }
 [data-unified] .u-camera-live { min-width: 0; }
 [data-unified] .u-camera-bar { display: none; }
-/* Live (fine pointer, 1024px and up, motion allowed): decided before paint by html[data-intro] (set
-   only when motion is allowed) so the reserved height is in the first layout (no shift on hydration).
-   The camera pans at a fixed readable scale; the note docks beside it (1200px and up) or below it. */
-@media (pointer: fine) and (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-  html[data-intro]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] { height: calc(100vh + var(--steps, 3) * 40vh); }
-  html[data-intro]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-sticky { position: sticky; top: 88px; }
-  html[data-intro]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-frame { position: relative; max-width: calc((100vh - 200px) * 1.6); margin-inline: auto; }
-  html[data-intro]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-steps { grid-template-columns: minmax(0, 1fr); }
-  html[data-intro]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-steps li { grid-area: 1 / 1; align-self: center; opacity: 0; visibility: hidden; }
-  html[data-intro]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-steps li:first-child { opacity: 1; visibility: visible; }
-  html[data-intro]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-bar { display: block; position: absolute; left: 0; right: 0; top: -12px; height: 3px; z-index: 2; border-radius: 4px; overflow: hidden; background: var(--ds-surface-3); }
-  html[data-intro]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-bar span { display: block; height: 100%; background: var(--ds-accent); transform: scaleX(0); transform-origin: 0 50%; }
-}
-@media (pointer: fine) and (min-width: 1200px) and (prefers-reduced-motion: no-preference) {
-  html[data-intro]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-frame { display: grid; grid-template-columns: var(--u-tracks); column-gap: var(--u-gap); align-items: center; max-width: calc((100vh - 200px) * 1.6 * 12 / 9); margin-inline: 0; }
-  html[data-intro]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-frame > :is(.cap, .u-camera-live) { grid-column: 4 / -1; grid-row: 1; }
-  html[data-intro]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-steps { grid-column: 1 / span 3; grid-row: 1; margin: 0; }
+/* Live (fine pointer, 1024px and up, motion ready): decided before paint by html[data-motion-ready]
+   so reserved height is in the first layout (no shift) and Motion off -> Motion on cleanly restores
+   sticky pan without replaying hero entrance keyframes (html[data-intro]). The full 12-column width
+   of the capture or live surface stays uncropped horizontally below the step header. */
+@media (pointer: fine) and (min-width: 1024px) {
+  html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] { height: calc(100vh + var(--steps, 3) * 40vh); }
+  html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-sticky { position: sticky; top: 88px; }
+  html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-frame { position: relative; display: flex; flex-direction: column; gap: 16px; }
+  html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-frame > :is(.cap, .u-camera-live) { order: 2; }
+  html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-frame > .cap .cap-raster { --frame-h: min(calc(100cqw / var(--ar)), calc(100vh - 224px)); }
+  html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-frame > .cap .cap-spotlight-layer { display: block; }
+  html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-steps { order: 1; grid-template-columns: minmax(0, 1fr); margin: 0; padding-top: 12px; }
+  html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-steps li { grid-area: 1 / 1; grid-template-columns: var(--u-tracks); column-gap: var(--u-gap); align-items: end; opacity: 0; visibility: hidden; }
+  html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-steps li .u-step-trigger { grid-column: 1 / -1; grid-template-columns: var(--u-tracks); column-gap: var(--u-gap); align-items: end; padding: 0; border-color: transparent; background: transparent; }
+  html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-steps li .u-step-head { grid-column: 1 / span 5; }
+  html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-steps li p { grid-column: 6 / -1; }
+  html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-steps li:first-child { opacity: 1; visibility: visible; }
+  html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-bar { display: block; position: absolute; left: 0; right: 0; top: 0; height: 3px; z-index: 2; border-radius: 4px; overflow: hidden; background: var(--ds-surface-3); }
+  html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-bar span { display: block; height: 100%; background: var(--ds-accent); transform: scaleX(0); transform-origin: 0 50%; }
 }
 @media (max-width: 767px) { [data-unified] .u-camera-steps { row-gap: 16px; } [data-unified] .u-camera-steps li { grid-column: 1 / -1; } }
 
-/* Safety net: no CSS motion for reduced motion or Motion off, whatever the attributes say. */
+/* Safety net: no CSS motion for reduced motion (unless explicitly opted in) or Motion off. */
 @media (prefers-reduced-motion: reduce) {
-  html[data-intro] [data-unified] * { animation: none !important; }
+  html:not([data-motion="on"]) [data-unified] * { animation: none !important; }
 }
 html[data-motion="off"] [data-unified] * { animation: none !important; }
 

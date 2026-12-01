@@ -215,8 +215,8 @@ function WheelhousePipelineBody() {
   )
 }
 
-export default function ProductSurface({ surface, data, decorative = true, compact = false, phone = false, className }: {
-  surface?: SurfaceKey; data?: ProductSurfaceData; decorative?: boolean; compact?: boolean; phone?: boolean; className?: string
+export default function ProductSurface({ surface, data, decorative = true, compact = false, phone = false, maxRows, className }: {
+  surface?: SurfaceKey; data?: ProductSurfaceData; decorative?: boolean; compact?: boolean; phone?: boolean; maxRows?: number; className?: string
 }) {
   const s = data ?? (surface ? PRODUCT_SURFACES[surface] : undefined)
   if (!s) return null
@@ -253,8 +253,20 @@ export default function ProductSurface({ surface, data, decorative = true, compa
   }
 
   const dynamicEmbarkContext = s.context.startsWith(EMBARK_SAMPLE_COMPANY)
+  const rows = maxRows != null ? s.rows.slice(0, maxRows) : s.rows
+  const hiddenCount = s.rows.length - rows.length
   return (
-    <div className={['ps', className].filter(Boolean).join(' ')} data-ui="" data-surface={surface ?? 'custom'} data-product={s.product} data-theme="light" data-compact={compact ? '' : undefined} data-phone={phone ? '' : undefined} aria-hidden={decorative ? true : undefined}>
+    <div
+      className={['ps', className].filter(Boolean).join(' ')}
+      data-ui=""
+      data-surface={surface ?? 'custom'}
+      data-product={s.product}
+      data-theme="light"
+      data-compact={compact ? '' : undefined}
+      data-phone={phone ? '' : undefined}
+      data-capped={maxRows != null ? '' : undefined}
+      aria-hidden={decorative ? true : undefined}
+    >
       <div className="ps-in">
         <p className="ps-context">
           <ProductMark product={s.product} size={16} showName={false} />
@@ -279,13 +291,14 @@ export default function ProductSurface({ surface, data, decorative = true, compa
         )}
         <p className="ps-list-title">{s.listTitle}</p>
         <ul className="ps-rows">
-          {s.rows.map((row, i) => (
+          {rows.map((row, i) => (
             <li key={i}>
               <span className="ps-row-text"><span className="ps-row-lead">{row.lead}</span>{row.sub && <span className="ps-row-sub">{row.sub}</span>}</span>
               <span className="ps-chip" data-tone={row.tone}>{row.status}</span>
             </li>
           ))}
         </ul>
+        {hiddenCount > 0 && <p className="ps-more">+{hiddenCount} more</p>}
       </div>
     </div>
   )

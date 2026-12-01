@@ -42,7 +42,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 
 /** Same scope as scripts/lint-dashes.mjs: the code that renders portlink.app's own pages. */
 const INCLUDE_DIRS = ['app', 'components', 'hooks']
-const EXCLUDE_PREFIXES = ['app/_ds/', 'app/seatrade/', 'components/seatrade/']
+const EXCLUDE_PREFIXES = ['app/_ds/', 'app/(default)/seatrade/', 'components/seatrade/']
 const EXTS = ['.ts', '.tsx']
 
 /**

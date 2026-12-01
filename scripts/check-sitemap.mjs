@@ -35,11 +35,11 @@ const nextConfig = (await import('../next.config.ts')).default
 
 const ISOLATED = { 'app/harbour/page.tsx': '/harbour/' }
 const DYNAMIC = {
-  'app/(product)/portlink/[topic]': topics.platform.map(t => `/portlink/${t.id}/`),
-  'app/(product)/embark/[topic]': topics.embark.map(t => `/embark/${t.id}/`),
-  'app/(product)/embark/for/[slug]': PUBLISHED_VERTICALS.map(v => verticalHref(v.slug)),
-  'app/(product)/embark/help/[category]/[slug]': helpDocs().map(d => d.href),
-  'app/(product)/embark/guides/[slug]': guideDocs().map(d => d.href),
+  'app/(default)/(product)/portlink/[topic]': topics.platform.map(t => `/portlink/${t.id}/`),
+  'app/(default)/(product)/embark/[topic]': topics.embark.map(t => `/embark/${t.id}/`),
+  'app/(default)/(product)/embark/for/[slug]': PUBLISHED_VERTICALS.map(v => verticalHref(v.slug)),
+  'app/(default)/(product)/embark/help/[category]/[slug]': helpDocs().map(d => d.href),
+  'app/(default)/(product)/embark/guides/[slug]': guideDocs().map(d => d.href),
 }
 
 function pageFiles(dir) {
@@ -115,8 +115,8 @@ const real = { files, read, routes: SITE_ROUTES, listed: sitemap().map(e => e.ur
 if (process.argv.includes('--selftest')) {
   const cases = [
     ['a build CONTEXT that is not inlined', { ...real, inlined: undefined }],
-    ['a page without robotsFor', { ...real, read: f => (f === 'app/team/page.tsx' ? 'export const metadata = {}' : read(f)) }],
-    ['a page with hand-set robots', { ...real, read: f => (f === 'app/privacy/page.tsx' ? read(f) + "\nconst x = { robots: { index: false } }" : read(f)) }],
+    ['a page without robotsFor', { ...real, read: f => (f === 'app/(default)/team/page.tsx' ? 'export const metadata = {}' : read(f)) }],
+    ['a page with hand-set robots', { ...real, read: f => (f === 'app/(default)/privacy/page.tsx' ? read(f) + "\nconst x = { robots: { index: false } }" : read(f)) }],
     ['a page file with no registry entry', { ...real, files: [...files, 'app/pricing/page.tsx'], read: f => (f === 'app/pricing/page.tsx' ? "robotsFor('/pricing/')" : read(f)) }],
     ['a registry page with no file', { ...real, routes: [...SITE_ROUTES, { path: '/ghost/', index: false, follow: true, status: 200 }] }],
     ['an indexable route missing from the sitemap', { ...real, listed: real.listed.filter(u => !u.endsWith('/wheelhouse/')) }],

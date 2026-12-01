@@ -189,7 +189,7 @@ export const VOYAGE_TOTAL_NM = 257.0
 export const VOYAGE_LEGS: readonly VoyageLeg[] = [
   {
     id: 'leg-1',
-    index: '01',
+    index: '1',
     from: 'Bergen',
     fromCode: 'NOBGO',
     to: 'Florø',
@@ -207,7 +207,7 @@ export const VOYAGE_LEGS: readonly VoyageLeg[] = [
   },
   {
     id: 'leg-2',
-    index: '02',
+    index: '2',
     from: 'Florø',
     fromCode: 'NOFRO',
     to: 'Ålesund',
@@ -225,7 +225,7 @@ export const VOYAGE_LEGS: readonly VoyageLeg[] = [
   },
   {
     id: 'leg-3',
-    index: '03',
+    index: '3',
     from: 'Ålesund',
     fromCode: 'NOAES',
     to: 'Molde',

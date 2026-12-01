@@ -3,7 +3,9 @@
 import { useState } from 'react'
 import { ArrowRight, Film as FilmIcon, Layers, MonitorPlay, ShoppingBag } from 'lucide-react'
 import Film from '@/components/clone/Film'
-import { EMBARK_D14_ASSETS, PORTLINK_D14_ASSETS } from '@/components/product/d14Assets'
+import { PORTLINK_D14_ASSETS } from '@/components/product/d14Assets'
+import EmbarkDispatchSurface from '@/components/embark-surfaces/EmbarkDispatchSurface'
+import EmbarkWidgetInvoicesSurface from '@/components/embark-surfaces/EmbarkWidgetInvoicesSurface'
 import {
   EmbarkCruiseTradeBridge,
   EmbarkQuayCheckInSample,
@@ -227,8 +229,8 @@ export default function ProductFragment({
               className={`${styles.subTabBtn} ${embarkDeparturesTab === 'clip' ? styles.subTabBtnActive : ''}`}
               onClick={() => setEmbarkDeparturesTab('clip')}
             >
-              <FilmIcon size={15} aria-hidden="true" />
-              Product clip
+              <MonitorPlay size={15} aria-hidden="true" />
+              Fleet &amp; guide roster
             </button>
           </div>
 
@@ -238,19 +240,10 @@ export default function ProductFragment({
               onContinueToSignup={onContinueToSignup}
             />
           ) : (
-            <figure className="unified-evidence">
-              <CaptureFrame asset={UNIFIED_MEDIA.dispatch}>
-                <Film
-                  src={EMBARK_D14_ASSETS.ch3DispatchRoster.filmBase}
-                  poster={EMBARK_D14_ASSETS.ch3DispatchRoster.desktop}
-                  alt={UNIFIED_MEDIA.dispatch.alt}
-                  width={EMBARK_D14_ASSETS.ch3DispatchRoster.width}
-                  height={EMBARK_D14_ASSETS.ch3DispatchRoster.height}
-                  className="u-film-media"
-                />
-              </CaptureFrame>
-              <figcaption>Embark dispatch. Historical demonstration data.</figcaption>
-            </figure>
+            <EmbarkDispatchSurface
+              onInteract={onInteract}
+              onContinueToSignup={onContinueToSignup}
+            />
           )}
         </div>
       )}
@@ -324,7 +317,7 @@ export default function ProductFragment({
 
           {embarkBookingsTab === 'trade' && <EmbarkCruiseTradeBridge />}
 
-          {embarkBookingsTab === 'screen' && <ProductEvidence asset={UNIFIED_MEDIA.bookings} />}
+          {embarkBookingsTab === 'screen' && <EmbarkWidgetInvoicesSurface />}
         </div>
       )}
     </div>

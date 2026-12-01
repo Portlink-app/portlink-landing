@@ -3,6 +3,7 @@ import Link from 'next/link'
 import UnifiedShell from '@/components/unified/UnifiedShell'
 import Showreel from '@/components/showreel/Showreel'
 import ProductEvidence from '@/components/unified/ProductEvidence'
+import EmbarkDeparturesSurface from '@/components/embark-surfaces/EmbarkDeparturesSurface'
 import ContextualGallery from '@/components/unified/ContextualGallery'
 import AccessSection from '@/components/sections/AccessSection'
 import PlatformExplorer from '@/components/scenes/PlatformExplorer'
@@ -91,7 +92,14 @@ export default function Home() {
                 <p>{product.body}</p>
                 <p><Link href={PRODUCT_MARKS[product.product].href} className="interactive-link">{product.cta}</Link></p>
               </div>
-              <ProductEvidence asset={product.asset} span={7} />
+              {product.product === 'embark' ? (
+                <figure className="unified-evidence">
+                  <EmbarkDeparturesSurface compact />
+                  <figcaption>Embark departures board. Live interactive preview.</figcaption>
+                </figure>
+              ) : (
+                <ProductEvidence asset={product.asset} span={7} />
+              )}
             </article>
           ))}
         </div>

@@ -285,6 +285,10 @@ html[data-intro] [data-unified] .unified-hero-evidence { animation: u-open 0.95s
 [data-unified] .u-camera-steps .u-step-count { font-size: var(--type-small); color: var(--ds-text-2); font-variant-numeric: tabular-nums; }
 [data-unified] .u-camera-steps strong { font: 600 var(--type-h3)/1.2 var(--ds-font-display); letter-spacing: -0.015em; }
 [data-unified] .u-camera-steps p { margin: 0; color: var(--ds-text-1); }
+[data-unified] .u-step-trigger { display: grid; gap: 8px; align-content: start; width: 100%; padding: 12px; border: 1px solid transparent; border-radius: var(--ds-radius-md); background: transparent; color: inherit; text-align: left; }
+[data-unified] .u-step-trigger:hover { background: var(--ds-surface-1); }
+[data-unified] .u-step-trigger[aria-pressed="true"] { border-color: var(--ds-accent); background: var(--ds-surface-1); }
+[data-unified] .u-camera-live { min-width: 0; }
 [data-unified] .u-camera-bar { display: none; }
 /* Live (fine pointer, 1024px and up, motion allowed): decided before paint by html[data-intro] (set
    only when motion is allowed) so the reserved height is in the first layout (no shift on hydration).
@@ -301,7 +305,7 @@ html[data-intro] [data-unified] .unified-hero-evidence { animation: u-open 0.95s
 }
 @media (pointer: fine) and (min-width: 1200px) and (prefers-reduced-motion: no-preference) {
   html[data-intro]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-frame { display: grid; grid-template-columns: var(--u-tracks); column-gap: var(--u-gap); align-items: center; max-width: calc((100vh - 200px) * 1.6 * 12 / 9); margin-inline: 0; }
-  html[data-intro]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-frame > .cap { grid-column: 4 / -1; grid-row: 1; }
+  html[data-intro]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-frame > :is(.cap, .u-camera-live) { grid-column: 4 / -1; grid-row: 1; }
   html[data-intro]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-steps { grid-column: 1 / span 3; grid-row: 1; margin: 0; }
 }
 @media (max-width: 767px) { [data-unified] .u-camera-steps { row-gap: 16px; } [data-unified] .u-camera-steps li { grid-column: 1 / -1; } }

@@ -37,14 +37,20 @@
 /* Compact: the Products menu thumbnail. Title, KPI and two rows. */
 .ps[data-compact] .ps-meta, .ps[data-compact] .ps-kpi-note, .ps[data-compact] .ps-list-title { display: none; }
 .ps[data-compact] .ps-rows li:nth-child(n + 3) { display: none; }
+.ps[data-capped] .ps-in { -webkit-mask-image: none; mask-image: none; }
+[data-unified] .ps .ps-more { color: var(--ds-text-2); font-size: max(12px, calc(var(--ps-f) * 0.84)); font-weight: 600; padding-top: 4px; }
 /* Phone: a portrait record in a phone-shaped frame (the turned hero panel). */
 .ps[data-phone] { border-radius: 16px; }
-/* Wide boxes for light surfaces: the record beside its rows, not a sparse list. */
-@container (min-width: 720px) {
-  .ps-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-auto-flow: row dense; column-gap: 40px; align-content: start; padding: 32px; }
+/* Wide boxes for light surfaces (span-6 cards, tablets and wide containers): the record beside its rows, not a sparse list. */
+@container (min-width: 540px) {
+  .ps-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-auto-flow: row dense; column-gap: 24px; align-content: start; padding: 24px; }
   .ps-in > :is(.ps-context, .ps-title, .ps-meta, .ps-kpi) { grid-column: 1; }
   .ps-in > .ps-list-title { grid-column: 2; grid-row: 1; margin-top: 0; }
-  .ps-in > .ps-rows { grid-column: 2; grid-row: 2 / span 5; }
+  .ps-in > .ps-rows { grid-column: 2; grid-row: 2 / span 4; }
+  .ps-in > .ps-more { grid-column: 2; }
+}
+@container (min-width: 720px) {
+  .ps-in { column-gap: 40px; padding: 32px; }
 }
 
 /* ---------- Wheelhouse dark-slate workspace surface ---------- */

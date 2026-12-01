@@ -1,29 +1,48 @@
 /* CaptureFrame: a capture at readable scale, cropped to its box around --fx/--fy (fractions).
    --rw   width at which the capture's own text is 11 px (lib/unified-media.ts readableWidth)
-   --ar   capture width / height; --frame-ar box width / height.
-   The image is max(box, --rw) wide; left/top centre the focus and clamp so no empty edge shows. */
+   --ar   capture width / height; --frame-ar box width / height; --frame-h computed box height.
+   The image is max(box, --rw) wide; translate centres the focus and clamps so no empty edge shows.
+   Wide captures switch to the uncropped ProductSurface whenever the container is narrower than
+   1 120 px (tablets and narrow columns), so no raster is edge-sliced past 8 %. */
 [data-unified] .cap { container-type: inline-size; position: relative; }
-[data-unified] .cap .cap-raster { --w: max(100cqw, var(--rw)); position: relative; aspect-ratio: var(--frame-ar); overflow: hidden; border-radius: var(--ds-radius-lg); background: var(--ds-surface-2); }
+[data-unified] .cap .cap-raster { --w: max(100cqw, var(--rw)); --frame-h: calc(100cqw / var(--frame-ar)); position: relative; height: var(--frame-h); overflow: hidden; border-radius: var(--ds-radius-lg); background: var(--ds-surface-2); }
 [data-unified] .cap .cap-raster picture { display: contents; }
-[data-unified] .cap .cap-raster :is(img, video, .cap-names) {
+[data-unified] .cap .cap-raster :is(img, video, .cap-names, .cap-spotlight-layer) {
   position: absolute; left: 0; top: 0; max-width: none; width: var(--w); height: auto; aspect-ratio: var(--ar); object-fit: cover; border-radius: 0;
   /* translate, not left/top: CameraStage pans by changing --fx/--fy, and a transform is no layout shift. */
-  translate: clamp(calc(100cqw - var(--w)), calc(50cqw - var(--fx) * var(--w)), 0px) clamp(calc(100cqw / var(--frame-ar) - var(--w) / var(--ar)), calc(50cqw / var(--frame-ar) - var(--fy) * var(--w) / var(--ar)), 0px);
+  translate: clamp(calc(100cqw - var(--w)), calc(50cqw - var(--fx) * var(--w)), 0px) clamp(calc(var(--frame-h) - var(--w) / var(--ar)), calc(var(--frame-h) / 2 - var(--fy) * var(--w) / var(--ar)), 0px);
 }
-[data-unified] .cap .cap-surface { display: none; aspect-ratio: var(--frame-ar); }
-[data-unified] .cap .cap-surface > .ps { height: 100%; }
+[data-unified] .cap .cap-surface { display: none; overflow: hidden; border-radius: var(--ds-radius-lg); }
+/* The window edge belongs to the product fragment (ProductSurface carries data-ui), so it is drawn on the surface itself. */
+[data-unified] .cap .cap-surface > .ps { height: auto; outline: 1px solid var(--ds-surface-3); outline-offset: -1px; }
+[data-unified] .cap .cap-surface > .ps[data-theme='dark'] { outline-color: rgba(148, 179, 214, 0.22); }
+[data-unified] .cap .cap-surface > .ps .ps-in { height: auto; -webkit-mask-image: none; mask-image: none; }
 /* Too soft to show sharp at 2x: the coded surface at every width (open item: recapture at 2x). */
 [data-unified] .cap[data-soft] .cap-raster { display: none; }
 [data-unified] .cap[data-soft] .cap-surface { display: block; }
+/* Wide desktop captures: below 1 120 px container width a 1 221 px raster would slice more than 8 %. */
+@container (max-width: 1120px) {
+  [data-unified] .cap[data-cap-wide] .cap-raster { display: none; }
+  [data-unified] .cap[data-cap-wide] .cap-surface { display: block; }
+}
 /* Phones: no crop of a 2x master is both sharp and legible on a 3x screen (fix plan step 2). */
 @media (max-width: 639px) {
   [data-unified] .cap .cap-raster { display: none; }
-  [data-unified] .cap .cap-surface { display: block; aspect-ratio: 4 / 5; }
+  [data-unified] .cap .cap-surface { display: block; }
 }
-[data-unified] .cap .cap-surface { overflow: hidden; border-radius: var(--ds-radius-lg); }
-/* The window edge belongs to the product fragment (ProductSurface carries data-ui), so it is drawn on the surface itself. */
-[data-unified] .cap .cap-surface > .ps { outline: 1px solid var(--ds-surface-3); outline-offset: -1px; }
-[data-unified] .cap .cap-surface > .ps[data-theme='dark'] { outline-color: rgba(148, 179, 214, 0.22); }
+
+/* CameraStage spotlight layer: tracks step.region in the master coordinate box during live scroll. */
+[data-unified] .cap .cap-raster .cap-spotlight-layer { display: none; height: calc(var(--w) / var(--ar)); z-index: 2; pointer-events: none; }
+[data-unified] .cap .cap-spotlight {
+  position: absolute;
+  left: calc(var(--sx, 0) * var(--w));
+  top: calc(var(--sy, 0) * var(--w) / var(--ar));
+  width: calc(var(--sw, 0) * var(--w));
+  height: calc(var(--sh, 0) * var(--w) / var(--ar));
+  border: 2px solid var(--ds-accent);
+  border-radius: var(--ds-radius-md);
+  outline: 2000px solid rgba(10, 35, 66, 0.16);
+}
 
 /* BrandedCapture name layer (brand contract, step 6): same box and pan as the image, fractions of the
    master. Hidden until html[data-visitor-named], so a visitor without a name sees the capture untouched. */

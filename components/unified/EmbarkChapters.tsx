@@ -20,22 +20,24 @@ export function BookingsChapter({ bar = true }: { bar?: boolean }) {
 
   return <section id="bookings" className="u-chapter" data-tone="surface" aria-labelledby="bookings-title">
     <span id="paid-before" aria-hidden="true" />
-    <div className="unified-wrap u-pair">
-      <div className="u-copy">
-        <p className="u-product-name"><ProductMark product="embark" /></p>
-        <h2 id="bookings-title">{t('bookingsTitle')}</h2>
+    <div className="unified-wrap">
+      <div className="u-intro">
+        <div className="u-copy">
+          <p className="u-product-name"><ProductMark product="embark" /></p>
+          <h2 id="bookings-title">{t('bookingsTitle')}</h2>
+        </div>
         <p>{t('bookingsLead')}</p>
-        <ul className="u-points">
-          <li><strong>{t('bookingsPt1Title')}</strong><span>{t('bookingsPt1Body')}</span></li>
-          <li><strong>{t('bookingsPt2Title')}</strong><span>{t('bookingsPt2Body')}</span></li>
-        </ul>
       </div>
       <figure className="unified-evidence">
         <EmbarkWidgetInvoicesSurface />
         <figcaption>{t('bookingsCaption')}</figcaption>
       </figure>
+      <ul className="u-points u-points--cols">
+        <li><strong>{t('bookingsPt1Title')}</strong><span>{t('bookingsPt1Body')}</span></li>
+        <li><strong>{t('bookingsPt2Title')}</strong><span>{t('bookingsPt2Body')}</span></li>
+      </ul>
+      {bar && <ProductTopicBar topicId="bookings" title="Direct bookings" summary="Keep website bookings, group arrangements and payments explicit." />}
     </div>
-    {bar && <div className="unified-wrap"><ProductTopicBar topicId="bookings" title="Direct bookings" summary="Keep website bookings, group arrangements and payments explicit." /></div>}
   </section>
 }
 
@@ -90,21 +92,21 @@ export function PaymentsChapter() {
   const t = getServerTranslator('embark', locale)
 
   return <section id="payments" className="u-chapter" data-ds-scope="brand" aria-labelledby="payments-title">
-    <div className="unified-wrap u-pair u-pair--flip">
-      <div className="u-copy">
+    <div className="unified-wrap">
+      <div className="u-intro">
         <h2 id="payments-title">{t('paymentsTitle')}</h2>
         <p>{t('paymentsLead')}</p>
-        <ul className="u-points">
-          <li><strong>{t('paymentsPt1Title')}</strong><span>{t('paymentsPt1Body')}</span></li>
-          <li><strong>{t('paymentsPt2Title')}</strong><span>{t('paymentsPt2Body')}</span></li>
-          <li><strong>{t('paymentsPt3Title')}</strong><span>{t('paymentsPt3Body')}</span></li>
-        </ul>
-        <p className="u-status">{t('paymentsStatus')}</p>
       </div>
       <figure className="unified-evidence">
         <EmbarkSeasonSurface />
         <figcaption>{t('paymentsCaption')}</figcaption>
       </figure>
+      <ul className="u-points u-points--tri">
+        <li><strong>{t('paymentsPt1Title')}</strong><span>{t('paymentsPt1Body')}</span></li>
+        <li><strong>{t('paymentsPt2Title')}</strong><span>{t('paymentsPt2Body')}</span></li>
+        <li><strong>{t('paymentsPt3Title')}</strong><span>{t('paymentsPt3Body')}</span></li>
+      </ul>
+      <p className="u-status u-status--after">{t('paymentsStatus')}</p>
     </div>
   </section>
 }

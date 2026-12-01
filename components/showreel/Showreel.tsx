@@ -116,13 +116,14 @@ export default function Showreel() {
                     <div className="sr-slider" data-sr="slider">
                       <div className="sr-panel" data-sr="pan1">
                         <span className="sr-chip"><ProductMark product="platform" ground="navy" size={20} /></span>
-                        <div className="sr-frame sr-frame-surface"><ProductSurface surface="readiness" /></div>
+                        {/* A portrait panel: the readiness record in live type, never the 16:10 screen shrunk (surface rule). */}
+                        <div className="sr-frame sr-frame-surface"><ProductSurface surface="readiness" maxRows={3} /></div>
                         <span className="sr-chip sr-chip-soft">{hero.caption}</span>
                       </div>
                       <div className="sr-panel sr-panel-turned" data-sr="pan2">
                         <div className="sr-panel-upright">
                           <span className="sr-chip sr-label"><Letters text={label} kind="label" keepWordsWhole={keepWordsWhole} /></span>
-                          <div className="sr-phone"><ProductSurface surface="gangway" phone /></div>
+                          <div className="sr-phone"><ProductSurface surface="gangway" phone maxRows={2} /></div>
                           <span className="sr-chip sr-chip-soft">{tHome('showreelQuayChip')}</span>
                         </div>
                       </div>
@@ -133,7 +134,7 @@ export default function Showreel() {
                 {sides.map((side) => (
                   <div key={side.key} className={`sr-card sr-side sr-side-${side.tone}`} data-sr={side.key} aria-hidden="true">
                     <div className="sr-side-top"><ProductMark product={side.product} ground={side.tone === 'dark' ? 'navy' : 'light'} className="sr-side-mark" /><span>{side.path}</span></div>
-                    <div className="sr-frame sr-frame-surface"><ProductSurface surface={side.surface} /></div>
+                    <div className="sr-frame sr-frame-surface"><ProductSurface surface={side.surface} maxRows={3} /></div>
                     <p className="sr-side-lead">{side.lead}<strong>{side.strong}</strong></p>
                   </div>
                 ))}
@@ -180,7 +181,9 @@ export default function Showreel() {
               {rail.map((item) => (
                 <div key={item.surface} className="sr-rail-card">
                   <p className="sr-rail-tags"><span>{item.product}</span><span>{item.area}</span></p>
-                  <div className="sr-frame sr-frame-surface sr-rail-surface"><ProductSurface surface={item.surface} /></div>
+                  {/* The rail's frame is a wide, short box at every width, so it shows the record in live type
+                      (surface rule); a 16:10 screen there was letterboxed and its text rendered at about 7 px. */}
+                  <div className="sr-frame sr-frame-surface sr-rail-surface"><ProductSurface surface={item.surface} maxRows={4} /></div>
                   <p className="sr-rail-title">{item.title}</p>
                 </div>
               ))}

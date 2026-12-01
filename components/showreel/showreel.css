@@ -138,15 +138,24 @@ html[data-showreel] [data-unified] .sr-panel-upright [data-l] { opacity: 0; }
 /* Carousel call to action. */
 html[data-showreel] [data-unified] .sr-carousel-cta { display: inline-flex; position: absolute; left: 50%; bottom: 1.6cqmin; z-index: 4; align-items: center; min-height: 44px; padding: 1.8cqmin 4cqmin; border-radius: var(--ds-radius-md); background: var(--ds-brand); color: var(--ds-on-brand); font-weight: 600; text-decoration: none; opacity: 0; pointer-events: none; transform: translate(-50%, 2.5cqh); }
 
-/* Products rail. */
-html[data-showreel] [data-unified] .sr-rail { display: flex; position: absolute; inset: 0; z-index: 5; padding: 7cqmin 0 6cqmin; transform: translateY(100%); visibility: hidden; overflow: hidden; }
-html[data-showreel] [data-unified] .sr-rail-track { display: flex; gap: 3cqmin; height: 100%; padding-inline-start: 3cqmin; }
-html[data-showreel] [data-unified] .sr-rail-card { flex: 0 0 62cqw; display: flex; flex-direction: column; gap: 1.8cqmin; padding: 3.2cqmin; border-radius: 2.6cqmin; background: var(--ds-brand-raised); color: var(--ds-on-brand); }
+/* Products rail: proportionally framed cards centred vertically so the 2-column surface fills the card cleanly. */
+html[data-showreel] [data-unified] .sr-rail { display: flex; align-items: center; position: absolute; inset: 0; z-index: 5; padding: 6cqmin 0; transform: translateY(100%); visibility: hidden; overflow: hidden; }
+html[data-showreel] [data-unified] .sr-rail-track { display: flex; align-items: stretch; gap: 3cqmin; height: auto; padding-inline-start: 3cqmin; }
+html[data-showreel] [data-unified] .sr-rail-card { flex: 0 0 60cqw; display: flex; flex-direction: column; gap: 2cqmin; padding: 3.2cqmin; border-radius: 2.6cqmin; background: var(--ds-brand-raised); color: var(--ds-on-brand); }
 html[data-showreel] [data-unified] .sr-rail-tags { display: flex; gap: 1.4cqmin; font-size: clamp(13px, 1.7cqmin, 17px); font-weight: 600; }
 html[data-showreel] [data-unified] .sr-rail-tags span + span { color: var(--ds-on-brand-muted); font-weight: 400; }
-html[data-showreel] [data-unified] .sr-rail .sr-frame { flex: 1; display: flex; align-items: center; justify-content: center; background: #0d2440; border-radius: 1.4cqmin; }
-html[data-showreel] [data-unified] .sr-rail .sr-rail-surface { display: block; padding: 0; background: none; aspect-ratio: auto; max-height: none; }
-html[data-showreel] [data-unified] .sr-rail-title { font: 600 clamp(28px, 4.6cqw, 84px)/0.95 var(--ds-font-display); letter-spacing: -0.03em; }
+html[data-showreel] [data-unified] .sr-rail .sr-frame { flex: 1; display: flex; align-items: stretch; justify-content: center; background: #0d2440; border-radius: 1.4cqmin; }
+html[data-showreel] [data-unified] .sr-rail .sr-rail-surface { display: flex; padding: 0; background: none; aspect-ratio: auto; max-height: none; }
+html[data-showreel] [data-unified] .sr-rail .sr-rail-surface > .ps { height: auto; min-height: 100%; }
+html[data-showreel] [data-unified] .sr-rail .sr-rail-surface > .ps .ps-in { height: 100%; align-content: center; }
+html[data-showreel] [data-unified] .sr-rail-title { font: 600 clamp(28px, 4.2cqw, 72px)/0.98 var(--ds-font-display); letter-spacing: -0.03em; }
+/* Compact spacing inside fixed-height hero and carousel cards so capped rows never clip mid-line. */
+html[data-showreel] [data-unified] :is(.sr-panel, .sr-side) .ps-in { gap: 4px; padding: 12px; }
+html[data-showreel] [data-unified] :is(.sr-panel, .sr-side) .ps-meta,
+html[data-showreel] [data-unified] :is(.sr-panel, .sr-side) .ps-kpi-note,
+html[data-showreel] [data-unified] :is(.sr-panel, .sr-side) .ps-list-title { display: none; }
+html[data-showreel] [data-unified] :is(.sr-panel, .sr-side) .ps-rows li { padding-block: 4px; }
+html[data-showreel] [data-unified] :is(.sr-panel, .sr-side) .ps-kpi { padding: 8px 12px; }
 
 
 /* Finale: the frame the camera arrives in. */
@@ -164,10 +173,19 @@ html[data-showreel] [data-unified] .sr-sculpture[data-gl="ready"] svg { opacity:
 html[data-showreel] [data-unified] .sr-finale-ink { fill: var(--ds-on-brand); }
 html[data-showreel] [data-unified] .sr-finale-frame { position: absolute; inset: -4cqmin; border: 8cqmin solid var(--sr-light); border-radius: 11cqmin; opacity: 0; pointer-events: none; }
 
+/* Portrait tablets and phones: stack hero copy above and below the slider so .sr-hero-foot never overlaps .sr-slider. */
+@media (orientation: portrait) and (max-width: 1023px) {
+  html[data-showreel] [data-unified] .sr-stage { --sr-h0f: 0.46; }
+  html[data-showreel] [data-unified] .sr-hero h1 { font-size: clamp(32px, 6.2cqw, 52px); max-width: 90cqw; }
+  html[data-showreel] [data-unified] .sr-hero-foot { max-width: none; }
+  html[data-showreel] [data-unified] .sr-lead { font-size: 16px; line-height: 1.4; max-width: 58ch; }
+  html[data-showreel] [data-unified] .sr-actions { margin-top: 16px; gap: 12px 20px; }
+  html[data-showreel] [data-unified] .sr-rail-card { flex-basis: 80cqw; }
+}
+
 /* Phones: the same story; copy stacks, the rail cards fill the width, the finale stacks. */
 @media (orientation: portrait) and (max-width: 639px) {
   html[data-showreel] [data-unified] .sr-hero h1 { font-size: clamp(28px, 8.4cqw, 40px); max-width: 90cqw; }
-  html[data-showreel] [data-unified] .sr-hero-foot { max-width: none; }
   html[data-showreel] [data-unified] .sr-lead { font-size: 15px; line-height: 1.4; }
   html[data-showreel] [data-unified] .sr-actions { margin-top: 16px; gap: 8px 16px; }
   html[data-showreel] [data-unified] .sr-rail { align-items: center; }
@@ -175,8 +193,15 @@ html[data-showreel] [data-unified] .sr-finale-frame { position: absolute; inset:
   html[data-showreel] [data-unified] .sr-rail-card { flex-basis: 84cqw; }
   /* The hero window is shorter on phones so the lead and actions fit cleanly below it without clipping the card. */
   html[data-showreel] [data-unified] .sr-stage { --sr-rail-snap: 1; --sr-h0f: 0.44; }
+  html[data-showreel] [data-unified] :is(.sr-panel, .sr-side) .ps-context,
+  html[data-showreel] [data-unified] :is(.sr-panel, .sr-side) .ps-row-sub,
+  html[data-showreel] [data-unified] :is(.sr-panel, .sr-side) .ps-rows li:nth-child(n + 2) { display: none; }
   html[data-showreel] [data-unified] .sr-rail-track { position: relative; }
-  html[data-showreel] [data-unified] .sr-rail .sr-rail-surface { flex: none; aspect-ratio: 4 / 5; max-height: 54cqh; }
+  html[data-showreel] [data-unified] .sr-rail .sr-rail-surface { flex: none; aspect-ratio: auto; max-height: none; }
+  html[data-showreel] [data-unified] .sr-rail .sr-rail-surface > .ps .ps-in { gap: 4px; padding: 12px; }
+  html[data-showreel] [data-unified] .sr-rail .sr-rail-surface > .ps .ps-meta,
+  html[data-showreel] [data-unified] .sr-rail .sr-rail-surface > .ps .ps-kpi-note { display: none; }
+  html[data-showreel] [data-unified] .sr-rail .sr-rail-surface > .ps .ps-rows li { padding-block: 4px; }
   /* One whole card at a time; a neighbour peeks in without its text (ASSESSMENT B9). */
   html[data-showreel] [data-unified] .sr-rail-card :is(.sr-rail-tags, .sr-rail-title, .ps-in) { transition: opacity 0.25s ease; }
   html[data-showreel] [data-unified] .sr-rail-card:not([data-active]) :is(.sr-rail-tags, .sr-rail-title, .ps-in) { opacity: 0; }
@@ -195,5 +220,5 @@ html[data-intro] [data-unified] .sr-hero h1 .sr-word { animation: sr-word-in 0.6
 html[data-intro] [data-unified] .sr-hero-foot { animation: u-fade-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both; }
 html[data-intro] [data-unified] .sr-slider-wrap { animation: sr-pop 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both; }
 @media (prefers-reduced-motion: reduce) {
-  [data-unified] .sr-marquee-track { animation: none; }
+  html:not([data-motion="on"]) [data-unified] .sr-marquee-track { animation: none; }
 }

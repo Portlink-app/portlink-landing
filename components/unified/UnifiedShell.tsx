@@ -17,13 +17,13 @@ import './unified.css'
 
 /*
  * Runs while the document is parsed, before the hero paints. Only when motion is allowed does it
- * set html[data-intro], which starts the CSS entrance (unified.css, "Staged entrance"); without
- * JavaScript, with reduced motion or with Motion off nothing is ever hidden. It also sets
- * html[data-showreel], which only the home showreel reads (components/showreel/showreel.css), so its
- * track and sticky stage exist from the first paint and never shift the page. No intro loader: the H1
- * is readable at first paint on every route (fix phase step 7, ASSESSMENT C2).
+ * set html[data-intro] (one-shot hero entrance), html[data-motion-ready] (live scroll-motion
+ * layout such as CameraStage), and html[data-showreel] (home showreel track and sticky stage), so
+ * layout exists from the first paint and never shifts the page. Without JavaScript, with reduced
+ * motion or with Motion off nothing is ever hidden. No intro loader: the H1 is readable at first
+ * paint on every route (fix phase step 7, ASSESSMENT C2).
  */
-const introScript = `(function(){try{var d=document.documentElement;if(matchMedia('(prefers-reduced-motion: reduce)').matches||d.dataset.motion==='off')return;d.dataset.intro='play';d.dataset.showreel='1'}catch(e){}})()`
+const introScript = `(function(){try{var d=document.documentElement;if(d.dataset.motion==='off'||(d.dataset.motion!=='on'&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;d.dataset.intro='play';d.dataset.motionReady='1';d.dataset.showreel='1'}catch(e){}})()`
 
 const scope = { 'data-unified': '', 'data-theme': 'light', className: `${display.variable} ${body.variable}` } as const
 

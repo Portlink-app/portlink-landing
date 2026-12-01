@@ -63,16 +63,19 @@ export default function CameraStage({
         },
       })
       const first = centre(steps[0].region)
-      if (frame) tl.set(frame, { '--fx': first.x, '--fy': first.y }, 0)
-      tl.set(notes, { autoAlpha: 0, y: 12 }, 0)
+      const r0 = steps[0].region
+      if (frame) tl.set(frame, { '--fx': first.x, '--fy': first.y, '--sx': r0.x, '--sy': r0.y, '--sw': r0.w, '--sh': r0.h }, 0)
+      tl.set(notes, { autoAlpha: 0, y: 8 }, 0)
       tl.set(notes[0], { autoAlpha: 1, y: 0 }, 0)
       steps.forEach((step, i) => {
         if (i === 0) return
         const at = i * 2
         const c = centre(step.region)
-        tl.to(notes[i - 1], { autoAlpha: 0, y: -12, duration: 0.3, ease: 'power2.in' }, at - 0.25)
-        if (frame) tl.to(frame, { '--fx': c.x, '--fy': c.y, duration: 1 }, at)
-        tl.to(notes[i], { autoAlpha: 1, y: 0, duration: 0.4, ease: 'power2.out' }, at + 0.6)
+        const r = step.region
+        // Overlap outgoing and incoming note fades so max(note opacity) stays >= 0.50 across the entire scroll.
+        tl.to(notes[i - 1], { autoAlpha: 0, y: -8, duration: 0.32, ease: 'power2.inOut' }, at)
+        if (frame) tl.to(frame, { '--fx': c.x, '--fy': c.y, '--sx': r.x, '--sy': r.y, '--sw': r.w, '--sh': r.h, duration: 1 }, at)
+        tl.to(notes[i], { autoAlpha: 1, y: 0, duration: 0.4, ease: 'power2.out' }, at + 0.08)
       })
       const isRtl = document.documentElement.dir === 'rtl'
       if (bar) gsap.set(bar, { transformOrigin: isRtl ? '100% 50%' : '0% 50%' })
@@ -94,7 +97,7 @@ export default function CameraStage({
                 <EmbarkDeparturesSurface activeStep={activeStep} />
               </div>
             ) : asset ? (
-              <CaptureFrame asset={asset} focus={centre(steps[0].region)} eager />
+              <CaptureFrame asset={asset} focus={centre(steps[0].region)} spotlight={pan ? steps[0].region : undefined} eager />
             ) : null}
             <ol className="u-camera-steps">
               {steps.map((step, i) => (
@@ -106,14 +109,18 @@ export default function CameraStage({
                       aria-pressed={activeStep === i}
                       onClick={() => setActiveStep(i)}
                     >
-                      <span className="u-step-count">{i + 1} of {steps.length}</span>
-                      <strong>{step.title}</strong>
+                      <span className="u-step-head">
+                        <span className="u-step-count">{i + 1} of {steps.length}</span>
+                        <strong>{step.title}</strong>
+                      </span>
                       <p>{step.body}</p>
                     </button>
                   ) : (
                     <>
-                      <span className="u-step-count">{i + 1} of {steps.length}</span>
-                      <strong>{step.title}</strong>
+                      <span className="u-step-head">
+                        <span className="u-step-count">{i + 1} of {steps.length}</span>
+                        <strong>{step.title}</strong>
+                      </span>
                       <p>{step.body}</p>
                     </>
                   )}

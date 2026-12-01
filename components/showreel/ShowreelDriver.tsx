@@ -351,15 +351,47 @@ export default function ShowreelDriver() {
     let alive = true
     const sync = () => {
       if (!alive) return
-      if (!mq.matches && html.dataset.motion !== 'off') {
-        const fresh = html.dataset.showreel !== '1'
+      const manual = html.dataset.motion
+      const motionOn = manual === 'on' || (!mq.matches && manual !== 'off')
+      const wasOn = html.dataset.showreel === '1'
+      const track = root.querySelector<HTMLElement>('[data-sr-track]')
+      const beforeScrollY = window.scrollY
+      const trackRect = track?.getBoundingClientRect()
+      const trackTop = trackRect ? trackRect.top + beforeScrollY : 0
+      const trackBottom = trackRect ? trackRect.bottom + beforeScrollY : 0
+
+      const beforeDocHeight = document.documentElement.scrollHeight
+      const anchorScroll = () => {
+        const afterDocHeight = document.documentElement.scrollHeight
+        const delta = beforeDocHeight - afterDocHeight
+        let nextY: number | null = null
+        if (beforeScrollY > trackBottom) {
+          nextY = Math.max(0, Math.round(beforeScrollY - delta))
+        } else if (beforeScrollY >= trackTop) {
+          nextY = 0
+        }
+        if (nextY !== null) {
+          const targetY = nextY
+          window.scrollTo({ top: targetY, behavior: 'instant' })
+          requestAnimationFrame(() => {
+            window.scrollTo({ top: targetY, behavior: 'instant' })
+            ScrollTrigger.refresh()
+          })
+        }
+      }
+
+      if (motionOn) {
         html.dataset.showreel = '1'
         if (!teardown) teardown = boot(root)
-        if (fresh) ScrollTrigger.refresh()
+        if (!wasOn) {
+          anchorScroll()
+          ScrollTrigger.refresh()
+        }
       } else {
         delete html.dataset.showreel
         teardown?.()
         teardown = null
+        if (wasOn) anchorScroll()
         ScrollTrigger.refresh()
       }
     }

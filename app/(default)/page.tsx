@@ -123,11 +123,15 @@ export default function Home() {
         <div className="u-suite">
           {suite.map((product) => (
             <article key={product.product} className="u-suite-row">
-              <div className="u-copy">
-                <p className="u-product-name"><ProductMark product={product.product} size={40} /></p>
-                <h3>{product.title}</h3>
-                <p>{product.body}</p>
-                <p><Link href={lHref(PRODUCT_MARKS[product.product].href)} className="interactive-link">{product.cta}</Link></p>
+              <div className="u-suite-head">
+                <div className="u-copy">
+                  <p className="u-product-name"><ProductMark product={product.product} size={40} /></p>
+                  <h3>{product.title}</h3>
+                </div>
+                <div className="u-copy">
+                  <p>{product.body}</p>
+                  <p><Link href={lHref(PRODUCT_MARKS[product.product].href)} className="interactive-link">{product.cta}</Link></p>
+                </div>
               </div>
               {product.product === 'embark' ? (
                 <figure className="unified-evidence">
@@ -135,7 +139,7 @@ export default function Home() {
                   <figcaption>{tHome('suiteEmbarkCaption')}</figcaption>
                 </figure>
               ) : (
-                <ProductEvidence asset={product.asset} span={7} />
+                <ProductEvidence asset={product.asset} span={12} />
               )}
             </article>
           ))}
@@ -156,11 +160,11 @@ export default function Home() {
           <h2 id="roles-title">{tHome('rolesTitle')}</h2>
           <p>{tHome('rolesLead')}</p>
         </div>
-        <div className="u-pair">
-          <ul className="u-roles">
-            {roles.map(([label, href, text]) => <li key={href}><Link href={href}>{label}</Link><p>{text}</p></li>)}
-          </ul>
-          <ProductEvidence asset={UNIFIED_MEDIA.deployment} span={6} />
+        <ul className="u-roles">
+          {roles.map(([label, href, text]) => <li key={href}><Link href={href}>{label}</Link><p>{text}</p></li>)}
+        </ul>
+        <div className="u-figures-single">
+          <ProductEvidence asset={UNIFIED_MEDIA.deployment} span={12} />
         </div>
       </div>
     </section>

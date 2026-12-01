@@ -14,13 +14,14 @@
  * The hero entrance is CSS (html[data-intro]); the camera stages and the home showreel own themselves.
  * Everything is reverted on unmount or when motion is switched off, so no element is left hidden.
  */
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { usePathname } from 'next/navigation'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
-import { useMotionAllowed } from '@/components/film/useFilm'
+import { MOTION_CHANGE_EVENT, useMotionAllowed } from '@/components/film/useFilm'
 
+const INPUT = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const
 const COPY = ':scope .u-intro p, :scope .u-copy > p, :scope .u-copy > .u-next, :scope [data-reveal], :scope .u-roles li, :scope .u-points li, :scope .u-record-types li, :scope .u-sample, :scope .u-role-tabs, :scope .u-pilot-list li'
 const outsideOwned = (el: Element) => !el.closest('[data-ui], .unified-hero, .u-camera, .sr')
 
@@ -41,15 +42,76 @@ function splitWords(heading: HTMLElement) {
   return () => { heading.textContent = original }
 }
 
+function hashTargetTop(): number | null {
+  const raw = window.location.hash.slice(1)
+  if (!raw) return null
+  let id = raw
+  try { id = decodeURIComponent(raw) } catch { /* keep raw */ }
+  const target = document.getElementById(id)
+  if (!target) return null
+  const marginTop = parseFloat(getComputedStyle(target).scrollMarginTop) || 0
+  return Math.max(0, Math.round(target.getBoundingClientRect().top + window.scrollY - marginTop))
+}
+
 export default function UnifiedMotion() {
   const motion = useMotionAllowed()
   const pathname = usePathname()
+  const lastPathnameRef = useRef<string | null>(null)
+  const scrolledByVisitorRef = useRef(false)
+  const manualMotionToggledRef = useRef(false)
 
   useEffect(() => {
-    if (!motion) return
+    // Only allow automatic hash alignment on initial mount or pathname change, never on motion toggle.
+    if (lastPathnameRef.current !== pathname) {
+      lastPathnameRef.current = pathname
+      scrolledByVisitorRef.current = false
+      manualMotionToggledRef.current = false
+    }
+    const markInput = () => {
+      scrolledByVisitorRef.current = true
+      INPUT.forEach(t => window.removeEventListener(t, markInput, true))
+    }
+    const markManualToggle = () => {
+      manualMotionToggledRef.current = true
+    }
+    INPUT.forEach(t => window.addEventListener(t, markInput, { capture: true, passive: true }))
+    window.addEventListener(MOTION_CHANGE_EVENT, markManualToggle)
+    return () => {
+      INPUT.forEach(t => window.removeEventListener(t, markInput, true))
+      window.removeEventListener(MOTION_CHANGE_EVENT, markManualToggle)
+    }
+  }, [pathname])
+
+  useEffect(() => {
+    let scrolledSinceSetup = false
+    const markSetupInput = () => {
+      scrolledSinceSetup = true
+      INPUT.forEach(t => window.removeEventListener(t, markSetupInput, true))
+    }
+    INPUT.forEach(t => window.addEventListener(t, markSetupInput, { capture: true, passive: true }))
+    const canAlignHash = () => !scrolledByVisitorRef.current && !manualMotionToggledRef.current
+
+    if (!motion) {
+      // Even when motion is off, hydration (e.g. PlatformRoles collapsing tabs) can shift a direct hash target.
+      const alignStatic = () => {
+        if (!canAlignHash()) return
+        const top = hashTargetTop()
+        if (top !== null && Math.abs(window.scrollY - top) > 2) window.scrollTo({ top, behavior: 'instant' })
+      }
+      const raf = requestAnimationFrame(alignStatic)
+      window.addEventListener('load', alignStatic)
+      return () => {
+        cancelAnimationFrame(raf)
+        window.removeEventListener('load', alignStatic)
+        INPUT.forEach(t => window.removeEventListener(t, markSetupInput, true))
+      }
+    }
+
     gsap.registerPlugin(ScrollTrigger)
     const root = document.querySelector<HTMLElement>('[data-unified] main')
-    if (!root) return
+    if (!root) {
+      return () => { INPUT.forEach(t => window.removeEventListener(t, markSetupInput, true)) }
+    }
 
     let lenis: Lenis | null = null
     let tick: ((time: number) => void) | null = null
@@ -60,6 +122,8 @@ export default function UnifiedMotion() {
         smoothWheel: true,
         prevent: (node) => node.tagName === 'DIALOG',
       })
+      // Start Lenis at the browser's current scroll position so direct hash / restored loads never snap back to 0.
+      lenis.scrollTo(window.scrollY, { immediate: true, force: true })
       lenis.on('scroll', ScrollTrigger.update)
       const instance = lenis
       tick = (time: number) => instance.raf(time * 1000)
@@ -77,17 +141,52 @@ export default function UnifiedMotion() {
     }
 
     const restores: (() => void)[] = []
-    // Entrances play only for content the visitor scrolls to. Content that is on screen before the
-    // visitor has scrolled (first paint, or a position the browser restores after load on reload or
-    // back) is simply there; a restored position must never show half-revealed headings.
-    let scrolledByVisitor = false
-    const INPUT = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const
-    const markInput = () => { scrolledByVisitor = true; INPUT.forEach(t => window.removeEventListener(t, markInput, true)) }
-    INPUT.forEach(t => window.addEventListener(t, markInput, { capture: true, passive: true }))
+    // Entrances play only for content the visitor scrolls to. Content that is on screen or above
+    // before the visitor has scrolled (first paint, direct hash arrival, or reload/back restore)
+    // is shown immediately so nothing stays hidden at opacity 0.
+    const pendingReveals: { trigger: Element; tween: gsap.core.Tween; st: ScrollTrigger; done: boolean }[] = []
     const reveal = (trigger: Element, tween: gsap.core.Tween, start: string) => {
-      ScrollTrigger.create({ trigger, start, once: true, onEnter: () => { if (scrolledByVisitor) tween.play(); else tween.progress(1) } })
+      const entry = { trigger, tween, st: null as unknown as ScrollTrigger, done: false }
+      entry.st = ScrollTrigger.create({
+        trigger,
+        start,
+        once: true,
+        onEnter: () => {
+          entry.done = true
+          if (scrolledSinceSetup) tween.play()
+          else tween.progress(1)
+        },
+        onEnterBack: () => {
+          entry.done = true
+          tween.progress(1)
+        },
+      })
+      pendingReveals.push(entry)
     }
     const isRtl = document.documentElement.dir === 'rtl'
+    const flushVisible = () => {
+      if (scrolledSinceSetup) return
+      for (const entry of pendingReveals) {
+        if (entry.done) continue
+        if (entry.trigger.getBoundingClientRect().top < window.innerHeight) {
+          entry.done = true
+          entry.tween.progress(1)
+          entry.st.kill()
+        }
+      }
+    }
+    const alignHash = () => {
+      if (canAlignHash()) {
+        const top = hashTargetTop()
+        if (top !== null && Math.abs(window.scrollY - top) > 2) {
+          if (lenis) lenis.scrollTo(top, { immediate: true, force: true })
+          else window.scrollTo({ top, behavior: 'instant' })
+          ScrollTrigger.update()
+        }
+      }
+      flushVisible()
+    }
+
     const ctx = gsap.context(() => {
       // Chapter headings and copy.
       root.querySelectorAll<HTMLElement>('.u-chapter').forEach(chapter => {
@@ -102,18 +201,25 @@ export default function UnifiedMotion() {
         if (copy.length) reveal(chapter, gsap.from(copy, { y: 24, opacity: 0, duration: 0.7, ease: 'power3.out', stagger: 0.07, paused: true }), 'top 78%')
       })
 
-      // Product pictures: scrubbed clip wipe and settle.
-      root.querySelectorAll<HTMLElement>('.unified-evidence > picture, .u-figures picture').forEach(picture => {
-        if (!outsideOwned(picture)) return
-        const img = picture.querySelector('img')
-        const trigger = { trigger: picture, start: 'top 96%', end: 'top 45%', scrub: 0.5 }
-        gsap.fromTo(picture, { clipPath: 'inset(16% 4% 0% 4% round 16px)' }, { clipPath: 'inset(0% 0% 0% 0% round 12px)', ease: 'none', scrollTrigger: trigger })
-        if (img) gsap.fromTo(img, { scale: 1.12 }, { scale: 1, ease: 'none', scrollTrigger: trigger })
+      // Product evidence frames: scrubbed clip wipe on CaptureFrame boxes outside CameraStage.
+      root.querySelectorAll<HTMLElement>('.unified-evidence .cap-raster, .unified-evidence .cap[data-soft] .cap-surface').forEach(frame => {
+        if (!outsideOwned(frame)) return
+        gsap.fromTo(
+          frame,
+          { clipPath: 'inset(8% 2% 0% 2% round 12px)' },
+          {
+            clipPath: 'inset(0% 0% 0% 0% round 12px)',
+            ease: 'none',
+            scrollTrigger: { trigger: frame, start: 'top 98%', end: 'top 60%', scrub: 0.4 },
+          },
+        )
       })
 
       // Upright phone captures rise instead: a clip on that tall lazy image kept Chrome from loading it.
       root.querySelectorAll<HTMLElement>('.u-phone').forEach(phone => {
-        if (outsideOwned(phone)) gsap.from(phone, { y: 48, opacity: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: phone, start: 'top 85%', once: true } })
+        if (outsideOwned(phone)) {
+          reveal(phone, gsap.from(phone, { y: 48, opacity: 0, duration: 0.9, ease: 'power3.out', paused: true }), 'top 85%')
+        }
       })
 
       // Section-to-section: navy chapters expand from an inset panel to full bleed.
@@ -127,7 +233,9 @@ export default function UnifiedMotion() {
       // Product marks turn in like emblems.
       root.querySelectorAll<HTMLElement>('.u-suite-row').forEach(row => {
         const mark = row.querySelector('.u-product-name img')
-        if (mark) gsap.from(mark, { rotate: isRtl ? 180 : -180, scale: 0.4, opacity: 0, duration: 0.9, ease: 'back.out(1.6)', scrollTrigger: { trigger: row, start: 'top 80%', once: true } })
+        if (mark) {
+          reveal(row, gsap.from(mark, { rotate: isRtl ? 180 : -180, scale: 0.4, opacity: 0, duration: 0.9, ease: 'back.out(1.6)', paused: true }), 'top 80%')
+        }
       })
 
       // Scroll progress.
@@ -145,21 +253,28 @@ export default function UnifiedMotion() {
 
     const syncLenisState = () => {
       if (!lenis) return
-      const shouldStop = document.visibilityState !== 'visible' || Boolean(document.querySelector('dialog[open]'))
+      const shouldStop = document.visibilityState !== 'visible' || Boolean(document.querySelector('dialog[open]')) || document.documentElement.dataset.motion === 'off'
       if (shouldStop) lenis.stop()
       else lenis.start()
     }
     syncLenisState()
+    alignHash()
     document.addEventListener('visibilitychange', syncLenisState)
     window.addEventListener('portlink:dialog-state', syncLenisState)
-    // Images and the sculpture settle the layout after load; measure again once they have.
-    const refresh = () => ScrollTrigger.refresh()
+    window.addEventListener(MOTION_CHANGE_EVENT, syncLenisState)
+    // Images, CameraStage, Showreel and PlatformRoles settle layout after mount/load; refresh and re-align hash.
+    const refresh = () => { ScrollTrigger.refresh(); alignHash() }
+    const raf = requestAnimationFrame(() => refresh())
+    const settleTimer = window.setTimeout(refresh, 180)
     window.addEventListener('load', refresh)
     return () => {
-      INPUT.forEach(t => window.removeEventListener(t, markInput, true))
+      cancelAnimationFrame(raf)
+      window.clearTimeout(settleTimer)
+      INPUT.forEach(t => window.removeEventListener(t, markSetupInput, true))
       window.removeEventListener('load', refresh)
       document.removeEventListener('visibilitychange', syncLenisState)
       window.removeEventListener('portlink:dialog-state', syncLenisState)
+      window.removeEventListener(MOTION_CHANGE_EVENT, syncLenisState)
       ctx.revert()
       restores.forEach(fn => fn())
       if (tick) gsap.ticker.remove(tick)

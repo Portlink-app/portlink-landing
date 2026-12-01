@@ -20,9 +20,16 @@ export const MOTION_CHANGE_EVENT = 'portlink:motion-change'
 
 export function setManualMotion(enabled: boolean): void {
   if (typeof document === 'undefined') return
-  document.documentElement.dataset.motion = enabled ? 'on' : 'off'
-  // The unified routes' CSS entrance (html[data-intro]) must not replay once motion is off.
-  if (!enabled) delete document.documentElement.dataset.intro
+  const d = document.documentElement
+  d.dataset.motion = enabled ? 'on' : 'off'
+  if (enabled) {
+    // Restore live scroll-motion layout (CameraStage sticky height) without replaying hero entrance keyframes.
+    d.dataset.motionReady = '1'
+  } else {
+    // The unified routes' CSS entrance (html[data-intro]) must not replay once motion is off.
+    delete d.dataset.intro
+    delete d.dataset.motionReady
+  }
   window.dispatchEvent(new CustomEvent(MOTION_CHANGE_EVENT, { detail: { enabled } }))
 }
 
@@ -32,8 +39,9 @@ export function useMotionAllowed(): boolean {
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
     const apply = () => {
-      const manualOff = document.documentElement.dataset.motion === 'off'
-      setAllowed(!mq.matches && !manualOff)
+      const manual = document.documentElement.dataset.motion
+      // Explicit user opt-in ('on') overrides OS prefers-reduced-motion for this session (WCAG 2.3.3).
+      setAllowed(manual === 'on' ? true : manual === 'off' ? false : !mq.matches)
     }
     apply()
     mq.addEventListener('change', apply)

@@ -223,3 +223,187 @@ export const PRODUCT_SURFACES = {
 } satisfies Record<string, ProductSurfaceData>
 
 export type SurfaceKey = keyof typeof PRODUCT_SURFACES
+
+export type WheelhouseView = 'board' | 'timeline' | 'calendar' | 'pipeline'
+
+export type WheelhouseCard = {
+  title: string
+  priority: string
+  tone: SurfaceTone
+  call: string
+  due: string
+  owner: string
+}
+
+export type WheelhouseLane = {
+  name: string
+  count: number
+  dot: 'slate' | 'sky' | 'violet' | 'teal'
+  cards: readonly WheelhouseCard[]
+}
+
+export type WheelhouseTimelineRow = {
+  title: string
+  lane: string
+  dates: string
+  tone: SurfaceTone
+  /** 1-based CSS grid column start & end across the 4-week (8 half-week) track (1..9). */
+  start: number
+  end: number
+}
+
+export type WheelhouseCalendarDay = {
+  day: string
+  date: string
+  today?: boolean
+  events: readonly { title: string; port: string; tone: SurfaceTone }[]
+}
+
+export type WheelhousePipelineColumn = {
+  stage: string
+  count: number
+  total: string
+  dot: 'slate' | 'sky' | 'teal'
+  deals: readonly { name: string; value: string; scope: string }[]
+}
+
+export const WHEELHOUSE_VIEWS: readonly { id: WheelhouseView; label: string }[] = [
+  { id: 'board', label: 'Board' },
+  { id: 'timeline', label: 'Timeline' },
+  { id: 'calendar', label: 'Calendar' },
+  { id: 'pipeline', label: 'Pipeline' },
+]
+
+export const WHEELHOUSE_BOARD_LANES: readonly WheelhouseLane[] = [
+  {
+    name: 'Backlog',
+    count: 10,
+    dot: 'slate',
+    cards: [
+      { title: 'Pilot exemption renewal', priority: 'Urgent', tone: 'alert', call: 'NOHVG · Honningsvåg', due: '16.08.2026', owner: 'HL' },
+      { title: 'Confirm pilot for MS Trollfjord', priority: 'High', tone: 'warn', call: 'ITGOA · Genoa', due: '05.09.2026', owner: 'KM' },
+      { title: 'Confirm berth allocation', priority: 'Open', tone: 'neutral', call: 'NOTOS · Tromsø', due: '26.08.2026', owner: 'AS' },
+    ],
+  },
+  {
+    name: 'In progress',
+    count: 9,
+    dot: 'sky',
+    cards: [
+      { title: 'PDA review: Viking, Civitavecchia', priority: 'Urgent', tone: 'alert', call: 'ITCVV · Civitavecchia', due: '08.09.2026', owner: 'DL' },
+      { title: 'Terminal slot confirmation', priority: 'High', tone: 'warn', call: 'SJLYR · Longyearbyen', due: '26.08.2026', owner: 'HL' },
+      { title: 'Renew P&I certificate', priority: 'Open', tone: 'neutral', call: 'MS Aster Brisa · Bergen', due: '15.08.2026', owner: 'KM' },
+    ],
+  },
+  {
+    name: 'Review',
+    count: 11,
+    dot: 'violet',
+    cards: [
+      { title: 'Agent appointment letter', priority: 'High', tone: 'warn', call: 'NOHVG · Honningsvåg', due: '31.08.2026', owner: 'DL' },
+      { title: 'Provisioning schedule sign-off', priority: 'Review', tone: 'info', call: 'ISREK · Reykjavik', due: '27.08.2026', owner: 'AS' },
+      { title: 'Shorex capacity & pier berth', priority: 'Ready', tone: 'ok', call: 'NOBGO · Bergen', due: '29.08.2026', owner: 'HL' },
+    ],
+  },
+]
+
+export const WHEELHOUSE_MOBILE_CARDS: readonly WheelhouseCard[] = [
+  { title: 'PDA review: Viking, Civitavecchia', priority: 'Urgent', tone: 'alert', call: 'ITCVV · Civitavecchia', due: '08.09.2026', owner: 'DL' },
+  { title: 'Terminal slot confirmation', priority: 'High', tone: 'warn', call: 'SJLYR · Longyearbyen', due: '26.08.2026', owner: 'HL' },
+  { title: 'Renew P&I certificate', priority: 'Open', tone: 'neutral', call: 'MS Aster Brisa · Bergen', due: '15.08.2026', owner: 'KM' },
+  { title: 'Submit ISPS pre-arrival notice', priority: 'Urgent', tone: 'alert', call: 'NOTOS · Tromsø', due: '22.08.2026', owner: 'AS' },
+]
+
+export const WHEELHOUSE_TIMELINE_WEEKS = ['Aug 18', 'Aug 25', 'Sep 01', 'Sep 08'] as const
+
+export const WHEELHOUSE_TIMELINE_ROWS: readonly WheelhouseTimelineRow[] = [
+  { title: 'Confirm berth · Tromsø', lane: 'Backlog', dates: '18 to 26.08', tone: 'alert', start: 1, end: 4 },
+  { title: 'P&I certificate · Bergen', lane: 'In progress', dates: '18 to 24.08', tone: 'info', start: 1, end: 4 },
+  { title: 'Terminal slot · Longyearbyen', lane: 'In progress', dates: '24 to 29.08', tone: 'warn', start: 3, end: 6 },
+  { title: 'Crew change · Ålesund', lane: 'In progress', dates: '25.08 to 03.09', tone: 'info', start: 3, end: 7 },
+  { title: 'Agent appointment · Honningsvåg', lane: 'Review', dates: '31.08 to 05.09', tone: 'ok', start: 5, end: 8 },
+  { title: 'PDA review · Civitavecchia', lane: 'In progress', dates: '01 to 08.09', tone: 'alert', start: 5, end: 9 },
+]
+
+export const WHEELHOUSE_CALENDAR_DAYS: readonly WheelhouseCalendarDay[] = [
+  {
+    day: 'Mon',
+    date: '31.08',
+    events: [
+      { title: 'Crew change logistics', port: 'Ålesund', tone: 'info' },
+      { title: 'Agent appointment letter', port: 'Honningsvåg', tone: 'neutral' },
+    ],
+  },
+  {
+    day: 'Tue',
+    date: '01.09',
+    events: [
+      { title: 'Shorex capacity review', port: 'Longyearbyen', tone: 'ok' },
+      { title: 'Port cost benchmark', port: 'Tromsø', tone: 'warn' },
+    ],
+  },
+  {
+    day: 'Wed',
+    date: '02.09',
+    events: [
+      { title: 'Bunker contract renewal', port: 'Reykjavik', tone: 'warn' },
+      { title: 'Waste declaration filing', port: 'Bergen', tone: 'info' },
+    ],
+  },
+  {
+    day: 'Thu',
+    date: '03.09',
+    today: true,
+    events: [
+      { title: 'Pilot exemption renewal', port: 'Honningsvåg', tone: 'alert' },
+      { title: 'MS Aster Brisa berth', port: 'Bergen', tone: 'ok' },
+    ],
+  },
+  {
+    day: 'Fri',
+    date: '04.09',
+    events: [
+      { title: 'PDA final sign-off', port: 'Civitavecchia', tone: 'alert' },
+      { title: 'Fresh water supply', port: 'Flåm', tone: 'info' },
+    ],
+  },
+]
+
+export const WHEELHOUSE_PIPELINE_KPIS = [
+  { label: 'Open deals', value: '29' },
+  { label: 'Active pipeline', value: '2 332 000 kr' },
+  { label: 'Confirmed', value: '1 580 000 kr' },
+] as const
+
+export const WHEELHOUSE_PIPELINE_COLUMNS: readonly WheelhousePipelineColumn[] = [
+  {
+    stage: 'Lead',
+    count: 4,
+    total: '1 092 000 kr',
+    dot: 'slate',
+    deals: [
+      { name: 'Nordkyst Season Agency 2027', value: '680 000 kr', scope: 'Bergen · 14 calls' },
+      { name: 'Coastal Husbandry Retainer', value: '412 000 kr', scope: 'Tromsø · 9 calls' },
+    ],
+  },
+  {
+    stage: 'Quote sent',
+    count: 5,
+    total: '1 240 000 kr',
+    dot: 'sky',
+    deals: [
+      { name: 'Fjord Port Agency Retainer', value: '740 000 kr', scope: 'Flåm & Geiranger' },
+      { name: 'Arctic Expedition Support', value: '500 000 kr', scope: 'Longyearbyen' },
+    ],
+  },
+  {
+    stage: 'Confirmed',
+    count: 6,
+    total: '1 580 000 kr',
+    dot: 'teal',
+    deals: [
+      { name: 'Turnaround Agency Framework', value: '1 240 000 kr', scope: 'Bergen · Signed' },
+      { name: 'Shorex Dispatch Bridge', value: '340 000 kr', scope: 'Ålesund · Live' },
+    ],
+  },
+]

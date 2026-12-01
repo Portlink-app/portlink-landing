@@ -300,27 +300,27 @@
       "persona": "Harbour boat operators",
       "src": "/contextual/responsive/embark-skipper-env-1440.webp",
       "originalSrc": "/contextual/originals/embark-skipper-env.jpg",
-      "width": 3669,
-      "height": 2446,
-      "sha256": "d534a38dc643e0343fce71283601c840f44cab299ab7407b6bc0b80ecc8591d7",
-      "alt": "Open harbour sightseeing boat carrying seated passengers departing a Nordic waterfront canal flanked by wooden sailing vessels",
-      "caption": "Sightseeing boat clearing a Nordic harbour quay on a scheduled waterfront departure.",
+      "width": 4650,
+      "height": 3100,
+      "sha256": "428f7f6f2dbe7cf29ddc82c05cdcb7becf4d620f61121f9f1a5e5e6d24de4fa9",
+      "alt": "Minimalist white coastal cruiser moored beside a low timber pier on calm, mist-veiled slate-blue Nordic water",
+      "caption": "Coastal excursion vessel staged at the pier in crisp Nordic light before a scheduled departure.",
       "focus": {
-        "x": 0.5,
-        "y": 0.54
+        "x": 0.72,
+        "y": 0.6
       },
       "provenance": {
         "source": "Wikimedia Commons",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Boat_Tours_at_Nyhavn,_Copenhagen_(Unsplash).jpg",
-        "creator": "Nick Karvounis",
-        "camera": "Canon EOS 5D Mark III · 70mm · f/4 · ISO 100",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lonely_boat_(Unsplash).jpg",
+        "creator": "Alex Lesik",
+        "camera": "FUJIFILM X-E2 · 35mm · f/1.8 · ISO 200",
         "license": "CC0 1.0 Universal",
         "verifiedAt": "2026-12-01"
       },
       "derivatives": [
         {
           "src": "/contextual/responsive/embark-skipper-env-640.webp",
-          "width": 641,
+          "width": 640,
           "height": 427
         },
         {
@@ -341,37 +341,37 @@
       "persona": "Outdoor guides & shore crew",
       "src": "/contextual/responsive/embark-guides-env-1440.webp",
       "originalSrc": "/contextual/originals/embark-guides-env.jpg",
-      "width": 4288,
-      "height": 2848,
-      "sha256": "cf9c401174177e6292d3fbda66dfc6721f07a22b4780a9cbede31f756c7c94aa",
-      "alt": "Outdoor kayak guide briefing a group of guests wearing life vests and holding paddles behind a row of staged sea kayaks on the shore",
-      "caption": "Guides briefing guests beside staged sea kayaks before launching a scheduled coastal trip.",
+      "width": 3363,
+      "height": 2242,
+      "sha256": "6685d26777f3f2fd47ebea37680e31e4a2e228785a29a241693b81aed6e8b98a",
+      "alt": "Overhead editorial view of four sea kayaks paddling in formation across deep emerald-teal coastal water",
+      "caption": "Guided sea-kayak departure gliding in formation across deep Nordic coastal water.",
       "focus": {
-        "x": 0.54,
-        "y": 0.5
+        "x": 0.48,
+        "y": 0.45
       },
       "provenance": {
         "source": "Wikimedia Commons",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_group_of_kayaks_resting_on_the_shore_and_a_people_getting_a_safety_talk_before_heading_out_to_the_sea_caves._(1bdb50e6-9d44-44e8-919d-fd0226f2ba93).JPG",
-        "creator": "National Park Service",
-        "camera": "NIKON D90 · 52mm · f/10 · ISO 200",
-        "license": "Public Domain (PDM)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kayak_Pod_(Unsplash).jpg",
+        "creator": "Matt Howard",
+        "camera": "DJI FC300X · 3.6mm · f/2.8 · ISO 100",
+        "license": "CC0 1.0 Universal",
         "verifiedAt": "2026-12-01"
       },
       "derivatives": [
         {
           "src": "/contextual/responsive/embark-guides-env-640.webp",
-          "width": 643,
+          "width": 641,
           "height": 427
         },
         {
           "src": "/contextual/responsive/embark-guides-env-960.webp",
-          "width": 964,
+          "width": 960,
           "height": 640
         },
         {
           "src": "/contextual/responsive/embark-guides-env-1440.webp",
-          "width": 1445,
+          "width": 1440,
           "height": 960
         }
       ]

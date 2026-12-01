@@ -1337,11 +1337,12 @@
     font-size: 12px;
   }
 
-  .es-shell [data-testid="embark-departure-studio"] [role="group"] button span {
+  .es-shell [data-testid="embark-departure-studio"] [aria-label="Assign vessel or equipment"] button span,
+  .es-shell [data-testid="embark-departure-studio"] [aria-label="Assign certified guide"] button span {
     display: none;
   }
 
-  .es-shell [data-testid="embark-departure-studio"] p {
+  .es-shell [data-testid="embark-departure-studio"] [aria-label="Assign certified guide"] + p {
     display: none;
   }
 

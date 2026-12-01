@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { AlertTriangle, ArrowRight, Check, CheckCircle2, Plus, RotateCcw, Ship, UserCheck, Users } from 'lucide-react'
+import { AlertTriangle, ArrowRight, Check, CheckCircle2, Minus, Plus, RotateCcw, Ship, UserCheck, Users } from 'lucide-react'
 import VisitorName from '@/components/brand/VisitorName'
 import { customerBrand } from '@/lib/customer-brand'
 import styles from './ProductJourney.module.css'
@@ -374,7 +374,7 @@ export default function EmbarkDepartureStudio({
                 className={styles.secondaryActionBtn}
                 onClick={handleToggleWalkin}
               >
-                <Plus size={15} aria-hidden="true" />
+                {hasWalkin ? <Minus size={15} aria-hidden="true" /> : <Plus size={15} aria-hidden="true" />}
                 {hasWalkin ? 'Remove walk-in (+2)' : 'Add 2 walk-in guests'}
               </button>
               <button

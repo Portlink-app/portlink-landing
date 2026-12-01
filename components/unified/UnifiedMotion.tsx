@@ -55,7 +55,11 @@ export default function UnifiedMotion() {
     let tick: ((time: number) => void) | null = null
     let resync: (() => void) | null = null
     if (window.matchMedia('(pointer: fine) and (min-width: 1024px)').matches) {
-      lenis = new Lenis({ duration: 1, smoothWheel: true })
+      lenis = new Lenis({
+        duration: 1,
+        smoothWheel: true,
+        prevent: (node) => node.tagName === 'DIALOG',
+      })
       lenis.on('scroll', ScrollTrigger.update)
       const instance = lenis
       tick = (time: number) => instance.raf(time * 1000)
@@ -67,7 +71,7 @@ export default function UnifiedMotion() {
       // outside jump: adopt it. Scroll events run before animation frames, so this lands first.
       // A wheel turn straight after a jump can arrive before that scroll event; it would ease from
       // the old position and pull the page back, so the same check runs first on wheel (capture).
-      resync = () => { if (Math.abs(window.scrollY - instance.animatedScroll) > 2) instance.scrollTo(window.scrollY, { immediate: true, force: true }) }
+      resync = () => { if (!instance.isStopped && Math.abs(window.scrollY - instance.animatedScroll) > 2) instance.scrollTo(window.scrollY, { immediate: true, force: true }) }
       window.addEventListener('scroll', resync, { passive: true })
       window.addEventListener('wheel', resync, { passive: true, capture: true })
     }
@@ -135,15 +139,23 @@ export default function UnifiedMotion() {
       })
     }, root)
 
-    const onHidden = () => { if (document.visibilityState !== 'visible') lenis?.stop(); else lenis?.start() }
-    document.addEventListener('visibilitychange', onHidden)
+    const syncLenisState = () => {
+      if (!lenis) return
+      const shouldStop = document.visibilityState !== 'visible' || Boolean(document.querySelector('dialog[open]'))
+      if (shouldStop) lenis.stop()
+      else lenis.start()
+    }
+    syncLenisState()
+    document.addEventListener('visibilitychange', syncLenisState)
+    window.addEventListener('portlink:dialog-state', syncLenisState)
     // Images and the sculpture settle the layout after load; measure again once they have.
     const refresh = () => ScrollTrigger.refresh()
     window.addEventListener('load', refresh)
     return () => {
       INPUT.forEach(t => window.removeEventListener(t, markInput, true))
       window.removeEventListener('load', refresh)
-      document.removeEventListener('visibilitychange', onHidden)
+      document.removeEventListener('visibilitychange', syncLenisState)
+      window.removeEventListener('portlink:dialog-state', syncLenisState)
       ctx.revert()
       restores.forEach(fn => fn())
       if (tick) gsap.ticker.remove(tick)

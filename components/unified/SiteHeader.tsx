@@ -63,9 +63,11 @@ export default function SiteHeader({ access = '#access' }: { access?: string }) 
     const menuTrigger = trigger.current
     document.body.style.overflow = 'hidden'
     menu?.showModal()
+    window.dispatchEvent(new Event('portlink:dialog-state'))
     return () => {
       document.body.style.overflow = previous
       menu?.close()
+      window.dispatchEvent(new Event('portlink:dialog-state'))
       menuTrigger?.focus()
     }
   }, [open])
@@ -109,7 +111,7 @@ export default function SiteHeader({ access = '#access' }: { access?: string }) 
         <a className={`unified-header-action ${primaryVisible ? '' : 'commit-action'}`} href={access}>Book a walkthrough</a>
         <button className="unified-menu-trigger" ref={trigger} type="button" aria-expanded={open} aria-controls="unified-menu" onClick={() => setOpen(true)}>Menu</button>
       </div>
-      <dialog ref={dialog} id="unified-menu" className="unified-menu" aria-label="Navigation" onCancel={() => setOpen(false)} onClose={() => setOpen(false)}>
+      <dialog ref={dialog} id="unified-menu" className="unified-menu" data-lenis-prevent="" aria-label="Navigation" onCancel={() => setOpen(false)} onClose={() => setOpen(false)}>
         <div className="unified-menu-top"><span className="unified-wordmark"><PortlinkWordmark height={24} /></span><button type="button" onClick={() => setOpen(false)}>Close menu</button></div>
         <nav aria-label="Mobile navigation" onClick={event => { if ((event.target as HTMLElement).closest('a')) setOpen(false) }}>
           {productDestinations.map(([label, product]) => <Link href={PRODUCT_MARKS[product].href} key={product}><ProductMark product={product} size={28} label={label} /></Link>)}

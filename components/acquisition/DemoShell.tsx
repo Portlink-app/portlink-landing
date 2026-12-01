@@ -40,9 +40,11 @@ export default function DemoShell({
     const previous = document.body.style.overflow
     dialog?.showModal()
     document.body.style.overflow = 'hidden'
+    window.dispatchEvent(new Event('portlink:dialog-state'))
     return () => {
       dialog?.close()
       document.body.style.overflow = previous
+      window.dispatchEvent(new Event('portlink:dialog-state'))
       restore.current()
     }
   }, [])
@@ -63,6 +65,7 @@ export default function DemoShell({
       ref={ref}
       data-unified=""
       data-theme="light"
+      data-lenis-prevent=""
       data-testid="product-demo-dialog"
       className={`pp pp--${s.product === 'embark' ? 'embark' : 'portlink'} ${styles.dialog}`}
       aria-labelledby="product-demo-title"

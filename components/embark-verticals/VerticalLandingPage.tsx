@@ -65,7 +65,7 @@ export default function VerticalLandingPage({ vertical }: { vertical: VerticalCo
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Embark', item: `${siteUrl}/embark/` },
-        { '@type': 'ListItem', position: 2, name: 'Operator verticals', item: `${siteUrl}/embark/for/` },
+        { '@type': 'ListItem', position: 2, name: 'By tour type', item: `${siteUrl}/embark/for/` },
         { '@type': 'ListItem', position: 3, name: vertical.name, item: `${siteUrl}/embark/for/${vertical.slug}/` },
       ],
     },
@@ -85,7 +85,7 @@ export default function VerticalLandingPage({ vertical }: { vertical: VerticalCo
             <ol className="ev-breadcrumb">
               <li><Link href="/embark/">Embark</Link></li>
               <li aria-hidden="true">/</li>
-              <li><Link href="/embark/for/">Operator verticals</Link></li>
+              <li><Link href="/embark/for/">By tour type</Link></li>
               <li aria-hidden="true">/</li>
               <li aria-current="page">{vertical.shortLabel}</li>
             </ol>

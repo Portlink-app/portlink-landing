@@ -62,7 +62,6 @@ export default function EmbarkWidgetPreview({ scenario }: { scenario: VerticalWi
             {scenario.duration} · {scenario.meetingPoint}
           </p>
         </div>
-        <span className="ev-widget-template-tag">{scenario.templateLabel}</span>
       </div>
 
       <div className="ev-widget-section">
@@ -199,8 +198,8 @@ export default function EmbarkWidgetPreview({ scenario }: { scenario: VerticalWi
 
         <p className="ev-widget-status" role="status">
           {held
-            ? `Sample hold active: ${effectiveGuests} spots held for 15 minutes in this example. ${scenario.templateSummary} Payment methods activate once configured.`
-            : `Sample using the ${scenario.templateLabel}. Payment methods activate once configured for your account.`}
+            ? `Sample hold active: ${effectiveGuests} spots held for 15 minutes in this example. Payment methods activate once configured.`
+            : 'Sample interactive booking flow. Payment methods activate once configured for your account.'}
         </p>
       </div>
     </div>

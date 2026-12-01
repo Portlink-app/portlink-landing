@@ -74,6 +74,7 @@ export const SITE_ROUTES: readonly SiteRoute[] = [
     lastModified: d.updated,
   })),
   page('/contact/', 'monthly', 0.8),
+  page('/help/', 'weekly', 0.8),
   page('/team/', 'monthly', 0.7),
   page('/privacy/', 'yearly', 0.3),
   page('/innovasjon-norge/', 'monthly', 0.6),

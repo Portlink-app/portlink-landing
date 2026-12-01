@@ -1,9 +1,26 @@
 import Link from 'next/link'
+import EditorialImage from '@/components/unified/EditorialImage'
 import UnifiedShell from '@/components/unified/UnifiedShell'
-import { extractHeadings, findDoc, firstShotSrc, formatDate, guideDocs, HELP_CATEGORIES, helpDocs, type Doc } from '@/lib/embark-docs'
+import {
+  getGuideMedia,
+  getHelpCategoryMedia,
+  resolveEditorialPhoto,
+} from '@/lib/editorial-media'
+import {
+  extractHeadings,
+  findDoc,
+  firstShotSrc,
+  formatDate,
+  guideDocs,
+  HELP_CATEGORIES,
+  helpDocs,
+  readingMinutes,
+  type Doc,
+} from '@/lib/embark-docs'
 import { ogImage } from '@/lib/metadata'
 import { siteUrl } from '@/lib/site'
 import DocBody from './DocBody'
+import DocToc from './DocToc'
 import './docs.css'
 
 type Crumb = { label: string; href?: string }
@@ -80,7 +97,13 @@ export default function DocArticle({ doc }: { doc: Doc }) {
         ]
   const related = doc.related.map((r) => findDoc(r)).filter((d): d is Doc => Boolean(d))
   const headings = extractHeadings(doc.body)
-  const articleImage = `${siteUrl}${firstShotSrc(doc.body) ?? ogImage}`
+  const minutes = readingMinutes(doc.body)
+  const guideHeroPhoto = doc.kind === 'guides' ? resolveEditorialPhoto(getGuideMedia(doc.slug).photo) : null
+  const helpCategoryPhoto =
+    doc.kind === 'help' && doc.category
+      ? resolveEditorialPhoto(getHelpCategoryMedia(doc.category).photo)
+      : null
+  const articleImage = `${siteUrl}${firstShotSrc(doc.body) ?? guideHeroPhoto?.src ?? ogImage}`
 
   const jsonLd = [
     {
@@ -142,9 +165,47 @@ export default function DocArticle({ doc }: { doc: Doc }) {
               <h1 id="doc-title">{doc.title}</h1>
               <p className="lead">{doc.description}</p>
               <p className="doc-meta">
-                Updated <time dateTime={doc.updated}>{formatDate(doc.updated)}</time>
+                <span>{minutes} min read</span>
+                <span aria-hidden="true">·</span>
+                <span>
+                  Updated <time dateTime={doc.updated}>{formatDate(doc.updated)}</time>
+                </span>
               </p>
             </header>
+
+            {guideHeroPhoto ? (
+              <figure className="doc-hero-figure">
+                <EditorialImage
+                  photo={guideHeroPhoto}
+                  aspect={3 / 2}
+                  sizes="(min-width: 1280px) 680px, (min-width: 1024px) 65vw, 95vw"
+                  eager
+                  className="doc-hero-photo"
+                />
+                <figcaption>{guideHeroPhoto.caption}</figcaption>
+              </figure>
+            ) : null}
+
+            {helpCategoryPhoto && category ? (
+              <aside className="doc-help-context" aria-label="At a glance">
+                <EditorialImage
+                  photo={helpCategoryPhoto}
+                  aspect={3 / 2}
+                  sizes="160px"
+                  eager
+                  decorative
+                  className="doc-help-context-thumb"
+                />
+                <div className="doc-help-context-body">
+                  <p className="doc-help-context-label">
+                    {category.label} · {headings.length} {headings.length === 1 ? 'section' : 'sections'}
+                  </p>
+                  <p className="doc-help-context-blurb">{category.blurb}</p>
+                </div>
+              </aside>
+            ) : null}
+
+            <DocToc headings={headings} variant="mobile" />
 
             <DocBody source={doc.body} />
 
@@ -165,18 +226,7 @@ export default function DocArticle({ doc }: { doc: Doc }) {
             ) : null}
           </article>
 
-          {headings.length > 0 ? (
-            <aside className="doc-toc" aria-label="On this page">
-              <p className="doc-toc-title">On this page</p>
-              <ol>
-                {headings.map((h) => (
-                  <li key={h.id}>
-                    <a href={`#${h.id}`}>{h.text}</a>
-                  </li>
-                ))}
-              </ol>
-            </aside>
-          ) : null}
+          <DocToc headings={headings} variant="desktop" />
         </div>
       </section>
 

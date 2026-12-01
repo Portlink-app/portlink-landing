@@ -1,8 +1,58 @@
 import Link from 'next/link'
+import ProductSurface from '@/components/product/ProductSurface'
+import EditorialImage from '@/components/unified/EditorialImage'
 import UnifiedShell from '@/components/unified/UnifiedShell'
-import { formatDate, guideDocs, HELP_CATEGORIES, helpDocs, loadAll, type DocKind } from '@/lib/embark-docs'
+import {
+  DOC_INDEX_HERO,
+  getGuideMedia,
+  getHelpCategoryMedia,
+  resolveEditorialPhoto,
+} from '@/lib/editorial-media'
+import {
+  formatDate,
+  guideDocs,
+  HELP_CATEGORIES,
+  helpDocs,
+  loadAll,
+  readingMinutes,
+  type Doc,
+  type DocKind,
+} from '@/lib/embark-docs'
 import DocSearch, { type DocSearchItem } from './DocSearch'
 import './docs.css'
+
+function GuideCards({ guides, showKind = false }: { guides: Doc[]; showKind?: boolean }) {
+  return (
+    <ul className="doc-guide-grid">
+      {guides.map((g) => {
+        const photo = resolveEditorialPhoto(getGuideMedia(g.slug).photo)
+        const minutes = readingMinutes(g.body)
+        return (
+          <li key={g.href}>
+            <Link href={g.href} className="doc-guide-card">
+              <EditorialImage
+                photo={photo}
+                aspect={3 / 2}
+                sizes="(min-width: 1024px) 46vw, 95vw"
+                decorative
+                className="doc-card-photo"
+              />
+              <div className="doc-guide-card-body">
+                <h3>{g.title}</h3>
+                <p>{g.description}</p>
+                <span className="doc-guide-meta">
+                  {g.status === 'draft' ? 'Draft · ' : ''}
+                  {showKind ? 'Guide · ' : ''}
+                  {minutes} min read · Updated {formatDate(g.updated)}
+                </span>
+              </div>
+            </Link>
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
 
 export default function DocIndex({ kind }: { kind: DocKind }) {
   const help = helpDocs()
@@ -18,12 +68,14 @@ export default function DocIndex({ kind }: { kind: DocKind }) {
   }))
 
   const isHelp = kind === 'help'
+  const heroSpec = DOC_INDEX_HERO[kind]
+  const heroPhoto = resolveEditorialPhoto(heroSpec.photo)
 
   return (
     <UnifiedShell motion={false} access="/contact/?product=embark">
       <section className="u-chapter u-chapter--first" aria-labelledby="doc-index-title">
-        <div className="unified-wrap u-grid">
-          <div className="doc-index-head u-span-8">
+        <div className="unified-wrap u-grid doc-index-hero">
+          <div className="doc-index-head">
             <nav className="doc-crumbs" aria-label="Breadcrumb">
               <ol>
                 <li><Link href="/embark/">Embark</Link></li>
@@ -44,6 +96,22 @@ export default function DocIndex({ kind }: { kind: DocKind }) {
             </nav>
             <DocSearch items={searchItems} />
           </div>
+
+          <div className="doc-index-visual">
+            <figure className="doc-index-figure">
+              <EditorialImage
+                photo={heroPhoto}
+                aspect={3 / 2}
+                sizes="(min-width: 1024px) 42vw, 95vw"
+                eager
+                className="doc-index-photo"
+              />
+              <figcaption>{heroPhoto.caption}</figcaption>
+            </figure>
+            <div className="doc-index-surface">
+              <ProductSurface surface={heroSpec.surface} compact decorative={false} />
+            </div>
+          </div>
         </div>
       </section>
 
@@ -60,20 +128,35 @@ export default function DocIndex({ kind }: { kind: DocKind }) {
               <div className="doc-cat-grid">
                 {HELP_CATEGORIES.map((c) => {
                   const items = help.filter((d) => d.category === c.id)
+                  const catPhoto = resolveEditorialPhoto(getHelpCategoryMedia(c.id).photo)
                   return (
                     <section key={c.id} id={c.id} className="doc-cat-card" aria-labelledby={`${c.id}-heading`}>
-                      <h3 id={`${c.id}-heading`}>{c.label}</h3>
-                      <p className="doc-cat-blurb">{c.blurb}</p>
-                      <ul className="doc-card-links">
-                        {items.map((d) => (
-                          <li key={d.href}>
-                            <Link href={d.href}>
-                              <span>{d.title}</span>
-                              {d.status === 'draft' ? <span className="doc-tag">Draft</span> : null}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
+                      <EditorialImage
+                        photo={catPhoto}
+                        aspect={16 / 9}
+                        sizes="(min-width: 1024px) 46vw, 95vw"
+                        decorative
+                        className="doc-cat-photo"
+                      />
+                      <div className="doc-cat-card-body">
+                        <div className="doc-cat-head">
+                          <h3 id={`${c.id}-heading`}>{c.label}</h3>
+                          <span className="doc-cat-count">
+                            {items.length} {items.length === 1 ? 'article' : 'articles'}
+                          </span>
+                        </div>
+                        <p className="doc-cat-blurb">{c.blurb}</p>
+                        <ul className="doc-card-links">
+                          {items.map((d) => (
+                            <li key={d.href}>
+                              <Link href={d.href}>
+                                <span>{d.title}</span>
+                                {d.status === 'draft' ? <span className="doc-tag">Draft</span> : null}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
                     </section>
                   )
                 })}
@@ -87,17 +170,7 @@ export default function DocIndex({ kind }: { kind: DocKind }) {
                 <h2 id="guides-heading">Guides for tour operators</h2>
                 <Link href="/embark/guides/" className="interactive-link">All operator guides</Link>
               </div>
-              <ul className="doc-guide-grid">
-                {guides.map((g) => (
-                  <li key={g.href}>
-                    <Link href={g.href} className="doc-guide-card">
-                      <h3>{g.title}</h3>
-                      <p>{g.description}</p>
-                      <span className="doc-guide-meta">Guide · Updated {formatDate(g.updated)}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+              <GuideCards guides={guides} showKind />
             </div>
           </section>
         </>
@@ -105,19 +178,7 @@ export default function DocIndex({ kind }: { kind: DocKind }) {
         <section className="u-chapter" aria-labelledby="all-guides-title">
           <div className="unified-wrap">
             <h2 id="all-guides-title">Operator guides</h2>
-            <ul className="doc-guide-grid">
-              {guides.map((g) => (
-                <li key={g.href}>
-                  <Link href={g.href} className="doc-guide-card">
-                    <h3>{g.title}</h3>
-                    <p>{g.description}</p>
-                    <span className="doc-guide-meta">
-                      {g.status === 'draft' ? 'Draft · ' : ''}Updated {formatDate(g.updated)}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <GuideCards guides={guides} />
           </div>
         </section>
       )}

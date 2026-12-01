@@ -10,6 +10,7 @@ import Hero from './Hero'
 import AccessSection from '@/components/sections/AccessSection'
 import CameraStage from './CameraStage'
 import ProductEvidence from './ProductEvidence'
+import ContextualGallery from './ContextualGallery'
 import { WheelhouseAutomationSample } from '@/components/product/WheelhouseAutomationSample'
 import { UNIFIED_MEDIA } from '@/lib/unified-media'
 import CaptureFrame from '@/components/unified/CaptureFrame'
@@ -50,6 +51,25 @@ export default function WheelhousePage() {
         <WheelhouseAutomationSample />
       </div>
     </section>
+
+    <ContextualGallery
+      id="in-context"
+      tone="surface"
+      heading="Across the terminal office and the quay."
+      lead="Keep operational follow-ups visible from the desk all the way to the berth."
+      items={[
+        {
+          id: 'wheelhouse-desk-ots',
+          role: 'Maritime operations coordinator',
+          caption: 'Sort berth allocations, pilotage renewals and agency follow-ups on a board linked to live calls.',
+        },
+        {
+          id: 'agent-harbour-env',
+          role: 'Working commercial berth',
+          caption: 'Every terminal handover, mooring change and supplier task stays tied to the vessel alongside.',
+        },
+      ]}
+    />
 
     <section id="records" className="u-chapter" data-ds-scope="brand" aria-labelledby="records-title">
       <div className="unified-wrap u-pair">

@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import UnifiedShell from '@/components/unified/UnifiedShell'
+import ContextualGallery from '@/components/unified/ContextualGallery'
 import ProductMark from '@/components/brand/ProductMark'
 import AccessSection from '@/components/sections/AccessSection'
 import {
@@ -37,6 +38,25 @@ export default function VerticalHubPage() {
         </div>
       </section>
 
+      <ContextualGallery
+        id="in-the-field"
+        tone="surface"
+        heading="Built for operators on the water and on the trail."
+        lead="Whether you run harbour vessels or guided shore departures, Embark fits the pace of live departures."
+        items={[
+          {
+            id: 'embark-skipper-env',
+            role: 'Harbour boat operators',
+            caption: 'Manage vessel capacity, boarding manifests and seasonal sailing schedules from one workspace.',
+          },
+          {
+            id: 'embark-guides-env',
+            role: 'Outdoor guides and shore crew',
+            caption: 'Brief groups, track equipment pods and check guests in before launching from the shore.',
+          },
+        ]}
+      />
+
       {VERTICAL_CLUSTERS.map((cluster, index) => {
         const items = APPROVED_VERTICAL_CATALOG.filter((item) => item.cluster === cluster.id)
         const published = items.filter((item) => Boolean(getVertical(item.slug)))
@@ -47,7 +67,7 @@ export default function VerticalHubPage() {
             key={cluster.id}
             id={`cluster-${cluster.id}`}
             className="u-chapter"
-            data-tone={index % 2 === 0 ? 'surface' : undefined}
+            data-tone={(index + 1) % 2 === 0 ? 'surface' : undefined}
             aria-labelledby={`cluster-${cluster.id}-title`}
           >
             <div className="unified-wrap">

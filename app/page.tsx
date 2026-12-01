@@ -3,6 +3,7 @@ import Link from 'next/link'
 import UnifiedShell from '@/components/unified/UnifiedShell'
 import Showreel from '@/components/showreel/Showreel'
 import ProductEvidence from '@/components/unified/ProductEvidence'
+import ContextualGallery from '@/components/unified/ContextualGallery'
 import AccessSection from '@/components/sections/AccessSection'
 import PlatformExplorer from '@/components/scenes/PlatformExplorer'
 import TeamProofSection from '@/components/sections/TeamProofSection'
@@ -96,6 +97,43 @@ export default function Home() {
         </div>
       </div>
     </section>
+
+    <ContextualGallery
+      id="in-the-field"
+      tone="surface"
+      heading="In the rooms and on the quays where the work happens."
+      lead="Real operations desks, gangways and piers running on the same shared records."
+      items={[
+        {
+          id: 'platform-ops-ots',
+          role: 'Cruise line operations',
+          caption: 'Review the 7-step port-call readiness checklist and approved proforma account from one desk.',
+          href: '/platform/#cruise',
+          linkLabel: 'See Platform for cruise lines',
+        },
+        {
+          id: 'agent-gangway-ots',
+          role: 'Port agent on the quay',
+          caption: 'Confirm pilotage, towage and dual gangway signatures on mobile before the vessel departs.',
+          href: '/platform/#agent',
+          linkLabel: 'See Platform for port agents',
+        },
+        {
+          id: 'embark-office-ots',
+          role: 'Tour operator office',
+          caption: 'Manage daily departures, boat rosters and direct bookings without spreadsheets or double booking.',
+          href: '/embark/#dispatch',
+          linkLabel: 'See Embark dispatch',
+        },
+        {
+          id: 'embark-skipper-env',
+          role: 'Skippers and pier crew',
+          caption: 'Keep scheduled harbour departures, guest manifests and seasonal tour formats running on time.',
+          href: '/embark/for/',
+          linkLabel: 'Explore Embark by tour type',
+        },
+      ]}
+    />
 
     <div id="ecosystem">
       <PlatformExplorer />

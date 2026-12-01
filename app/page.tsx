@@ -55,15 +55,16 @@ export default function Home() {
     <section id="start-here" className="u-router-band" aria-label="Choose your path">
       <div className="unified-wrap u-pair u-pair--even">
         <div className="u-router-card">
-          <h2>Maritime &amp; Cruise Operations</h2>
+          <h3>Maritime &amp; Cruise Operations</h3>
           <p>Shared port-call records, voyage planning, PDA to FDA review and maritime task boards.</p>
           <div className="u-router-links">
             <Link href="/platform/" className="interactive-link">Explore Platform</Link>
             <Link href="/wheelhouse/" className="interactive-link">Explore Wheelhouse</Link>
+            <a href="#dashboard" className="interactive-link">Inside the platform</a>
           </div>
         </div>
         <div className="u-router-card">
-          <h2>Tour &amp; Activity Operators</h2>
+          <h3>Tour &amp; Activity Operators</h3>
           <p>Direct bookings, Vipps and card checkout, fleet rosters and live quay check-in.</p>
           <div className="u-router-links">
             <Link href="/embark/" className="interactive-link">Explore Embark</Link>

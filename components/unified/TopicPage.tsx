@@ -123,7 +123,13 @@ export default function TopicPage({ product, topicId }: { product: AcquisitionPr
           {list.filter(t => t.id !== topic.id).map(t => <li key={t.id}><Link href={`/${p.slug}/${t.id}/`}><strong>{t.title}</strong><span>{t.outcome}</span></Link></li>)}
           <li><Link href={p.home}><strong>The whole of {p.name}</strong><span>Every chapter, with the live samples.</span></Link></li>
         </ul>
-        <p className="u-topic-anchors">On the {p.name} page: {p.anchors}. Or <Link href={product === 'platform' ? '/portlink/' : '/embark/'} className="interactive-link">read the overview</Link> and <a href={p.start} className="interactive-link">get started with {p.name}</a>.</p>
+        <p className="u-topic-anchors">
+          On the {p.name} page: {p.anchors}. Or{' '}
+          <Link href={product === 'platform' ? '/portlink/' : '/embark/'} className="interactive-link">read the overview</Link> and{' '}
+          {product === 'platform'
+            ? <a href="/start/?product=platform&audience=cruise" className="interactive-link">get started with Platform</a>
+            : <a href="/start/?product=embark&audience=operator" className="interactive-link">get started with Embark</a>}.
+        </p>
       </div>
     </nav>
 

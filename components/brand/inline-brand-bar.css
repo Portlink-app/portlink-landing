@@ -123,7 +123,8 @@
   background: var(--ds-surface-1);
   color: var(--ds-text-1);
   font-size: 16px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
 }
 
 [data-unified] .u-chapter:not([data-tone="surface"]) .ib-hex,

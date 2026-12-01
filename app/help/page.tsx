@@ -60,7 +60,7 @@ export default function HelpPage() {
           <div className="u-pair u-pair--even">
             <article id="embark-help" className="u-help-card" aria-labelledby="embark-help-title">
               <p className="u-product-name"><ProductMark product="embark" size={28} /></p>
-              <h2 id="embark-help-title">Tour &amp; Activity Operators</h2>
+              <h3 id="embark-help-title">Tour &amp; Activity Operators</h3>
               <p>
                 Self-serve documentation, setup checklists and practical guides for operators running direct bookings, payments and daily departures in Embark.
               </p>
@@ -95,7 +95,7 @@ export default function HelpPage() {
                 <ProductMark product="platform" size={28} />
                 <ProductMark product="wheelhouse" size={28} />
               </div>
-              <h2 id="maritime-help-title">Maritime &amp; Cruise Operations</h2>
+              <h3 id="maritime-help-title">Maritime &amp; Cruise Operations</h3>
               <p>
                 Direct onboarding, walkthroughs and role-based support for cruise lines, port agents, shorex DMCs and maritime teams using Portlink Platform and Wheelhouse.
               </p>

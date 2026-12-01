@@ -20,7 +20,7 @@ const mobile = UNIFIED_MEDIA.wheelhouseMobile
 
 export default function WheelhousePage() {
   return <UnifiedShell>
-    <Hero product="wheelhouse" title="Boards and pipeline for port calls." description="Manage maritime tasks, timelines and commercial deals in one workspace, inside Portlink Platform or standalone." explore={{ href: '#views', label: 'See all views' }}>
+    <Hero product="wheelhouse" title="Boards tied to the call." description="Manage maritime tasks, timelines and commercial deals in one workspace, inside Portlink Platform or standalone." explore={{ href: '#views', label: 'See all views' }}>
       <CameraStage asset={UNIFIED_MEDIA.wheelhouseBoard} steps={[
         { title: 'One board, many views.', body: 'Board, pipeline, dashboard, calendar, timeline, table and to-do over the same work.', region: { x: 0.18, y: 0.16, w: 0.55, h: 0.14 } },
         { title: 'See where work stands.', body: 'Lanes from backlog to in progress, with priority and due date on every card.', region: { x: 0.19, y: 0.3, w: 0.41, h: 0.56 } },

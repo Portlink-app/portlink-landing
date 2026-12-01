@@ -12,7 +12,7 @@ const resolverPath = process.argv[2] || '/Users/nyx/Projects/bakke/agent-system/
 const { resolveSurface } = await import(pathToFileURL(resolverPath))
 const sha = bytes => createHash('sha256').update(bytes).digest('hex')
 const inheritedEdges = [
-  ['app/layout.tsx', /import\s+['"]\.\/globals\.css['"]/, 'app/globals.css'],
+  ['app/(default)/layout.tsx', /import\s+['"]\.\.\/globals\.css['"]/, 'app/globals.css'],
   ['app/globals.css', /@import\s+['"]\.\/_ds\/ds-styles\.css['"]/, 'app/_ds/ds-styles.css'],
   ['app/globals.css', /@import\s+['"]\.\/_ds\/portlink-tokens\.dist\.css['"]/, 'app/_ds/portlink-tokens.dist.css'],
   ['app/(default)/(product)/layout.tsx', /import\s+['"]\.\/product\.css['"]/, 'app/(default)/(product)/product.css'],

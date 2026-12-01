@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next'
+import type { ReactNode } from 'react'
 import {
   ogDefaults,
   ogImage,
@@ -7,13 +8,12 @@ import {
   siteUrl,
   twitterDefaults,
 } from '@/lib/metadata'
-import './globals.css'
 import { COMPANY } from '@/lib/brand/product-marks'
 import { CONTACT_EMAIL } from '@/lib/site'
 import ConsentManager from '@/components/consent/ConsentManager'
 import VisitorTracker from '@/components/intel/VisitorTracker'
 
-export const metadata: Metadata = {
+export const rootMetadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title,
   description,
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   twitter: { ...twitterDefaults, title, description },
 }
 
-export const viewport: Viewport = {
+export const rootViewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
@@ -38,11 +38,9 @@ export const viewport: Viewport = {
 /**
  * Organization structured data.
  *
- * ⛔ EVERY FIELD IS ALREADY PUBLISHED ON THIS SITE, and nothing else is here. "Portlink AS, Oslo,
+ * Every field is already published on this site, and nothing else is here. "Portlink AS, Oslo,
  * Norway" is the entity named on /seatrade/terms and in both footers; CONTACT_EMAIL (lib/site.ts) is
- * the contact address those terms give. There is no `sameAs`: the site links to no public company
- * profile anywhere, and a structured-data claim about a profile that may not exist is worse than
- * the absence it would paper over. Add it the day a real one is linked from the footer.
+ * the contact address those terms give.
  */
 const organizationJsonLd = {
   '@context': 'https://schema.org',
@@ -61,19 +59,25 @@ const organizationJsonLd = {
   },
 }
 
-export default function RootLayout({
+export default function HtmlDocument({
   children,
+  lang = 'en',
+  dir = 'ltr',
+  skipLabel = 'Skip to content',
 }: {
-  children: React.ReactNode
+  children: ReactNode
+  lang?: string
+  dir?: 'ltr' | 'rtl'
+  skipLabel?: string
 }) {
   return (
-    <html lang="en" data-theme="light">
+    <html lang={lang} dir={dir} data-theme="light">
       <body>
         {/* First focusable thing on the page. Without it a keyboard or switch user tabs the whole
             navigation before reaching any content, on every visit and every page. It is offscreen
             until focused, never display:none, because a hidden element cannot receive focus. */}
         <a className="skip-link" href="#main">
-          Skip to content
+          {skipLabel}
         </a>
         {children}
         {/* The consent banner, and the only thing allowed to load an optional tag, after a yes.

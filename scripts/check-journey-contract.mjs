@@ -248,7 +248,7 @@ console.log('journey contract: audience/topic authority, contrast, 6-chapter D14
     ['components/showreel/Showreel.tsx', '<PortlinkWordmark'],
     ['components/unified/EmbarkChapters.tsx', '<ProductMark product="embark"'],
     ['components/unified/UnifiedShell.tsx', '<PortlinkWordmark height={36} ground="navy"'],
-    ['app/layout.tsx', 'COMPANY.favicon'],
+    ['components/HtmlDocument.tsx', 'COMPANY.favicon'],
     ['components/showreel/ShowreelDriver.tsx', "import('./pMarkScene')"],
   ]) assert.ok(code(rel).includes(token), `${rel} must render the brand through the brand module (${token})`)
   // Brand family 1 "Alphabet" (David, 27.11.2026): every product entry shows its family mark.

@@ -4,7 +4,7 @@
  * See docs/ACQUISITION.md for source pins and the still-assisted product boundaries.
  */
 import type { PortCallRole } from '@/components/sections/portCallStory'
-import { validateBrand } from './acquisition-preferences'
+import { validateBrand, validateLocalePreference } from './acquisition-preferences'
 import {
   isApprovedVerticalSlug,
   isEmbarkTemplateId,
@@ -33,11 +33,13 @@ export interface BrandHandoffPayload {
   brand_primary?: string
   template_id?: EmbarkTemplateId
   vertical?: ApprovedVerticalSlug
+  lang?: string
 }
 
 export interface BrandHandoffContext {
   templateId?: string | null
   vertical?: string | null
+  lang?: string | null
 }
 
 export interface BrandHandoffForm {
@@ -70,16 +72,18 @@ export function resolveBrandHandoff(input: unknown, context?: BrandHandoffContex
   const brand = validateBrand(input)
   const templateId = context?.templateId && isEmbarkTemplateId(context.templateId) ? context.templateId : undefined
   const vertical = context?.vertical && isApprovedVerticalSlug(context.vertical) ? context.vertical : undefined
-  if (!brand && !templateId && !vertical) return null
+  const lang = context?.lang ? (validateLocalePreference(context.lang) ?? undefined) : undefined
+  if (!brand && !templateId && !vertical && !lang) return null
   const company = brand?.companyName || undefined
   const brandPrimary = brand?.brandColor || undefined
-  if (!company && !brandPrimary && !templateId && !vertical) return null
+  if (!company && !brandPrimary && !templateId && !vertical && !lang) return null
   return {
     intent: 'preferences',
     ...(company ? { company } : {}),
     ...(brandPrimary ? { brand_primary: brandPrimary } : {}),
     ...(templateId ? { template_id: templateId } : {}),
     ...(vertical ? { vertical } : {}),
+    ...(lang ? { lang } : {}),
   }
 }
 
@@ -108,16 +112,24 @@ export function resolveAcquisitionEntry(
   search: URLSearchParams,
   platformBaseUrl: string | null | undefined,
   embarkBaseUrl?: string | null | undefined,
+  preferredLocale?: string | null,
 ): AcquisitionEntry {
   if (search.getAll('product').length > 1 || search.getAll('audience').length > 1) return assisted
+  const rawLangs = search.getAll('lang')
+  const explicitLang = rawLangs.length === 1 ? validateLocalePreference(rawLangs[0]) : null
+  const fallbackLang = rawLangs.length === 0 ? validateLocalePreference(preferredLocale) : null
+  const lang = explicitLang ?? fallbackLang
+
   const product = search.get('product') ?? 'platform'
   if (product === 'embark') {
     const audience = search.get('audience') ?? 'operator'
     const origin = configuredOrigin(embarkBaseUrl)
     if (!origin || !embarkAudiences.has(audience as EmbarkAudience)) return assisted
+    const target = new URL('/admin/start', origin)
+    if (lang) target.searchParams.set('lang', lang)
     return {
       kind: 'trial',
-      href: new URL('/admin/start', origin).href,
+      href: target.href,
       product: 'embark',
       audience: audience as EmbarkAudience,
       preferencesUrl: new URL('/api/signup', origin).href,
@@ -130,5 +142,6 @@ export function resolveAcquisitionEntry(
   if (!segment || !origin) return assisted
   const target = new URL('/start', origin)
   target.searchParams.set('segment', segment)
+  if (lang) target.searchParams.set('lang', lang)
   return { kind: 'trial', href: target.href, product: 'platform', segment }
 }

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
+import I18nProvider from '@/components/i18n/I18nProvider'
 import {
   ogDefaults,
   ogImage,
@@ -10,6 +11,9 @@ import {
 } from '@/lib/metadata'
 import { COMPANY } from '@/lib/brand/product-marks'
 import { CONTACT_EMAIL } from '@/lib/site'
+import { DEFAULT_LOCALE, getLocaleDir, isRenderableLocale, type AppLocale } from '@/lib/i18n/locales'
+import { getClientMessages } from '@/lib/i18n/messages'
+import { getServerTranslator } from '@/lib/i18n/request-locale'
 import ConsentManager from '@/components/consent/ConsentManager'
 import VisitorTracker from '@/components/intel/VisitorTracker'
 
@@ -38,60 +42,68 @@ export const rootViewport: Viewport = {
 /**
  * Organization structured data.
  *
- * ⛔ EVERY FIELD IS ALREADY PUBLISHED ON THIS SITE, and nothing else is here. "Portlink AS, Oslo,
+ * EVERY FIELD IS ALREADY PUBLISHED ON THIS SITE, and nothing else is here. "Portlink AS, Oslo,
  * Norway" is the entity named on /seatrade/terms and in both footers; CONTACT_EMAIL (lib/site.ts) is
- * the contact address those terms give. There is no `sameAs`: the site links to no public company
- * profile anywhere, and a structured-data claim about a profile that may not exist is worse than
- * the absence it would paper over. Add it the day a real one is linked from the footer.
+ * the contact address those terms give.
  */
-const organizationJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: 'Portlink',
-  legalName: 'Portlink AS',
-  url: siteUrl,
-  logo: `${siteUrl}/icon-512.png`,
-  image: `${siteUrl}${ogImage}`,
-  description,
-  email: CONTACT_EMAIL,
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Oslo',
-    addressCountry: 'NO',
-  },
+function buildOrganizationJsonLd(orgDescription: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'Portlink',
+    legalName: 'Portlink AS',
+    url: siteUrl,
+    logo: `${siteUrl}/icon-512.png`,
+    image: `${siteUrl}${ogImage}`,
+    description: orgDescription,
+    email: CONTACT_EMAIL,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Oslo',
+      addressCountry: 'NO',
+    },
+  }
 }
 
 export default function HtmlDocument({
   children,
-  lang = 'en',
-  dir = 'ltr',
-  skipLabel = 'Skip to content',
+  lang = DEFAULT_LOCALE,
+  dir,
+  skipLabel,
 }: {
   children: ReactNode
-  lang?: string
+  lang?: AppLocale
   dir?: 'ltr' | 'rtl'
   skipLabel?: string
 }) {
+  const activeLocale = isRenderableLocale(lang) ? lang : DEFAULT_LOCALE
+  const activeDir = dir ?? getLocaleDir(activeLocale)
+  const tCommon = getServerTranslator('common', activeLocale)
+  const resolvedSkipLabel = skipLabel ?? tCommon('skipToContent')
+  const organizationJsonLd = buildOrganizationJsonLd(tCommon('orgJsonLdDescription'))
+  const clientMessages = getClientMessages(activeLocale)
+
   return (
-    <html lang={lang} dir={dir} data-theme="light">
+    <html lang={activeLocale} dir={activeDir} data-theme="light">
       <body>
         {/* First focusable thing on the page. Without it a keyboard or switch user tabs the whole
             navigation before reaching any content, on every visit and every page. It is offscreen
             until focused, never display:none, because a hidden element cannot receive focus. */}
         <a className="skip-link" href="#main">
-          {skipLabel}
+          {resolvedSkipLabel}
         </a>
-        {children}
-        {/* The consent banner, and the only thing allowed to load an optional tag, after a yes.
-            lib/consent.ts says why no such tag is ever in server HTML. */}
-        <ConsentManager />
+        <I18nProvider locale={activeLocale} messages={clientMessages}>
+          {children}
+          {/* The consent banner, and the only thing allowed to load an optional tag, after a yes.
+              lib/consent.ts says why no such tag is ever in server HTML. */}
+          <ConsentManager />
+        </I18nProvider>
         {/* First-party visitor intelligence: company-level for every visitor, no cookie of its own.
             docs/VISITOR-INTELLIGENCE.md. */}
         <VisitorTracker />
         <noscript><style>{`.reveal { opacity: 1; transform: none; }`}</style></noscript>
         <script
           type="application/ld+json"
-          // The object is built above from constants, so there is no interpolated input to escape.
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
       </body>

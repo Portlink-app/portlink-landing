@@ -6,7 +6,7 @@
 .banner {
   position: fixed;
   z-index: 60;
-  left: 24px;
+  inset-inline-start: 24px;
   bottom: 24px;
   width: min(400px, calc(100vw - 48px));
   padding: 20px;
@@ -71,7 +71,7 @@
 .knob {
   position: absolute;
   top: 3px;
-  left: 3px;
+  inset-inline-start: 3px;
   width: 18px;
   height: 18px;
   border-radius: 50%;
@@ -79,6 +79,7 @@
   transition: transform 160ms var(--ds-ease-standard, ease-out);
 }
 .switch[aria-checked='true'] .knob { transform: translateX(18px); background: var(--surface-plain); }
+:global([dir='rtl']) .switch[aria-checked='true'] .knob { transform: translateX(-18px); }
 .switch:focus-visible { outline: 2px solid var(--ds-focus); outline-offset: 2px; }
 
 .body { margin: 0 0 16px; font-size: 14px; line-height: 1.6; color: var(--text-secondary); }

@@ -1,6 +1,7 @@
 'use client'
 
 import { useId, useState } from 'react'
+import { useTranslations } from 'next-intl'
 import { BRAND_PRESETS } from './BrandPanel'
 import { clearBrand, setBrand, useBrand } from './useBrand'
 import { customerBrand } from '@/lib/customer-brand'
@@ -12,13 +13,16 @@ import './inline-brand-bar.css'
  * Syncs with the shared useBrand() store (7-day browser persistence + contact form prefill).
  */
 export default function InlineBrandBar({
-  placeholder = 'Your company',
-  label = 'Preview with your company name',
+  placeholder,
+  label,
 }: {
   placeholder?: string
   label?: string
 }) {
+  const t = useTranslations('company')
   const { brand, stored } = useBrand()
+  const resolvedPlaceholder = placeholder ?? t('brandYourCompany')
+  const resolvedLabel = label ?? t('brandPreviewLabel')
   const id = useId()
   const [draft, setDraft] = useState<string | null>(null)
   const [hexDraft, setHexDraft] = useState<string | null>(null)
@@ -54,12 +58,12 @@ export default function InlineBrandBar({
     <div
       className="ib-bar"
       role="region"
-      aria-label="Preview with your company name and brand colour"
+      aria-label={resolvedLabel}
       data-testid="inline-brand-bar"
     >
       <div className="ib-field">
         <label htmlFor={`${id}-company`} className="ib-label">
-          {label}
+          {resolvedLabel}
         </label>
         <input
           id={`${id}-company`}
@@ -68,7 +72,7 @@ export default function InlineBrandBar({
           autoComplete="organization"
           value={draft ?? brand.companyName}
           maxLength={100}
-          placeholder={placeholder}
+          placeholder={resolvedPlaceholder}
           aria-invalid={error ? true : undefined}
           onChange={(e) => onNameChange(e.target.value)}
           onBlur={() => { if (!error) setDraft(null) }}
@@ -76,8 +80,8 @@ export default function InlineBrandBar({
         {error && <span className="ib-error" role="alert">{error}</span>}
       </div>
 
-      <div className="ib-swatches" role="group" aria-label="Brand colour">
-        <span className="ib-label">Brand colour</span>
+      <div className="ib-swatches" role="group" aria-label={t('brandColourLabel')}>
+        <span className="ib-label">{t('brandColourLabel')}</span>
         <div className="ib-swatch-row">
           {BRAND_PRESETS.map(([presetLabel, hex]) => (
             <button
@@ -92,11 +96,11 @@ export default function InlineBrandBar({
               <span style={{ background: hex }} aria-hidden="true" />
             </button>
           ))}
-          <label className="ib-swatch ib-custom" title="Custom colour" data-active={custom ? '' : undefined}>
+          <label className="ib-swatch ib-custom" title={t('brandCustomColour')} data-active={custom ? '' : undefined}>
             <span aria-hidden="true" style={custom && derived ? { background: derived.fill } : undefined}>
               {custom ? null : '+'}
             </span>
-            <span className="ib-visually-hidden">Custom colour</span>
+            <span className="ib-visually-hidden">{t('brandCustomColour')}</span>
             <input
               type="color"
               value={activeColor || '#173b57'}
@@ -106,7 +110,7 @@ export default function InlineBrandBar({
           <input
             type="text"
             className="ib-hex"
-            aria-label="Hex colour"
+            aria-label={t('brandHexColour')}
             inputMode="text"
             spellCheck={false}
             autoComplete="off"
@@ -125,7 +129,7 @@ export default function InlineBrandBar({
           />
           {hasValue && (
             <button type="button" className="ib-reset" onClick={onReset}>
-              Reset
+              {t('brandReset')}
             </button>
           )}
         </div>
@@ -135,8 +139,8 @@ export default function InlineBrandBar({
       {hasValue && (
         <p className="ib-status" role="status">
           {stored
-            ? 'Saved in this browser for 7 days and pre-filled on the contact form.'
-            : 'Active on this page only.'}
+            ? t('brandSavedInline')
+            : t('brandPageOnlyInline')}
         </p>
       )}
     </div>

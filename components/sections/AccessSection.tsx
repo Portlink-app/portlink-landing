@@ -27,8 +27,10 @@ import MotionProvider from '@/components/MotionProvider'
  */
 
 import { ArrowUpRight } from 'lucide-react'
+import { useLocale, useTranslations } from 'next-intl'
 import { useReveal } from '@/hooks/useReveal'
 import ContactForm from '@/components/contact/ContactForm'
+import { localizeHref } from '@/lib/i18n/routing'
 import { selfServeUrl } from '@/lib/site'
 import type { ContactProduct } from '@/lib/access/eligibility'
 import type { ApprovedVerticalSlug } from '@/lib/embark-verticals/types'
@@ -60,13 +62,15 @@ export default function AccessSection({
   defaultProduct?: ContactProduct
 }) {
   const sectionRef = useReveal()
+  const locale = useLocale()
+  const t = useTranslations('company')
 
   return (
     <section ref={sectionRef} id="access" className={styles.section} data-walkthrough={walkthrough ? '' : undefined} aria-labelledby="access-title">
       <div className={`unified-wrap ${styles.layout}`}>
         <div className={`reveal ${styles.intro}`}>
-          <h2 id="access-title">{walkthrough?.heading ?? 'Book a walkthrough'}</h2>
-          <p>{walkthrough?.description ?? 'Tell us how your port calls run today. Within 48 hours you get proposed times for a walkthrough on your own operation.'}</p>
+          <h2 id="access-title">{walkthrough?.heading ?? t('accessDefaultHeading')}</h2>
+          <p>{walkthrough?.description ?? t('accessDefaultDesc')}</p>
         </div>
 
         <div className={`reveal ${styles.form}`}>
@@ -83,24 +87,24 @@ export default function AccessSection({
 
         <div className={`reveal ${styles.aside}`}>
           <div id="pilot" className={styles.pilot}>
-            <h3>{walkthrough ? 'Shape the next step.' : 'After the walkthrough, the pilot'}</h3>
-            {walkthrough ? <p>Scope a pilot on your own operation. Commercial terms are agreed before work starts.</p> : <ol>
+            <h3>{walkthrough ? t('accessPilotHeadingWalkthrough') : t('accessPilotHeadingDefault')}</h3>
+            {walkthrough ? <p>{t('accessPilotWalkthroughBody')}</p> : <ol>
               {pilotTerms.map((term) => (
                 <li key={term.title}><strong>{term.title}.</strong> {term.body}</li>
               ))}
             </ol>}
             {!walkthrough && selfServeUrl && (
               <a href={`${selfServeUrl}/start`} className={styles.link} data-cta="trial-access">
-                Or start a 90-day trial <ArrowUpRight size={16} aria-hidden="true" />
+                {t('accessTrialLink')} <ArrowUpRight size={16} aria-hidden="true" />
               </a>
             )}
           </div>
           <p className={styles.build}>
             {defaultProduct === 'embark'
-              ? 'Need a custom integration or bespoke workflow? '
-              : 'Need something built rather than the platform? '}
-            <a href="/contact/?intent=build" className={styles.link} data-cta="build-access">
-              Tell us what you need <ArrowUpRight size={16} aria-hidden="true" />
+              ? `${t('accessBuildPromptEmbark')} `
+              : `${t('accessBuildPromptDefault')} `}
+            <a href={localizeHref('/contact/?intent=build', locale)} className={styles.link} data-cta="build-access">
+              {t('accessBuildLink')} <ArrowUpRight size={16} aria-hidden="true" />
             </a>
           </p>
         </div>

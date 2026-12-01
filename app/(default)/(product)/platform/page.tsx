@@ -1,5 +1,20 @@
 import type { Metadata } from 'next'
 import PlatformPage from '@/components/unified/PlatformPage'
+import { ogDefaults, twitterDefaults } from '@/lib/metadata'
 import { robotsFor } from '@/lib/routes'
-export const metadata: Metadata = { title: 'Portlink Platform | One call. Shared context.', description: 'Coordinate port-call planning and operations from a shared record.', alternates: { canonical: '/platform/' }, robots: robotsFor('/platform/') }
+import { buildCoreAlternates, ogLocaleFor } from '@/lib/i18n/alternates'
+import { getServerTranslator } from '@/lib/i18n/request-locale'
+
+const enMeta = getServerTranslator('meta', 'en')
+const title = enMeta('platformTitle')
+const description = enMeta('platformDescription')
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: buildCoreAlternates('/platform/', 'en'),
+  robots: robotsFor('/platform/'),
+  openGraph: { ...ogDefaults, locale: ogLocaleFor('en'), url: '/platform/', title, description },
+  twitter: { ...twitterDefaults, title, description },
+}
 export default PlatformPage

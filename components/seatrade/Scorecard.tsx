@@ -424,7 +424,7 @@ export default function Scorecard() {
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 'var(--ds-gap-5)' }}>
           <a href={response.mePath} style={{ ...primaryButton, textDecoration: 'none' }}>My entries <ArrowRight size={16} /></a>
-          <a href="/seatrade/report/" style={{ ...primaryButton, background: 'transparent', color: 'var(--text-secondary)', border: '1px solid var(--border)', textDecoration: 'none' }}>See the live benchmark</a>
+          <Link href="/seatrade/report/" style={{ ...primaryButton, background: 'transparent', color: 'var(--text-secondary)', border: '1px solid var(--border)', textDecoration: 'none' }}>See the live benchmark</Link>
         </div>
         <p style={{ fontSize: 'var(--ds-text-xs)', color: 'var(--text-muted)', margin: '14px 0 0', lineHeight: 1.5, textAlign: 'center' }}>
           Want to see Portlink on one of your own port calls? Reply to the email and we will find you at the terminal.

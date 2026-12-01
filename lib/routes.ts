@@ -3,31 +3,25 @@
  *
  * Three readers, one answer:
  *   - app/sitemap.ts lists exactly the entries with `index: true`;
- *   - every page's `robots` metadata comes from `robotsFor(path)`;
+ *   - every page's `robots` metadata comes from `robotsFor(path)` or `robotsForLocalized(locale, basePath)`;
  *   - scripts/check-route-coverage.mjs crawls these paths and expects `status`.
- * `scripts/check-sitemap.mjs` (in `npm run verify`) fails when a page file exists without an entry,
- * when a page sets `robots` by hand, or when the sitemap and this list disagree.
- *
- * `index` is the PRODUCTION intent. Every other build (Netlify deploy previews, branch deploys, the
- * private Tailscale preview, local `next start`) answers noindex, nofollow on every page, which is
- * the "preview-only noindex" the proof preview was specified with (docs/UNIFIED-LANDING-STATE.md,
- * private preview service). Until 28.11.2026 the five new routes hard-coded
- * `robots: { index: false }`, so merging this branch would have shipped the new home and product
- * pages to portlink.app unindexable.
- *
- * Chose: `/portlink/` noindex, follow. It is a duplicate whose canonical is `/platform/`; the
- * redirect is decision 3 and not approved, so the page stays and only leaves the sitemap.
- * Chose: `/seatrade/report/` noindex, follow (it had no robots rule and was left out of the sitemap
- * because a live benchmark has no stable content to rank). Over: indexable but unlisted.
- * Because: the sitemap test can then hold "the sitemap is exactly the indexable routes" with no
- * exceptions. Revisit-if: the benchmark becomes a published, stable report.
- * `/innovasjon-norge/` stays indexable: de-indexing it is decision 3 and not approved.
  */
 import type { MetadataRoute } from 'next'
 import { topics } from '@/components/acquisition/journey-content'
 import { loadAll } from '@/lib/embark-docs'
 import { PUBLISHED_VERTICALS, verticalHref } from '@/lib/embark-verticals/registry'
 import { isProduction } from '@/lib/site'
+import {
+  DEFAULT_LOCALE,
+  isCanonicalLocale,
+  isPseudoLocale,
+  NON_DEFAULT_LOCALES,
+} from '@/lib/i18n/locales'
+import {
+  ensureTrailingSlash,
+  INDEXED_CONTENT_LOCALES,
+  isCoreLocalizedRoute,
+} from '@/lib/i18n/routing'
 
 type Frequency = NonNullable<MetadataRoute.Sitemap[number]['changeFrequency']>
 
@@ -50,21 +44,39 @@ const hidden = (path: string, follow: boolean, status: 200 | 404 = 200): SiteRou
   ({ path, index: false, follow, status })
 
 const docs = loadAll()
-const approvedHelp = docs.some(d => d.kind === 'help' && d.status === 'approved')
-const approvedGuides = docs.some(d => d.kind === 'guides' && d.status === 'approved')
+const approvedHelp = docs.some((d) => d.kind === 'help' && d.status === 'approved')
+const approvedGuides = docs.some((d) => d.kind === 'guides' && d.status === 'approved')
+
+const CORE_ROUTES_META: readonly { basePath: string; changeFrequency: Frequency; priority: number }[] = [
+  { basePath: '/', changeFrequency: 'weekly', priority: 1 },
+  { basePath: '/platform/', changeFrequency: 'weekly', priority: 0.9 },
+  { basePath: '/embark/', changeFrequency: 'weekly', priority: 0.9 },
+  { basePath: '/wheelhouse/', changeFrequency: 'weekly', priority: 0.9 },
+  { basePath: '/contact/', changeFrequency: 'monthly', priority: 0.8 },
+  { basePath: '/help/', changeFrequency: 'weekly', priority: 0.8 },
+  { basePath: '/team/', changeFrequency: 'monthly', priority: 0.7 },
+  { basePath: '/privacy/', changeFrequency: 'yearly', priority: 0.3 },
+]
+
+const LOCALIZED_CORE_ROUTES: readonly SiteRoute[] = NON_DEFAULT_LOCALES.flatMap((locale) =>
+  CORE_ROUTES_META.map(({ basePath, changeFrequency, priority }) => {
+    const localizedPath = basePath === '/' ? `/${locale}/` : `/${locale}${basePath}`
+    return page(localizedPath, changeFrequency, priority)
+  }),
+)
 
 export const SITE_ROUTES: readonly SiteRoute[] = [
   page('/', 'weekly', 1),
   page('/platform/', 'weekly', 0.9),
   page('/embark/', 'weekly', 0.9),
   page('/wheelhouse/', 'weekly', 0.9),
-  ...topics.platform.map(t => page(`/portlink/${t.id}/`, 'monthly', 0.7)),
-  ...topics.embark.map(t => page(`/embark/${t.id}/`, 'monthly', 0.7)),
+  ...topics.platform.map((t) => page(`/portlink/${t.id}/`, 'monthly', 0.7)),
+  ...topics.embark.map((t) => page(`/embark/${t.id}/`, 'monthly', 0.7)),
   page('/embark/for/', 'weekly', 0.8),
-  ...PUBLISHED_VERTICALS.map(v => page(verticalHref(v.slug), 'monthly', 0.8)),
+  ...PUBLISHED_VERTICALS.map((v) => page(verticalHref(v.slug), 'monthly', 0.8)),
   { path: '/embark/help/', index: approvedHelp, follow: approvedHelp, status: 200, changeFrequency: 'weekly', priority: 0.7 },
   { path: '/embark/guides/', index: approvedGuides, follow: approvedGuides, status: 200, changeFrequency: 'weekly', priority: 0.7 },
-  ...docs.map(d => ({
+  ...docs.map((d) => ({
     path: d.href,
     index: d.status === 'approved',
     follow: d.status === 'approved',
@@ -77,6 +89,7 @@ export const SITE_ROUTES: readonly SiteRoute[] = [
   page('/help/', 'weekly', 0.8),
   page('/team/', 'monthly', 0.7),
   page('/privacy/', 'yearly', 0.3),
+  ...LOCALIZED_CORE_ROUTES,
   page('/innovasjon-norge/', 'monthly', 0.6),
   page('/seatrade/', 'weekly', 0.6),
   page('/seatrade/terms/', 'yearly', 0.2),
@@ -97,7 +110,7 @@ export const REDIRECT_ROUTES: readonly string[] = ['/start/']
 export const NOT_FOUND_PATH = '/this-page-does-not-exist/'
 
 export function siteRoute(path: string): SiteRoute {
-  const route = SITE_ROUTES.find(r => r.path === path)
+  const route = SITE_ROUTES.find((r) => r.path === path)
   if (!route) throw new Error(`lib/routes.ts has no entry for ${path}; add it before shipping the page`)
   return route
 }
@@ -107,4 +120,26 @@ export function robotsFor(path: string): { index: boolean; follow: boolean } {
   const route = siteRoute(path)
   if (!isProduction) return { index: false, follow: false }
   return { index: route.index, follow: route.follow }
+}
+
+/**
+ * Robots policy for localized routes (`app/[locale]/...`).
+ * - Previews and pseudo-locales (`en-XA`, `ar-XB`) are always `noindex, nofollow`.
+ * - Core localized routes (`CORE_LOCALIZED_ROUTES`) are `index, follow` on production.
+ * - On-demand ISR localized content routes (`/embark/for`, `/embark/help`, `/embark/guides`)
+ *   stay `noindex, follow` on non-English until `INDEXED_CONTENT_LOCALES` enables them.
+ */
+export function robotsForLocalized(locale: string, basePath: string): { index: boolean; follow: boolean } {
+  if (!isProduction) return { index: false, follow: false }
+  if (isPseudoLocale(locale) || !isCanonicalLocale(locale)) return { index: false, follow: false }
+  const cleanBase = ensureTrailingSlash(basePath)
+  if (locale === DEFAULT_LOCALE) return robotsFor(cleanBase)
+  if (isCoreLocalizedRoute(cleanBase)) {
+    const localizedPath = cleanBase === '/' ? `/${locale}/` : `/${locale}${cleanBase}`
+    return robotsFor(localizedPath)
+  }
+  if (INDEXED_CONTENT_LOCALES.has(locale)) {
+    return robotsFor(cleanBase)
+  }
+  return { index: false, follow: true }
 }

@@ -28,6 +28,7 @@
  * Revisit-if: door B gains terms of its own, at which point both sides take a list.
  */
 
+import Link from 'next/link'
 import { CheckCircle2 } from 'lucide-react'
 import { useReveal } from '@/hooks/useReveal'
 import { CONTACT_PROMISES } from '@/lib/contact/promises'
@@ -197,9 +198,9 @@ export default function TwoDoorsSection() {
                 </li>
               ))}
             </ul>
-            <a href="/contact/" style={ctaStyle}>
+            <Link href="/contact/" style={ctaStyle}>
               Tell us what you need
-            </a>
+            </Link>
           </div>
         </div>
       </div>

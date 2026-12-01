@@ -2,12 +2,16 @@ import type { ReactNode } from 'react'
 import Link from 'next/link'
 import { display, body } from '@/components/acquisition/fonts'
 import CookieSettingsButton from '@/components/consent/CookieSettingsButton'
+import LanguagePicker from '@/components/i18n/LanguagePicker'
+import LanguageSuggestion from '@/components/i18n/LanguageSuggestion'
 import MotionToggleButton from './MotionToggleButton'
 import SiteHeader from './SiteHeader'
 import UnifiedMotion from './UnifiedMotion'
 import ProductMark from '@/components/brand/ProductMark'
 import PortlinkWordmark from '@/components/brand/PortlinkWordmark'
 import { visitorScript } from '@/components/brand/visitor-script'
+import { getActiveLocale, getServerTranslator } from '@/lib/i18n/request-locale'
+import { localizeHref } from '@/lib/i18n/routing'
 import '@/app/master-palette.css'
 import './unified.css'
 
@@ -28,40 +32,52 @@ const scope = { 'data-unified': '', 'data-theme': 'light', className: `${display
  * products, the home page's overview anchors and the company pages. `note` adds a page's own legal
  * line under it (the Grieg Connect trademark notice).
  */
+function FooterLink({ href, locale, children }: { href: string; locale: string; children: ReactNode }) {
+  return <Link href={localizeHref(href, locale)}>{children}</Link>
+}
+
 export function UnifiedFooter({ note }: { note?: ReactNode }) {
+  const locale = getActiveLocale()
+  const tNav = getServerTranslator('nav', locale)
+  const tCommon = getServerTranslator('common', locale)
+  const lHref = (href: string) => localizeHref(href, locale)
+
   return (
     <footer className="unified-footer" data-ds-scope="brand">
       <div className="unified-wrap unified-footer-grid">
         <div>
-          <Link href="/" className="unified-wordmark unified-footer-lockup" aria-label="Portlink home">
+          <Link href={lHref('/')} className="unified-wordmark unified-footer-lockup" aria-label={tNav('homeAria')}>
             <PortlinkWordmark height={36} ground="navy" />
           </Link>
-          <p>Connected software for maritime operations.</p>
-          <p>Portlink AS, Oslo, Norway</p>
+          <p>{tNav('footerTagline')}</p>
+          <p>{tNav('footerEntity')}</p>
+          <div style={{ marginTop: 16 }}>
+            <LanguagePicker variant="footer" />
+          </div>
         </div>
-        <nav aria-label="Products">
-          <p className="unified-footer-heading">Products</p>
-          <Link href="/platform/"><ProductMark product="platform" ground="navy" size={18} label="Platform" /></Link>
-          <Link href="/embark/"><ProductMark product="embark" ground="navy" size={18} /></Link>
-          <Link href="/embark/for/">Embark by tour type</Link>
-          <Link href="/wheelhouse/"><ProductMark product="wheelhouse" ground="navy" size={18} /></Link>
+        <nav aria-label={tNav('products')}>
+          <p className="unified-footer-heading">{tNav('products')}</p>
+          <Link href={lHref('/platform/')}><ProductMark product="platform" ground="navy" size={18} label="Platform" /></Link>
+          <Link href={lHref('/embark/')}><ProductMark product="embark" ground="navy" size={18} /></Link>
+          <Link href={lHref('/embark/for/')}>{tNav('embarkByTourType')}</Link>
+          <Link href={lHref('/wheelhouse/')}><ProductMark product="wheelhouse" ground="navy" size={18} /></Link>
         </nav>
-        <nav aria-label="Explore">
-          <p className="unified-footer-heading">Explore</p>
-          <Link href="/#pain">Three products</Link>
-          <Link href="/#roles">Roles on one call</Link>
-          <Link href="/#dashboard">Inside the platform</Link>
-          <Link href="/help/">Help &amp; support</Link>
-          <Link href="/embark/help/">Embark help center</Link>
-          <Link href="/embark/guides/">Operator guides</Link>
-          <Link href="/#access">Book a walkthrough</Link>
+        <nav aria-label={tNav('exploreGroup')}>
+          <p className="unified-footer-heading">{tNav('exploreGroup')}</p>
+          <Link href={lHref('/#pain')}>{tNav('threeProducts')}</Link>
+          <Link href={lHref('/#roles')}>{tNav('rolesOnOneCall')}</Link>
+          <Link href={lHref('/#dashboard')}>{tNav('insideThePlatform')}</Link>
+          <Link href={lHref('/help/')}>{tNav('helpAndSupport')}</Link>
+          <Link href={lHref('/embark/help/')}>{tNav('embarkHelpCenter')}</Link>
+          <Link href={lHref('/embark/guides/')}>{tNav('operatorGuides')}</Link>
+          <Link href={lHref('/#access')}>{tCommon('bookWalkthrough')}</Link>
         </nav>
-        <nav aria-label="Company">
-          <p className="unified-footer-heading">Company</p>
-          <Link href="/team/#mission">Team &amp; ethos</Link>
-          <Link href="/contact/">Contact</Link>
-          <Link href="/privacy/">Privacy</Link>
-          <Link href="/#pilot">Pilot partnerships</Link>
+        <nav aria-label={tNav('companyGroup')}>
+          <p className="unified-footer-heading">{tNav('companyGroup')}</p>
+          <FooterLink href="/team/#mission" locale={locale}>{tNav('teamAndEthos')}</FooterLink>
+          <FooterLink href="/contact/" locale={locale}>{tNav('contact')}</FooterLink>
+          <FooterLink href="/privacy/" locale={locale}>{tNav('privacy')}</FooterLink>
+          <Link href={lHref('/#pilot')}>{tNav('pilotPartnerships')}</Link>
           <a href="https://www.linkedin.com/company/portlink-app/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <CookieSettingsButton />
           <MotionToggleButton />
@@ -100,6 +116,7 @@ export default function UnifiedShell({ children, access = '#access', motion = tr
       <script dangerouslySetInnerHTML={{ __html: visitorScript }} />
       <div className="u-progress" aria-hidden="true"><span /></div>
       <SiteHeader access={access} />
+      <LanguageSuggestion />
       <main id="main" tabIndex={-1} lang={lang}>
         {children}
         {/* ConsentManager portals its banner here, in flow, so it never covers footer text. */}

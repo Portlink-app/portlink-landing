@@ -15,7 +15,8 @@
  * eventually disagree with the page it links to.
  */
 
-import Link from 'next/link'
+import { useTranslations } from 'next-intl'
+import LocalizedLink from '@/components/i18n/LocalizedLink'
 import { useReveal } from '@/hooks/useReveal'
 import { everyone } from './team-members'
 import styles from './TeamProofSection.module.css'
@@ -23,12 +24,20 @@ import styles from './TeamProofSection.module.css'
 /** The condensed team strip on the home page and /contact/ (no eyebrow label: a Reflex default). */
 export default function TeamProofSection() {
   const sectionRef = useReveal()
+  const t = useTranslations('company')
+
+  const roleLabel = (role: string) => {
+    if (role === 'Co-Founder') return t('roleCoFounder')
+    if (role === 'Co-Owner & Advisor') return t('roleCoOwnerAdvisor')
+    if (role === 'Advisor') return t('roleAdvisor')
+    return role
+  }
 
   return (
     <section ref={sectionRef} id="team-proof" className={styles.section}>
       <div className={styles.wrap}>
         <div className={styles.head}>
-          <h2 className={`reveal ${styles.title}`}>Built by people who know the work.</h2>
+          <h2 className={`reveal ${styles.title}`}>{t('teamProofTitle')}</h2>
         </div>
 
         <ul className={`${styles.grid} reveal`}>
@@ -37,7 +46,7 @@ export default function TeamProofSection() {
               <img src={m.photo} alt="" width={132} height={132} loading="lazy" decoding="async" className={styles.photo} />
               <div className={styles.bio}>
                 <div className={styles.name}>{m.name}</div>
-                <div className={styles.role}>{m.role}</div>
+                <div className={styles.role}>{roleLabel(m.role)}</div>
                 <p className={styles.short}>{m.short}</p>
               </div>
             </li>
@@ -46,11 +55,11 @@ export default function TeamProofSection() {
 
         <div id="mission" className={styles.mission}>
           <p className="reveal">
-            <strong>Our mission &amp; ethos:</strong> give every organisation in a port call and shore operation one shared, accountable record, where software prepares the facts and operators own every commitment.
+            <strong>{t('teamProofMissionLabel')}</strong> {t('teamProofMissionBody')}
           </p>
-          <Link href="/team/#mission" className={`reveal ${styles.more}`}>
-            Read more about the team and our ethos
-          </Link>
+          <LocalizedLink href="/team/#mission" className={`reveal ${styles.more}`}>
+            {t('teamProofMore')}
+          </LocalizedLink>
         </div>
       </div>
     </section>

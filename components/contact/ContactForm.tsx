@@ -40,7 +40,9 @@
 
 import { Suspense, useCallback, useEffect, useId, useRef, useState, type FormEvent } from 'react'
 import { useSearchParams } from 'next/navigation'
+import { useLocale, useTranslations } from 'next-intl'
 import { motion, AnimatePresence } from 'framer-motion'
+import { isRtlLocale } from '@/lib/i18n/locales'
 import { reportIdentity, send } from '@/lib/intel/client'
 import { useBrand } from '@/components/brand/useBrand'
 import { CheckCircle, ChevronRight, ChevronLeft, Hammer, Ship } from 'lucide-react'
@@ -374,6 +376,9 @@ export default function ContactForm({
   defaultProduct,
   defaultRole,
 }: ContactFormProps) {
+  const locale = useLocale()
+  const t = useTranslations('company')
+  const rtlSign = isRtlLocale(locale) ? -1 : 1
   /* Unique per mount, so two mounts on one document cannot collide on an input id. The homepage has
      one today, but a duplicate id silently breaks every `label for=`, which is the kind of defect
      that only shows up in a screen reader. */
@@ -423,7 +428,7 @@ export default function ContactForm({
 
   const go = (next: StepId, direction: number) => {
     pendingFocus.current = next
-    setDir(direction)
+    setDir(direction * rtlSign)
     setStep(next)
   }
 
@@ -645,12 +650,12 @@ export default function ContactForm({
                       required
                     />
 
-                    <Field id={fid('name')} label="Full name" value={data.name}
+                    <Field id={fid('name')} label={t('formNameLabel')} value={data.name}
                       onChange={(v) => set('name', v)} placeholder="Jane Smith"
                       autoComplete="name" required />
 
                     <div>
-                      <label htmlFor={fid('email')} style={labelStyle}>Work email</label>
+                      <label htmlFor={fid('email')} style={labelStyle}>{t('formEmailLabel')}</label>
                       <input
                         id={fid('email')}
                         type="email"
@@ -676,8 +681,8 @@ export default function ContactForm({
                       )}
                     </div>
 
-                    <Field id={fid('company')} label="Company" value={company}
-                      onChange={(v) => { setCompanyEdited(true); set('company', v) }} placeholder="Your company name"
+                    <Field id={fid('company')} label={t('formCompanyLabel')} value={company}
+                      onChange={(v) => { setCompanyEdited(true); set('company', v) }} placeholder={t('brandYourCompany')}
                       autoComplete="organization" required />
                     {brand.brandColor && (
                       <p data-testid="access-brand-colour" style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, margin: '-4px 0 0', lineHeight: 1.5, color: 'var(--ink-2, #4a5260)' }}>
@@ -686,8 +691,8 @@ export default function ContactForm({
                       </p>
                     )}
 
-                    {/* Honeypot: off-screen, tab-skipped, never filled by people. */}
-                    <label aria-hidden style={{ position: 'absolute', left: -9999, top: 0, width: 1, height: 1, overflow: 'hidden' }}>
+                    {/* Honeypot: visually hidden without negative left offset (which overflows scrollWidth in RTL). */}
+                    <label aria-hidden style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clipPath: 'inset(50%)', whiteSpace: 'nowrap', pointerEvents: 'none' }}>
                       Website
                       <input
                         tabIndex={-1}
@@ -705,7 +710,7 @@ export default function ContactForm({
                       onMouseEnter={(e) => (e.currentTarget.style.background = 'var(--brand-bright)')}
                       onMouseLeave={(e) => (e.currentTarget.style.background = 'var(--brand)')}
                     >
-                      Continue <ChevronRight size={15} />
+                      {t('formContinue')} {rtlSign < 0 ? <ChevronLeft size={15} /> : <ChevronRight size={15} />}
                     </button>
                   </div>
                 </motion.form>
@@ -818,7 +823,7 @@ export default function ContactForm({
 
                         <TextareaField
                           id={fid('message')}
-                          label="Anything else?"
+                          label={t('formMessageLabel')}
                           value={data.message}
                           onChange={(v) => set('message', v)}
                           rows={3}
@@ -839,7 +844,7 @@ export default function ContactForm({
                   <div style={{ display: 'flex', gap: 12, marginTop: 24 }}>
                     <button type="button" onClick={() => go('who', -1)} disabled={submitting}
                       style={{ ...backButton, opacity: submitting ? 0.5 : 1 }}>
-                      <ChevronLeft size={15} /> Back
+                      {rtlSign < 0 ? <ChevronRight size={15} /> : <ChevronLeft size={15} />} {t('formBack')}
                     </button>
                     <button
                       type="submit"
@@ -852,8 +857,14 @@ export default function ContactForm({
                       onMouseEnter={(e) => { if (!submitting) e.currentTarget.style.background = 'var(--brand-bright)' }}
                       onMouseLeave={(e) => { if (!submitting) e.currentTarget.style.background = 'var(--brand)' }}
                     >
-                      {submitting ? 'Sending' : walkthrough ? 'Request a walkthrough' : buildIntent ? 'Send it' : 'Request a walkthrough'}
-                      {!submitting && <ChevronRight size={15} />}
+                      {submitting
+                        ? t('formSending')
+                        : walkthrough
+                          ? t('formSubmitWalkthrough')
+                          : buildIntent
+                            ? t('formSubmitBuild')
+                            : t('formSubmitPilot')}
+                      {!submitting && (rtlSign < 0 ? <ChevronLeft size={15} /> : <ChevronRight size={15} />)}
                     </button>
                   </div>
                 </motion.form>

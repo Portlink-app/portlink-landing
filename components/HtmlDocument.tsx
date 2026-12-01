@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next'
+import type { ReactNode } from 'react'
 import {
   ogDefaults,
   ogImage,
@@ -7,13 +8,12 @@ import {
   siteUrl,
   twitterDefaults,
 } from '@/lib/metadata'
-import './globals.css'
 import { COMPANY } from '@/lib/brand/product-marks'
 import { CONTACT_EMAIL } from '@/lib/site'
 import ConsentManager from '@/components/consent/ConsentManager'
 import VisitorTracker from '@/components/intel/VisitorTracker'
 
-export const metadata: Metadata = {
+export const rootMetadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title,
   description,
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   twitter: { ...twitterDefaults, title, description },
 }
 
-export const viewport: Viewport = {
+export const rootViewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
@@ -61,19 +61,25 @@ const organizationJsonLd = {
   },
 }
 
-export default function RootLayout({
+export default function HtmlDocument({
   children,
+  lang = 'en',
+  dir = 'ltr',
+  skipLabel = 'Skip to content',
 }: {
-  children: React.ReactNode
+  children: ReactNode
+  lang?: string
+  dir?: 'ltr' | 'rtl'
+  skipLabel?: string
 }) {
   return (
-    <html lang="en" data-theme="light">
+    <html lang={lang} dir={dir} data-theme="light">
       <body>
         {/* First focusable thing on the page. Without it a keyboard or switch user tabs the whole
             navigation before reaching any content, on every visit and every page. It is offscreen
             until focused, never display:none, because a hidden element cannot receive focus. */}
         <a className="skip-link" href="#main">
-          Skip to content
+          {skipLabel}
         </a>
         {children}
         {/* The consent banner, and the only thing allowed to load an optional tag, after a yes.

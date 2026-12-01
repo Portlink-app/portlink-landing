@@ -2,6 +2,7 @@
 
 import { useProductSession } from '@/components/acquisition/ProductSession'
 import { demoRecord, demoTopicMeta } from '@/components/acquisition/journey-content'
+import VisitorName from '@/components/brand/VisitorName'
 
 /**
  * A topic page's one task: the sample record for the visitor's role, its action and what that action
@@ -12,11 +13,16 @@ export default function TopicTask({ topicId, outcome }: { topicId: string; outco
   const reviewed = !!s.progress[topicId]
   const record = demoRecord(s.product, s.preferences.audience, topicId, reviewed)
   const label = demoTopicMeta[s.product][topicId]?.shortLabel ?? topicId
-
+  const workspaceFallback = s.product === 'embark' ? 'Fjordland Adventures AS' : 'Nordkyst Cruise Line'
   return (
-    <div className="u-task">
+    <div className="u-task" data-brand-scope="">
       <div className="u-task-record" data-ui aria-label="Sample record">
-        <p className="u-sample-label"><strong>Sample record</strong><span>Not a live account.</span></p>
+        <p className="u-sample-label">
+          <strong>Sample record</strong>
+          <span>
+            <VisitorName fallback={workspaceFallback} /> · Not a live account.
+          </span>
+        </p>
         <h3>{record.title}</h3>
         <p className="u-task-owner">Owner: {record.owner}</p>
         <dl>{record.rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>

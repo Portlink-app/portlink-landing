@@ -183,15 +183,22 @@ for (const token of [
 }
 assert.ok(read('components/acquisition/DemoShell.tsx').includes('<ProductMark product={s.product}'), 'DemoShell must render ProductMark in the studio header')
 
-// The Your brand panel replaces the "Make it yours" page section everywhere (David, 27.11.2026):
-// one header disclosure on every route, no section mount left, and every coded sample re-themes.
+// The Your brand personalisation bar sits inline above each interactive demo (01.12.2026):
+// no old "Make it yours" page section, no BrandPanel crowding SiteHeader, and every demo mounts InlineBrandBar.
 for (const rel of ['components/unified/PlatformChapters.tsx', 'components/unified/EmbarkChapters.tsx', 'components/unified/TopicPage.tsx', 'components/unified/WheelhousePage.tsx', 'app/page.tsx']) {
   const src = code(rel)
   assert.ok(!src.includes('ProductPersonalisationBar') && !/Make it yours/i.test(src), `${rel} must not mount the old personalisation section`)
 }
 assert.ok(!fs.existsSync(path.join(ROOT, 'components/product/ProductPersonalisationBar.tsx')), 'the personalisation section component is retired')
-assert.ok(code('components/unified/SiteHeader.tsx').includes('<BrandPanel />'), 'SiteHeader must mount the Your brand panel (home, Platform, Embark, Wheelhouse)')
+assert.ok(!code('components/unified/SiteHeader.tsx').includes('<BrandPanel'), 'SiteHeader must not mount BrandPanel in the global header')
+for (const rel of ['components/scenes/PlatformExplorer.tsx', 'components/unified/PlatformChapters.tsx', 'components/unified/EmbarkChapters.tsx', 'components/unified/WheelhousePage.tsx', 'components/embark-verticals/VerticalLandingPage.tsx']) {
+  assert.ok(code(rel).includes('<InlineBrandBar'), `${rel} must mount InlineBrandBar directly above its interactive demo`)
+}
 assert.ok(/<SiteHeader access=\{access\} \/>/.test(code('components/unified/UnifiedShell.tsx')), 'UnifiedShell must mount SiteHeader')
+const inlineBrandSrc = code('components/brand/InlineBrandBar.tsx')
+for (const token of ['autoComplete="organization"', 'type="color"', 'aria-pressed=', 'clearBrand()', 'role="status"']) {
+  assert.ok(inlineBrandSrc.includes(token), `InlineBrandBar missing ${token}`)
+}
 // Topic pages are the product chapter for one job, on the new shell (fix plan step 5): each route
 // mounts TopicPage, which renders inside UnifiedShell and so carries the header panel.
 for (const [route, product] of [['portlink', 'platform'], ['embark', 'embark']]) {

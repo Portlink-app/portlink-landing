@@ -38,6 +38,28 @@
   margin-top: 24px;
   color: var(--ds-text-1);
 }
+[data-unified] .ev-cluster-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 24px;
+}
+[data-unified] .ev-cluster-jump {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-surface-1);
+  color: var(--ds-text-1);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+[data-unified] .ev-cluster-jump:hover {
+  background: var(--ds-surface-2);
+  text-decoration: underline;
+}
 [data-unified] .ev-hero-stage {
   display: grid;
   grid-template-columns: var(--u-tracks);

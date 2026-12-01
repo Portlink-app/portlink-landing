@@ -312,12 +312,23 @@ function TextareaField({
 
 // ── The form ──────────────────────────────────────────────────────────────────
 
-function ContactProductQuerySync({ onProduct }: { onProduct: (product: ContactProduct) => void }) {
+function ContactProductQuerySync({
+  onProduct,
+  onIntent,
+}: {
+  onProduct: (product: ContactProduct) => void
+  onIntent: (intent: ContactIntent) => void
+}) {
   const searchParams = useSearchParams()
-  const raw = searchParams.get('product')?.trim().toLowerCase() ?? ''
+  const rawProduct = searchParams.get('product')?.trim().toLowerCase() ?? ''
+  const rawIntent = searchParams.get('intent')?.trim().toLowerCase() ?? ''
   useEffect(() => {
-    if (isContactProduct(raw)) onProduct(raw)
-  }, [raw, onProduct])
+    if (isContactProduct(rawProduct)) {
+      onProduct(rawProduct)
+    } else if (rawIntent === 'build' || rawIntent === 'pilot') {
+      onIntent(rawIntent)
+    }
+  }, [rawProduct, rawIntent, onProduct, onIntent])
   return null
 }
 
@@ -396,6 +407,11 @@ export default function ContactForm({
     }))
   }, [])
 
+  const applyQueryIntent = useCallback((nextIntent: ContactIntent) => {
+    if (userSelectionRef.current) return
+    setData((d) => ({ ...d, intent: nextIntent }))
+  }, [])
+
   const set = <K extends keyof FormData>(key: K, value: FormData[K]) =>
     setData((d) => ({ ...d, [key]: value }))
 
@@ -472,7 +488,7 @@ export default function ContactForm({
     <div style={{ maxWidth: '540px', margin: '0 auto', width: '100%', overflowX: 'clip' }}>
       {readProductQuery && !lockIntent && (
         <Suspense fallback={null}>
-          <ContactProductQuerySync onProduct={applyQueryProduct} />
+          <ContactProductQuerySync onProduct={applyQueryProduct} onIntent={applyQueryIntent} />
         </Suspense>
       )}
       <AnimatePresence mode="wait" custom={dir}>
@@ -642,7 +658,7 @@ export default function ContactForm({
                         ref={emailRef}
                         aria-invalid={!!emailHint}
                         value={data.email}
-                        placeholder="jane@cruiseline.com"
+                        placeholder={defaultProduct === 'embark' || data.product === 'embark' || data.role === 'Tour Operator' ? 'you@yourcompany.com' : 'jane@cruiseline.com'}
                         autoComplete="email"
                         required
                         onChange={(e) => {
@@ -712,7 +728,7 @@ export default function ContactForm({
                   <p style={stepLede}>
                     {walkthrough ? 'Tell us about the work you would like to explore.' : buildIntent
                       ? 'The more concrete this is, the more useful our first reply will be.'
-                      : 'So we can spend the walkthrough on your kind of port call.'}
+                      : 'So we can spend the walkthrough on your own operation.'}
                   </p>
 
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>

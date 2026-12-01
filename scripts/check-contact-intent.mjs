@@ -40,9 +40,9 @@ const ROOT = join(fileURLToPath(new URL('.', import.meta.url)), '..')
 const EXPECTED = [
   {
     file: 'app/contact/page.tsx',
-    intent: 'build',
+    intent: 'pilot',
     asks: true,
-    why: 'this route is the build door in the site’s own navigation and its H1 says so',
+    why: 'plain /contact/ opens on product enquiries (We want to use Portlink), while ?intent=build selects custom builds',
   },
   {
     file: 'components/sections/AccessSection.tsx',

@@ -201,3 +201,13 @@ export function firstShotSrc(body: string): string | null {
   const m = /<Shot\b[^>]*\bsrc="([^"]+)"/.exec(body)
   return m?.[1] ?? null
 }
+
+/** Estimated reading time in minutes (at 210 words per minute), excluding JSX tags and URLs. */
+export function readingMinutes(body: string): number {
+  const plain = body
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/[#*_`>-]/g, ' ')
+  const words = plain.trim().split(/\s+/).filter(Boolean).length
+  return Math.max(1, Math.round(words / 210))
+}

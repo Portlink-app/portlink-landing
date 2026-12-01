@@ -84,7 +84,7 @@ export function sample(p: number) {
     panelRise: smooth(slideIn) * 100,
     recordCopy: smooth(clamp01((g - 0.69) / 0.08)),
     glow: Math.min(clamp01((v - 1200) / 350), 1 - clamp01((v - 2900) / 350)),
-    railActive: v > RAIL_START,
+    railActive: v > RAIL_START && v < RAIL_END,
     railY: (1 - railEnter) * 100,
     railX: -railExit * 130,
     railScale: 1 - railExit * 0.62,

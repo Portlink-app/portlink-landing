@@ -139,20 +139,17 @@ try {
     assert.match(await page.locator('[data-testid="contact-product-context"]').textContent(), expectedText)
   }
 
-  // 2. BrandPanel persistence across navigation/reload
-  await page.goto(`${base}/contact/?product=embark`, { waitUntil: 'load' })
-  const brandSummary = page.locator('[data-testid="brand-panel"] summary')
-  await brandSummary.click()
-  await page.locator('[data-testid="brand-panel"] input[autocomplete="organization"]').fill('Hurtigruten')
-  const hexInput = page.locator('[data-testid="brand-panel"] input[placeholder="#173b57"]')
+  // 2. InlineBrandBar persistence across navigation/reload
+  await page.goto(`${base}/`, { waitUntil: 'load' })
+  const brandBar = page.locator('[data-testid="inline-brand-bar"]').first()
+  await brandBar.locator('input[autocomplete="organization"]').fill('Hurtigruten')
+  const hexInput = brandBar.locator('input[placeholder="#173b57"]')
   await hexInput.fill('#d52b1e')
   await hexInput.blur()
-  await page.locator('[data-testid="brand-panel"] button.bp-done').click()
 
-  await page.reload({ waitUntil: 'load' })
-  assert.match(await page.locator('[data-testid="brand-panel"] summary').textContent(), /Hurtigruten/)
-  const companyField = page.locator('input[autocomplete="organization"]:not([data-testid="brand-panel"] input)')
-  assert.equal(await companyField.inputValue(), 'Hurtigruten', 'Company input should prefill from BrandPanel')
+  await page.goto(`${base}/contact/?product=embark`, { waitUntil: 'load' })
+  const companyField = page.locator('input[autocomplete="organization"]')
+  assert.equal(await companyField.inputValue(), 'Hurtigruten', 'Company input should prefill from InlineBrandBar')
   const brandColourHint = page.locator('[data-testid="access-brand-colour"]')
   await brandColourHint.waitFor({ state: 'visible' })
   assert.match(await brandColourHint.textContent(), /#d52b1e/i)

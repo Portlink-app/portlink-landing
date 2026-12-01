@@ -6,9 +6,9 @@ import { CONTACT_PROMISES } from '@/lib/contact/promises'
 import TeamProofSection from '@/components/sections/TeamProofSection'
 import { robotsFor } from '@/lib/routes'
 
-const title = 'Tell us what you need built · Portlink'
+const title = 'Talk to Portlink · Portlink'
 const description =
-  'Portlink is a software company for the cruise and port industry. Tell us what your port, terminal, agency, line or tour operation needs built, and get a written reply within 48 hours.'
+  'Portlink builds connected software for maritime operations and tour operators. Ask about Portlink Platform, Embark, Wheelhouse, or custom software, and get a written reply within 48 hours.'
 
 /* Spread, not declared fresh. Next REPLACES openGraph and twitter rather than merging them, so a
    fresh declaration silently drops og:image, og:site_name and summary_large_image, which is what
@@ -73,17 +73,17 @@ export default function ContactPage() {
       <section id="contact" className="u-chapter u-chapter--first" aria-labelledby="contact-title">
         <div className="unified-wrap u-contact">
           <div className="u-contact-head">
-            <h1 id="contact-title">Tell us what you need built.</h1>
+            <h1 id="contact-title">Talk to Portlink.</h1>
             <p className="lead">
-              Portlink is a software company for the cruise and port industry. If you run a port, a
-              terminal, an agency, a line or a tour operation, and part of your week still runs on
-              email and spreadsheets, describe it here. Every request is answered by Portlink&rsquo;s product and operations leads.
+              Portlink builds connected software for maritime operations and tour operators. Tell us
+              about your port calls, departures or custom workflow needs. Every request is answered
+              by Portlink&rsquo;s product and operations leads.
             </p>
           </div>
           <div className="u-contact-form">
-            {/* `build` selected on arrival for plain /contact/; `?product=embark|platform|wheelhouse`
-                pre-selects the product walkthrough context cleanly in ContactForm. */}
-            <MotionProvider><ContactForm intent="build" readProductQuery /></MotionProvider>
+            {/* `pilot` selected on arrival for plain /contact/; `?product=embark|platform|wheelhouse`
+                pre-selects product context, and `?intent=build` selects custom software builds. */}
+            <MotionProvider><ContactForm intent="pilot" readProductQuery /></MotionProvider>
           </div>
           <ol className="u-contact-promises">
             {CONTACT_PROMISES.map((item, i) => (

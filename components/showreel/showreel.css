@@ -48,7 +48,7 @@
 /* ---------- Showreel layout ---------- */
 html[data-showreel] [data-unified] .u-marquee { display: none; }
 html[data-showreel] [data-unified] .sr { width: auto; margin: 0; padding: 0; }
-html[data-showreel] [data-unified] .sr-track { height: 1110vh; }
+html[data-showreel] [data-unified] .sr-track { height: 210vh; }
 html[data-showreel] [data-unified] .sr-stage {
   --sr-light: var(--ds-canvas); /* resolved here, outside the brand scope, for frames drawn inside it */
   --sr-top: 72px; --sr-cw: 37; --sr-ch: 54; --sr-r: 23; --sr-fb: 40;
@@ -57,7 +57,7 @@ html[data-showreel] [data-unified] .sr-stage {
 @media (max-width: 1023px) { html[data-showreel] [data-unified] .sr-stage { --sr-top: 64px; } }
 @media (orientation: portrait) and (max-width: 1024px) { html[data-showreel] [data-unified] .sr-stage { --sr-cw: 48; --sr-ch: 72; --sr-r: 31; --sr-fb: 48; } }
 @media (orientation: portrait) and (max-width: 639px) {
-  html[data-showreel] [data-unified] .sr-track { height: 942vh; }
+  html[data-showreel] [data-unified] .sr-track { height: 190vh; }
   html[data-showreel] [data-unified] .sr-stage { --sr-cw: 64; --sr-ch: 94; --sr-r: 41; --sr-fb: 60; }
 }
 
@@ -169,12 +169,12 @@ html[data-showreel] [data-unified] .sr-finale-frame { position: absolute; inset:
   html[data-showreel] [data-unified] .sr-hero h1 { font-size: clamp(28px, 8.4cqw, 40px); max-width: 90cqw; }
   html[data-showreel] [data-unified] .sr-hero-foot { max-width: none; }
   html[data-showreel] [data-unified] .sr-lead { font-size: 15px; line-height: 1.4; }
-  html[data-showreel] [data-unified] .sr-actions { margin-top: 0; gap: 8px 16px; }
+  html[data-showreel] [data-unified] .sr-actions { margin-top: 16px; gap: 8px 16px; }
   html[data-showreel] [data-unified] .sr-rail { align-items: center; }
   html[data-showreel] [data-unified] .sr-rail-track { height: auto; align-items: center; }
   html[data-showreel] [data-unified] .sr-rail-card { flex-basis: 84cqw; }
-  /* The hero window is shorter on phones so the lead fits under it (ASSESSMENT B13); ShowreelDriver reads --sr-h0f. */
-  html[data-showreel] [data-unified] .sr-stage { --sr-rail-snap: 1; --sr-h0f: 0.48; }
+  /* The hero window is shorter on phones so the lead and actions fit cleanly below it without clipping the card. */
+  html[data-showreel] [data-unified] .sr-stage { --sr-rail-snap: 1; --sr-h0f: 0.44; }
   html[data-showreel] [data-unified] .sr-rail-track { position: relative; }
   html[data-showreel] [data-unified] .sr-rail .sr-rail-surface { flex: none; aspect-ratio: 4 / 5; max-height: 54cqh; }
   /* One whole card at a time; a neighbour peeks in without its text (ASSESSMENT B9). */

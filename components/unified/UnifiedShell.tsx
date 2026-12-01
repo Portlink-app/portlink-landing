@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import Link from 'next/link'
 import { display, body } from '@/components/acquisition/fonts'
 import CookieSettingsButton from '@/components/consent/CookieSettingsButton'
+import MotionToggleButton from './MotionToggleButton'
 import SiteHeader from './SiteHeader'
 import UnifiedMotion from './UnifiedMotion'
 import ProductMark from '@/components/brand/ProductMark'
@@ -38,9 +39,33 @@ export function UnifiedFooter({ note }: { note?: ReactNode }) {
           <p>Connected software for maritime operations.</p>
           <p>Portlink AS, Oslo, Norway</p>
         </div>
-        <nav aria-label="Products"><Link href="/platform/"><ProductMark product="platform" ground="navy" size={18} label="Platform" /></Link><Link href="/embark/"><ProductMark product="embark" ground="navy" size={18} /></Link><Link href="/embark/for/">Embark by tour type</Link><Link href="/embark/help/">Embark help</Link><Link href="/embark/guides/">Operator guides</Link><Link href="/wheelhouse/"><ProductMark product="wheelhouse" ground="navy" size={18} /></Link><Link href="/portlink/">Port-call overview</Link></nav>
-        <nav aria-label="Overview"><Link href="/#pain">Three products</Link><Link href="/#ecosystem">Roles on one call</Link><Link href="/#dashboard">Inside the platform</Link><Link href="/#access">Book a walkthrough</Link></nav>
-        <nav aria-label="Company"><Link href="/team/#mission">Team &amp; ethos</Link><Link href="/contact/">Contact</Link><Link href="/privacy/">Privacy</Link><Link href="/#pilot">Pilot partnerships</Link><a href="https://www.linkedin.com/company/portlink-app/" target="_blank" rel="noopener noreferrer">LinkedIn</a><CookieSettingsButton /></nav>
+        <nav aria-label="Products">
+          <p className="unified-footer-heading">Products</p>
+          <Link href="/platform/"><ProductMark product="platform" ground="navy" size={18} label="Platform" /></Link>
+          <Link href="/embark/"><ProductMark product="embark" ground="navy" size={18} /></Link>
+          <Link href="/embark/for/">Embark by tour type</Link>
+          <Link href="/wheelhouse/"><ProductMark product="wheelhouse" ground="navy" size={18} /></Link>
+        </nav>
+        <nav aria-label="Explore">
+          <p className="unified-footer-heading">Explore</p>
+          <Link href="/#pain">Three products</Link>
+          <Link href="/#roles">Roles on one call</Link>
+          <Link href="/#dashboard">Inside the platform</Link>
+          <Link href="/help/">Help &amp; support</Link>
+          <Link href="/embark/help/">Embark help center</Link>
+          <Link href="/embark/guides/">Operator guides</Link>
+          <Link href="/#access">Book a walkthrough</Link>
+        </nav>
+        <nav aria-label="Company">
+          <p className="unified-footer-heading">Company</p>
+          <Link href="/team/#mission">Team &amp; ethos</Link>
+          <Link href="/contact/">Contact</Link>
+          <Link href="/privacy/">Privacy</Link>
+          <Link href="/#pilot">Pilot partnerships</Link>
+          <a href="https://www.linkedin.com/company/portlink-app/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <CookieSettingsButton />
+          <MotionToggleButton />
+        </nav>
         {note && <div className="unified-footer-note">{note}</div>}
       </div>
     </footer>

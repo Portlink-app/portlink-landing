@@ -2,7 +2,9 @@
 import Link from 'next/link'
 import { Children, isValidElement, type ReactNode } from 'react'
 import { compileMDX } from 'next-mdx-remote/rsc'
+import ProductSurface from '@/components/product/ProductSurface'
 import { createHeadingSlugger } from '@/lib/embark-docs'
+import { PRODUCT_SURFACES, type SurfaceKey } from '@/lib/product-surfaces'
 
 /**
  * Renders one MDX page body inside the unified shell.
@@ -46,6 +48,51 @@ function Note({ children, title }: { children: ReactNode; title?: string }) {
   )
 }
 
+/** A scannable key-takeaway summary block: surface tone step + accent bar, zero 1px card outline. */
+function Takeaway({ children, title = 'In brief' }: { children: ReactNode; title?: string }) {
+  return (
+    <aside className="doc-takeaway" aria-label={title}>
+      <p className="doc-takeaway-title">{title}</p>
+      <div className="doc-takeaway-body">{children}</div>
+    </aside>
+  )
+}
+
+/** A scannable workflow strip written as pipe-separated steps (`steps="Step A | Step B | Step C"`). */
+function Workflow({ title, steps }: { title?: string; steps: string }) {
+  const items = steps
+    .split('|')
+    .map((s) => s.trim())
+    .filter(Boolean)
+  if (items.length === 0) return null
+  return (
+    <section className="doc-workflow" aria-label={title ?? 'Workflow overview'}>
+      {title ? <p className="doc-workflow-title">{title}</p> : null}
+      <ol className="doc-workflow-steps">
+        {items.map((item, i) => (
+          <li key={i}>{item}</li>
+        ))}
+      </ol>
+    </section>
+  )
+}
+
+/** An embedded live ProductSurface inside an editorial figure with optional caption. */
+function Surface({ name, caption }: { name: string; caption?: string }) {
+  if (!(name in PRODUCT_SURFACES)) {
+    throw new Error(`Unknown <Surface name="${name}"> in Embark MDX content`)
+  }
+  const surfaceKey = name as SurfaceKey
+  return (
+    <figure className="doc-surface">
+      <div className="doc-surface-frame">
+        <ProductSurface surface={surfaceKey} decorative={false} />
+      </div>
+      {caption ? <figcaption>{caption}</figcaption> : null}
+    </figure>
+  )
+}
+
 function A({ href = '', children }: { href?: string; children?: ReactNode }) {
   if (href.startsWith('/')) return <Link href={href}>{children}</Link>
   return (
@@ -61,6 +108,9 @@ export default async function DocBody({ source }: { source: string }) {
     const id = nextId(textOf(children))
     return <h2 id={id}>{children}</h2>
   }
-  const { content } = await compileMDX({ source, components: { Shot, Note, a: A, h2: H2 } })
+  const { content } = await compileMDX({
+    source,
+    components: { Shot, Note, Takeaway, Workflow, Surface, a: A, h2: H2 },
+  })
   return <div className="doc-prose">{content}</div>
 }

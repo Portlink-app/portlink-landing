@@ -12,6 +12,7 @@ import CameraStage from './CameraStage'
 import ProductEvidence from './ProductEvidence'
 import ContextualGallery from './ContextualGallery'
 import { WheelhouseAutomationSample } from '@/components/product/WheelhouseAutomationSample'
+import InlineBrandBar from '@/components/brand/InlineBrandBar'
 import { UNIFIED_MEDIA } from '@/lib/unified-media'
 import CaptureFrame from '@/components/unified/CaptureFrame'
 
@@ -19,7 +20,7 @@ const mobile = UNIFIED_MEDIA.wheelhouseMobile
 
 export default function WheelhousePage() {
   return <UnifiedShell>
-    <Hero product="wheelhouse" title="Tasks that follow the work." description="Keep maritime tasks connected to port calls, voyages and commercial records." explore={{ href: '#automation', label: 'Try the departure example' }}>
+    <Hero product="wheelhouse" title="Boards tied to the call." description="Manage maritime tasks, timelines and commercial deals in one workspace, inside Portlink Platform or standalone." explore={{ href: '#views', label: 'See all views' }}>
       <CameraStage asset={UNIFIED_MEDIA.wheelhouseBoard} steps={[
         { title: 'One board, many views.', body: 'Board, pipeline, dashboard, calendar, timeline, table and to-do over the same work.', region: { x: 0.18, y: 0.16, w: 0.55, h: 0.14 } },
         { title: 'See where work stands.', body: 'Lanes from backlog to in progress, with priority and due date on every card.', region: { x: 0.19, y: 0.3, w: 0.41, h: 0.56 } },
@@ -48,6 +49,7 @@ export default function WheelhousePage() {
           <h2 id="automation-title">Linked work, illustrated.</h2>
           <p>Move the departure in this example and see where its linked tasks fall. It shows the idea, not a shipped automation.</p>
         </div>
+        <InlineBrandBar placeholder="Vestkyst Maritime Agency" label="Preview with your company name" />
         <WheelhouseAutomationSample />
       </div>
     </section>

@@ -87,7 +87,11 @@ const measure = async (captures) => {
     // The registry's own spec, published by CaptureFrame, wins; the pattern table covers rasters outside it.
     const pub = img.closest('[data-capture]')?.getAttribute('data-capture')?.split(' ').map(Number)
     const cap = pub ? { cssWidth: pub[0], textPx: pub[1] } : captures.find(c => new RegExp(c.match).test(s))
-    out.push({ src: s.replace(location.origin, ''), css: [Math.round(r.width), Math.round(r.height)], natural: [nw, nh], fit, scale, empty, cropped, focus, textPx: cap ? cap.textPx * contentW / cap.cssWidth : null })
+    // Edge-slicing guard: non-CameraStage CaptureFrame rasters must show >= 92 % of their width.
+    const capRaster = img.closest('.cap-raster')
+    const inCamera = Boolean(img.closest('.u-camera'))
+    const visibleShare = capRaster && !inCamera && r.width > 0 ? Math.min(1, capRaster.getBoundingClientRect().width / r.width) : null
+    out.push({ src: s.replace(location.origin, ''), css: [Math.round(r.width), Math.round(r.height)], natural: [nw, nh], fit, scale, empty, cropped, focus, visibleShare, textPx: cap ? cap.textPx * contentW / cap.cssWidth : null })
   }
   return out
 }
@@ -121,7 +125,11 @@ async function run({ routes, engines, widths, json, base = BASE }) {
         for (const go of states) {
           const where = await go()
           await page.waitForTimeout(sr && where.startsWith('g') ? 700 : 250)
-          await page.evaluate(() => Promise.all([...document.images].filter(i => !i.complete).map(i => new Promise(r => { i.onload = i.onerror = r; setTimeout(r, 1500) }))))
+          await page.evaluate(() => Promise.all([...document.images].filter(i => {
+            if (i.complete) return false
+            const b = i.getBoundingClientRect()
+            return b.width > 0 && b.top < innerHeight * 1.5 && b.bottom > -200
+          }).map(i => new Promise(r => { i.onload = i.onerror = r; setTimeout(r, 1500) }))))
           for (const m of await page.evaluate(measure, captures)) {
             const key = `${m.src}|${m.css.join('x')}`
             if (!seen.has(key)) seen.set(key, { ...m, where })
@@ -137,6 +145,7 @@ async function run({ routes, engines, widths, json, base = BASE }) {
           if (m.textPx !== null && m.textPx < 11) problems.push(`${tag}: capture text ${m.textPx.toFixed(1)} px < 11`)
           if (m.fit !== 'cover' && m.empty > 0.08) problems.push(`${tag}: letterbox ${(m.empty * 100).toFixed(0)} % > 8 %`)
           if (m.cropped && !m.focus) problems.push(`${tag}: cover image without a focal point`)
+          if (m.visibleShare !== null && m.visibleShare < 0.92) problems.push(`${tag}: edge-sliced capture (${Math.round(m.visibleShare * 100)} % visible < 92 %)`)
         }
       }
       await ctx.close()
@@ -163,12 +172,13 @@ if (process.argv.includes('--selftest')) {
       <img id="cap" src="/product-pages/d14/x.png" style="width:100px;height:100px">
       <figure style="margin:0;width:400px"><img src="/img/e.png" style="display:block;width:400px;height:100px;object-fit:contain"><figcaption style="height:80px">a caption does not hide a letterbox</figcaption></figure>
       <figure style="margin:0;width:200px"><img src="/big/f.png" style="display:block;width:200px;height:200px"><figcaption style="height:120px">a caption is not empty image box</figcaption></figure>
+      <div class="cap"><div class="cap-raster" style="width:400px;height:250px;overflow:hidden"><img id="sliced" src="/big/g.png" style="display:block;width:800px;height:500px;max-width:none"></div></div>
     </body>`)
   })
   await new Promise(r => server.listen(0, '127.0.0.1', r))
   const { problems } = await run({ routes: ['/'], engines: ['chromium'], widths: [1440], json: null, base: `http://127.0.0.1:${server.address().port}` }).catch(e => ({ problems: [String(e)] }))
   server.close()
-  const want = [/#?soft|a\.png.*density/, /b\.png.*letterbox/, /c\.png.*without a focal point/, /x\.png.*capture text/, /e\.png.*letterbox/]
+  const want = [/#?soft|a\.png.*density/, /b\.png.*letterbox/, /c\.png.*without a focal point/, /x\.png.*capture text/, /e\.png.*letterbox/, /g\.png.*edge-sliced/]
   const ok = want.every(re => problems.some(p => re.test(p))) && !problems.some(p => /f\.png/.test(p))
   console.log(ok ? `check-rasters selftest: ok (${problems.length} planted failures caught)` : `check-rasters selftest: FAIL\n${problems.join('\n')}`)
   process.exit(ok ? 0 : 1)

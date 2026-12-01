@@ -21,22 +21,24 @@ import EmbarkStartLink from '@/components/acquisition/EmbarkStartLink'
 export function BookingsChapter({ bar = true }: { bar?: boolean }) {
   return <section id="bookings" className="u-chapter" data-tone="surface" aria-labelledby="bookings-title">
     <span id="paid-before" aria-hidden="true" />
-    <div className="unified-wrap u-pair">
-      <div className="u-copy">
-        <p className="u-product-name"><ProductMark product="embark" /></p>
-        <h2 id="bookings-title">Your website. Your bookings.</h2>
+    <div className="unified-wrap">
+      <div className="u-intro">
+        <div className="u-copy">
+          <p className="u-product-name"><ProductMark product="embark" /></p>
+          <h2 id="bookings-title">Your website. Your bookings.</h2>
+        </div>
         <p>Add booking to the site you already have, or launch a new one from an Embark website template.</p>
-        <ul className="u-points">
-          <li><strong>Seats are held while guests book.</strong><span>Capacity is locked when a booking starts, so two guests cannot take the last place on a boat.</span></li>
-          <li><strong>Templates when you want a new site.</strong><span>Website templates come with the website option, styled to your business.</span></li>
-        </ul>
       </div>
       <figure className="unified-evidence">
         <EmbarkWidgetInvoicesSurface />
         <figcaption>Embark direct booking widget and settlement ledger. Live interactive preview.</figcaption>
       </figure>
+      <ul className="u-points u-points--cols">
+        <li><strong>Seats are held while guests book.</strong><span>Capacity is locked when a booking starts, so two guests cannot take the last place on a boat.</span></li>
+        <li><strong>Templates when you want a new site.</strong><span>Website templates come with the website option, styled to your business.</span></li>
+      </ul>
+      {bar && <ProductTopicBar topicId="bookings" title="Direct bookings" summary="Keep website bookings, group arrangements and payments explicit." />}
     </div>
-    {bar && <div className="unified-wrap"><ProductTopicBar topicId="bookings" title="Direct bookings" summary="Keep website bookings, group arrangements and payments explicit." /></div>}
   </section>
 }
 
@@ -76,21 +78,21 @@ export function QuayCheckinChapter({ bar = true }: { bar?: boolean }) {
 
 export function PaymentsChapter() {
   return <section id="payments" className="u-chapter" data-ds-scope="brand" aria-labelledby="payments-title">
-    <div className="unified-wrap u-pair u-pair--flip">
-      <div className="u-copy">
+    <div className="unified-wrap">
+      <div className="u-intro">
         <h2 id="payments-title">Built for Nordic payments.</h2>
         <p>Take payment the way local guests and business customers expect, wherever your account is set up for it.</p>
-        <ul className="u-points">
-          <li><strong>Vipps MobilePay.</strong><span>Offered at checkout in the booking&apos;s currency.</span></li>
-          <li><strong>Card payments.</strong><span>Through your own connected payment account.</span></li>
-          <li><strong>Accounting.</strong><span>Connections for Fiken, Tripletex and e-conomic.</span></li>
-        </ul>
-        <p className="u-status">Each method is active once it is configured for your account.</p>
       </div>
       <figure className="unified-evidence">
         <EmbarkSeasonSurface />
         <figcaption>Embark Nordic payments, accounting exports and season overview. Live interactive preview.</figcaption>
       </figure>
+      <ul className="u-points u-points--tri">
+        <li><strong>Vipps MobilePay.</strong><span>Offered at checkout in the booking&apos;s currency.</span></li>
+        <li><strong>Card payments.</strong><span>Through your own connected payment account.</span></li>
+        <li><strong>Accounting.</strong><span>Connections for Fiken, Tripletex and e-conomic.</span></li>
+      </ul>
+      <p className="u-status u-status--after">Each method is active once it is configured for your account.</p>
     </div>
   </section>
 }

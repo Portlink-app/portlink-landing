@@ -20,6 +20,7 @@ import { evidenceSrcSet, readableWidth, isSharp, type ProductEvidence } from '@/
 import './capture-frame.css'
 
 export type Focus = { x: number; y: number }
+export type SpotlightRegion = { x: number; y: number; w: number; h: number }
 
 /**
  * The `sizes` of a capture (fix plan step 8, B12). The image renders max(box, readable width) wide,
@@ -27,19 +28,24 @@ export type Focus = { x: number; y: number }
  * width, whatever the column (HTML `sizes=auto`, Chromium 126+). The rest is the fallback for
  * engines without `auto` and for the eager camera image: the box from its column span on the grid
  * contract (`--ds-container` 1 280, 32 px gutters, 24 px gaps from 1024; one column below), capped
- * at `maxPx` for phone frames. Below 640 px the raster is hidden behind its coded surface, so 1px.
+ * at `maxPx` for phone frames. Below 640 px (and below 1 120 px container width for wide captures)
+ * the raster is hidden behind its coded surface, so 1px.
  */
 export function captureSizes(rw: number, { span = 12, maxPx, eager = false }: { span?: number; maxPx?: number; eager?: boolean } = {}): string {
   const cap = (box: string) => (maxPx ? `min(${maxPx}px, ${box})` : box)
   const wide = span >= 12 ? 'min(1280px, 100vw - 64px)' : `calc((min(1280px, 100vw - 64px) + 24px) * ${span} / 12 - 24px)`
-  const list = `(max-width: 639px) 1px, (max-width: 1023px) max(${rw}px, ${cap('100vw - 64px')}), max(${rw}px, ${cap(wide)})`
+  const list = rw > 600
+    ? `(max-width: 1023px) 1px, max(${rw}px, ${cap(wide)})`
+    : `(max-width: 639px) 1px, (max-width: 1023px) max(${rw}px, ${cap('100vw - 64px')}), max(${rw}px, ${cap(wide)})`
   return eager ? list : `auto, ${list}`
 }
 
-export default function CaptureFrame({ asset, focus = asset.focus, frameRatio = 16 / 10, eager = false, span = 12, maxPx, children, className }: {
+export default function CaptureFrame({ asset, focus = asset.focus, spotlight, frameRatio = 16 / 10, eager = false, span = 12, maxPx, children, className }: {
   asset: ProductEvidence
   /** Centre of the part of the capture to show, as fractions of its width and height. */
   focus?: Focus
+  /** Optional highlighted UI region (fractions of the master), animated by CameraStage. */
+  spotlight?: SpotlightRegion
   /** Width / height of the box from 640 px. */
   frameRatio?: number
   eager?: boolean
@@ -52,17 +58,36 @@ export default function CaptureFrame({ asset, focus = asset.focus, frameRatio = 
   className?: string
 }) {
   const rw = readableWidth(asset)
+  const wideCapture = rw > 600
   const name = captureName(asset.src)
-  const style = { '--rw': `${rw}px`, '--ar': asset.width / asset.height, '--frame-ar': frameRatio, '--fx': focus.x, '--fy': focus.y } as CSSProperties
+  const style = {
+    '--rw': `${rw}px`,
+    '--ar': asset.width / asset.height,
+    '--frame-ar': frameRatio,
+    '--fx': focus.x,
+    '--fy': focus.y,
+    ...(spotlight ? { '--sx': spotlight.x, '--sy': spotlight.y, '--sw': spotlight.w, '--sh': spotlight.h } : {}),
+  } as CSSProperties
   return (
     // data-capture publishes the registry's capture spec so scripts/check-rasters.mjs measures against it (one source).
-    <div className={className ? `cap ${className}` : 'cap'} data-soft={isSharp(asset) ? undefined : ''} data-capture={`${asset.capture.cssWidth} ${asset.capture.textPx}`} style={style}>
+    <div
+      className={className ? `cap ${className}` : 'cap'}
+      data-soft={isSharp(asset) ? undefined : ''}
+      data-cap-wide={wideCapture ? '' : undefined}
+      data-capture={`${asset.capture.cssWidth} ${asset.capture.textPx}`}
+      style={style}
+    >
       <div className="cap-raster">
         {!children && name && (
           <div className="cap-names" aria-hidden="true">
             <span className="cap-name" style={{ '--nx': name.x / asset.width, '--ny': name.y / asset.height, '--nw': name.w / asset.width, '--nh': name.h / asset.height, '--nfs': name.text / asset.width, '--npad': 6 / asset.width, background: name.bg, color: name.fg } as CSSProperties}>
               <VisitorName fallback={name.sample} />
             </span>
+          </div>
+        )}
+        {spotlight && (
+          <div className="cap-spotlight-layer" aria-hidden="true">
+            <span className="cap-spotlight" />
           </div>
         )}
         {children ?? <picture><source type="image/webp" srcSet={evidenceSrcSet(asset)} sizes={captureSizes(rw, { span, maxPx, eager })} /><img src={asset.src} width={asset.width} height={asset.height} alt={asset.alt} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : 'auto'} decoding="async" /></picture>}

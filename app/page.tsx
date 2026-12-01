@@ -101,7 +101,7 @@ export default function Home() {
     <ContextualGallery
       id="in-the-field"
       tone="surface"
-      heading="In the rooms and on the quays where the work happens."
+      heading="In the office and on the quay."
       lead="Real operations desks, gangways and piers running on the same shared records."
       items={[
         {

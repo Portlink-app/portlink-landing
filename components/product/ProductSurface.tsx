@@ -27,6 +27,7 @@ import {
 import './product-surface.css'
 
 const EMBARK_SAMPLE_COMPANY = 'Fjordland Adventures AS'
+const PLATFORM_SAMPLE_COMPANY = 'Nordkyst Cruise Line'
 
 function isWheelhouseView(surface?: SurfaceKey): surface is WheelhouseView {
   return surface === 'board' || surface === 'timeline' || surface === 'calendar' || surface === 'pipeline'
@@ -252,7 +253,11 @@ export default function ProductSurface({ surface, data, decorative = true, compa
     )
   }
 
-  const dynamicEmbarkContext = s.context.startsWith(EMBARK_SAMPLE_COMPANY)
+  const dynamicCompany = s.context.startsWith(EMBARK_SAMPLE_COMPANY)
+    ? EMBARK_SAMPLE_COMPANY
+    : s.context.startsWith(PLATFORM_SAMPLE_COMPANY)
+      ? PLATFORM_SAMPLE_COMPANY
+      : null
   const rows = maxRows != null ? s.rows.slice(0, maxRows) : s.rows
   const hiddenCount = s.rows.length - rows.length
   return (
@@ -270,10 +275,10 @@ export default function ProductSurface({ surface, data, decorative = true, compa
       <div className="ps-in">
         <p className="ps-context">
           <ProductMark product={s.product} size={16} showName={false} />
-          {dynamicEmbarkContext ? (
+          {dynamicCompany ? (
             <>
-              <VisitorName fallback={EMBARK_SAMPLE_COMPANY} />
-              {s.context.slice(EMBARK_SAMPLE_COMPANY.length)}
+              <VisitorName fallback={dynamicCompany} />
+              {s.context.slice(dynamicCompany.length)}
             </>
           ) : (
             s.context

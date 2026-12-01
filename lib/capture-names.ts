@@ -13,14 +13,12 @@
  */
 export type CaptureName = { x: number; y: number; w: number; h: number; text: number; bg: string; fg: string; sample: string }
 
-const PLATFORM: CaptureName = { x: 56, y: 104, w: 428, h: 40, text: 26, bg: '#0e284a', fg: '#afbdca', sample: 'Nordkyst Cruise Line' }
-
-/** Keyed by the master's file name (ProductEvidence.src basename). */
-export const CAPTURE_NAMES: Record<string, CaptureName> = {
-  'portlink-ch1-hero-readiness-2880x1800.webp': PLATFORM,
-  'portlink-ch3-voyage-ais-2880x1800.webp': PLATFORM,
-  'portlink-ch6-season-deployment-2880x1800.webp': PLATFORM,
-}
+/**
+ * Keyed by the master's file name (ProductEvidence.src basename).
+ * All Embark (Wave 1) and Platform/Wheelhouse (Wave 2) screens now render as live React
+ * surfaces using <VisitorName /> directly, so no raster name-sticker overlays remain active.
+ */
+export const CAPTURE_NAMES: Record<string, CaptureName> = {}
 
 export function captureName(src: string): CaptureName | undefined {
   return CAPTURE_NAMES[src.slice(src.lastIndexOf('/') + 1)]

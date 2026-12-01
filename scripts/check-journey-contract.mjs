@@ -98,11 +98,11 @@ for (const token of [
   'id="pda-fda"',
   'id="demo"',
   '<PortlinkLiveWorkspaceSample />',
-  'asset={UNIFIED_MEDIA.readiness}',
-  'PORTLINK_D14_ASSETS.ch3VoyageAis.filmBase',
-  'asset={UNIFIED_MEDIA.gangway}',
+  'liveSurface="platform-readiness"',
+  '<PlatformVoyageSurface />',
+  '<PlatformGangwayMobileSurface />',
   '<PortlinkPdaFdaDiffSample />',
-  'asset={UNIFIED_MEDIA.deployment}',
+  '<PlatformDeploymentSurface />',
   'id="roles"',
   'id="workspace"',
   'id="planning"',
@@ -117,7 +117,23 @@ for (const token of [
   'topicId="coordination"',
   'topicId="accounts"',
 ]) {
-  assert.ok(portlinkPage.includes(token), `Platform composition missing required D14 token: ${token}`)
+  assert.ok(portlinkPage.includes(token), `Platform composition missing required live surface token: ${token}`)
+}
+assert.ok(code('components/platform-surfaces/PlatformVoyageSurface.tsx').includes('PORTLINK_D14_ASSETS.ch3VoyageAis.filmBase'), 'PlatformVoyageSurface must mount the Kystverket voyage Film')
+assert.ok(code('components/platform-surfaces/PlatformAppShell.tsx').includes('<VisitorName'), 'PlatformAppShell must render VisitorName')
+for (const rel of [
+  'components/platform-surfaces/PlatformAppShell.tsx',
+  'components/platform-surfaces/PlatformReadinessSurface.tsx',
+  'components/platform-surfaces/PlatformVoyageSurface.tsx',
+  'components/platform-surfaces/PlatformGangwayMobileSurface.tsx',
+  'components/platform-surfaces/PlatformDeploymentSurface.tsx',
+  'components/wheelhouse-surfaces/WheelhouseBoardSurface.tsx',
+  'components/wheelhouse-surfaces/WheelhouseTimelineSurface.tsx',
+  'components/wheelhouse-surfaces/WheelhouseCalendarSurface.tsx',
+  'components/wheelhouse-surfaces/WheelhousePipelineSurface.tsx',
+  'components/wheelhouse-surfaces/WheelhouseMobileSurface.tsx',
+]) {
+  assert.ok(!code(rel).includes('data-brand-scope'), `${rel} must not tint operator chrome with data-brand-scope`)
 }
 
 const embarkPage = composed(['embark'], 'Embark') + code('components/unified/Hero.tsx')
@@ -146,21 +162,23 @@ for (const token of [
 ]) {
   assert.ok(embarkPage.includes(token), `Embark composition missing required live surface token: ${token}`)
 }
-assert.ok(homePage.includes('<EmbarkDeparturesSurface'), 'app/(default)/page.tsx must mount live EmbarkDeparturesSurface in the suite row')
+assert.ok(homePage.includes('<EmbarkDeparturesSurface') && homePage.includes('<PlatformReadinessSurface') && homePage.includes('<WheelhouseBoardSurface') && homePage.includes('<PlatformDeploymentSurface'), 'app/(default)/page.tsx must mount live Embark, Platform and Wheelhouse surfaces')
 assert.ok(code('components/embark-surfaces/LiveAppShell.tsx').includes('<VisitorName'), 'LiveAppShell must render VisitorName')
 assert.ok(code('components/embark-surfaces/EmbarkWidgetInvoicesSurface.tsx').includes('data-brand-scope=""') && code('components/embark-surfaces/EmbarkWidgetInvoicesSurface.tsx').includes('<VisitorName'), 'EmbarkWidgetInvoicesSurface must opt its booking widget into data-brand-scope and VisitorName')
 
 const wheelhouseRoute = code('app/(default)/(product)/wheelhouse/page.tsx')
 assert.ok(wheelhouseRoute.includes("import WheelhousePage from '@/components/unified/WheelhousePage'") && wheelhouseRoute.includes('export default WheelhousePage'), 'app/(default)/(product)/wheelhouse/page.tsx must mount WheelhousePage')
 const wheelhousePage = code('components/unified/WheelhousePage.tsx')
-for (const token of ['id="today"', 'id="automation"', 'id="records"', 'id="views"', 'id="pipeline"', 'id="iphone"', '<WheelhouseAutomationSample />', 'asset={UNIFIED_MEDIA.wheelhouseBoard}', '<AccessSection']) {
+for (const token of ['id="today"', 'id="automation"', 'id="records"', 'id="views"', 'id="pipeline"', 'id="iphone"', '<WheelhouseAutomationSample />', 'liveSurface="wheelhouse-board"', '<WheelhouseTimelineSurface', '<WheelhouseCalendarSurface', '<WheelhousePipelineSurface', '<WheelhouseMobileSurface', '<AccessSection']) {
   assert.ok(wheelhousePage.includes(token), `Wheelhouse composition missing required token: ${token}`)
 }
 assert.ok(code('components/product/WheelhouseAutomationSample.tsx').includes('Illustrative workflow'), 'the departure example must carry its Illustrative workflow label')
 
 const fragmentSrc = read('components/acquisition/ProductFragment.tsx')
 for (const token of [
-  'PORTLINK_D14_ASSETS',
+  'PlatformVoyageSurface',
+  'PlatformGangwayMobileSurface',
+  'PlatformDeploymentSurface',
   'PortlinkLiveWorkspaceSample',
   'PortlinkPdaFdaDiffSample',
   'EmbarkQuayCheckInSample',

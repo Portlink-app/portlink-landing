@@ -2,21 +2,19 @@
  * /platform/ (and /portlink/) chapters, visual contract 3.4.
  */
 import Link from 'next/link'
-import Film from '@/components/clone/Film'
-import { PORTLINK_D14_ASSETS } from '@/components/product/d14Assets'
 import { PortlinkLiveWorkspaceSample, PortlinkPdaFdaDiffSample } from '@/components/product/PortlinkLiveWorkspaceSample'
 import { ProductTopicBar } from '@/components/product/ProductTopicBar'
+import PlatformDeploymentSurface from '@/components/platform-surfaces/PlatformDeploymentSurface'
+import PlatformGangwayMobileSurface from '@/components/platform-surfaces/PlatformGangwayMobileSurface'
+import PlatformVoyageSurface from '@/components/platform-surfaces/PlatformVoyageSurface'
 import { resolveAcquisitionEntry } from '@/lib/acquisition'
 import { DEFAULT_LOCALE, isCanonicalLocale, type AppLocale } from '@/lib/i18n/locales'
 import { getActiveLocale, getServerTranslator } from '@/lib/i18n/request-locale'
 import { localizeHref } from '@/lib/i18n/routing'
 import { selfServeUrl } from '@/lib/site'
-import { UNIFIED_MEDIA } from '@/lib/unified-media'
 import PlatformRoles, { type Role } from './PlatformRoles'
-import ProductEvidence from './ProductEvidence'
 import ContextualGallery from './ContextualGallery'
 import InlineBrandBar from '@/components/brand/InlineBrandBar'
-import CaptureFrame from '@/components/unified/CaptureFrame'
 
 const trial = (audience: 'cruise' | 'agent' | 'tour') =>
   resolveAcquisitionEntry(new URLSearchParams({ product: 'platform', audience }), selfServeUrl).kind === 'trial'
@@ -123,16 +121,7 @@ export function PlanningChapter({ bar = true }: { bar?: boolean }) {
         <p>{t('planningLead')}</p>
       </div>
       <figure className="unified-evidence">
-        <CaptureFrame asset={UNIFIED_MEDIA.voyage}>
-          <Film
-            src={PORTLINK_D14_ASSETS.ch3VoyageAis.filmBase}
-            poster={PORTLINK_D14_ASSETS.ch3VoyageAis.desktop}
-            alt={UNIFIED_MEDIA.voyage.alt}
-            width={PORTLINK_D14_ASSETS.ch3VoyageAis.width}
-            height={PORTLINK_D14_ASSETS.ch3VoyageAis.height}
-            className="u-film-media"
-          />
-        </CaptureFrame>
+        <PlatformVoyageSurface />
         <figcaption>{t('planningCaption')}</figcaption>
       </figure>
       <ul className="u-points u-points--cols">
@@ -160,11 +149,15 @@ export function MemoryChapter({ bar = true }: { bar?: boolean }) {
           <p>{t('memoryBody2')}</p>
         </div>
         <figure className="u-phone">
-          <CaptureFrame asset={UNIFIED_MEDIA.gangway} frameRatio={UNIFIED_MEDIA.gangway.width / UNIFIED_MEDIA.gangway.height} maxPx={390} />
+          <PlatformGangwayMobileSurface />
+          <figcaption>On-board departure report and dual gangway sign-off. Live interactive preview.</figcaption>
         </figure>
       </div>
       <div className="u-figures-single">
-        <ProductEvidence asset={UNIFIED_MEDIA.deployment} />
+        <figure className="unified-evidence">
+          <PlatformDeploymentSurface />
+          <figcaption>Season deployment and multi-vessel readiness. Live interactive preview.</figcaption>
+        </figure>
       </div>
       {bar && <ProductTopicBar topicId="coordination" title="Quayside coordination" summary="Follow the call into pilotage, tugs, quay services and the signed departure report." />}
     </div>

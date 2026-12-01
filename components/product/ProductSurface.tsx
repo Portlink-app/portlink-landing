@@ -8,18 +8,32 @@
  * interface fragment (design-taste-frontend imagery §7): the product's own 12 px rows and 1px rules apply inside.
  */
 import ProductMark from '@/components/brand/ProductMark'
+import VisitorName from '@/components/brand/VisitorName'
 import { PRODUCT_SURFACES, type ProductSurfaceData, type SurfaceKey } from '@/lib/product-surfaces'
 import './product-surface.css'
+
+const EMBARK_SAMPLE_COMPANY = 'Fjordland Adventures AS'
 
 export default function ProductSurface({ surface, data, decorative = true, compact = false, phone = false, className }: {
   surface?: SurfaceKey; data?: ProductSurfaceData; decorative?: boolean; compact?: boolean; phone?: boolean; className?: string
 }) {
   const s = data ?? (surface ? PRODUCT_SURFACES[surface] : undefined)
   if (!s) return null
+  const dynamicEmbarkContext = s.context.startsWith(EMBARK_SAMPLE_COMPANY)
   return (
     <div className={['ps', className].filter(Boolean).join(' ')} data-ui="" data-surface={surface ?? 'custom'} data-product={s.product} data-theme="light" data-compact={compact ? '' : undefined} data-phone={phone ? '' : undefined} aria-hidden={decorative ? true : undefined}>
       <div className="ps-in">
-        <p className="ps-context"><ProductMark product={s.product} size={16} showName={false} />{s.context}</p>
+        <p className="ps-context">
+          <ProductMark product={s.product} size={16} showName={false} />
+          {dynamicEmbarkContext ? (
+            <>
+              <VisitorName fallback={EMBARK_SAMPLE_COMPANY} />
+              {s.context.slice(EMBARK_SAMPLE_COMPANY.length)}
+            </>
+          ) : (
+            s.context
+          )}
+        </p>
         <p className="ps-title">{s.title}</p>
         {s.meta && <p className="ps-meta">{s.meta}</p>}
         {'kpi' in s && s.kpi && (

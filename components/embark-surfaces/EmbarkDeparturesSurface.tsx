@@ -1,0 +1,191 @@
+'use client'
+
+import { useState } from 'react'
+import { Plus, Ship } from 'lucide-react'
+import LiveAppShell from './LiveAppShell'
+import {
+  SHIP_CALL_ROWS,
+  TODAY_SCHEDULE_ROWS,
+  formatNok,
+} from './embark-data'
+
+const REGION_BY_STEP = ['checkin', 'fleet', 'manifest'] as const
+
+export default function EmbarkDeparturesSurface({
+  activeStep,
+  compact = false,
+}: {
+  activeStep?: number
+  compact?: boolean
+}) {
+  const [tab, setTab] = useState<'departures' | 'calls'>('departures')
+  const [selectedId, setSelectedId] = useState<string>('dep-1000')
+  const [generatedNote, setGeneratedNote] = useState(false)
+
+  const rows = compact
+    ? [TODAY_SCHEDULE_ROWS[0], TODAY_SCHEDULE_ROWS[2], TODAY_SCHEDULE_ROWS[3], TODAY_SCHEDULE_ROWS[4]]
+    : TODAY_SCHEDULE_ROWS
+
+  const selected = rows.find((r) => r.id === selectedId) ?? rows[0]
+  const activeRegion = activeStep !== undefined ? REGION_BY_STEP[activeStep] : undefined
+
+  return (
+    <LiveAppShell
+      activeNav="departures"
+      sectionLabel="Departures"
+      pageTitle="Departures"
+      compact={compact}
+      activeRegion={activeRegion}
+      testId="embark-departures-surface"
+      tabs={[
+        { id: 'departures', label: 'Departures', count: rows.length },
+        { id: 'calls', label: 'Ship calls', count: SHIP_CALL_ROWS.length },
+      ]}
+      activeTab={tab}
+      onTabChange={(next) => setTab(next as 'departures' | 'calls')}
+      headerAction={
+        !compact ? (
+          <button
+            type="button"
+            className="es-header-action"
+            onClick={() => setGeneratedNote((v) => !v)}
+          >
+            <Plus size={14} aria-hidden="true" />
+            {generatedNote ? 'Next day queued' : 'Generate departures'}
+          </button>
+        ) : undefined
+      }
+    >
+      <div className="es-kpi-grid">
+        <div className="es-kpi-card es-region" data-region="checkin">
+          <div className="es-kpi-top">
+            <span className="es-kpi-label">Guests checked in on quay</span>
+            <span className="es-chip es-chip--warn">Boarding</span>
+          </div>
+          <span className="es-kpi-value">118 / 142</span>
+          <div className="es-seg-bar" aria-hidden="true">
+            <span data-tone="ok" />
+            <span data-tone="ok" />
+            <span data-tone="ok" />
+            <span data-tone="ok" />
+            <span data-tone="ok" />
+            <span data-tone="warn" />
+          </div>
+          <span className="es-kpi-note">Icefjord RIB Safari boarding at Pier 2</span>
+        </div>
+
+        <div className="es-kpi-card es-region" data-region="fleet">
+          <div className="es-kpi-top">
+            <span className="es-kpi-label">Boats &amp; guides today</span>
+            <span className="es-chip es-chip--ok">0 conflicts</span>
+          </div>
+          <span className="es-kpi-value">4 vessels · 5 guides</span>
+          <span className="es-kpi-note">NO / EN / DE / FR coverage across all scheduled slots</span>
+        </div>
+      </div>
+
+      {generatedNote && (
+        <div className="es-summary-strip" role="status">
+          <strong>Sample action:</strong>
+          <span>Recurring rules ready to generate 6 departures for Fri 07.08.2026.</span>
+        </div>
+      )}
+
+      <div className="es-card es-region" data-region="manifest">
+        {tab === 'departures' ? (
+          <>
+            <div className="es-card-head">
+              <span className="es-card-title">Today · Thu 06.08.2026</span>
+              <span className="es-card-meta">MS Aster Brisa in port · {rows.length} departures</span>
+            </div>
+
+            <div className="es-table-head" aria-hidden="true">
+              <span>When</span>
+              <span>Tour</span>
+              <span>Guests</span>
+              <span style={{ textAlign: 'right' }}>Price</span>
+              <span>Status</span>
+              <span style={{ textAlign: 'right' }}>Crew</span>
+            </div>
+
+            <div className="es-table-rows">
+              {rows.map((row) => {
+                const pct = Math.min(100, Math.round((row.booked / row.capacity) * 100))
+                const isSelected = row.id === selected.id
+                return (
+                  <button
+                    key={row.id}
+                    type="button"
+                    className="es-table-row"
+                    data-selected={isSelected ? 'true' : undefined}
+                    onClick={() => setSelectedId(row.id)}
+                  >
+                    <span className="es-mono es-time">{row.time}</span>
+                    <span className="es-tour-cell">
+                      <span className={`es-cat-dot es-cat-dot--${row.category}`} aria-hidden="true" />
+                      <span className="es-tour-name">{row.tour}</span>
+                    </span>
+                    <span className="es-guests-cell">
+                      <span className="es-minibar" aria-hidden="true">
+                        <span className="es-minibar-fill" style={{ width: `${pct}%` }} />
+                      </span>
+                      <span className="es-mono es-guests-num">
+                        {row.booked}/{row.capacity}
+                      </span>
+                    </span>
+                    <span className="es-mono es-price-cell">{formatNok(row.priceNok)}</span>
+                    <span>
+                      <span className={`es-chip es-chip--${row.tone}`}>{row.status}</span>
+                    </span>
+                    <span className="es-crew-cell">
+                      {row.crew.map((initials) => (
+                        <span key={initials} className="es-avatar" aria-hidden="true">
+                          {initials}
+                        </span>
+                      ))}
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+
+            <div className="es-row-detail">
+              <span>
+                <strong>{selected.time} {selected.tour}</strong> · {selected.vessel} · {selected.dock}
+              </span>
+              <span>
+                Lead guide: <strong>{selected.guideLead}</strong> · {selected.checkedIn}/{selected.booked} checked in ({selected.paidBookings} paid bookings)
+              </span>
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="es-card-head">
+              <span className="es-card-title">Bergen · Cruise ship calls</span>
+              <span className="es-card-meta">Linked to scheduled departures</span>
+            </div>
+
+            <div>
+              {SHIP_CALL_ROWS.map((call) => (
+                <div key={call.id} className="es-call-row">
+                  <div className="es-call-info">
+                    <strong>
+                      <Ship size={14} aria-hidden="true" style={{ display: 'inline', verticalAlign: '-2px', marginRight: 6 }} />
+                      {call.vessel} · {call.berth}
+                    </strong>
+                    <div className="es-call-meta">
+                      <span className="es-mono">{call.date} {call.window}</span>
+                      <span>{call.passengers}</span>
+                      <span>{call.linkedDepartures} matched departures ({call.shorexSeats} shorex seats)</span>
+                    </div>
+                  </div>
+                  <span className={`es-chip es-chip--${call.tone}`}>{call.status}</span>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+      </div>
+    </LiveAppShell>
+  )
+}

@@ -4,112 +4,18 @@ import { useState } from 'react'
 import { AlertTriangle, ArrowRight, Check, CheckCircle2, Minus, Plus, RotateCcw, Ship, UserCheck, Users } from 'lucide-react'
 import VisitorName from '@/components/brand/VisitorName'
 import { customerBrand } from '@/lib/customer-brand'
+import {
+  DEPARTURES,
+  GUIDES,
+  VESSELS,
+  WALKIN_PARTY,
+  type DepartureId,
+  type GuideId,
+  type VesselId,
+} from '@/components/embark-surfaces/embark-data'
 import styles from './ProductJourney.module.css'
 
 const EMBARK_DEFAULT = customerBrand('#0a2342')
-
-type VesselId = 'kayaks10' | 'rib12' | 'cruiser24'
-type GuideId = 'marte' | 'erik' | 'sindre'
-type DepartureId = 'kayak10' | 'rib13' | 'fjord16'
-
-interface VesselOption {
-  id: VesselId
-  name: string
-  capacity: number
-  dock: string
-  note: string
-}
-
-interface GuideOption {
-  id: GuideId
-  name: string
-  langs: readonly string[]
-  cert: string
-}
-
-interface ManifestParty {
-  id: string
-  name: string
-  pax: number
-  channel: string
-  payment: string
-  lang: string
-  defaultChecked: boolean
-}
-
-interface DeparturePreset {
-  id: DepartureId
-  time: string
-  title: string
-  meetingPoint: string
-  defaultVessel: VesselId
-  defaultGuide: GuideId
-  parties: readonly ManifestParty[]
-}
-
-const VESSELS: readonly VesselOption[] = [
-  { id: 'kayaks10', name: '10-seat Coastal Kayaks', capacity: 10, dock: 'Pontoon A · Slip 2', note: '5 double kayaks' },
-  { id: 'rib12', name: 'RIB Havørn (12 seats)', capacity: 12, dock: 'Pontoon B2 · Zachariasbryggen', note: 'High-speed RIB' },
-  { id: 'cruiser24', name: 'MS Fjordsyn (24 seats)', capacity: 24, dock: 'Quay C1 · Torget Harbour', note: 'Heated cabin cruiser' },
-]
-
-const GUIDES: readonly GuideOption[] = [
-  { id: 'marte', name: 'Marte Lind', langs: ['NO', 'EN', 'DE'], cert: 'NPF Sea Guide & STCW' },
-  { id: 'erik', name: 'Erik Solberg', langs: ['NO', 'EN'], cert: 'STCW Master <24m' },
-  { id: 'sindre', name: 'Sindre Holm', langs: ['NO', 'EN', 'FR'], cert: 'Coastal Safety & First Aid' },
-]
-
-const DEPARTURES: readonly DeparturePreset[] = [
-  {
-    id: 'kayak10',
-    time: '10.00',
-    title: 'Coastal Kayaking',
-    meetingPoint: 'Zachariasbryggen Pontoon A',
-    defaultVessel: 'rib12',
-    defaultGuide: 'marte',
-    parties: [
-      { id: 'k-hansen', name: 'Hansen Party #74', pax: 4, channel: 'Direct website', payment: 'Paid (Vipps)', lang: 'NO', defaultChecked: true },
-      { id: 'k-bergmann', name: 'Bergmann #81', pax: 4, channel: 'Direct website', payment: 'Paid (Card)', lang: 'DE', defaultChecked: true },
-      { id: 'k-shorex', name: 'Shorex Group #104', pax: 4, channel: 'Trade allocation', payment: 'Invoice pending', lang: 'EN', defaultChecked: false },
-    ],
-  },
-  {
-    id: 'rib13',
-    time: '13.30',
-    title: 'Fjord RIB Safari',
-    meetingPoint: 'Pontoon B2 · Zachariasbryggen',
-    defaultVessel: 'rib12',
-    defaultGuide: 'erik',
-    parties: [
-      { id: 'r-solheim', name: 'Solheim #92', pax: 4, channel: 'Direct website', payment: 'Paid (Vipps)', lang: 'NO', defaultChecked: true },
-      { id: 'r-clark', name: 'Clark Party #95', pax: 4, channel: 'Direct website', payment: 'Paid (Card)', lang: 'EN', defaultChecked: false },
-      { id: 'r-lind', name: 'Lindqvist #99', pax: 2, channel: 'Hotel desk', payment: 'Paid (Vipps)', lang: 'NO', defaultChecked: false },
-    ],
-  },
-  {
-    id: 'fjord16',
-    time: '16.00',
-    title: 'Evening Fjord Cruise',
-    meetingPoint: 'Quay C1 · Torget Harbour',
-    defaultVessel: 'cruiser24',
-    defaultGuide: 'sindre',
-    parties: [
-      { id: 'f-dupont', name: 'Dupont Party #112', pax: 6, channel: 'Direct website', payment: 'Paid (Card)', lang: 'FR', defaultChecked: true },
-      { id: 'f-nilsen', name: 'Nilsen Group #115', pax: 6, channel: 'Corporate booking', payment: 'Invoice approved', lang: 'NO', defaultChecked: true },
-      { id: 'f-aster', name: 'MS Aster Brisa Block #118', pax: 6, channel: 'Portlink Trade', payment: 'Trade voucher', lang: 'EN', defaultChecked: false },
-    ],
-  },
-]
-
-const WALKIN_PARTY: ManifestParty = {
-  id: 'walkin-quay',
-  name: 'Quay Walk-in #124',
-  pax: 2,
-  channel: 'Quay desk',
-  payment: 'Paid on site',
-  lang: 'EN',
-  defaultChecked: true,
-}
 
 function initialCheckedMap(): Record<string, boolean> {
   const map: Record<string, boolean> = {}
@@ -121,9 +27,11 @@ function initialCheckedMap(): Record<string, boolean> {
 }
 
 export default function EmbarkDepartureStudio({
+  embedded = false,
   onInteract,
   onContinueToSignup,
 }: {
+  embedded?: boolean
   onInteract?: () => void
   onContinueToSignup?: () => void
 }) {
@@ -202,7 +110,11 @@ export default function EmbarkDepartureStudio({
   }
 
   return (
-    <div className={styles.dispatchStudio} data-testid="embark-departure-studio">
+    <div
+      className={styles.dispatchStudio}
+      data-embedded={embedded ? '' : undefined}
+      data-testid="embark-departure-studio"
+    >
       {/* Departure selector row */}
       <div className={styles.departureTabs} role="group" aria-label="Today's scheduled departures">
         {DEPARTURES.map((dep) => {
@@ -252,9 +164,9 @@ export default function EmbarkDepartureStudio({
                 <VisitorName fallback="Fjordland Adventures AS" />
               </span>
             </div>
-            <h4 className={styles.dispatchTitle}>
+            <p className={styles.dispatchTitle}>
               {departure.time} {departure.title}
-            </h4>
+            </p>
           </div>
 
           <span

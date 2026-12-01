@@ -8,39 +8,39 @@
       "persona": "Cruise line operations",
       "src": "/contextual/responsive/platform-ops-ots-1440.webp",
       "originalSrc": "/contextual/originals/platform-ops-ots.jpg",
-      "width": 3500,
-      "height": 2338,
-      "sha256": "059cb1925c4d369ad400356f5b69d1ad71c67df92cde11d94d6116a8d106e622",
-      "alt": "Over-the-shoulder view of a fleet operations planner at a wooden office desk reviewing the MS Aster Brisa Bergen port-call readiness record in Portlink on a laptop",
+      "width": 3000,
+      "height": 2000,
+      "sha256": "bf13664b1f12b836d6f3aa6404b4503168c764e288f482a27748e08f2b0c7848",
+      "alt": "Modern Space Gray MacBook Pro on a minimalist oak office desk displaying the MS Aster Brisa Bergen port-call readiness record and approved proforma account in Portlink",
       "caption": "Fleet planner reviewing the 7-step Bergen port-call readiness checklist and approved proforma account.",
       "focus": {
-        "x": 0.42,
-        "y": 0.56
+        "x": 0.48,
+        "y": 0.44
       },
       "provenance": {
-        "source": "Wikimedia Commons",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Man_at_a_laptop_in_an_office_(Unsplash).jpg",
-        "creator": "Bench Accounting",
-        "camera": "SONY ILCE-7S · 55mm · f/2.2 · ISO 320",
-        "license": "CC0 1.0 Universal",
+        "source": "MockupBee (Freebies Commercial License)",
+        "sourceUrl": "https://mockupbee.com/free-macbook-with-notch-on-desk-mockup/",
+        "creator": "MockupBee",
+        "camera": "Studio mockup composite (4500x3000 PSD, natural daylight desk)",
+        "license": "Royalty-free commercial use (no attribution required)",
         "uiScreenSource": "/product-pages/d14/portlink-ch1-hero-readiness-2880x1800.webp",
         "verifiedAt": "2026-12-01"
       },
       "derivatives": [
         {
           "src": "/contextual/responsive/platform-ops-ots-640.webp",
-          "width": 640,
+          "width": 641,
           "height": 427
         },
         {
           "src": "/contextual/responsive/platform-ops-ots-960.webp",
           "width": 960,
-          "height": 641
+          "height": 640
         },
         {
           "src": "/contextual/responsive/platform-ops-ots-1440.webp",
           "width": 1440,
-          "height": 962
+          "height": 960
         }
       ]
     },
@@ -91,38 +91,38 @@
       "persona": "Port agent on the quay",
       "src": "/contextual/responsive/agent-gangway-ots-1440.webp",
       "originalSrc": "/contextual/originals/agent-gangway-ots.jpg",
-      "width": 3169,
-      "height": 2109,
-      "sha256": "bfe610b692079a549df821dd65fd57515053955252b840c5ea146e3f584de895",
-      "alt": "Over-the-shoulder view along a coastal waterfront holding a smartphone showing the signed Portlink On-Board Departure Report with agent and master signatures",
+      "width": 3000,
+      "height": 2000,
+      "sha256": "f4dabc969730aeb1f37322b1d8a6f33edb669c41b124ce8af4f974f73946b5d9",
+      "alt": "Close-up of a hand holding a titanium iPhone 16 Pro displaying the signed Portlink On-Board Departure Report with agent and ship master signatures",
       "caption": "Port agent confirming pilotage, towage and dual gangway signatures alongside before departure.",
       "focus": {
-        "x": 0.48,
-        "y": 0.5
+        "x": 0.47,
+        "y": 0.52
       },
       "provenance": {
-        "source": "Wikimedia Commons",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Headland_(Unsplash).jpg",
-        "creator": "Ian Robinson",
-        "camera": "NIKON D700 · 24mm · f/2.8 · ISO 200",
-        "license": "CC0 1.0 Universal",
+        "source": "Mr.Mockup (Freebies Commercial License)",
+        "sourceUrl": "https://mrmockup.com/free-hand-holding-iphone-16-pro-mockup/",
+        "creator": "Mr.Mockup",
+        "camera": "Studio photography mockup composite (4500x3000 PSD)",
+        "license": "Royalty-free commercial use (no attribution required)",
         "uiScreenSource": "/product-pages/d14/portlink-ch4-gangway-signoff-mobile-780x1688.webp",
         "verifiedAt": "2026-12-01"
       },
       "derivatives": [
         {
           "src": "/contextual/responsive/agent-gangway-ots-640.webp",
-          "width": 642,
+          "width": 641,
           "height": 427
         },
         {
           "src": "/contextual/responsive/agent-gangway-ots-960.webp",
-          "width": 962,
+          "width": 960,
           "height": 640
         },
         {
           "src": "/contextual/responsive/agent-gangway-ots-1440.webp",
-          "width": 1443,
+          "width": 1440,
           "height": 960
         }
       ]
@@ -174,21 +174,21 @@
       "persona": "Maritime operations coordinator",
       "src": "/contextual/responsive/wheelhouse-desk-ots-1440.webp",
       "originalSrc": "/contextual/originals/wheelhouse-desk-ots.jpg",
-      "width": 5245,
-      "height": 3497,
-      "sha256": "75b9c4d0a1593b7e05a3e03ed4e0fa312ce35c193508cd6ace0d695a3f851eb7",
-      "alt": "Over-the-shoulder view of an operations coordinator typing on a laptop displaying the dark-mode Portlink Wheelhouse board with linked maritime tasks across lanes",
+      "width": 3000,
+      "height": 2000,
+      "sha256": "d829a481b1241503036690c7ecfe8c09be753b5db3fdd0ab57fb5eb271c1e4da",
+      "alt": "Space Gray MacBook Pro on a matte charcoal architectural steel table displaying the dark-mode Portlink Wheelhouse board with linked maritime tasks across lanes",
       "caption": "Coordinator sorting berth confirmations, pilotage renewals and agency follow-ups on Wheelhouse.",
       "focus": {
-        "x": 0.38,
-        "y": 0.48
+        "x": 0.46,
+        "y": 0.46
       },
       "provenance": {
-        "source": "Wikimedia Commons",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Man_typing_on_laptop_(Unsplash).jpg",
-        "creator": "Alejandro Escamilla",
-        "camera": "Canon EOS 5D Mark II · 50mm · f/6.3 · ISO 100",
-        "license": "CC0 1.0 Universal",
+        "source": "Mockups Design (Free Commercial License)",
+        "sourceUrl": "https://mockups-design.com/macbook-on-a-black-table-mockup/",
+        "creator": "Mockups Design",
+        "camera": "Studio mockup composite (4000x3000 PSD, MD929)",
+        "license": "Commercial use included (no attribution required)",
         "uiScreenSource": "/wheelhouse/A09-cl-cl-wheelhouse-1440-dark-portlink.jpg",
         "verifiedAt": "2026-12-01"
       },
@@ -216,21 +216,21 @@
       "persona": "Tour operator office",
       "src": "/contextual/responsive/embark-office-ots-1440.webp",
       "originalSrc": "/contextual/originals/embark-office-ots.jpg",
-      "width": 5184,
-      "height": 3456,
-      "sha256": "b10325f56b0435c1640208c8e0c82fa577facb0cfa5e4787330cf08a08028d6c",
-      "alt": "Tour operations manager at a sunlit wooden desk taking notes beside a laptop running Embark daily departures, boat capacity and quay manifests",
+      "width": 3000,
+      "height": 2000,
+      "sha256": "897b176b04aaaebcd306660fadb2ec36b6343b6af000affc088012f5a87970f8",
+      "alt": "Silver MacBook Pro on a sunlit Nordic minimalist studio desk running Embark daily departures, boat capacity and live quay manifests",
       "caption": "Operations manager balancing daily departures, boat capacity and direct bookings in Embark.",
       "focus": {
-        "x": 0.52,
-        "y": 0.5
+        "x": 0.5,
+        "y": 0.52
       },
       "provenance": {
-        "source": "Wikimedia Commons",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Taking_notes_at_a_coffee_table_(Unsplash).jpg",
-        "creator": "Tran Mau Tri Tam",
-        "camera": "Canon EOS 60D · 50mm · f/2.2 · ISO 640",
-        "license": "CC0 1.0 Universal",
+        "source": "Mockups Design (Free Commercial License)",
+        "sourceUrl": "https://mockups-design.com/macbook-on-dresser-mockup/",
+        "creator": "Mockups Design",
+        "camera": "Studio mockup composite (4000x3000 PSD, MD766)",
+        "license": "Commercial use included (no attribution required)",
         "uiScreenSource": "/product-pages/d14/embark-ch1-hero-departures-2880x1800.webp",
         "verifiedAt": "2026-12-01"
       },
@@ -258,39 +258,39 @@
       "persona": "Guide on the pier",
       "src": "/contextual/responsive/embark-pier-ots-1440.webp",
       "originalSrc": "/contextual/originals/embark-pier-ots.jpg",
-      "width": 4543,
-      "height": 3407,
-      "sha256": "0f3b3bef10e47a47d96f5f92f73c8081df9e24683dc37f11486086c53af01af5",
-      "alt": "Guide on a wooden waterfront pier holding a smartphone displaying the Embark On Tour guest check-in list and tour log for Fjord Cruise",
+      "width": 3000,
+      "height": 2000,
+      "sha256": "9bdc49378b7c16a230fe8f8fe0d7fa9fa07a2d6b36904238497488cffc2a641b",
+      "alt": "Black Titanium iPhone 16 Pro resting upright on dark Nordic coastal basalt rock displaying the Embark On Tour guest check-in list and tour log for Fjord Cruise",
       "caption": "Guide checking guests in on the pier with live seat counts and an on-tour log on mobile.",
       "focus": {
-        "x": 0.42,
-        "y": 0.48
+        "x": 0.5,
+        "y": 0.46
       },
       "provenance": {
-        "source": "Wikimedia Commons",
-        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Henley_Park_hangouts_(Unsplash).jpg",
-        "creator": "Jamie Street",
-        "camera": "Panasonic DMC-GH4 · 7.0mm · f/2.8 · ISO 200",
-        "license": "CC0 1.0 Universal",
+        "source": "Mockups Design (Free Commercial License)",
+        "sourceUrl": "https://mockups-design.com/free-iphone-16-on-the-rock-mockup/",
+        "creator": "Mockups Design",
+        "camera": "Studio mockup composite (4000x3000 PSD, MD961)",
+        "license": "Commercial use included (no attribution required)",
         "uiScreenSource": "/embark-help/check-in-guests-with-qr-tickets-on-tour.webp",
         "verifiedAt": "2026-12-01"
       },
       "derivatives": [
         {
           "src": "/contextual/responsive/embark-pier-ots-640.webp",
-          "width": 640,
-          "height": 480
+          "width": 641,
+          "height": 427
         },
         {
           "src": "/contextual/responsive/embark-pier-ots-960.webp",
           "width": 960,
-          "height": 720
+          "height": 640
         },
         {
           "src": "/contextual/responsive/embark-pier-ots-1440.webp",
           "width": 1440,
-          "height": 1080
+          "height": 960
         }
       ]
     },

@@ -160,6 +160,40 @@ try {
   const storedBrand = await page.evaluate(() => JSON.parse(localStorage.getItem('portlink:acquisition:v1:brand') || 'null'))
   assert.equal(storedBrand?.brand?.companyName, 'Hurtigruten')
   assert.equal(storedBrand?.brand?.brandColor, '#d52b1e')
+
+  // 2b. Interactive Embark demo (#demo-departures) -> interact -> bookings widget -> smooth transition to Account setup
+  await page.goto(`${base}/embark/#demo-departures`, { waitUntil: 'load' })
+  const demoDialog = page.locator('[data-testid="product-demo-dialog"]')
+  await demoDialog.waitFor({ state: 'visible' })
+  const departureStudio = demoDialog.locator('[data-testid="embark-departure-studio"]')
+  await departureStudio.waitFor({ state: 'visible' })
+  await departureStudio.getByRole('button', { name: /10-seat Coastal Kayaks/i }).click()
+  await departureStudio.locator('[data-testid="dispatch-capacity-warning"]').waitFor({ state: 'visible' })
+  await departureStudio.getByRole('button', { name: /MS Fjordsyn \(24 seats\)/i }).click()
+  assert.equal(await departureStudio.locator('[data-testid="dispatch-capacity-warning"]').count(), 0, 'Upgrading vessel should resolve capacity conflict')
+
+  await demoDialog.locator('button[data-topic="bookings"]').click()
+  const demoWidget = demoDialog.locator('[data-testid="embark-widget-preview"]')
+  await demoWidget.waitFor({ state: 'visible' })
+  await demoWidget.locator('.ev-widget-cta').click()
+  assert.match(await demoWidget.locator('.ev-widget-status').textContent(), /Sample hold active/i)
+
+  await demoDialog.locator('[data-testid="demo-header-signup-cta"]').click()
+  const signupPanel = demoDialog.locator('[data-testid="demo-signup-transition"]')
+  await signupPanel.waitFor({ state: 'visible' })
+  const signupCompany = signupPanel.locator('form[name="contact-who"] input[autocomplete="organization"]')
+  assert.equal(await signupCompany.inputValue(), 'Hurtigruten', 'Demo signup form should prefill visitor company name')
+  const signupOrg = signupPanel.locator('form[name="contact-who"] select:has(option[value="Tour Operator"])')
+  assert.equal(await signupOrg.inputValue(), 'Tour Operator', 'Embark demo signup form should preselect Tour Operator')
+
+  // 2c. Interactive Platform demo (#demo-planning) -> role switcher -> coordination -> Account setup
+  await page.goto(`${base}/platform/#demo-planning`, { waitUntil: 'load' })
+  await demoDialog.waitFor({ state: 'visible' })
+  await demoDialog.locator('[data-testid="portlink-live-workspace-sample"]').waitFor({ state: 'visible' })
+  await demoDialog.locator('button[data-topic="coordination"]').click()
+  await demoDialog.locator('[data-testid="platform-coordination-studio"]').waitFor({ state: 'visible' })
+  await demoDialog.locator('[data-testid="demo-nav-signup"]').click()
+  await signupPanel.waitFor({ state: 'visible' })
   await desktop.close()
 
   // 3. HTTP checks: /start/?product=embark default 307 -> /#access and /api/access/ empty 400 validation

@@ -17,6 +17,80 @@ export const topics = {
   ],
 }
 export type JourneyTopic = (typeof topics)[AcquisitionProduct][number]
+export type DemoTopicMeta = {
+  tabLabel: string
+  shortLabel: string
+  subtitle: string
+  guidedSteps: readonly [string, string, string]
+}
+
+export const demoTopicMeta: Record<AcquisitionProduct, Record<string, DemoTopicMeta>> = {
+  embark: {
+    departures: {
+      tabLabel: 'Departures & dispatch',
+      shortLabel: 'Departures',
+      subtitle: 'Assign vessels, certified guides and walk-in guests on one live departure board.',
+      guidedSteps: [
+        'Switch between today’s scheduled departures.',
+        'Swap the vessel or certified guide to test capacity and language coverage.',
+        'Check in a party or add walk-in guests to watch live seat readiness update.',
+      ],
+    },
+    capacity: {
+      tabLabel: 'Capacity & quay check-in',
+      shortLabel: 'Capacity',
+      subtitle: 'Test vessel seat limits, QR boarding on the guide phone and incoming DMC allocations.',
+      guidedSteps: [
+        'Compare the 12-seat RIB against the 24-seat heated cruiser.',
+        'Check in waiting parties from the dispatch desk or the guide phone.',
+        'Accept the incoming MS Aster Brisa DMC allocation (+12 guests).',
+      ],
+    },
+    bookings: {
+      tabLabel: 'Direct bookings & trade',
+      shortLabel: 'Bookings',
+      subtitle: 'Try the branded direct-booking checkout beside incoming cruise trade allocations.',
+      guidedSteps: [
+        'Choose a date, departure slot and guest count in the booking widget.',
+        'Toggle optional add-ons and compare Vipps MobilePay with card checkout.',
+        'Hold seats or switch to the cruise trade tab to confirm a DMC seat block.',
+      ],
+    },
+  },
+  platform: {
+    planning: {
+      tabLabel: 'Voyage planning',
+      shortLabel: 'Planning',
+      subtitle: 'Switch seats across the call record and inspect AIS-informed route planning.',
+      guidedSteps: [
+        'Switch seats between Cruise line, Port agent, Shorex DMC and Ship Master.',
+        'Scrub the call timeline from T-48h readiness through settlement.',
+        'Open the Voyage AIS clip tab to inspect route and weather context.',
+      ],
+    },
+    coordination: {
+      tabLabel: 'Coordination & gangway',
+      shortLabel: 'Coordination',
+      subtitle: 'Verify quayside service quantities, dual gangway sign-off and DMC shore quotes.',
+      guidedSteps: [
+        'Switch roles to compare Port agent service logs with DMC shore quotes.',
+        'Verify recorded towage, fresh water and MARPOL quantities in the log.',
+        'Inspect the mobile gangway sign-off and deployment captures.',
+      ],
+    },
+    accounts: {
+      tabLabel: 'Proforma vs final account',
+      shortLabel: 'Accounts',
+      subtitle: 'Reconcile Approved Proforma (PDA) against signed gangway consumption and final FDA.',
+      guidedSteps: [
+        'Step across Approved PDA, Signed Gangway Consumption and Final FDA.',
+        'Inspect the -11 130,00 kr unused tug overtime credit in the ledger.',
+        'Review how every final line links back to its signed departure proof.',
+      ],
+    },
+  },
+}
+
 export type DemoRecord = { title: string; owner: string; rows: [string, string][]; action: string; result: string; unavailable?: string }
 export function demoRecord(product: AcquisitionProduct, audience: AcquisitionAudience, topic: string, reviewed: boolean): DemoRecord {
   if (product === 'embark') {

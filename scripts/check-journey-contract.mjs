@@ -164,9 +164,24 @@ for (const token of [
   'PortlinkPdaFdaDiffSample',
   'EmbarkQuayCheckInSample',
   'EmbarkCruiseTradeBridge',
+  'EmbarkDepartureStudio',
+  'EmbarkWidgetPreview',
+  'PlatformCoordinationStudio',
 ]) {
   assert.ok(fragmentSrc.includes(token), `ProductFragment.tsx missing D14 stage integration: ${token}`)
 }
+const signupTransitionSrc = read('components/acquisition/DemoSignupTransition.tsx')
+for (const token of [
+  'resolveAcquisitionEntry(',
+  'resolveBrandHandoffForm(',
+  '<ContactForm',
+  'intent="pilot"',
+  'lockIntent',
+  'data-brand-scope=""',
+]) {
+  assert.ok(signupTransitionSrc.includes(token), `DemoSignupTransition.tsx missing required handoff token: ${token}`)
+}
+assert.ok(read('components/acquisition/DemoShell.tsx').includes('<ProductMark product={s.product}'), 'DemoShell must render ProductMark in the studio header')
 
 // The Your brand panel replaces the "Make it yours" page section everywhere (David, 27.11.2026):
 // one header disclosure on every route, no section mount left, and every coded sample re-themes.

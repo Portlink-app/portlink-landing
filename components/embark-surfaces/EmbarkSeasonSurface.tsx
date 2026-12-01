@@ -135,13 +135,16 @@ export default function EmbarkSeasonSurface() {
 
             return (
               <div key={tour.id} className="es-season-row">
-                <span className="es-tour-cell">
+                <span className="es-tour-cell es-season-tour">
                   <span className={`es-cat-dot es-cat-dot--${tour.category}`} aria-hidden="true" />
                   <span className="es-tour-name">{tour.title}</span>
                 </span>
-                <span className="es-mono es-guests-num">{formatIntNo(guests)}</span>
-                <span className="es-mono es-price-cell">{formatNok(tour.priceNok)}</span>
-                <span className="es-guests-cell">
+                <span className="es-mono es-season-guests">
+                  {formatIntNo(guests)}
+                  <span className="es-season-guests-unit"> guests</span>
+                </span>
+                <span className="es-mono es-price-cell es-season-price">{formatNok(tour.priceNok)}</span>
+                <span className="es-guests-cell es-season-load">
                   <span className="es-minibar" aria-hidden="true">
                     <span className="es-minibar-fill" style={{ width: `${Math.min(100, load)}%` }} />
                   </span>

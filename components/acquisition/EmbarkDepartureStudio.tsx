@@ -27,11 +27,9 @@ function initialCheckedMap(): Record<string, boolean> {
 }
 
 export default function EmbarkDepartureStudio({
-  embedded = false,
   onInteract,
   onContinueToSignup,
 }: {
-  embedded?: boolean
   onInteract?: () => void
   onContinueToSignup?: () => void
 }) {
@@ -112,7 +110,6 @@ export default function EmbarkDepartureStudio({
   return (
     <div
       className={styles.dispatchStudio}
-      data-embedded={embedded ? '' : undefined}
       data-testid="embark-departure-studio"
     >
       {/* Departure selector row */}

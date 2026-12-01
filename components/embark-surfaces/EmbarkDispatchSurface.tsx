@@ -38,7 +38,6 @@ export default function EmbarkDispatchSurface({
 
       {tab === 'dispatch' ? (
         <EmbarkDepartureStudio
-          embedded
           onInteract={onInteract}
           onContinueToSignup={onContinueToSignup}
         />

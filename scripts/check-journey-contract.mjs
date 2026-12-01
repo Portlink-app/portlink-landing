@@ -146,7 +146,7 @@ for (const token of [
 ]) {
   assert.ok(embarkPage.includes(token), `Embark composition missing required live surface token: ${token}`)
 }
-assert.ok(homePage.includes('<EmbarkDeparturesSurface'), 'app/page.tsx must mount live EmbarkDeparturesSurface in the suite row')
+assert.ok(homePage.includes('<EmbarkDeparturesSurface'), 'app/(default)/page.tsx must mount live EmbarkDeparturesSurface in the suite row')
 assert.ok(code('components/embark-surfaces/LiveAppShell.tsx').includes('<VisitorName'), 'LiveAppShell must render VisitorName')
 assert.ok(code('components/embark-surfaces/EmbarkWidgetInvoicesSurface.tsx').includes('data-brand-scope=""') && code('components/embark-surfaces/EmbarkWidgetInvoicesSurface.tsx').includes('<VisitorName'), 'EmbarkWidgetInvoicesSurface must opt its booking widget into data-brand-scope and VisitorName')
 

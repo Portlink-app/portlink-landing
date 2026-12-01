@@ -3,7 +3,7 @@
  * check-harbour-isolation: the One Harbour page (/harbour) touches nothing that already ships.
  *
  * Two passes, each blind where the other sees (DIRECTION.md section 7, "Guard"):
- *   source  `git diff <merge-base with origin/main> -- app/page.tsx components/sections
+ *   source  `git diff <merge-base with origin/main> -- app/(default)/page.tsx components/sections
  *           components/scenes components/film app/_ds` is empty. The page may import from those
  *           places; it may not edit them. Working-tree changes count, so an uncommitted edit fails
  *           the same as a committed one. It applies only to a /harbour branch: one whose diff
@@ -44,7 +44,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = join(fileURLToPath(new URL('.', import.meta.url)), '..')
-const GUARDED = ['app/page.tsx', 'components/sections', 'components/scenes', 'components/film', 'app/_ds']
+const GUARDED = ['app/(default)/page.tsx', 'components/sections', 'components/scenes', 'components/film', 'app/_ds']
 // A diff touching any of these makes the branch a /harbour branch, so the source pass applies.
 const HARBOUR = ['app/harbour', 'components/harbour', 'public/media/harbour-2026-11', 'public/media/harbour-v2']
 const BUILT_PAGE = '.next/server/app/harbour.html'
@@ -178,7 +178,7 @@ function selftestPass() {
   // Source arm: [name, changed files, expected { applies, fails }].
   const diffs = [
     ['harbour plus components/sections diff (known positive)', ['app/harbour/page.tsx', 'components/sections/Footer.module.css'], true, true],
-    ['components/sections-only diff (known negative)', ['components/sections/Footer.module.css', 'app/page.tsx'], false, false],
+    ['components/sections-only diff (known negative)', ['components/sections/Footer.module.css', 'app/(default)/page.tsx'], false, false],
     ['harbour-only diff', ['app/harbour/page.tsx', 'components/harbour/Stop.tsx'], true, false],
     ['harbour media plus app/_ds', ['public/media/harbour-2026-11/captures/P06-desktop.webp', 'app/_ds/tokens.css'], true, true],
     ['harbour lookalike prefix is not harbour', ['app/harbour-old/page.tsx', 'components/film/FilmHero.tsx'], false, false],

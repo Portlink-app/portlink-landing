@@ -41,7 +41,7 @@ export const SCOPE = [
   'components/sections/TeamProofSection.tsx', 'components/sections/TeamProofSection.module.css',
   'components/scenes/PlatformExplorer.tsx', 'components/scenes/PlatformExplorer.module.css',
   'components/contact/ContactForm.tsx',
-  'app/(default)/team/page.tsx', 'app/(default)/contact/page.tsx', 'app/(default)/help/page.tsx', 'app/(default)/privacy/page.tsx', 'app/(default)/not-found.tsx',
+  'app/(default)/team/page.tsx', 'app/(default)/contact/page.tsx', 'app/(default)/help/page.tsx', 'app/(default)/privacy/page.tsx', 'app/not-found.tsx',
   'components/acquisition/ProductFragment.tsx',
   'components/seatrade/Shell.tsx', 'components/havn',
   'components/embark-docs/docs.css',

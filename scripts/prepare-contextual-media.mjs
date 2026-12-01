@@ -201,20 +201,21 @@ for (const item of SOURCES) {
   const derivatives = []
 
   for (const w of TARGET_WIDTHS) {
-    assert.ok(w <= meta.width, `${item.id}: refusing to upscale ${w} > ${meta.width}`)
+    const minHeight = Math.round((w * 2) / 3)
+    assert.ok(w <= meta.width && minHeight <= meta.height, `${item.id}: refusing to upscale ${w}x${minHeight} > ${meta.width}x${meta.height}`)
     const budget = w <= 960 ? 180 * 1024 : 450 * 1024
     let bytes
     for (const q of [82, 78, 74, 70, 66]) {
       bytes = await sharp(input)
         .rotate()
-        .resize({ width: w, withoutEnlargement: true })
+        .resize({ width: w, height: minHeight, fit: 'outside', withoutEnlargement: true })
         .webp({ quality: q, effort: 6 })
         .toBuffer()
       if (bytes.length <= budget) break
     }
     const outMeta = await sharp(bytes).metadata()
-    assert.equal(outMeta.width, w, `${item.id}: derivative width mismatch`)
-    assert.ok(outMeta.height, `${item.id}: derivative height missing`)
+    assert.ok(outMeta.width && outMeta.width >= w && outMeta.width <= meta.width, `${item.id}: derivative width out of range (${outMeta.width} vs ${w})`)
+    assert.ok(outMeta.height && outMeta.height >= minHeight && outMeta.height <= meta.height, `${item.id}: derivative height out of range (${outMeta.height} vs ${minHeight})`)
 
     const relSrc = `/contextual/responsive/${item.id}-${w}.webp`
     const dest = publicFile(relSrc)

@@ -70,18 +70,18 @@
       "derivatives": [
         {
           "src": "/contextual/responsive/platform-bridge-env-640.webp",
-          "width": 640,
-          "height": 392
+          "width": 698,
+          "height": 427
         },
         {
           "src": "/contextual/responsive/platform-bridge-env-960.webp",
-          "width": 960,
-          "height": 587
+          "width": 1046,
+          "height": 640
         },
         {
           "src": "/contextual/responsive/platform-bridge-env-1440.webp",
-          "width": 1440,
-          "height": 881
+          "width": 1569,
+          "height": 960
         }
       ]
     },
@@ -112,18 +112,18 @@
       "derivatives": [
         {
           "src": "/contextual/responsive/agent-gangway-ots-640.webp",
-          "width": 640,
-          "height": 426
+          "width": 642,
+          "height": 427
         },
         {
           "src": "/contextual/responsive/agent-gangway-ots-960.webp",
-          "width": 960,
-          "height": 639
+          "width": 962,
+          "height": 640
         },
         {
           "src": "/contextual/responsive/agent-gangway-ots-1440.webp",
-          "width": 1440,
-          "height": 958
+          "width": 1443,
+          "height": 960
         }
       ]
     },
@@ -153,18 +153,18 @@
       "derivatives": [
         {
           "src": "/contextual/responsive/agent-harbour-env-640.webp",
-          "width": 640,
-          "height": 359
+          "width": 760,
+          "height": 427
         },
         {
           "src": "/contextual/responsive/agent-harbour-env-960.webp",
-          "width": 960,
-          "height": 539
+          "width": 1139,
+          "height": 640
         },
         {
           "src": "/contextual/responsive/agent-harbour-env-1440.webp",
-          "width": 1440,
-          "height": 809
+          "width": 1709,
+          "height": 960
         }
       ]
     },
@@ -195,7 +195,7 @@
       "derivatives": [
         {
           "src": "/contextual/responsive/wheelhouse-desk-ots-640.webp",
-          "width": 640,
+          "width": 641,
           "height": 427
         },
         {
@@ -237,7 +237,7 @@
       "derivatives": [
         {
           "src": "/contextual/responsive/embark-office-ots-640.webp",
-          "width": 640,
+          "width": 641,
           "height": 427
         },
         {
@@ -320,8 +320,8 @@
       "derivatives": [
         {
           "src": "/contextual/responsive/embark-skipper-env-640.webp",
-          "width": 640,
-          "height": 426
+          "width": 641,
+          "height": 427
         },
         {
           "src": "/contextual/responsive/embark-skipper-env-960.webp",
@@ -361,18 +361,18 @@
       "derivatives": [
         {
           "src": "/contextual/responsive/embark-guides-env-640.webp",
-          "width": 640,
-          "height": 425
+          "width": 643,
+          "height": 427
         },
         {
           "src": "/contextual/responsive/embark-guides-env-960.webp",
-          "width": 960,
-          "height": 638
+          "width": 964,
+          "height": 640
         },
         {
           "src": "/contextual/responsive/embark-guides-env-1440.webp",
-          "width": 1440,
-          "height": 956
+          "width": 1445,
+          "height": 960
         }
       ]
     }

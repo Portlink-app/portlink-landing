@@ -131,9 +131,9 @@ export default function PlatformReadinessSurface({
                           item.ownerLabel
                         )}
                       </span>
-                      <span className="pl-item-sub">{item.detail}</span>
+                      <span className="pl-item-sub pl-checklist-detail">{item.detail}</span>
                       <span className="pl-item-sub pl-mono pl-checklist-due">{item.due}</span>
-                      <span>
+                      <span className="pl-checklist-status">
                         <span className={`pl-chip pl-chip--${item.tone}`}>{item.status}</span>
                       </span>
                     </button>
@@ -181,9 +181,9 @@ export default function PlatformReadinessSurface({
                   <div key={svc.id} className="pl-checklist-row" style={{ cursor: 'default' }}>
                     <span className="pl-item-title">{svc.name}</span>
                     <span className="pl-item-sub pl-checklist-owner">{svc.supplier}</span>
-                    <span className="pl-item-sub">{svc.schedule}</span>
+                    <span className="pl-item-sub pl-checklist-detail">{svc.schedule}</span>
                     <span className="pl-item-sub pl-mono pl-checklist-due">{svc.amount}</span>
-                    <span>
+                    <span className="pl-checklist-status">
                       <span className={`pl-chip pl-chip--${svc.tone}`}>{svc.status}</span>
                     </span>
                   </div>

@@ -56,7 +56,7 @@ export default function WheelhousePipelineSurface({
               <span className="wh-lane-count">{stage.count}</span>
             </div>
 
-            {stage.deals.map((deal) => (
+            {(compact ? stage.deals.slice(0, 2) : stage.deals).map((deal) => (
               <button
                 key={deal.id}
                 type="button"

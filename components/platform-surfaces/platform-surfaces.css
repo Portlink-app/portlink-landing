@@ -847,15 +847,14 @@
 }
 
 .pl-voyage-hud {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  z-index: 2;
-  display: grid;
-  gap: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
   padding: 8px 12px;
-  border-radius: 8px;
-  background: rgba(14, 40, 74, 0.92);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  background: #0e284a;
   color: #f2f5f9;
   font-size: 12px;
 }
@@ -1182,10 +1181,11 @@
 
 .pl-phone-kpi strong {
   font-family: var(--ds-font-display, "Schibsted Grotesk", sans-serif);
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--ds-text-1);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .pl-phone-services {
@@ -1423,8 +1423,8 @@
 
 .wh-timeline-grid {
   display: grid;
-  grid-template-columns: 108px repeat(5, minmax(96px, 1fr));
-  min-width: 560px;
+  grid-template-columns: 88px repeat(5, minmax(112px, 1fr));
+  min-width: 648px;
 }
 
 .wh-tl-head {
@@ -1682,6 +1682,16 @@
 
 /* ── Container-Query Responsive Rules ────────────────────────────────────── */
 
+@container (max-width: 1040px) {
+  .pl-readiness-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pl-activity-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @container (max-width: 860px) {
   .pl-layout {
     grid-template-columns: minmax(0, 1fr);
@@ -1715,7 +1725,8 @@
     padding: 12px;
   }
 
-  .pl-kpi-grid {
+  .pl-kpi-grid,
+  .pl-activity-list {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -1735,15 +1746,26 @@
     padding: 12px;
   }
 
+  .pl-checklist-row .pl-item-title {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .pl-checklist-row .pl-checklist-status {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  .pl-checklist-row .pl-checklist-detail {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
   .pl-checklist-owner,
   .pl-checklist-due,
   .pl-deploy-agent {
     display: none;
-  }
-
-  .wh-lanes-group,
-  .wh-pipeline-grid {
-    grid-template-columns: minmax(0, 1fr);
   }
 
   /* Below 640 px swap the 2880 px chart still for the crisp SVG Kystverket fairway schematic
@@ -1764,5 +1786,13 @@
     font-size: 0;
     height: 6px;
     padding: 0;
+  }
+}
+
+@container (max-width: 520px) {
+  .wh-lanes-group,
+  .pl-shell[data-compact] .wh-lanes-group,
+  .wh-pipeline-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

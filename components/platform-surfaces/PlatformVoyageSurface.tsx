@@ -111,16 +111,16 @@ export default function PlatformVoyageSurface({
 
       <div className="pl-voyage-grid">
         <div className="pl-voyage-chart-card">
-          <div className="pl-voyage-chart-frame" data-chart-mode={chartMode}>
-            <div className="pl-voyage-hud">
-              <strong>
-                MS Aster Brisa · {activeLeg.from} to {activeLeg.to}
-              </strong>
-              <span>
-                {activeLeg.shipPosition} · COG {activeLeg.cog} · {activeLeg.speedKn}
-              </span>
-            </div>
+          <div className="pl-voyage-hud">
+            <strong>
+              MS Aster Brisa · {activeLeg.from} to {activeLeg.to}
+            </strong>
+            <span>
+              {activeLeg.shipPosition} · COG {activeLeg.cog} · {activeLeg.speedKn}
+            </span>
+          </div>
 
+          <div className="pl-voyage-chart-frame" data-chart-mode={chartMode}>
             <div className="pl-voyage-chart-raster" data-focus="55 50">
               <Film
                 src={PORTLINK_D14_ASSETS.ch3VoyageAis.filmBase}

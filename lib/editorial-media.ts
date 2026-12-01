@@ -214,7 +214,7 @@ export const TOPIC_MEDIA: Record<string, TopicMediaSpec> = {
   departures: {
     photo: { source: 'contextual', id: 'embark-guides-env' },
     surface: 'departures',
-    caption: 'Guides briefing guests beside staged sea kayaks before launching a scheduled coastal trip.',
+    caption: 'Guided sea-kayak departure gliding in formation across deep Nordic coastal water.',
     steps: [
       {
         title: 'Schedule departures by season',

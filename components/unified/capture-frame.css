@@ -23,6 +23,7 @@
 [data-unified] .cap .cap-surface { overflow: hidden; border-radius: var(--ds-radius-lg); }
 /* The window edge belongs to the product fragment (ProductSurface carries data-ui), so it is drawn on the surface itself. */
 [data-unified] .cap .cap-surface > .ps { outline: 1px solid var(--ds-surface-3); outline-offset: -1px; }
+[data-unified] .cap .cap-surface > .ps[data-theme='dark'] { outline-color: rgba(148, 179, 214, 0.22); }
 
 /* BrandedCapture name layer (brand contract, step 6): same box and pan as the image, fractions of the
    master. Hidden until html[data-visitor-named], so a visitor without a name sees the capture untouched. */

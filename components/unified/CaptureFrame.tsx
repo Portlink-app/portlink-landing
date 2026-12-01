@@ -67,7 +67,7 @@ export default function CaptureFrame({ asset, focus = asset.focus, frameRatio = 
         )}
         {children ?? <picture><source type="image/webp" srcSet={evidenceSrcSet(asset)} sizes={captureSizes(rw, { span, maxPx, eager })} /><img src={asset.src} width={asset.width} height={asset.height} alt={asset.alt} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : 'auto'} decoding="async" /></picture>}
       </div>
-      <div className="cap-surface"><ProductSurface surface={asset.surface} decorative={false} /></div>
+      <div className="cap-surface"><ProductSurface surface={asset.surface} decorative={false} phone={asset.capture.cssWidth <= 420} /></div>
     </div>
   )
 }

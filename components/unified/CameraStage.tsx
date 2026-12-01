@@ -77,6 +77,8 @@ export default function CameraStage({
         if (frame) tl.to(frame, { '--fx': c.x, '--fy': c.y, '--sx': r.x, '--sy': r.y, '--sw': r.w, '--sh': r.h, duration: 1 }, at)
         tl.to(notes[i], { autoAlpha: 1, y: 0, duration: 0.4, ease: 'power2.out' }, at + 0.08)
       })
+      const isRtl = document.documentElement.dir === 'rtl'
+      if (bar) gsap.set(bar, { transformOrigin: isRtl ? '100% 50%' : '0% 50%' })
       const end = steps.length * 2
       tl.fromTo(bar, { scaleX: 0 }, { scaleX: 1, ease: 'none', duration: end }, 0)
     }, el)

@@ -12,64 +12,101 @@ import { UNIFIED_MEDIA } from '@/lib/unified-media'
 import ProductMark from '@/components/brand/ProductMark'
 import { PRODUCT_MARKS } from '@/lib/brand/product-marks'
 import { robotsFor } from '@/lib/routes'
+import { ogDefaults, twitterDefaults } from '@/lib/metadata'
+import { buildCoreAlternates, ogLocaleFor } from '@/lib/i18n/alternates'
+import { getActiveLocale, getServerTranslator } from '@/lib/i18n/request-locale'
+import { localizeHref } from '@/lib/i18n/routing'
+
+const enMeta = getServerTranslator('meta', 'en')
 
 export const metadata: Metadata = {
-  title: 'Portlink | Maritime work, connected.',
-  description: 'Portlink connects port calls, excursion operations and the work around them.',
+  title: enMeta('homeTitle'),
+  description: enMeta('homeDescription'),
   robots: robotsFor('/'),
+  alternates: buildCoreAlternates('/', 'en'),
+  openGraph: {
+    ...ogDefaults,
+    locale: ogLocaleFor('en'),
+    url: '/',
+    title: enMeta('homeTitle'),
+    description: enMeta('homeDescription'),
+  },
+  twitter: {
+    ...twitterDefaults,
+    title: enMeta('homeTitle'),
+    description: enMeta('homeDescription'),
+  },
 }
 
-const suite = [
-  {
-    product: 'platform', cta: 'See Platform',
-    title: 'One record for every port call.',
-    body: 'Cruise lines, port agents, shorex teams and vessels work on the same call. Each role sees the part it is responsible for.',
-    asset: UNIFIED_MEDIA.readiness,
-  },
-  {
-    product: 'embark', cta: 'See Embark',
-    title: 'Bookings and departures for tour operators.',
-    body: 'Direct bookings, guide assignment and quay check-in in one back office, built for small excursion operators.',
-    asset: UNIFIED_MEDIA.departures,
-  },
-  {
-    product: 'wheelhouse', cta: 'See Wheelhouse',
-    title: 'Boards and pipeline for port calls.',
-    body: 'Project boards, timelines and commercial pipeline where every card links to a port call, voyage, vessel or deal.',
-    asset: UNIFIED_MEDIA.wheelhouseBoard,
-  },
-] as const
-
-const roles = [
-  ['Cruise line', '/platform/#cruise', 'Plan the voyage, request an agent and review the estimate on the call.'],
-  ['Port agent', '/platform/#agent', 'Accept the call and send your estimate on the shared record.'],
-  ['Shorex DMC', '/platform/#dmc', 'Shore requests arrive on the call they belong to, marked as requests.'],
-  ['Vessel (Roadmap)', '/platform/#vessel', 'Planned vessel handover view, shaped with pilot partners.'],
-  ['Tour operator', '/embark/', 'Run departures, guides and direct bookings in Embark.'],
-] as const
-
 export default function Home() {
+  const locale = getActiveLocale()
+  const tHome = getServerTranslator('home', locale)
+  const lHref = (href: string) => localizeHref(href, locale)
+
+  const suite = [
+    {
+      product: 'platform',
+      cta: tHome('suitePlatformCta'),
+      title: tHome('suitePlatformTitle'),
+      body: tHome('suitePlatformBody'),
+      asset: UNIFIED_MEDIA.readiness,
+    },
+    {
+      product: 'embark',
+      cta: tHome('suiteEmbarkCta'),
+      title: tHome('suiteEmbarkTitle'),
+      body: tHome('suiteEmbarkBody'),
+      asset: UNIFIED_MEDIA.departures,
+    },
+    {
+      product: 'wheelhouse',
+      cta: tHome('suiteWheelhouseCta'),
+      title: tHome('suiteWheelhouseTitle'),
+      body: tHome('suiteWheelhouseBody'),
+      asset: UNIFIED_MEDIA.wheelhouseBoard,
+    },
+  ] as const
+
+  const roles = [
+    [tHome('roleCruiseLabel'), lHref('/platform/#cruise'), tHome('roleCruiseBody')],
+    [tHome('roleAgentLabel'), lHref('/platform/#agent'), tHome('roleAgentBody')],
+    [tHome('roleDmcLabel'), lHref('/platform/#dmc'), tHome('roleDmcBody')],
+    [tHome('roleVesselLabel'), lHref('/platform/#vessel'), tHome('roleVesselBody')],
+    [tHome('roleTourOperatorLabel'), lHref('/embark/'), tHome('roleTourOperatorBody')],
+  ] as const
+
+  const capabilities = [
+    tHome('capPortCalls'),
+    tHome('capVoyagePlanning'),
+    tHome('capPdaToFda'),
+    tHome('capDepartures'),
+    tHome('capQuayCheckin'),
+    tHome('capDirectBookings'),
+    tHome('capBoards'),
+    tHome('capPipeline'),
+  ]
+
   return <UnifiedShell>
     {/* The showreel (DIRECTION.md, "Company home: the showreel"): the hero card carries the h1, lead and actions in server HTML. */}
     <Showreel />
 
-    <section id="start-here" className="u-router-band" aria-label="Choose your path">
+    <section id="start-here" className="u-router-band" aria-label={tHome('routerAria')}>
       <div className="unified-wrap u-pair u-pair--even">
         <div className="u-router-card">
-          <h3>Maritime &amp; Cruise Operations</h3>
-          <p>Shared port-call records, voyage planning, PDA to FDA review and maritime task boards.</p>
+          <h3>{tHome('routerMaritimeTitle')}</h3>
+          <p>{tHome('routerMaritimeBody')}</p>
           <div className="u-router-links">
-            <Link href="/platform/" className="interactive-link">Explore Platform</Link>
-            <Link href="/wheelhouse/" className="interactive-link">Explore Wheelhouse</Link>
-            <a href="#dashboard" className="interactive-link">Inside the platform</a>
+            <Link href={lHref('/platform/')} className="interactive-link">{tHome('explorePlatform')}</Link>
+            <Link href={lHref('/wheelhouse/')} className="interactive-link">{tHome('exploreWheelhouse')}</Link>
+            <a href="#dashboard" className="interactive-link">{tHome('insideThePlatform')}</a>
           </div>
         </div>
         <div className="u-router-card">
-          <h3>Tour &amp; Activity Operators</h3>
-          <p>Direct bookings, Vipps and card checkout, fleet rosters and live quay check-in.</p>
+          <h3>{tHome('routerOperatorsTitle')}</h3>
+          <p>{tHome('routerOperatorsBody')}</p>
           <div className="u-router-links">
-            <Link href="/embark/" className="interactive-link">Explore Embark</Link>
-            <Link href="/embark/for/" className="interactive-link">Browse 20 tour types</Link>
+            <Link href={lHref('/embark/')} className="interactive-link">{tHome('exploreEmbark')}</Link>
+            <Link href={lHref('/embark/for/')} className="interactive-link">{tHome('browse20TourTypes')}</Link>
           </div>
         </div>
       </div>
@@ -80,11 +117,11 @@ export default function Home() {
       <span id="pain" aria-hidden="true" />
       <div className="unified-wrap">
         <div className="u-intro">
-          <h2 id="suite-title">Three products. One operation.</h2>
-          <p>Plan the call, run the departure and keep the work moving.</p>
+          <h2 id="suite-title">{tHome('suiteTitle')}</h2>
+          <p>{tHome('suiteLead')}</p>
         </div>
         <div className="u-suite">
-          {suite.map(product => (
+          {suite.map((product) => (
             <article key={product.product} className="u-suite-row">
               <div className="u-suite-head">
                 <div className="u-copy">
@@ -93,13 +130,13 @@ export default function Home() {
                 </div>
                 <div className="u-copy">
                   <p>{product.body}</p>
-                  <p><Link href={PRODUCT_MARKS[product.product].href} className="interactive-link">{product.cta}</Link></p>
+                  <p><Link href={lHref(PRODUCT_MARKS[product.product].href)} className="interactive-link">{product.cta}</Link></p>
                 </div>
               </div>
               {product.product === 'embark' ? (
                 <figure className="unified-evidence">
                   <EmbarkDeparturesSurface compact />
-                  <figcaption>Embark departures board. Live interactive preview.</figcaption>
+                  <figcaption>{tHome('suiteEmbarkCaption')}</figcaption>
                 </figure>
               ) : (
                 <ProductEvidence asset={product.asset} span={12} />
@@ -113,15 +150,15 @@ export default function Home() {
     {/* Product marquee: decorative repetition of the capability names; the static row reads the same. */}
     <div className="u-marquee" data-ds-scope="brand" aria-hidden="true">
       <div className="u-marquee-track">
-        {[0, 1].map(copy => <span key={copy}>{['Port calls', 'Voyage planning', 'PDA to FDA', 'Departures', 'Quay check-in', 'Direct bookings', 'Boards', 'Pipeline'].map(item => <span key={item}>{item}</span>)}</span>)}
+        {[0, 1].map((copy) => <span key={copy}>{capabilities.map((item, idx) => <span key={`${copy}-${idx}`}>{item}</span>)}</span>)}
       </div>
     </div>
 
     <section id="roles" className="u-chapter" aria-labelledby="roles-title">
       <div className="unified-wrap">
         <div className="u-intro">
-          <h2 id="roles-title">Start with your role.</h2>
-          <p>Find the part of Portlink that fits your day.</p>
+          <h2 id="roles-title">{tHome('rolesTitle')}</h2>
+          <p>{tHome('rolesLead')}</p>
         </div>
         <ul className="u-roles">
           {roles.map(([label, href, text]) => <li key={href}><Link href={href}>{label}</Link><p>{text}</p></li>)}
@@ -135,36 +172,36 @@ export default function Home() {
     <ContextualGallery
       id="in-the-field"
       tone="surface"
-      heading="In the office and on the quay."
-      lead="Real operations desks, gangways and piers running on the same shared records."
+      heading={tHome('galleryHeading')}
+      lead={tHome('galleryLead')}
       items={[
         {
           id: 'platform-ops-ots',
-          role: 'Cruise line operations',
-          caption: 'Review the 7-step port-call readiness checklist and approved proforma account from one desk.',
-          href: '/platform/#cruise',
-          linkLabel: 'See Platform for cruise lines',
+          role: tHome('galleryItem1Role'),
+          caption: tHome('galleryItem1Caption'),
+          href: lHref('/platform/#cruise'),
+          linkLabel: tHome('galleryItem1Link'),
         },
         {
           id: 'agent-gangway-ots',
-          role: 'Port agent on the quay',
-          caption: 'Confirm pilotage, towage and dual gangway signatures on mobile before the vessel departs.',
-          href: '/platform/#agent',
-          linkLabel: 'See Platform for port agents',
+          role: tHome('galleryItem2Role'),
+          caption: tHome('galleryItem2Caption'),
+          href: lHref('/platform/#agent'),
+          linkLabel: tHome('galleryItem2Link'),
         },
         {
           id: 'embark-office-ots',
-          role: 'Tour operator office',
-          caption: 'Manage daily departures, boat rosters and direct bookings without spreadsheets or double booking.',
-          href: '/embark/#dispatch',
-          linkLabel: 'See Embark dispatch',
+          role: tHome('galleryItem3Role'),
+          caption: tHome('galleryItem3Caption'),
+          href: lHref('/embark/#dispatch'),
+          linkLabel: tHome('galleryItem3Link'),
         },
         {
           id: 'embark-skipper-env',
-          role: 'Skippers and pier crew',
-          caption: 'Keep scheduled harbour departures, guest manifests and seasonal tour formats running on time.',
-          href: '/embark/for/',
-          linkLabel: 'Explore Embark by tour type',
+          role: tHome('galleryItem4Role'),
+          caption: tHome('galleryItem4Caption'),
+          href: lHref('/embark/for/'),
+          linkLabel: tHome('galleryItem4Link'),
         },
       ]}
     />
@@ -177,6 +214,6 @@ export default function Home() {
       <TeamProofSection />
     </div>
 
-    <AccessSection walkthrough={{ heading: 'See your work in Portlink.', description: 'Tell us what your team runs today. We will arrange a walkthrough around your operation.' }} />
+    <AccessSection walkthrough={{ heading: tHome('walkthroughHeading'), description: tHome('walkthroughDesc') }} />
   </UnifiedShell>
 }

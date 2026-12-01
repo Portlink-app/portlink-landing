@@ -19,6 +19,8 @@ const eslintConfig = defineConfig([
     // Vendored third-party bundles (three.js r-min builds, licence alongside).
     // They ship byte-for-byte as published and are not our source.
     "public/**/*.min.js",
+    // Vendored Portlink Language Hub bundle (checksum-verified, generated upstream).
+    "vendor/**",
   ]),
   {
     // CommonJS scripts load dependencies with require() by definition.

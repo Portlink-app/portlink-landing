@@ -1,53 +1,49 @@
-/**
- * /privacy/ — what Portlink's website collects, why, and how to get rid of it.
- *
- * WHY THIS EXISTS. The footer carried a Privacy link pointing at href="#", so it scrolled to the top
- * and read as broken on a site that collects work email addresses at a trade show. The draw already
- * had a "Your data" section in its own terms, but that covers the draw only: the access request form
- * collects more fields than the draw does and was described nowhere.
- *
- * EVERY CLAIM BELOW IS READ OUT OF THE CODE, not drafted as policy:
- *   - access form fields: the AccessRequest interface in app/api/access/route.ts
- *   - access form storage: that route only calls resend.emails.send twice. It stores nothing.
- *   - draw fields and storage: the Lead interface in lib/seatrade/store.ts, saved to Netlify Blobs
- *   - audience: resend.contacts.create against RESEND_AUDIENCE_ID in app/api/seatrade/route.ts
- *   - leaderboard exposure: lib/seatrade/leaderboard.ts, first name and company only
- *   - company recognition: app/api/intel/v/route.ts (stores the org, never the IP) and lib/intel/org.ts
- *     (truncates to /24 or /48 before RIPEstat, RDAP and PeeringDB); retention RETENTION_DAYS in
- *     lib/intel/config.ts; the objection cookie OPTOUT_COOKIE and Sec-GPC both stop recording.
- *   - Remember me: the `remember` row in lib/consent.ts, the pl_vid cookie (VID_DAYS), linking only
- *     via reportIdentity after our own contact form or a signed link (lib/intel/token.ts);
- *     switching it off erases the link and those events (forgetVisitor in lib/intel/store.ts).
- * If one of those changes, this page is wrong and must change in the same commit.
- */
 import Link from 'next/link'
 import UnifiedShell from '@/components/unified/UnifiedShell'
 import { ADMIN_EMAIL, TERMS_PATH } from '@/lib/seatrade/config'
 import IntelObjection from '@/components/intel/IntelObjection'
 import ConsentControls from '@/components/consent/ConsentControls'
+import { ogDefaults, twitterDefaults } from '@/lib/metadata'
 import { robotsFor } from '@/lib/routes'
+import { buildCoreAlternates, ogLocaleFor } from '@/lib/i18n/alternates'
+import { DEFAULT_LOCALE } from '@/lib/i18n/locales'
+import { getActiveLocale, getServerTranslator } from '@/lib/i18n/request-locale'
+import { localizeHref } from '@/lib/i18n/routing'
+import '@/components/i18n/i18n.css'
+
+const enMeta = getServerTranslator('meta', 'en')
+const title = enMeta('privacyTitle')
+const description = enMeta('privacyDescription')
 
 export const metadata = {
-  title: 'Privacy · Portlink',
-  description: 'What the Portlink website collects, why, where it is stored, and how to have it deleted.',
+  title,
+  description,
+  alternates: buildCoreAlternates('/privacy/', 'en'),
   robots: robotsFor('/privacy/'),
+  openGraph: { ...ogDefaults, locale: ogLocaleFor('en'), title, description, url: '/privacy/' },
+  twitter: { ...twitterDefaults, title, description },
 }
 
-
 export default function Privacy() {
+  const locale = getActiveLocale()
+  const t = getServerTranslator('company', locale)
+  const tCommon = getServerTranslator('common', locale)
+
   return (
-    <UnifiedShell access="/#access">
+    <UnifiedShell access={localizeHref('/#access', locale)}>
       <section className="u-chapter u-chapter--first" aria-labelledby="privacy-title">
         <div className="unified-wrap"><div className="u-prose">
-          <h1 id="privacy-title">Privacy</h1>
-          <p className="lead">
-            Two forms on this website collect personal data. We also record which companies visit, without
-            cookies, and two optional features run only if you allow them: Google Analytics and Remember
-            me. This page says what each one takes, what happens to it, and how to have it removed.
-            Nothing else on the site collects anything about you.
-          </p>
+          {locale !== DEFAULT_LOCALE && (
+            <aside className="pl-governing-notice" role="note" aria-label={tCommon('governingLanguageTitle')}>
+              <p className="pl-governing-notice-title">{tCommon('governingLanguageTitle')}</p>
+              <p className="pl-governing-notice-body">{tCommon('governingLanguageBody')}</p>
+            </aside>
+          )}
 
-          <h2>Requesting pilot access</h2>
+          <h1 id="privacy-title">{t('privacyTitle')}</h1>
+          <p className="lead">{t('privacyLead')}</p>
+
+          <h2>{t('privacySec1Title')}</h2>
           <p>
             The access form takes your name, work email, company and role, plus the operational questions
             shown for your role, such as fleet size, port calls per year, the tools you use today and the
@@ -66,7 +62,7 @@ export default function Privacy() {
             mailbox, the same as any email you send us.
           </p>
 
-          <h2>The Seatrade draw and benchmark</h2>
+          <h2>{t('privacySec2Title')}</h2>
           <p>
             The draw takes your name, work email, company, your seven benchmark answers, anything you write
             in the two optional open questions we show once your entry is in, and, if you arrived through a
@@ -82,7 +78,7 @@ export default function Privacy() {
             not withdraw your entry.
           </p>
 
-          <h2>The public standings</h2>
+          <h2>{t('privacySec3Title')}</h2>
           <p>
             The draw has a public leaderboard. It shows <strong>first name, company and number of
             entries</strong>. It never shows an email address, an email domain or your benchmark score, and
@@ -90,7 +86,7 @@ export default function Privacy() {
             while keeping your entries.
           </p>
 
-          <h2>Measuring how the site is used, only if you allow it</h2>
+          <h2>{t('privacySec4Title')}</h2>
           <p>
             With Analytics switched on (or Accept all), we use Google Analytics from Google Ireland
             Limited, whose data can also be processed by Google LLC in the United States. It counts visits
@@ -101,7 +97,7 @@ export default function Privacy() {
             advertising. Google acts as our processor under its data processing terms.
           </p>
 
-          <h2>Which companies visit</h2>
+          <h2>{t('privacySec5Title')}</h2>
           <p>
             To learn which organisations are interested in Portlink, we record visits at company level.
             When a page loads, our own server looks up who owns the network the visit comes from, the
@@ -121,7 +117,7 @@ export default function Privacy() {
           </p>
           <IntelObjection />
 
-          <h2>Remember me, only if you allow it</h2>
+          <h2>{t('privacySec6Title')}</h2>
           <p>
             If you switch on Remember me (or Accept all), we set one cookie of our own, <code>pl_vid</code>,
             for up to 13 months. It links your visits to each other, and to you by name if you send us
@@ -142,14 +138,14 @@ export default function Privacy() {
           </p>
           <ConsentControls />
 
-          <h2>Where it is stored, and who else sees it</h2>
+          <h2>{t('privacySec7Title')}</h2>
           <p>
             Website hosting and the draw records are on Netlify. Email is sent through Resend in their EU
             region. We do not sell anything to anyone, and we do not share your details with other
             participants beyond the first name and company on the standings above.
           </p>
 
-          <h2>Getting rid of it</h2>
+          <h2>{t('privacySec8Title')}</h2>
           <p>
             Write to <a href={`mailto:${ADMIN_EMAIL}`} className="interactive-link">{ADMIN_EMAIL}</a> and
             say what you want: off the mailing list, off the standings, out of the draw, or deleted entirely.
@@ -157,9 +153,7 @@ export default function Privacy() {
             you ask. We will confirm when it is done.
           </p>
 
-          <p className="u-prose-note">
-            Questions about any of this go to the same address.
-          </p>
+          <p className="u-prose-note">{t('privacyQuestionsNote')}</p>
         </div></div>
       </section>
     </UnifiedShell>

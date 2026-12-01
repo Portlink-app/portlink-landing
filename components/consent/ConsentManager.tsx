@@ -19,8 +19,9 @@
 import { createPortal } from 'react-dom'
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { usePathname } from 'next/navigation'
-import Link from 'next/link'
+import { useTranslations } from 'next-intl'
 import { allChoices, choose, closeRequested, isExcludedPath, isOpenRequested, loadAllowed, subscribe } from '@/lib/consent'
+import LocalizedLink from '@/components/i18n/LocalizedLink'
 import ConsentPreferences from './ConsentPreferences'
 import { useConsent } from './useConsent'
 import styles from './Consent.module.css'
@@ -32,6 +33,7 @@ const ENGAGE_SCROLL = 0.6
 
 export default function ConsentManager() {
   const pathname = usePathname()
+  const t = useTranslations('company')
   const { choices, gpc } = useConsent()
   const state = choices ? 'chosen' : 'unset'
   const [layer, setLayer] = useState<'first' | 'settings'>('first')
@@ -72,25 +74,24 @@ export default function ConsentManager() {
       {layer === 'first' ? (
         <>
           <p id="consent-title" className={styles.lead}>
-            We&rsquo;d like to use optional cookies to measure how the site is used and to remember
-            your visits, so our follow-up matches what you read. Nothing optional runs until you choose.
+            {t('consentLead')}
           </p>
           <div className={styles.actions}>
-            <button type="button" className={styles.button} onClick={() => choose(allChoices(true))}>Accept all</button>
-            <button type="button" className={styles.button} onClick={() => choose(allChoices(false))}>Reject all</button>
+            <button type="button" className={styles.button} onClick={() => choose(allChoices(true))}>{t('consentAcceptAll')}</button>
+            <button type="button" className={styles.button} onClick={() => choose(allChoices(false))}>{t('consentRejectAll')}</button>
           </div>
-          <button type="button" className={styles.link} onClick={() => setLayer('settings')}>Settings</button>
+          <button type="button" className={styles.link} onClick={() => setLayer('settings')}>{t('consentSettings')}</button>
         </>
       ) : (
         <>
-          <h2 id="consent-title" className={styles.title}>Cookie settings</h2>
+          <h2 id="consent-title" className={styles.title}>{t('consentTitle')}</h2>
           <ConsentPreferences key={JSON.stringify(choices)} idPrefix="banner" />
           <p className={styles.fine}>
-            More in our <Link href="/privacy/#choices" className={styles.more}>privacy notice</Link>.
+            <LocalizedLink href="/privacy/#choices" className={styles.more}>{t('consentPrivacyLink')}</LocalizedLink>.
             {reopened && (
               <>
                 {' '}
-                <button type="button" className={styles.link} onClick={closeRequested}>Close without changing anything</button>
+                <button type="button" className={styles.link} onClick={closeRequested}>{t('consentCloseWithout')}</button>
               </>
             )}
           </p>

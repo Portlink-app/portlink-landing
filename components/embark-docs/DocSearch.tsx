@@ -2,6 +2,9 @@
 
 import Link from 'next/link'
 import { useMemo, useState } from 'react'
+import { useLocale, useTranslations } from 'next-intl'
+import { localizeHref } from '@/lib/i18n/routing'
+import { isImeComposing, matchesMultiScriptQuery } from '@/lib/i18n/search'
 
 export interface DocSearchItem {
   href: string
@@ -13,22 +16,23 @@ export interface DocSearchItem {
 }
 
 export default function DocSearch({ items }: { items: DocSearchItem[] }) {
+  const locale = useLocale()
+  const t = useTranslations('demos')
   const [query, setQuery] = useState('')
-  const trimmed = query.trim().toLowerCase()
+  const trimmed = query.trim()
 
   const matches = useMemo(() => {
     if (!trimmed) return []
-    const terms = trimmed.split(/\s+/).filter(Boolean)
     return items.filter((item) => {
-      const hay = `${item.title} ${item.description} ${item.categoryLabel} ${item.keyword}`.toLowerCase()
-      return terms.every((t) => hay.includes(t))
+      const hay = `${item.title} ${item.description} ${item.categoryLabel} ${item.keyword}`
+      return matchesMultiScriptQuery(hay, trimmed, locale)
     })
-  }, [items, trimmed])
+  }, [items, trimmed, locale])
 
   return (
-    <div className="doc-search-wrap" role="search" aria-label="Search Embark help and guides">
+    <div className="doc-search-wrap" role="search" aria-label={t('docSearchAria')}>
       <label className="doc-search-label" htmlFor="embark-doc-search">
-        Search help pages and guides
+        {t('docSearchLabel')}
       </label>
       <div className="doc-search-row">
         <input
@@ -37,12 +41,19 @@ export default function DocSearch({ items }: { items: DocSearchItem[] }) {
           className="doc-search-input"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search tours, Vipps, Stripe..."
+          onKeyDown={(e) => {
+            if (isImeComposing(e)) return
+            if (e.key === 'Escape' && query) {
+              e.preventDefault()
+              setQuery('')
+            }
+          }}
+          placeholder={t('docSearchPlaceholder')}
           autoComplete="off"
         />
         {trimmed ? (
           <button type="button" className="doc-search-clear" onClick={() => setQuery('')}>
-            Clear
+            {t('docSearchClear')}
           </button>
         ) : null}
       </div>
@@ -50,14 +61,14 @@ export default function DocSearch({ items }: { items: DocSearchItem[] }) {
         <>
           <p className="doc-search-status" aria-live="polite">
             {matches.length === 0
-              ? `No articles matching "${query.trim()}".`
-              : `${matches.length} ${matches.length === 1 ? 'article' : 'articles'} matching "${query.trim()}".`}
+              ? t('docSearchNoMatches', { query: trimmed })
+              : t('docSearchMatches', { count: matches.length, query: trimmed })}
           </p>
           {matches.length > 0 ? (
             <ul className="doc-search-results">
               {matches.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href}>
+                  <Link href={localizeHref(item.href, locale)}>
                     <span className="doc-search-title">
                       <span>{item.title}</span>
                       <span className="doc-search-kind">{item.categoryLabel}</span>

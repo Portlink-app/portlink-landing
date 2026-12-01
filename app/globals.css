@@ -202,7 +202,7 @@ body {
 .skip-link {
   position: absolute;
   top: 0;
-  left: 0;
+  inset-inline-start: 0;
   z-index: 100;
   transform: translateY(-120%);
   padding: 12px 20px;
@@ -211,7 +211,8 @@ body {
   font-size: 15px;
   font-weight: 600;
   text-decoration: none;
-  border-radius: 0 0 var(--ds-radius-md) 0;
+  border-radius: 0;
+  border-end-end-radius: var(--ds-radius-md);
   transition: transform 160ms var(--ds-ease-standard);
 }
 
@@ -623,3 +624,74 @@ textarea:focus-visible {
 /* Anchored sections clear the fixed nav — without this, "See the platform"
    lands with the section heading hidden behind the 64 px bar. */
 section[id] { scroll-margin-top: 80px; }
+
+/* Portlink Language Hub: script typography, Arabic cursive protection, and RTL rules.
+   Curated OS native script stacks only: zero external font hosts, zero new @font-face rules. */
+:lang(ar),
+:lang(ar-XB) {
+  --ds-font-display: 'Geeza Pro', 'SF Arabic', 'Tahoma', 'Segoe UI', 'Noto Sans Arabic', sans-serif;
+  --ds-font-body: 'Geeza Pro', 'SF Arabic', 'Tahoma', 'Segoe UI', 'Noto Sans Arabic', sans-serif;
+  --acq-display: 'Geeza Pro', 'SF Arabic', 'Tahoma', 'Segoe UI', 'Noto Sans Arabic', sans-serif;
+  --acq-body: 'Geeza Pro', 'SF Arabic', 'Tahoma', 'Segoe UI', 'Noto Sans Arabic', sans-serif;
+  line-height: 1.65;
+  letter-spacing: 0 !important;
+}
+
+:lang(ar) *,
+:lang(ar) *::before,
+:lang(ar) *::after,
+:lang(ar-XB) *,
+:lang(ar-XB) *::before,
+:lang(ar-XB) *::after {
+  letter-spacing: 0 !important;
+}
+
+:lang(zh),
+:lang(zh-Hans) {
+  --ds-font-display: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  --ds-font-body: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  --acq-display: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  --acq-body: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  line-height: 1.65;
+}
+
+:lang(zh-Hant) {
+  --ds-font-display: 'PingFang TC', 'Hiragino Sans CNS', 'Microsoft JhengHei', 'Noto Sans CJK TC', sans-serif;
+  --ds-font-body: 'PingFang TC', 'Hiragino Sans CNS', 'Microsoft JhengHei', 'Noto Sans CJK TC', sans-serif;
+  --acq-display: 'PingFang TC', 'Hiragino Sans CNS', 'Microsoft JhengHei', 'Noto Sans CJK TC', sans-serif;
+  --acq-body: 'PingFang TC', 'Hiragino Sans CNS', 'Microsoft JhengHei', 'Noto Sans CJK TC', sans-serif;
+  line-height: 1.65;
+}
+
+:lang(ja) {
+  --ds-font-display: 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', 'Noto Sans CJK JP', sans-serif;
+  --ds-font-body: 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', 'Noto Sans CJK JP', sans-serif;
+  --acq-display: 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', 'Noto Sans CJK JP', sans-serif;
+  --acq-body: 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', 'Noto Sans CJK JP', sans-serif;
+  line-height: 1.65;
+}
+
+:lang(ko) {
+  --ds-font-display: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', sans-serif;
+  --ds-font-body: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', sans-serif;
+  --acq-display: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', sans-serif;
+  --acq-body: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', sans-serif;
+  line-height: 1.65;
+}
+
+:lang(hi) {
+  --ds-font-display: 'Kohinoor Devanagari', 'Devanagari Sangam MN', 'Nirmala UI', 'Noto Sans Devanagari', sans-serif;
+  --ds-font-body: 'Kohinoor Devanagari', 'Devanagari Sangam MN', 'Nirmala UI', 'Noto Sans Devanagari', sans-serif;
+  --acq-display: 'Kohinoor Devanagari', 'Devanagari Sangam MN', 'Nirmala UI', 'Noto Sans Devanagari', sans-serif;
+  --acq-body: 'Kohinoor Devanagari', 'Devanagari Sangam MN', 'Nirmala UI', 'Noto Sans Devanagari', sans-serif;
+  line-height: 1.65;
+}
+
+/* Disable CSS uppercase transforms for languages/scripts where all-caps breaks casing or glyphs. */
+:is(:lang(de), :lang(el), :lang(tr), :lang(ar), :lang(ar-XB), :lang(zh), :lang(zh-Hans), :lang(zh-Hant), :lang(ja), :lang(ko), :lang(hi)) * {
+  text-transform: none;
+}
+
+[dir='rtl'] [data-unified] .u-progress span {
+  transform-origin: 100% 50%;
+}

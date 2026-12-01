@@ -5,37 +5,44 @@ import AccessSection from '@/components/sections/AccessSection'
 import InlineBrandBar from '@/components/brand/InlineBrandBar'
 import EmbarkChapters from './EmbarkChapters'
 import CameraStage from './CameraStage'
-
-const quickTourTypes = [
-  { label: 'RIB & Speedboat Safaris', href: '/embark/for/rib-boat-tours/' },
-  { label: 'Floating Saunas', href: '/embark/for/floating-saunas/' },
-  { label: 'Northern Lights', href: '/embark/for/northern-lights-tours/' },
-  { label: 'Sea Kayaking', href: '/embark/for/kayak-tours/' },
-  { label: 'Fjord Boat Cruises', href: '/embark/for/boat-sightseeing/' },
-] as const
+import { getActiveLocale, getServerTranslator } from '@/lib/i18n/request-locale'
+import { localizeHref } from '@/lib/i18n/routing'
 
 export default function EmbarkPage() {
+  const locale = getActiveLocale()
+  const t = getServerTranslator('embark', locale)
+  const tNav = getServerTranslator('nav', locale)
+  const lHref = (href: string) => localizeHref(href, locale)
+
+  const quickTourTypes = [
+    { label: t('quickRib'), href: lHref('/embark/for/rib-boat-tours/') },
+    { label: t('quickSaunas'), href: lHref('/embark/for/floating-saunas/') },
+    { label: t('quickNorthernLights'), href: lHref('/embark/for/northern-lights-tours/') },
+    { label: t('quickKayaking'), href: lHref('/embark/for/kayak-tours/') },
+    { label: t('quickFjordCruises'), href: lHref('/embark/for/boat-sightseeing/') },
+  ] as const
+
   return <UnifiedShell>
-    <div id="overview"><Hero product="embark" title="Bookings meet the quay." description="Direct bookings, Vipps and card checkout, and live quay check-in for tour and activity operators." explore={{ href: '#dispatch', label: "See today's departures" }}>
-      <InlineBrandBar placeholder="Fjordland Adventures AS" label="Preview with your company name" />
-      <CameraStage liveSurface="embark-departures" caption="Embark departures board. Live interactive preview." steps={[
-        { title: 'Check-in on the quay.', body: 'Guests checked in against bookings, with the departure boarding now.', region: { x: 0.24, y: 0.21, w: 0.42, h: 0.19 } },
-        { title: 'Boats and guides for the day.', body: 'The fleet and guide capacity behind every departure, in one line.', region: { x: 0.495, y: 0.21, w: 0.245, h: 0.19 } },
-        { title: 'Every departure and its manifest.', body: 'Boat, guide, languages, seats taken and where the bookings came from.', region: { x: 0.18, y: 0.41, w: 0.69, h: 0.58 } },
+    <div id="overview"><Hero product="embark" title={t('heroTitle')} description={t('heroDesc')} explore={{ href: '#dispatch', label: t('heroExplore') }}>
+      <InlineBrandBar placeholder="Fjordland Adventures AS" />
+      <CameraStage liveSurface="embark-departures" caption={t('stageCaption')} steps={[
+        { title: t('step1Title'), body: t('step1Body'), region: { x: 0.24, y: 0.21, w: 0.42, h: 0.19 } },
+        { title: t('step2Title'), body: t('step2Body'), region: { x: 0.495, y: 0.21, w: 0.245, h: 0.19 } },
+        { title: t('step3Title'), body: t('step3Body'), region: { x: 0.18, y: 0.41, w: 0.69, h: 0.58 } },
       ]} />
     </Hero></div>
-    <section className="u-quick-strip" aria-label="Embark by tour type">
+    <section className="u-quick-strip" aria-label={tNav('embarkByTourType')}>
       <div className="unified-wrap u-quick-strip-inner">
-        <p className="u-quick-strip-label">Built for your tour type:</p>
+        <p className="u-quick-strip-label">{t('quickStripLabel')}</p>
         <ul className="u-quick-strip-links">
-          {quickTourTypes.map(item => (
+          {quickTourTypes.map((item) => (
             <li key={item.href}><Link href={item.href}>{item.label}</Link></li>
           ))}
-          <li className="u-quick-strip-all"><Link href="/embark/for/">View all 20 tour types</Link></li>
+          <li className="u-quick-strip-all"><Link href={lHref('/embark/for/')}>{tNav('viewAll20TourTypes')}</Link></li>
         </ul>
       </div>
     </section>
     <EmbarkChapters />
-    <AccessSection defaultProduct="embark" walkthrough={{ heading: 'See Embark in your day.', description: 'Walk through your bookings, departures and partner work with the team.' }} />
+    <AccessSection defaultProduct="embark" walkthrough={{ heading: t('walkthroughHeading'), description: t('walkthroughDesc') }} />
   </UnifiedShell>
 }

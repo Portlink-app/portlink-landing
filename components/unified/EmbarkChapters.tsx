@@ -1,9 +1,5 @@
 /**
- * /embark/ chapters, visual contract 3.5, bounded by docs/UNIFIED-LANDING-TRUTH.md: payment and
- * accounting support depends on configuration, templates are named generically, the cruise-trade
- * sample is labelled illustrative and no OTA sync or competitor fee is claimed. Pricing stays
- * qualitative (lib/unified-pricing.ts keeps public pricing off). Legacy /embark/ fragments
- * (#quay-checkin, #paid-before, #cruise-bridge, #demo) stay as landing targets.
+ * /embark/ chapters, visual contract 3.5.
  */
 import Link from 'next/link'
 import { EmbarkCruiseTradeBridge, EmbarkQuayCheckInSample } from '@/components/product/EmbarkQuayCheckInSample'
@@ -15,44 +11,55 @@ import ContextualGallery from './ContextualGallery'
 import ProductMark from '@/components/brand/ProductMark'
 import InlineBrandBar from '@/components/brand/InlineBrandBar'
 import EmbarkStartLink from '@/components/acquisition/EmbarkStartLink'
+import { getActiveLocale, getServerTranslator } from '@/lib/i18n/request-locale'
+import { localizeHref } from '@/lib/i18n/routing'
 
-/* Each chapter is its own export: a topic page renders the one chapter its topic lives in, with
-   `bar={false}` so it never links to itself (components/unified/TopicPage.tsx). */
 export function BookingsChapter({ bar = true }: { bar?: boolean }) {
+  const locale = getActiveLocale()
+  const t = getServerTranslator('embark', locale)
+
   return <section id="bookings" className="u-chapter" data-tone="surface" aria-labelledby="bookings-title">
     <span id="paid-before" aria-hidden="true" />
     <div className="unified-wrap">
       <div className="u-intro">
         <div className="u-copy">
           <p className="u-product-name"><ProductMark product="embark" /></p>
-          <h2 id="bookings-title">Your website. Your bookings.</h2>
+          <h2 id="bookings-title">{t('bookingsTitle')}</h2>
         </div>
-        <p>Add booking to the site you already have, or launch a new one from an Embark website template.</p>
+        <p>{t('bookingsLead')}</p>
       </div>
       <figure className="unified-evidence">
         <EmbarkWidgetInvoicesSurface />
-        <figcaption>Embark direct booking widget and settlement ledger. Live interactive preview.</figcaption>
+        <figcaption>{t('bookingsCaption')}</figcaption>
       </figure>
       <ul className="u-points u-points--cols">
-        <li><strong>Seats are held while guests book.</strong><span>Capacity is locked when a booking starts, so two guests cannot take the last place on a boat.</span></li>
-        <li><strong>Templates when you want a new site.</strong><span>Website templates come with the website option, styled to your business.</span></li>
+        <li><strong>{t('bookingsPt1Title')}</strong><span>{t('bookingsPt1Body')}</span></li>
+        <li><strong>{t('bookingsPt2Title')}</strong><span>{t('bookingsPt2Body')}</span></li>
       </ul>
       {bar && <ProductTopicBar topicId="bookings" title="Direct bookings" summary="Keep website bookings, group arrangements and payments explicit." />}
     </div>
   </section>
 }
 
-/** With `base` (a topic page) the quay check-in link goes to the product page; links stay literal for wiring-snapshot. */
 export function DispatchChapter({ bar = true, base = '' }: { bar?: boolean; base?: string }) {
+  const locale = getActiveLocale()
+  const t = getServerTranslator('embark', locale)
+  const lHref = (href: string) => localizeHref(href, locale)
+
   return <section id="dispatch" className="u-chapter" aria-labelledby="dispatch-title">
     <div className="unified-wrap">
       <div className="u-intro">
-        <h2 id="dispatch-title">Know what leaves today.</h2>
-        <p>Departures, boats, guides and check-in in one operational view. {base ? <Link href="/embark/#quay-checkin" className="interactive-link">Try quay check-in</Link> : <a href="#quay-checkin" className="interactive-link">Try quay check-in</a>}</p>
+        <h2 id="dispatch-title">{t('dispatchTitle')}</h2>
+        <p>
+          {t('dispatchLead')}{' '}
+          {base
+            ? <Link href={lHref('/embark/#quay-checkin')} className="interactive-link">{t('tryQuayCheckin')}</Link>
+            : <a href="#quay-checkin" className="interactive-link">{t('tryQuayCheckin')}</a>}
+        </p>
       </div>
       <figure className="unified-evidence">
         <EmbarkDispatchSurface />
-        <figcaption>Embark dispatch, fleet and guide roster. Live interactive preview.</figcaption>
+        <figcaption>{t('dispatchCaption')}</figcaption>
       </figure>
       {bar && <ProductTopicBar topicId="departures" title="Departures and guides" summary="Bring booked guests, boats and guide assignments together." />}
     </div>
@@ -60,15 +67,19 @@ export function DispatchChapter({ bar = true, base = '' }: { bar?: boolean; base
 }
 
 export function QuayCheckinChapter({ bar = true }: { bar?: boolean }) {
+  const locale = getActiveLocale()
+  const t = getServerTranslator('embark', locale)
+  const tCommon = getServerTranslator('common', locale)
+
   return <section id="quay-checkin" className="u-chapter" data-tone="surface" aria-labelledby="checkin-title">
     <div className="unified-wrap">
       <div className="u-intro">
-        <h2 id="checkin-title">Check guests in on the pier.</h2>
-        <p>Board a group, swap in a bigger boat when seats run short, and see the change on the departure.</p>
+        <h2 id="checkin-title">{t('checkinTitle')}</h2>
+        <p>{t('checkinLead')}</p>
       </div>
-      <InlineBrandBar placeholder="Fjordland Adventures AS" label="Preview with your company name" />
+      <InlineBrandBar placeholder="Fjordland Adventures AS" />
       <div className="u-sample pp pp--embark">
-        <p className="u-sample-label"><strong>Interactive example</strong><span>Sample departures, not a live account.</span></p>
+        <p className="u-sample-label"><strong>{tCommon('interactiveExample')}</strong><span>{tCommon('sampleDeparturesNotLive')}</span></p>
         <EmbarkQuayCheckInSample />
       </div>
       {bar && <ProductTopicBar topicId="capacity" title="Capacity and quay check-in" summary="See capacity change, resolve seat shortages and check guests in." />}
@@ -77,36 +88,44 @@ export function QuayCheckinChapter({ bar = true }: { bar?: boolean }) {
 }
 
 export function PaymentsChapter() {
+  const locale = getActiveLocale()
+  const t = getServerTranslator('embark', locale)
+
   return <section id="payments" className="u-chapter" data-ds-scope="brand" aria-labelledby="payments-title">
     <div className="unified-wrap">
       <div className="u-intro">
-        <h2 id="payments-title">Built for Nordic payments.</h2>
-        <p>Take payment the way local guests and business customers expect, wherever your account is set up for it.</p>
+        <h2 id="payments-title">{t('paymentsTitle')}</h2>
+        <p>{t('paymentsLead')}</p>
       </div>
       <figure className="unified-evidence">
         <EmbarkSeasonSurface />
-        <figcaption>Embark Nordic payments, accounting exports and season overview. Live interactive preview.</figcaption>
+        <figcaption>{t('paymentsCaption')}</figcaption>
       </figure>
       <ul className="u-points u-points--tri">
-        <li><strong>Vipps MobilePay.</strong><span>Offered at checkout in the booking&apos;s currency.</span></li>
-        <li><strong>Card payments.</strong><span>Through your own connected payment account.</span></li>
-        <li><strong>Accounting.</strong><span>Connections for Fiken, Tripletex and e-conomic.</span></li>
+        <li><strong>{t('paymentsPt1Title')}</strong><span>{t('paymentsPt1Body')}</span></li>
+        <li><strong>{t('paymentsPt2Title')}</strong><span>{t('paymentsPt2Body')}</span></li>
+        <li><strong>{t('paymentsPt3Title')}</strong><span>{t('paymentsPt3Body')}</span></li>
       </ul>
-      <p className="u-status u-status--after">Each method is active once it is configured for your account.</p>
+      <p className="u-status u-status--after">{t('paymentsStatus')}</p>
     </div>
   </section>
 }
 
 export function TradeChapter() {
+  const locale = getActiveLocale()
+  const t = getServerTranslator('embark', locale)
+  const tCommon = getServerTranslator('common', locale)
+  const lHref = (href: string) => localizeHref(href, locale)
+
   return <section id="trade" className="u-chapter" aria-labelledby="trade-title">
     <span id="cruise-bridge" aria-hidden="true" />
     <div className="unified-wrap">
       <div className="u-intro">
-        <h2 id="trade-title">Connect to cruise demand.</h2>
-        <p>Handle cruise requests and partner bookings next to your daily departures. <Link href="/platform/#dmc" className="interactive-link">How DMCs work in Portlink</Link></p>
+        <h2 id="trade-title">{t('tradeTitle')}</h2>
+        <p>{t('tradeLead')} <Link href={lHref('/platform/#dmc')} className="interactive-link">{t('howDmcsWork')}</Link></p>
       </div>
       <div className="u-sample pp pp--embark">
-        <p className="u-sample-label"><strong>Illustrative workflow</strong><span>How a DMC request and a departure could meet. Not a description of a live connection.</span></p>
+        <p className="u-sample-label"><strong>{tCommon('illustrativeWorkflow')}</strong><span>{t('tradeDisclaimer')}</span></p>
         <EmbarkCruiseTradeBridge />
       </div>
     </div>
@@ -114,18 +133,23 @@ export function TradeChapter() {
 }
 
 export function TasksPricingChapter() {
-  return <section className="u-chapter" data-tone="surface" aria-label="Tasks and pricing">
+  const locale = getActiveLocale()
+  const t = getServerTranslator('embark', locale)
+  const tHome = getServerTranslator('home', locale)
+  const lHref = (href: string) => localizeHref(href, locale)
+
+  return <section className="u-chapter" data-tone="surface" aria-label={t('tasksTitle')}>
     <span id="demo" aria-hidden="true" />
     <div className="unified-wrap u-pair u-pair--even">
       <article id="tasks" className="u-copy" aria-labelledby="tasks-title">
-        <h2 id="tasks-title">Keep the follow-up moving.</h2>
-        <p>The work around a departure, from supplier checks to guest follow-up, belongs in Wheelhouse, Portlink&apos;s task product. <Link href="/wheelhouse/#automation" className="interactive-link">See Wheelhouse</Link></p>
+        <h2 id="tasks-title">{t('tasksTitle')}</h2>
+        <p>{t('tasksBody')} <Link href={lHref('/wheelhouse/#automation')} className="interactive-link">{tHome('suiteWheelhouseCta')}</Link></p>
       </article>
       <article id="pricing" className="u-copy" aria-labelledby="pricing-title">
-        <h2 id="pricing-title">Pricing for your operation.</h2>
-        <p>Transparent Nordic pricing with no per-seat fees. Tell us about your season and we will show you what it costs.</p>
+        <h2 id="pricing-title">{t('pricingTitle')}</h2>
+        <p>{t('pricingBody')}</p>
         <div className="u-next">
-          <a href="#access" className="interactive-link">Ask for pricing</a>
+          <a href="#access" className="interactive-link">{t('askForPricing')}</a>
           <EmbarkStartLink />
         </div>
       </article>
@@ -134,17 +158,22 @@ export function TasksPricingChapter() {
 }
 
 export function HelpGuidesChapter() {
+  const locale = getActiveLocale()
+  const t = getServerTranslator('embark', locale)
+  const tNav = getServerTranslator('nav', locale)
+  const lHref = (href: string) => localizeHref(href, locale)
+
   return <section id="help-and-guides" className="u-chapter" aria-labelledby="help-guides-title">
     <div className="unified-wrap u-intro">
       <div>
-        <h2 id="help-guides-title">Guides and step-by-step help.</h2>
+        <h2 id="help-guides-title">{t('helpGuidesTitle')}</h2>
       </div>
       <div className="u-copy">
-        <p>Read how to set up tours, accept Vipps and Stripe, check guests in on the quay and handle cruise ship calls.</p>
+        <p>{t('helpGuidesBody')}</p>
         <div className="u-next">
-          <Link href="/embark/for/" className="interactive-link">Embark by tour type</Link>
-          <Link href="/embark/help/" className="interactive-link">Embark help center</Link>
-          <Link href="/embark/guides/" className="interactive-link">Operator guides</Link>
+          <Link href={lHref('/embark/for/')} className="interactive-link">{tNav('embarkByTourType')}</Link>
+          <Link href={lHref('/embark/help/')} className="interactive-link">{tNav('embarkHelpCenter')}</Link>
+          <Link href={lHref('/embark/guides/')} className="interactive-link">{tNav('operatorGuides')}</Link>
         </div>
       </div>
     </div>
@@ -152,21 +181,24 @@ export function HelpGuidesChapter() {
 }
 
 export function EmbarkContextChapter() {
+  const locale = getActiveLocale()
+  const t = getServerTranslator('embark', locale)
+
   return (
     <ContextualGallery
       id="in-context"
-      heading="From the booking desk to the pier."
-      lead="Office dispatch and waterfront check-in stay on the same manifest all day."
+      heading={t('contextHeading')}
+      lead={t('contextLead')}
       items={[
         {
           id: 'embark-office-ots',
-          role: 'Dispatch and booking office',
-          caption: 'Track live seat counts, vessel assignments and daily revenue from one calm operations view.',
+          role: t('contextItem1Role'),
+          caption: t('contextItem1Caption'),
         },
         {
           id: 'embark-pier-ots',
-          role: 'Guide on the pier',
-          caption: 'Check guests in on mobile, add walk-ins and record tour notes right at the dock.',
+          role: t('contextItem2Role'),
+          caption: t('contextItem2Caption'),
         },
       ]}
     />

@@ -9,11 +9,16 @@
  * fork it per flow; pass `footerNote` for anything flow-specific (an unsubscribe line, etc.).
  */
 
+import { DEFAULT_LOCALE, getLocaleDir, isRenderableLocale } from '@/lib/i18n/locales'
+import { getServerTranslator } from '@/lib/i18n/request-locale'
+
 export interface WrapOptions {
   /** Extra line under the standard footer, e.g. an unsubscribe link. Already-escaped HTML. */
   footerNote?: string
   /** Hidden preheader shown by inbox list views. Plain text; escaped here. */
   preheader?: string
+  /** Optional BCP-47 locale for html lang/dir and footer tagline. Defaults to English. */
+  locale?: string
 }
 
 export function escapeHtml(s: string): string {
@@ -26,6 +31,9 @@ export function escapeHtml(s: string): string {
 }
 
 export function wrap(body: string, opts: WrapOptions = {}): string {
+  const locale = opts.locale && isRenderableLocale(opts.locale) ? opts.locale : DEFAULT_LOCALE
+  const dir = getLocaleDir(locale)
+  const tagline = escapeHtml(getServerTranslator('common', locale)('emailFooterTagline'))
   const preheader = opts.preheader
     ? `<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent">${escapeHtml(opts.preheader)}</div>`
     : ''
@@ -35,7 +43,7 @@ export function wrap(body: string, opts: WrapOptions = {}): string {
 
   return `
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<html lang="${escapeHtml(locale)}" dir="${dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
 <body style="margin:0;padding:0;background:#eef0f4;color:#111418;font-family:'Manrope','Inter',Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased">
 ${preheader}
 <table width="100%" cellpadding="0" cellspacing="0" style="background:#eef0f4;padding:40px 16px">
@@ -52,7 +60,7 @@ ${preheader}
   <!-- Footer -->
   <tr><td style="padding:20px 36px;border-top:1px solid #d6d9de;background:#f7f8fa">
     <p style="margin:0;font-size:12px;color:#5a5e65;line-height:1.5">
-      Portlink AS &middot; Connected software for maritime operations.<br>
+      Portlink AS &middot; ${tagline}<br>
       <a href="https://portlink.app" style="color:#176d7a;text-decoration:none">portlink.app</a>
     </p>
     ${footerNote}

@@ -11,6 +11,7 @@
  */
 import { useEffect, useId, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
+import { useTranslations } from 'next-intl'
 import { customerBrand } from '@/lib/customer-brand'
 import { clearBrand, setBrand, useBrand } from './useBrand'
 import VisitorName from './VisitorName'
@@ -26,6 +27,7 @@ export const BRAND_PRESETS: readonly [string, string][] = [
 ]
 
 export default function BrandPanel({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
+  const t = useTranslations('company')
   const { brand, stored } = useBrand()
   const id = useId()
   const pathname = usePathname()
@@ -73,23 +75,23 @@ export default function BrandPanel({ tone = 'light' }: { tone?: 'light' | 'dark'
         {/* The dot reads --visitor-fill from <html>, so it is right from the first paint (pre-paint script). */}
         <span className="bp-dot" aria-hidden="true" />
         <span className="bp-summary-text">
-          <span className="bp-visually-hidden">Your brand: </span>
-          <VisitorName fallback="Your brand" />
+          <span className="bp-visually-hidden">{t('brandYourBrand')}: </span>
+          <VisitorName fallback={t('brandYourBrand')} />
         </span>
       </summary>
-      <span id={`${id}-hint`} className="bp-visually-hidden">Show the product examples with your company name and colour.</span>
+      <span id={`${id}-hint`} className="bp-visually-hidden">{t('brandPreviewLabel')}</span>
       <div className="bp-body" role="group" aria-labelledby={`${id}-title`}>
-        <p className="bp-title" id={`${id}-title`}>See it with your brand</p>
+        <p className="bp-title" id={`${id}-title`}>{t('brandSeeWithYourBrand')}</p>
         <p className="bp-note">Every product example and screenshot shows your name. The coded examples also take your colour.</p>
 
         <label className="bp-field">
-          <span className="bp-label">Company name</span>
+          <span className="bp-label">{t('brandCompanyName')}</span>
           <input
             type="text"
             value={name ?? brand.companyName}
             maxLength={100}
             autoComplete="organization"
-            placeholder="Your company"
+            placeholder={t('brandYourCompany')}
             aria-invalid={nameError ? true : undefined}
             aria-describedby={nameError ? `${id}-name-error` : undefined}
             onChange={event => applyName(event.target.value)}
@@ -99,21 +101,21 @@ export default function BrandPanel({ tone = 'light' }: { tone?: 'light' | 'dark'
         {nameError && <p className="bp-error" id={`${id}-name-error`} role="alert">{nameError}</p>}
 
         <fieldset className="bp-field">
-          <legend className="bp-label">Brand colour</legend>
+          <legend className="bp-label">{t('brandColourLabel')}</legend>
           <div className="bp-swatches">
             {BRAND_PRESETS.map(([label, value]) => (
               <button key={value} type="button" className="bp-swatch" aria-pressed={chosen === value} aria-label={label} title={label} onClick={() => applyColour(value)}>
                 <span style={{ background: value }} aria-hidden="true" />
               </button>
             ))}
-            <label className="bp-swatch bp-custom" title="Custom colour" data-active={custom ? '' : undefined}>
+            <label className="bp-swatch bp-custom" title={t('brandCustomColour')} data-active={custom ? '' : undefined}>
               <span aria-hidden="true" style={custom ? { background: swatch } : undefined}>{custom ? null : '+'}</span>
-              <span className="bp-visually-hidden">Custom colour</span>
+              <span className="bp-visually-hidden">{t('brandCustomColour')}</span>
               <input type="color" value={chosen || '#173b57'} onChange={event => applyColour(event.target.value)} />
             </label>
           </div>
           <label className="bp-hex">
-            <span className="bp-visually-hidden">Hex colour</span>
+            <span className="bp-visually-hidden">{t('brandHexColour')}</span>
             <input
               type="text"
               inputMode="text"
@@ -133,11 +135,11 @@ export default function BrandPanel({ tone = 'light' }: { tone?: 'light' | 'dark'
         </fieldset>
 
         <p className="bp-status" role="status">
-          {stored ? 'Kept in this browser for seven days, and filled in on the access form.' : 'Kept for this page only: this browser does not allow saving it.'}
+          {stored ? t('brandSavedInline') : t('brandPageOnlyInline')}
         </p>
         <div className="bp-actions">
-          <button type="button" className="bp-reset" onClick={() => { clearBrand(); setName(null); setHex(null); setNameError(''); setColourError('') }}>Reset</button>
-          <button type="button" className="bp-done" onClick={close}>Done</button>
+          <button type="button" className="bp-reset" onClick={() => { clearBrand(); setName(null); setHex(null); setNameError(''); setColourError('') }}>{t('brandReset')}</button>
+          <button type="button" className="bp-done" onClick={close}>{t('brandDone')}</button>
         </div>
       </div>
     </details>

@@ -163,6 +163,7 @@ export default function UnifiedMotion() {
       })
       pendingReveals.push(entry)
     }
+    const isRtl = document.documentElement.dir === 'rtl'
     const flushVisible = () => {
       if (scrolledSinceSetup) return
       for (const entry of pendingReveals) {
@@ -233,17 +234,20 @@ export default function UnifiedMotion() {
       root.querySelectorAll<HTMLElement>('.u-suite-row').forEach(row => {
         const mark = row.querySelector('.u-product-name img')
         if (mark) {
-          reveal(row, gsap.from(mark, { rotate: -180, scale: 0.4, opacity: 0, duration: 0.9, ease: 'back.out(1.6)', paused: true }), 'top 80%')
+          reveal(row, gsap.from(mark, { rotate: isRtl ? 180 : -180, scale: 0.4, opacity: 0, duration: 0.9, ease: 'back.out(1.6)', paused: true }), 'top 80%')
         }
       })
 
       // Scroll progress.
-      const bar = document.querySelector('[data-unified] .u-progress span')
-      if (bar) gsap.to(bar, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: document.documentElement, start: 'top top', end: 'bottom bottom', scrub: 0.3 } })
+      const bar = document.querySelector<HTMLElement>('[data-unified] .u-progress span')
+      if (bar) {
+        gsap.set(bar, { transformOrigin: isRtl ? '100% 50%' : '0% 50%' })
+        gsap.to(bar, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: document.documentElement, start: 'top top', end: 'bottom bottom', scrub: 0.3 } })
+      }
 
       // Marquee: moves with the visitor's scroll only, never on its own (WCAG 2.2.2, ASSESSMENT C4).
       root.querySelectorAll<HTMLElement>('.u-marquee-track').forEach(track => {
-        gsap.fromTo(track, { xPercent: 0 }, { xPercent: -25, ease: 'none', scrollTrigger: { trigger: track.parentElement, start: 'top bottom', end: 'bottom top', scrub: 0.4 } })
+        gsap.fromTo(track, { xPercent: 0 }, { xPercent: isRtl ? 25 : -25, ease: 'none', scrollTrigger: { trigger: track.parentElement, start: 'top bottom', end: 'bottom top', scrub: 0.4 } })
       })
     }, root)
 

@@ -6,11 +6,14 @@
  * /privacy/#choices, so there is one set of code for both places.
  */
 import { useRef, useState } from 'react'
+import { useTranslations } from 'next-intl'
 import { CATEGORIES, allChoices, choose, type CategoryId, type Choices } from '@/lib/consent'
+import LocalizedLink from '@/components/i18n/LocalizedLink'
 import { useConsent } from './useConsent'
 import styles from './Consent.module.css'
 
 export default function ConsentPreferences({ idPrefix }: { idPrefix: string }) {
+  const t = useTranslations('company')
   const { choices } = useConsent()
   // Nothing optional is switched on until the visitor turns it on.
   const [draft, setDraft] = useState<Choices>(() => choices ?? allChoices(false))
@@ -27,20 +30,20 @@ export default function ConsentPreferences({ idPrefix }: { idPrefix: string }) {
       <ul className={styles.list}>
         <li className={styles.row}>
           <div>
-            <p className={styles.rowName} id={`${idPrefix}-necessary`}>Necessary</p>
-            <p className={styles.rowText}>Remembers the choice you make here, in our own cookie pl_consent.</p>
+            <p className={styles.rowName} id={`${idPrefix}-necessary`}>{t('consentNecessary')}</p>
+            <p className={styles.rowText}>{t('consentNecessaryDesc')}</p>
           </div>
-          <span className={styles.always}>Always on</span>
+          <span className={styles.always}>{t('consentAlwaysOn')}</span>
         </li>
         <li className={styles.row}>
           <div>
-            <p className={styles.rowName} id={`${idPrefix}-company`}>Company-level visits</p>
+            <p className={styles.rowName} id={`${idPrefix}-company`}>{t('consentCompanyVisits')}</p>
             <p className={styles.rowText}>
               Without any cookie, we note which organisation&rsquo;s network a visit comes from and the pages
-              read. No IP address or personal detail is kept. <a className={styles.more} href="/privacy/#objection">Object here</a>.
+              read. No IP address or personal detail is kept. <LocalizedLink native className={styles.more} href="/privacy/#objection">{t('consentObjectHere')}</LocalizedLink>.
             </p>
           </div>
-          <span className={styles.always}>No cookie</span>
+          <span className={styles.always}>{t('consentNoCookie')}</span>
         </li>
         {CATEGORIES.map((c) => (
           <li key={c.id} className={styles.row}>
@@ -62,8 +65,8 @@ export default function ConsentPreferences({ idPrefix }: { idPrefix: string }) {
         ))}
       </ul>
       <div className={styles.actions}>
-        <button type="button" className={styles.button} onClick={() => choose(latest.current)}>Save choices</button>
-        <button type="button" className={styles.button} onClick={() => choose(allChoices(true))}>Accept all</button>
+        <button type="button" className={styles.button} onClick={() => choose(latest.current)}>{t('consentSaveChoices')}</button>
+        <button type="button" className={styles.button} onClick={() => choose(allChoices(true))}>{t('consentAcceptAll')}</button>
       </div>
     </div>
   )

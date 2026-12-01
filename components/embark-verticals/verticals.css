@@ -309,7 +309,7 @@
   background: var(--ds-surface-2);
   color: var(--ds-text-1);
   font-size: var(--type-small);
-  text-align: left;
+  text-align: start;
 }
 [data-unified] .ev-slot-btn.is-active {
   border-color: var(--ds-primary);
@@ -367,7 +367,7 @@
   background: var(--ds-surface-1);
   color: var(--ds-text-1);
   font-size: var(--type-small);
-  text-align: left;
+  text-align: start;
 }
 [data-unified] .ev-addon-btn.is-active {
   border-color: var(--ds-primary);

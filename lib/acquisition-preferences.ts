@@ -1,4 +1,5 @@
 import { deriveVisitor, type VisitorDerived } from './customer-brand'
+import { isCanonicalLocale, resolveLocaleAlias } from './i18n/locales'
 
 /** Anonymous presentation preferences. Never workspace identity, permission or demo operations. */
 export type AcquisitionProduct = 'platform' | 'embark'
@@ -152,4 +153,31 @@ export function saveBrand(input: unknown, storage: () => PreferenceStorage, now 
 /** Reset stores an empty record (not a removal), so a legacy per-product copy can never come back. */
 export function resetBrand(storage: () => PreferenceStorage, now = Date.now()): boolean {
   return saveBrand(defaultBrand(), storage, now)
+}
+
+export const LOCALE_PREF_KEY = 'portlink:acquisition:v1:locale'
+
+export function validateLocalePreference(input: unknown): string | null {
+  if (typeof input !== 'string') return null
+  const resolved = resolveLocaleAlias(input)
+  return resolved && isCanonicalLocale(resolved) ? resolved : null
+}
+
+export function readLocalePreference(storage: () => PreferenceStorage): string | null {
+  try {
+    return validateLocalePreference(storage().getItem(LOCALE_PREF_KEY))
+  } catch {
+    return null
+  }
+}
+
+export function saveLocalePreference(locale: string, storage: () => PreferenceStorage): boolean {
+  const clean = validateLocalePreference(locale)
+  if (!clean) return false
+  try {
+    storage().setItem(LOCALE_PREF_KEY, clean)
+    return true
+  } catch {
+    return false
+  }
 }

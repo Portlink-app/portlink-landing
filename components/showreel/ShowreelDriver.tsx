@@ -196,13 +196,14 @@ function boot(root: HTMLElement): () => void {
   function apply() {
     const f = sample(p)
     const { W, H, u } = geo
+    const rtlSign = document.documentElement.dir === 'rtl' ? -1 : 1
     w(el.backdrop, 'opacity', f.backdrop.toFixed(3))
     w(el.glow, 'opacity', f.glow.toFixed(3))
     fade(el.marquee, f.marqueeOpacity)
     // The product words move with scroll only, never on their own (WCAG 2.2.2, ASSESSMENT C4).
-    if (marqueeTrack) w(marqueeTrack, 'transform', `translateX(${(-((p * MARQUEE_LOOPS) % 1) * 50).toFixed(2)}%)`)
+    if (marqueeTrack) w(marqueeTrack, 'transform', `translateX(${(rtlSign * -((p * MARQUEE_LOOPS) % 1) * 50).toFixed(2)}%)`)
     w(el.marquee, 'filter', f.marqueeBlur > 0.1 ? `blur(${f.marqueeBlur.toFixed(1)}px)` : 'none')
-    w(el.rig, 'transform', `translate3d(${(f.rigX * W / 100).toFixed(1)}px, ${(f.rigY * H / 100).toFixed(1)}px, 0)`)
+    w(el.rig, 'transform', `translate3d(${(rtlSign * f.rigX * W / 100).toFixed(1)}px, ${(f.rigY * H / 100).toFixed(1)}px, 0)`)
     w(el.rig, '--rz', `${f.rigZ.toFixed(1)}px`)
     w(el.carousel, 'transform', `translateZ(${(-f.fly * geo.fb * u).toFixed(1)}px) rotateY(${f.carouselRotate.toFixed(2)}deg)`)
 
@@ -265,7 +266,7 @@ function boot(root: HTMLElement): () => void {
 
     // Products rail.
     w(el.rail, 'visibility', f.railActive ? 'visible' : 'hidden')
-    w(el.rail, 'transform', `translate(${(f.railX * W / 100).toFixed(1)}px, ${f.railY.toFixed(2)}%) scale(${f.railScale.toFixed(4)})`)
+    w(el.rail, 'transform', `translate(${(rtlSign * f.railX * W / 100).toFixed(1)}px, ${f.railY.toFixed(2)}%) scale(${f.railScale.toFixed(4)})`)
     let railX = f.railPan * geo.maxPan
     if (geo.railStops.length > 1) {
       const t = f.railPan * (geo.railStops.length - 1)
@@ -275,7 +276,7 @@ function boot(root: HTMLElement): () => void {
       const active = String(i + Math.round(e))
       railCards.forEach((card, n) => { const on = String(n) === active; if (card.hasAttribute('data-active') !== on) card.toggleAttribute('data-active', on) })
     }
-    w(el.railTrack, 'transform', `translateX(${(-railX).toFixed(1)}px)`)
+    w(el.railTrack, 'transform', `translateX(${(rtlSign * -railX).toFixed(1)}px)`)
 
     // Flight and finale.
     fade(el.finale, f.finaleVisible ? 1 : 0)

@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import SeatradeShell from '@/components/seatrade/Shell'
 import { EVENT } from '@/lib/seatrade/config'
 import { BANDS, QUESTIONS } from '@/lib/seatrade/scorecard'
@@ -56,7 +57,7 @@ export default async function ReportPage() {
         <p style={{ color: 'var(--text-secondary)', lineHeight: 1.6, margin: '0 0 var(--ds-gap-7)', fontSize: 'var(--ds-text-body)' }}>
           The live results could not be read. Your answers are safe; try this page again in a few minutes, or score your own port calls in the meantime.
         </p>
-        <a href="/seatrade/" style={{ display: 'inline-block', background: 'var(--brand)', color: 'var(--ds-primary-ink)', padding: '14px 28px', borderRadius: 'var(--ds-radius-md)', fontWeight: 600, textDecoration: 'none' }}>Score your port calls</a>
+        <Link href="/seatrade/" style={{ display: 'inline-block', background: 'var(--brand)', color: 'var(--ds-primary-ink)', padding: '14px 28px', borderRadius: 'var(--ds-radius-md)', fontWeight: 600, textDecoration: 'none' }}>Score your port calls</Link>
       </SeatradeShell>
     )
   }
@@ -75,7 +76,7 @@ export default async function ReportPage() {
       {n === 0 ? (
         <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 'var(--ds-radius-xl)', padding: 'var(--ds-gap-8)', textAlign: 'center' }}>
           <p style={{ fontSize: 'var(--ds-text-body)', color: 'var(--text-secondary)', margin: '0 0 var(--ds-gap-4)' }}>No scorecards yet. The first one sets the benchmark.</p>
-          <a href="/seatrade/" style={{ display: 'inline-block', background: 'var(--brand)', color: 'var(--ds-primary-ink)', padding: '14px 28px', borderRadius: 'var(--ds-radius-pill)', fontWeight: 600, textDecoration: 'none' }}>Score your port calls</a>
+          <Link href="/seatrade/" style={{ display: 'inline-block', background: 'var(--brand)', color: 'var(--ds-primary-ink)', padding: '14px 28px', borderRadius: 'var(--ds-radius-pill)', fontWeight: 600, textDecoration: 'none' }}>Score your port calls</Link>
         </div>
       ) : (
         <>
@@ -123,7 +124,7 @@ export default async function ReportPage() {
 
           <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 'var(--ds-radius-xl)', padding: 'var(--ds-gap-6)', textAlign: 'center' }}>
             <p style={{ fontSize: 'var(--ds-text-body)', color: 'var(--text-secondary)', margin: '0 0 var(--ds-gap-4)', lineHeight: 1.6 }}>Not in the benchmark yet? Seven taps, about a minute.</p>
-            <a href="/seatrade/" style={{ display: 'inline-block', background: 'var(--brand)', color: 'var(--ds-primary-ink)', padding: '14px 28px', borderRadius: 'var(--ds-radius-pill)', fontWeight: 600, textDecoration: 'none' }}>Score your port calls</a>
+            <Link href="/seatrade/" style={{ display: 'inline-block', background: 'var(--brand)', color: 'var(--ds-primary-ink)', padding: '14px 28px', borderRadius: 'var(--ds-radius-pill)', fontWeight: 600, textDecoration: 'none' }}>Score your port calls</Link>
           </div>
         </>
       )}

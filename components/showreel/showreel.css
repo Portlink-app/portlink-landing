@@ -140,7 +140,7 @@ html[data-showreel] [data-unified] .sr-carousel-cta { display: inline-flex; posi
 
 /* Products rail: proportionally framed cards centred vertically so the 2-column surface fills the card cleanly. */
 html[data-showreel] [data-unified] .sr-rail { display: flex; align-items: center; position: absolute; inset: 0; z-index: 5; padding: 6cqmin 0; transform: translateY(100%); visibility: hidden; overflow: hidden; }
-html[data-showreel] [data-unified] .sr-rail-track { display: flex; align-items: stretch; gap: 3cqmin; height: auto; padding-left: 3cqmin; }
+html[data-showreel] [data-unified] .sr-rail-track { display: flex; align-items: stretch; gap: 3cqmin; height: auto; padding-inline-start: 3cqmin; }
 html[data-showreel] [data-unified] .sr-rail-card { flex: 0 0 60cqw; display: flex; flex-direction: column; gap: 2cqmin; padding: 3.2cqmin; border-radius: 2.6cqmin; background: var(--ds-brand-raised); color: var(--ds-on-brand); }
 html[data-showreel] [data-unified] .sr-rail-tags { display: flex; gap: 1.4cqmin; font-size: clamp(13px, 1.7cqmin, 17px); font-weight: 600; }
 html[data-showreel] [data-unified] .sr-rail-tags span + span { color: var(--ds-on-brand-muted); font-weight: 400; }

@@ -1,9 +1,5 @@
-/* eslint-disable @next/next/no-html-link-for-pages */
 /**
- * /platform/ (and /portlink/) chapters, visual contract 3.4. Copy is bounded by
- * docs/UNIFIED-LANDING-TRUTH.md and DIRECTION.md: no pilot item reads as shipped, planning is not
- * navigation, typical conditions are not a forecast. Legacy /portlink/ fragments (#live-record,
- * #voyage-ais, #gangway-signoff, #pda-fda, #demo) stay as landing targets inside their chapters.
+ * /platform/ (and /portlink/) chapters, visual contract 3.4.
  */
 import Link from 'next/link'
 import Film from '@/components/clone/Film'
@@ -11,6 +7,9 @@ import { PORTLINK_D14_ASSETS } from '@/components/product/d14Assets'
 import { PortlinkLiveWorkspaceSample, PortlinkPdaFdaDiffSample } from '@/components/product/PortlinkLiveWorkspaceSample'
 import { ProductTopicBar } from '@/components/product/ProductTopicBar'
 import { resolveAcquisitionEntry } from '@/lib/acquisition'
+import { DEFAULT_LOCALE, isCanonicalLocale, type AppLocale } from '@/lib/i18n/locales'
+import { getActiveLocale, getServerTranslator } from '@/lib/i18n/request-locale'
+import { localizeHref } from '@/lib/i18n/routing'
 import { selfServeUrl } from '@/lib/site'
 import { UNIFIED_MEDIA } from '@/lib/unified-media'
 import PlatformRoles, { type Role } from './PlatformRoles'
@@ -23,50 +22,68 @@ const trial = (audience: 'cruise' | 'agent' | 'tour') =>
   resolveAcquisitionEntry(new URLSearchParams({ product: 'platform', audience }), selfServeUrl).kind === 'trial'
 
 /** "Start with Platform" only when /start/ resolves to a configured trial; otherwise the team. */
-function roleAction(audience: 'cruise' | 'agent' | 'tour' | 'vessel') {
-  const talk = <a href="#access" className="interactive-link">Talk to the team</a>
+function roleAction(
+  audience: 'cruise' | 'agent' | 'tour' | 'vessel',
+  locale: AppLocale,
+  talkLabel: string,
+  startLabel: string,
+) {
+  const talk = <a href="#access" className="interactive-link">{talkLabel}</a>
   if (audience === 'vessel' || !trial(audience)) return talk
-  if (audience === 'cruise') return <a href="/start/?product=platform&audience=cruise" className="interactive-link">Start with Platform</a>
-  if (audience === 'agent') return <a href="/start/?product=platform&audience=agent" className="interactive-link">Start with Platform</a>
-  return <a href="/start/?product=platform&audience=tour" className="interactive-link">Start with Platform</a>
+  const langSuffix = locale !== DEFAULT_LOCALE && isCanonicalLocale(locale) ? `&lang=${encodeURIComponent(locale)}` : ''
+  if (audience === 'cruise') return <a href={`/start/?product=platform&audience=cruise${langSuffix}`} className="interactive-link">{startLabel}</a>
+  if (audience === 'agent') return <a href={`/start/?product=platform&audience=agent${langSuffix}`} className="interactive-link">{startLabel}</a>
+  return <a href={`/start/?product=platform&audience=tour${langSuffix}`} className="interactive-link">{startLabel}</a>
 }
 
-const roles: Role[] = [
-  {
-    id: 'cruise', label: 'Cruise line', title: 'Own the call end to end.',
-    body: 'Plan the voyage, request an agent for each port and review the Proforma Disbursement Account (PDA) on the same record. Shore programme and costs stay with the roles that need them.',
-    action: <>{roleAction('cruise')}<a href="#live-record" className="interactive-link">Try the workspace</a></>,
-  },
-  {
-    id: 'agent', label: 'Port agent', title: 'One request. One estimate.',
-    body: 'Accepting a request staffs the one call, never a duplicate. Send your estimate on that record and see the cruise line review it there.',
-    action: <>{roleAction('agent')}<a href="#finance" className="interactive-link">See the cost review</a></>,
-  },
-  {
-    id: 'dmc', label: 'Shorex DMC', title: 'Requests land on their call.',
-    body: 'A shore request arrives on the call it belongs to, as intake marked quote requested. Nothing reads as confirmed until you confirm it.',
-    action: <>{roleAction('tour')}<a href="/embark/#trade" className="interactive-link">Running tours too? See Embark</a></>,
-  },
-  {
-    id: 'vessel', label: 'Vessel', title: 'Vessel access is on the roadmap.',
-    body: 'On the roadmap: vessel access, built with pilot partners. Tell us what the bridge needs from the call record and we will show you where it stands.',
-    action: roleAction('vessel'),
-  },
-]
-
-/* Each chapter is its own export: a topic page renders the one chapter its topic lives in, with
-   `bar={false}` so it never links to itself (components/unified/TopicPage.tsx). */
 export function RolesChapter() {
+  const locale = getActiveLocale()
+  const t = getServerTranslator('platform', locale)
+  const lHref = (href: string) => localizeHref(href, locale)
+  const talkLabel = t('talkToTeam')
+  const startLabel = t('startWithPlatform')
+
+  const roles: Role[] = [
+    {
+      id: 'cruise',
+      label: t('roleCruiseLabel'),
+      title: t('roleCruiseTitle'),
+      body: t('roleCruiseBody'),
+      action: <>{roleAction('cruise', locale, talkLabel, startLabel)}<a href="#live-record" className="interactive-link">{t('tryWorkspace')}</a></>,
+    },
+    {
+      id: 'agent',
+      label: t('roleAgentLabel'),
+      title: t('roleAgentTitle'),
+      body: t('roleAgentBody'),
+      action: <>{roleAction('agent', locale, talkLabel, startLabel)}<a href="#finance" className="interactive-link">{t('seeCostReview')}</a></>,
+    },
+    {
+      id: 'dmc',
+      label: t('roleDmcLabel'),
+      title: t('roleDmcTitle'),
+      body: t('roleDmcBody'),
+      action: <>{roleAction('tour', locale, talkLabel, startLabel)}<a href={lHref('/embark/#trade')} className="interactive-link">{t('runningToursSeeEmbark')}</a></>,
+    },
+    {
+      id: 'vessel',
+      label: t('roleVesselLabel'),
+      title: t('roleVesselTitle'),
+      body: t('roleVesselBody'),
+      action: roleAction('vessel', locale, talkLabel, startLabel),
+    },
+  ]
+
   return <section id="roles" className="u-chapter" aria-labelledby="roles-title">
     <div className="unified-wrap">
       <div className="u-intro">
-        <h2 id="roles-title">Your role, in context.</h2>
-        <p>Switch roles to see what each team does on the same call.</p>
+        <h2 id="roles-title">{t('rolesTitle')}</h2>
+        <p>{t('rolesLead')}</p>
       </div>
       <p className="u-suite-note">
-        Part of the Portlink suite: Platform includes{' '}
-        <Link href="/wheelhouse/">Wheelhouse</Link> task boards and connects with tour operators running{' '}
-        <Link href="/embark/">Embark</Link>.
+        {t('suiteNotePrefix')}{' '}
+        <Link href={lHref('/wheelhouse/')}>Wheelhouse</Link> {t('suiteNoteMid')}{' '}
+        <Link href={lHref('/embark/')}>Embark</Link>.
       </p>
       <PlatformRoles roles={roles} />
     </div>
@@ -74,16 +91,20 @@ export function RolesChapter() {
 }
 
 export function WorkspaceChapter() {
+  const locale = getActiveLocale()
+  const t = getServerTranslator('platform', locale)
+  const tCommon = getServerTranslator('common', locale)
+
   return <section id="workspace" className="u-chapter" data-tone="surface" aria-labelledby="workspace-title">
     <span id="live-record" aria-hidden="true" />
     <div className="unified-wrap">
       <div className="u-intro">
-        <h2 id="workspace-title">Work from the same call.</h2>
-        <p>Readiness, services, messages and tasks stay connected. Switch the seat and the timeline to see who sees what.</p>
+        <h2 id="workspace-title">{t('workspaceTitle')}</h2>
+        <p>{t('workspaceLead')}</p>
       </div>
-      <InlineBrandBar placeholder="Nordkyst Cruise Line" label="Preview with your company name" />
+      <InlineBrandBar placeholder="Nordkyst Cruise Line" />
       <div className="u-sample pp pp--portlink">
-        <p className="u-sample-label"><strong>Interactive example</strong><span>Sample data, not a live account.</span></p>
+        <p className="u-sample-label"><strong>{tCommon('interactiveExample')}</strong><span>{tCommon('sampleDataNotLive')}</span></p>
         <PortlinkLiveWorkspaceSample />
       </div>
     </div>
@@ -91,12 +112,15 @@ export function WorkspaceChapter() {
 }
 
 export function PlanningChapter({ bar = true }: { bar?: boolean }) {
+  const locale = getActiveLocale()
+  const t = getServerTranslator('platform', locale)
+
   return <section id="planning" className="u-chapter" data-ds-scope="brand" aria-labelledby="planning-title">
     <span id="voyage-ais" aria-hidden="true" />
     <div className="unified-wrap">
       <div className="u-intro">
-        <h2 id="planning-title">Plan the whole voyage.</h2>
-        <p>Draw the route on charts made for planning, check typical conditions for your dates and move the plan in and out as RTZ, GPX or CSV.</p>
+        <h2 id="planning-title">{t('planningTitle')}</h2>
+        <p>{t('planningLead')}</p>
       </div>
       <figure className="unified-evidence">
         <CaptureFrame asset={UNIFIED_MEDIA.voyage}>
@@ -109,13 +133,13 @@ export function PlanningChapter({ bar = true }: { bar?: boolean }) {
             className="u-film-media"
           />
         </CaptureFrame>
-        <figcaption>Portlink Platform voyage planning. Historical demonstration data.</figcaption>
+        <figcaption>{t('planningCaption')}</figcaption>
       </figure>
       <ul className="u-points u-points--cols">
-        <li><strong>Typical conditions, not a forecast.</strong><span>Historical wind, waves and sea temperature for the dates you plan. Check the forecast before you sail.</span></li>
-        <li><strong>Planning, not navigation.</strong><span>The route is a planning tool. The bridge still reviews and approves the passage plan.</span></li>
-        <li><strong>Fuel on the voyage.</strong><span>Fuel is estimated from distance and speed, with rates you can override.</span></li>
-        <li><strong>Plans that travel.</strong><span>Import and export RTZ, GPX and CSV, so the plan reaches the tools your teams already use.</span></li>
+        <li><strong>{t('planningPt1Title')}</strong><span>{t('planningPt1Body')}</span></li>
+        <li><strong>{t('planningPt2Title')}</strong><span>{t('planningPt2Body')}</span></li>
+        <li><strong>{t('planningPt3Title')}</strong><span>{t('planningPt3Body')}</span></li>
+        <li><strong>{t('planningPt4Title')}</strong><span>{t('planningPt4Body')}</span></li>
       </ul>
       {bar && <ProductTopicBar topicId="planning" title="Voyage and berth planning" summary="Keep the itinerary, the route and each team's review in view." />}
     </div>
@@ -123,14 +147,17 @@ export function PlanningChapter({ bar = true }: { bar?: boolean }) {
 }
 
 export function MemoryChapter({ bar = true }: { bar?: boolean }) {
+  const locale = getActiveLocale()
+  const t = getServerTranslator('platform', locale)
+
   return <section id="memory" className="u-chapter" aria-labelledby="memory-title">
     <span id="gangway-signoff" aria-hidden="true" />
     <div className="unified-wrap">
       <div className="u-pair">
         <div className="u-copy">
-          <h2 id="memory-title">Keep what each call teaches.</h2>
-          <p>The port agent and the master complete the departure report on a phone at the gangway. Once both have signed, it stays on the call and feeds the draft final account.</p>
-          <p>Across the season, every call sits in one deployment view, so the next visit starts from what the last one recorded.</p>
+          <h2 id="memory-title">{t('memoryTitle')}</h2>
+          <p>{t('memoryBody1')}</p>
+          <p>{t('memoryBody2')}</p>
         </div>
         <figure className="u-phone">
           <CaptureFrame asset={UNIFIED_MEDIA.gangway} frameRatio={UNIFIED_MEDIA.gangway.width / UNIFIED_MEDIA.gangway.height} maxPx={390} />
@@ -145,15 +172,19 @@ export function MemoryChapter({ bar = true }: { bar?: boolean }) {
 }
 
 export function FinanceChapter({ bar = true }: { bar?: boolean }) {
+  const locale = getActiveLocale()
+  const t = getServerTranslator('platform', locale)
+  const tCommon = getServerTranslator('common', locale)
+
   return <section id="finance" className="u-chapter" data-tone="surface" aria-labelledby="finance-title">
     <span id="pda-fda" aria-hidden="true" />
     <div className="unified-wrap">
       <div className="u-intro">
-        <h2 id="finance-title">See where the costs change.</h2>
-        <p>Compare the agent&apos;s estimate with the final account, line by line, on the call they both belong to.</p>
+        <h2 id="finance-title">{t('financeTitle')}</h2>
+        <p>{t('financeLead')}</p>
       </div>
       <div className="u-sample pp pp--portlink">
-        <p className="u-sample-label"><strong>Illustrative example</strong><span>Sample figures, not a customer&apos;s account.</span></p>
+        <p className="u-sample-label"><strong>{tCommon('illustrativeExample')}</strong><span>{tCommon('sampleFiguresNotCustomer')}</span></p>
         <PortlinkPdaFdaDiffSample />
       </div>
       {bar && <ProductTopicBar topicId="accounts" title="Estimate and final account" summary="Review the estimate, the signed consumption and the final account side by side." />}
@@ -162,47 +193,54 @@ export function FinanceChapter({ bar = true }: { bar?: boolean }) {
 }
 
 export function CostPilotChapter() {
+  const locale = getActiveLocale()
+  const t = getServerTranslator('platform', locale)
+  const lHref = (href: string) => localizeHref(href, locale)
+
   return <section id="cost-pilot" className="u-chapter" data-ds-scope="brand" aria-labelledby="cost-pilot-title">
     <span id="demo" aria-hidden="true" />
     <div className="unified-wrap u-pair">
       <div className="u-copy">
-        <h2 id="cost-pilot-title">Build the cost picture.</h2>
-        <p>Roadmap, shaped with pilot partners. Not in the product today.</p>
+        <h2 id="cost-pilot-title">{t('costPilotTitle')}</h2>
+        <p>{t('costPilotLead')}</p>
         <div className="u-next">
-          <a href="#access" className="interactive-link">Ask about the pilot</a>
-          <Link href="/wheelhouse/#automation" className="interactive-link">Tasks around the call: Wheelhouse</Link>
+          <a href="#access" className="interactive-link">{t('askAboutPilot')}</a>
+          <Link href={lHref('/wheelhouse/#automation')} className="interactive-link">{t('tasksWheelhouseLink')}</Link>
         </div>
       </div>
       <ul className="u-pilot-list">
-        <li>Publication timestamps and how fresh each rate sheet is</li>
-        <li>Statutory and negotiable tariffs, flagged apart</li>
-        <li>Weekday and weekend overtime differences</li>
-        <li>What drove the variance when a berth changed</li>
-        <li>Pilotage and immigration in the cost forecast</li>
-        <li>Drift between the agent&apos;s estimate and the final account</li>
-        <li>Open connections to the AI or analytics tools you approve</li>
+        <li>{t('costPilotItem1')}</li>
+        <li>{t('costPilotItem2')}</li>
+        <li>{t('costPilotItem3')}</li>
+        <li>{t('costPilotItem4')}</li>
+        <li>{t('costPilotItem5')}</li>
+        <li>{t('costPilotItem6')}</li>
+        <li>{t('costPilotItem7')}</li>
       </ul>
     </div>
   </section>
 }
 
 export function PlatformContextChapter() {
+  const locale = getActiveLocale()
+  const t = getServerTranslator('platform', locale)
+
   return (
     <ContextualGallery
       id="in-context"
       tone="surface"
-      heading="From the operations desk to the fjord."
-      lead="Fleet planners and port teams stay aligned across the office and the vessel approach."
+      heading={t('contextHeading')}
+      lead={t('contextLead')}
       items={[
         {
           id: 'platform-ops-ots',
-          role: 'Fleet operations desk',
-          caption: 'Check readiness items, agent confirmations and proforma disbursements on one live call record.',
+          role: t('contextItem1Role'),
+          caption: t('contextItem1Caption'),
         },
         {
           id: 'platform-bridge-env',
-          role: 'Coastal vessel approach',
-          caption: 'Berth slots, pilot boarding windows and shore services stay linked to the ship arriving.',
+          role: t('contextItem2Role'),
+          caption: t('contextItem2Caption'),
         },
       ]}
     />

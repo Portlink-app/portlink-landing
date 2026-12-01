@@ -15,7 +15,7 @@
   --bp-focus: #8cc4ff;
   --bp-danger: #ffb4a8;
   position: relative;
-  margin-left: auto;
+  margin-inline-start: auto;
   font-family: inherit;
   color: inherit;
 }
@@ -51,7 +51,7 @@ html:not([data-visitor-brand]) .bp-dot { background: none; outline: none; border
 .bp-body {
   position: absolute;
   top: calc(100% + 12px);
-  right: 0;
+  inset-inline-end: 0;
   z-index: 55;
   width: 344px;
   display: grid;
@@ -60,7 +60,7 @@ html:not([data-visitor-brand]) .bp-dot { background: none; outline: none; border
   border-radius: 12px;
   background: var(--bp-surface);
   color: var(--bp-on);
-  text-align: left;
+  text-align: start;
 }
 .bp[open] .bp-body { animation: bp-in 0.22s cubic-bezier(0.16, 1, 0.3, 1) both; }
 @keyframes bp-in { from { opacity: 0; translate: 0 -6px; } to { opacity: 1; translate: 0 0; } }
@@ -121,7 +121,7 @@ html[data-motion="off"] .bp[open] .bp-body { animation: none; }
 .bp .bp-actions :is(.bp-reset, .bp-done):focus-visible { outline: 2px solid var(--bp-focus); outline-offset: 2px; }
 
 /* Header placement: the tab sits before the header action and menu, which then pack beside it. */
-[data-unified] .unified-header-inner > .bp ~ * { margin-left: 0; }
+[data-unified] .unified-header-inner > .bp ~ * { margin-inline-start: 0; }
 
 /* Phones: the panel spans the viewport inside the 16px gutters, under the sticky header. */
 @media (max-width: 640px) {

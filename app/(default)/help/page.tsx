@@ -4,84 +4,77 @@ import UnifiedShell from '@/components/unified/UnifiedShell'
 import ProductMark from '@/components/brand/ProductMark'
 import { ogDefaults, twitterDefaults } from '@/lib/metadata'
 import { robotsFor } from '@/lib/routes'
+import { buildCoreAlternates, ogLocaleFor } from '@/lib/i18n/alternates'
+import { getActiveLocale, getServerTranslator } from '@/lib/i18n/request-locale'
+import { localizeHref } from '@/lib/i18n/routing'
 
-const title = 'Help & support · Portlink'
-const description =
-  'Step-by-step documentation and operator guides for Embark, plus onboarding and walkthrough support for Portlink Platform and Wheelhouse.'
+const enMeta = getServerTranslator('meta', 'en')
+const title = enMeta('helpTitle')
+const description = enMeta('helpDescription')
 
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: '/help/' },
+  alternates: buildCoreAlternates('/help/', 'en'),
   robots: robotsFor('/help/'),
-  openGraph: { ...ogDefaults, title, description, url: '/help/' },
+  openGraph: { ...ogDefaults, locale: ogLocaleFor('en'), title, description, url: '/help/' },
   twitter: { ...twitterDefaults, title, description },
 }
 
-const embarkQuickLinks = [
-  { label: 'Set up your workspace', href: '/embark/help/getting-started/set-up-your-workspace/' },
-  { label: 'Accept Vipps MobilePay', href: '/embark/help/payments/accept-vipps-mobilepay/' },
-  { label: 'Accept card payments with Stripe', href: '/embark/help/payments/accept-card-payments-with-stripe/' },
-  { label: 'Add the booking widget to your website', href: '/embark/help/selling-online/add-the-booking-widget-to-your-website/' },
-  { label: 'Check in guests with QR tickets', href: '/embark/help/on-tour/check-in-guests-with-qr-tickets/' },
-] as const
-
-const maritimeFaqs = [
-  {
-    q: 'How do teams get onboarded to Portlink Platform?',
-    a: 'We start with a walkthrough on your own port-call flow, then configure roles, ports and existing call data with your operations leads before rollout.',
-  },
-  {
-    q: 'How do Platform and Wheelhouse work together?',
-    a: 'Wheelhouse provides project boards, timelines and commercial pipeline linked directly to live port calls, vessels and deals. It runs inside Portlink Platform or as a standalone workspace.',
-  },
-  {
-    q: 'Can port agents and shorex DMCs collaborate on the same call?',
-    a: 'Yes. Each party sees only the services, estimates and messages scoped to their role on the shared port-call record.',
-  },
-  {
-    q: 'How quickly does the Portlink team reply?',
-    a: 'Every support or onboarding enquiry receives a written reply from our product and operations leads within 48 hours.',
-  },
-] as const
-
 export default function HelpPage() {
+  const locale = getActiveLocale()
+  const t = getServerTranslator('company', locale)
+  const tNav = getServerTranslator('nav', locale)
+  const tHome = getServerTranslator('home', locale)
+  const lHref = (href: string) => localizeHref(href, locale)
+
+  const embarkQuickLinks = [
+    { label: t('helpQuick1'), href: lHref('/embark/help/getting-started/set-up-your-workspace/') },
+    { label: t('helpQuick2'), href: lHref('/embark/help/payments/accept-vipps-mobilepay/') },
+    { label: t('helpQuick3'), href: lHref('/embark/help/payments/accept-card-payments-with-stripe/') },
+    { label: t('helpQuick4'), href: lHref('/embark/help/selling-online/add-the-booking-widget-to-your-website/') },
+    { label: t('helpQuick5'), href: lHref('/embark/help/on-tour/check-in-guests-with-qr-tickets/') },
+  ] as const
+
+  const maritimeFaqs = [
+    { q: t('helpFaq1Q'), a: t('helpFaq1A') },
+    { q: t('helpFaq2Q'), a: t('helpFaq2A') },
+    { q: t('helpFaq3Q'), a: t('helpFaq3A') },
+    { q: t('helpFaq4Q'), a: t('helpFaq4A') },
+  ] as const
+
   return (
-    <UnifiedShell access="/contact/">
+    <UnifiedShell access={lHref('/contact/')}>
       <section className="u-chapter u-chapter--first" aria-labelledby="help-title">
         <div className="unified-wrap">
           <div className="u-intro u-intro--stack">
-            <h1 id="help-title">Help and support.</h1>
-            <p className="lead">
-              Choose your product path below for step-by-step documentation, operator guides or direct onboarding support.
-            </p>
+            <h1 id="help-title">{t('helpTitle')}</h1>
+            <p className="lead">{t('helpLead')}</p>
           </div>
 
           <div className="u-pair u-pair--even">
             <article id="embark-help" className="u-help-card" aria-labelledby="embark-help-title">
               <p className="u-product-name"><ProductMark product="embark" size={28} /></p>
-              <h3 id="embark-help-title">Tour &amp; Activity Operators</h3>
-              <p>
-                Self-serve documentation, setup checklists and practical guides for operators running direct bookings, payments and daily departures in Embark.
-              </p>
+              <h3 id="embark-help-title">{tNav('operatorGroup')}</h3>
+              <p>{t('helpEmbarkDesc')}</p>
               <ul className="u-help-links">
                 <li>
-                  <Link href="/embark/help/" className="interactive-link">Embark help center</Link>
-                  <span>16 step-by-step articles covering tours, payments, departures and check-in.</span>
+                  <Link href={lHref('/embark/help/')} className="interactive-link">{tNav('embarkHelpCenter')}</Link>
+                  <span>{t('helpEmbarkArticlesDesc')}</span>
                 </li>
                 <li>
-                  <Link href="/embark/guides/" className="interactive-link">Operator guides</Link>
-                  <span>8 practical guides on direct bookings, overbooking prevention and cruise demand.</span>
+                  <Link href={lHref('/embark/guides/')} className="interactive-link">{tNav('operatorGuides')}</Link>
+                  <span>{t('helpEmbarkGuidesDesc')}</span>
                 </li>
                 <li>
-                  <Link href="/embark/for/" className="interactive-link">Embark by tour type</Link>
-                  <span>Explore workflows tailored to 20 tour and activity verticals.</span>
+                  <Link href={lHref('/embark/for/')} className="interactive-link">{tNav('embarkByTourType')}</Link>
+                  <span>{t('helpEmbarkVerticalsDesc')}</span>
                 </li>
               </ul>
               <div className="u-help-quick">
-                <p className="u-help-subhead">Popular setup articles</p>
+                <p className="u-help-subhead">{t('helpPopularSetup')}</p>
                 <ul className="u-help-quick-list">
-                  {embarkQuickLinks.map(item => (
+                  {embarkQuickLinks.map((item) => (
                     <li key={item.href}>
                       <Link href={item.href} className="interactive-link">{item.label}</Link>
                     </li>
@@ -95,27 +88,25 @@ export default function HelpPage() {
                 <ProductMark product="platform" size={28} />
                 <ProductMark product="wheelhouse" size={28} />
               </div>
-              <h3 id="maritime-help-title">Maritime &amp; Cruise Operations</h3>
-              <p>
-                Direct onboarding, walkthroughs and role-based support for cruise lines, port agents, shorex DMCs and maritime teams using Portlink Platform and Wheelhouse.
-              </p>
+              <h3 id="maritime-help-title">{tNav('maritimeGroup')}</h3>
+              <p>{t('helpMaritimeDesc')}</p>
               <ul className="u-help-links">
                 <li>
-                  <Link href="/contact/?product=platform" className="interactive-link">Contact Platform support</Link>
-                  <span>Request onboarding help, role scoping or a walkthrough on your port calls.</span>
+                  <Link href={lHref('/contact/?product=platform')} className="interactive-link">{t('helpContactPlatform')}</Link>
+                  <span>{t('helpContactPlatformDesc')}</span>
                 </li>
                 <li>
-                  <Link href="/contact/?product=wheelhouse" className="interactive-link">Contact Wheelhouse support</Link>
-                  <span>Ask about boards, timelines, commercial pipeline or standalone setup.</span>
+                  <Link href={lHref('/contact/?product=wheelhouse')} className="interactive-link">{t('helpContactWheelhouse')}</Link>
+                  <span>{t('helpContactWheelhouseDesc')}</span>
                 </li>
               </ul>
               <div className="u-help-quick">
-                <p className="u-help-subhead">Role overviews</p>
+                <p className="u-help-subhead">{t('helpRoleOverviews')}</p>
                 <ul className="u-help-quick-list">
-                  <li><Link href="/platform/#cruise" className="interactive-link">Platform for cruise lines</Link></li>
-                  <li><Link href="/platform/#agent" className="interactive-link">Platform for port agents</Link></li>
-                  <li><Link href="/platform/#dmc" className="interactive-link">Platform for shorex DMCs</Link></li>
-                  <li><Link href="/wheelhouse/" className="interactive-link">Wheelhouse boards &amp; pipeline</Link></li>
+                  <li><Link href={lHref('/platform/#cruise')} className="interactive-link">{tHome('galleryItem1Link')}</Link></li>
+                  <li><Link href={lHref('/platform/#agent')} className="interactive-link">{tHome('galleryItem2Link')}</Link></li>
+                  <li><Link href={lHref('/platform/#dmc')} className="interactive-link">{tHome('roleDmcLabel')}</Link></li>
+                  <li><Link href={lHref('/wheelhouse/')} className="interactive-link">{t('helpRoleWheelhouse')}</Link></li>
                 </ul>
               </div>
             </article>
@@ -126,11 +117,11 @@ export default function HelpPage() {
       <section id="faq" className="u-chapter" data-tone="surface" aria-labelledby="faq-title">
         <div className="unified-wrap">
           <div className="u-intro">
-            <h2 id="faq-title">Platform &amp; Wheelhouse questions.</h2>
-            <p>Common questions on rollout, role access and how the products connect.</p>
+            <h2 id="faq-title">{t('helpFaqTitle')}</h2>
+            <p>{t('helpFaqLead')}</p>
           </div>
           <ul className="u-points u-points--cols">
-            {maritimeFaqs.map(item => (
+            {maritimeFaqs.map((item) => (
               <li key={item.q}>
                 <strong>{item.q}</strong>
                 <span>{item.a}</span>
@@ -138,8 +129,8 @@ export default function HelpPage() {
             ))}
           </ul>
           <div className="u-next u-next--row">
-            <Link href="/contact/" className="commit-action u-help-cta">Talk to Portlink</Link>
-            <Link href="/embark/help/" className="interactive-link">Browse Embark help center</Link>
+            <Link href={lHref('/contact/')} className="commit-action u-help-cta">{t('helpTalkCta')}</Link>
+            <Link href={lHref('/embark/help/')} className="interactive-link">{t('helpBrowseEmbark')}</Link>
           </div>
         </div>
       </section>

@@ -1,41 +1,14 @@
 /*
  * Live interactive Embark product surfaces (components/embark-surfaces/).
- * Styled strictly with Embark light mist tokens so surfaces render cleanly
- * on both light chapters and dark brand sections. Customer-facing panes opt into
- * visitor brand colour via data-brand-scope="" (app/master-palette.css).
+ * Renders with canonical @portlink/tokens v3.0.0 light tokens via data-theme="light"
+ * on LiveAppShell. Customer-facing panes opt into visitor brand colour via
+ * data-brand-scope="" (--demo-brand-* in app/master-palette.css).
  */
 
 [data-unified] .es-shell,
 .es-shell {
   container-type: inline-size;
   color-scheme: light;
-  --ds-canvas: #f2f5f9;
-  --ds-surface-1: #ffffff;
-  --ds-surface-2: #f8fafc;
-  --ds-surface-3: #eaeff5;
-  --ds-border-1: #dee5ee;
-  --ds-border-2: #c3cddb;
-  --ds-border-subtle: #dee5ee;
-  --ds-border-strong: #c3cddb;
-  --ds-text-1: #0d1420;
-  --ds-text-2: #3a4455;
-  --ds-text-3: #616876;
-  --ds-primary: #1e3a5f;
-  --ds-primary-hover: #15304f;
-  --ds-on-primary: #ffffff;
-  --ds-primary-ink: #ffffff;
-  --ds-primary-faint: rgba(30, 58, 95, 0.08);
-  --ds-accent: #3d6fae;
-  --ds-accent-subtle: #e9edf4;
-  --ds-accent-strong: #22457a;
-  --ds-success: #2a6332;
-  --ds-success-bg: #e8f0e6;
-  --ds-warning: #8c5a18;
-  --ds-warning-bg: #f5eadc;
-  --ds-danger: #9a3428;
-  --ds-danger-bg: #f3dfdb;
-  --ds-info: #2d5178;
-  --ds-info-bg: #e2e8ef;
 
   display: block;
   width: 100%;
@@ -45,7 +18,7 @@
   border: 1px solid var(--ds-border-1);
   border-radius: 12px;
   overflow: hidden;
-  font-family: var(--ds-font-sans, "Manrope", sans-serif);
+  font-family: var(--landing-font-sans);
   font-size: 13px;
   line-height: 1.4;
   text-align: left;
@@ -79,7 +52,7 @@
 .es-shell h4 {
   margin: 0;
   max-width: none;
-  font-family: var(--ds-font-display, "Schibsted Grotesk", sans-serif);
+  font-family: var(--landing-font-display);
   color: var(--ds-text-1);
 }
 
@@ -341,7 +314,7 @@
 
 [data-unified] .es-shell .es-page-title,
 .es-page-title {
-  font-family: var(--ds-font-display, "Schibsted Grotesk", sans-serif);
+  font-family: var(--landing-font-display);
   font-size: 18px;
   font-weight: 700;
   letter-spacing: -0.015em;
@@ -468,7 +441,7 @@
 }
 
 .es-kpi-value {
-  font-family: var(--ds-font-display, "Schibsted Grotesk", sans-serif);
+  font-family: var(--landing-font-display);
   font-size: 22px;
   font-weight: 700;
   line-height: 1.15;
@@ -815,7 +788,7 @@
 .es-widget-accent-bar {
   height: 4px;
   width: 100%;
-  background: var(--ds-primary);
+  background: var(--demo-brand);
 }
 
 .es-url-bar {
@@ -865,7 +838,7 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--ds-primary);
+  background: var(--demo-brand);
   flex: none;
 }
 
@@ -876,7 +849,7 @@
 
 [data-unified] .es-shell .es-widget-tour-title,
 .es-widget-tour-title {
-  font-family: var(--ds-font-display, "Schibsted Grotesk", sans-serif);
+  font-family: var(--landing-font-display);
   font-size: 16px;
   font-weight: 700;
   line-height: 1.25;
@@ -916,9 +889,9 @@
 }
 
 .es-choice-btn[aria-pressed="true"] {
-  border-color: var(--ds-primary);
-  background: var(--ds-primary-faint);
-  color: var(--ds-primary);
+  border-color: var(--demo-brand);
+  background: var(--demo-brand-faint);
+  color: var(--demo-brand);
 }
 
 .es-guest-row {
@@ -974,7 +947,7 @@
 }
 
 .es-total-amount {
-  font-family: var(--ds-font-display, "Schibsted Grotesk", sans-serif);
+  font-family: var(--landing-font-display);
   font-size: 18px;
   font-weight: 700;
   color: var(--ds-text-1);
@@ -993,8 +966,8 @@
   padding: 12px 16px;
   border: 0;
   border-radius: 8px;
-  background: var(--ds-primary);
-  color: var(--ds-on-primary);
+  background: var(--demo-brand);
+  color: var(--demo-on-brand);
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
@@ -1050,9 +1023,9 @@
 }
 
 .es-filter-btn[aria-pressed="true"] {
-  background: var(--ds-primary);
-  border-color: var(--ds-primary);
-  color: var(--ds-on-primary);
+  background: var(--demo-brand);
+  border-color: var(--demo-brand);
+  color: var(--demo-on-brand);
 }
 
 .es-ledger-row {

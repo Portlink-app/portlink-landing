@@ -56,8 +56,8 @@ function Filters() {
             fontWeight: 600,
             padding: '4px 10px',
             borderRadius: 'var(--ds-radius-md)',
-            background: f.active ? 'var(--ds-primary)' : 'var(--ds-surface-2)',
-            color: f.active ? 'var(--ds-on-primary)' : 'var(--ds-text-2)',
+            background: f.active ? 'var(--demo-brand)' : 'var(--ds-surface-2)',
+            color: f.active ? 'var(--demo-on-brand)' : 'var(--ds-text-2)',
             whiteSpace: 'nowrap',
           }}
         >
@@ -96,7 +96,7 @@ export default function S2Calls() {
                 alignItems: 'center',
                 padding: '11px 16px',
                 borderBottom: i === calls.length - 1 ? 'none' : '1px solid var(--ds-border-1)',
-                background: i === 0 ? 'var(--ds-primary-faint)' : 'transparent',
+                background: i === 0 ? 'var(--demo-brand-faint)' : 'transparent',
               }}
             >
               <Num>{c.eta}</Num>

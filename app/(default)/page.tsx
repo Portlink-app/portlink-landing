@@ -155,7 +155,7 @@ export default function Home() {
     </section>
 
     {/* Product marquee: decorative repetition of the capability names; the static row reads the same. */}
-    <div className="u-marquee" data-ds-scope="brand" aria-hidden="true">
+    <div className="u-marquee" data-ds-scope="brand" data-theme="dark" aria-hidden="true">
       <div className="u-marquee-track">
         {[0, 1].map((copy) => <span key={copy}>{capabilities.map((item, idx) => <span key={`${copy}-${idx}`}>{item}</span>)}</span>)}
       </div>

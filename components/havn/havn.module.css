@@ -1,18 +1,18 @@
 /* portlink.app/portlink+griegconnect, on the new design (fix plan step 5, scope correction
    28.11.2026: every page). The page renders inside UnifiedShell, so the grid contract's tokens
-   (--ds-container, --u-gutter, --u-tracks, --u-gap, --u-section) and the type scale (--type-*) apply:
+   (--landing-container, --u-gutter, --u-tracks, --u-gap, --u-section) and the type scale (--type-*) apply:
    every section sits in the shared container, splits are column spans, spacing is on the
    --pl-space scale, text is 13 px or more, labels are sentence case without tracking and controls use
    the 8 px radius. scripts/check-grid.mjs holds this file (static) and the route (live). */
 
 /* ── shared ──────────────────────────────────────────────────────────────── */
-.heroIntro, .coexistInner, .storyInner, .modulerInner, .hilsenInner, .formInner { width: min(var(--ds-container), 100% - 2 * var(--u-gutter)); margin-inline: auto; }
+.heroIntro, .coexistInner, .storyInner, .modulerInner, .hilsenInner, .formInner { width: min(var(--landing-container), 100% - 2 * var(--u-gutter)); margin-inline: auto; }
 .heroGrid, .coexistHeading, .diagram, .handshakes, .storyGrid, .portSide, .hilsenInner { display: grid; grid-template-columns: var(--u-tracks); column-gap: var(--u-gap); }
 :is(.heroGrid, .coexistHeading, .diagram, .handshakes, .storyGrid, .portSide, .hilsenInner) > * { grid-column: 1 / -1; min-width: 0; }
 .label { font-size: 13px; font-weight: 600; color: var(--ds-text-2); }
 
 .primary, .secondary, .share { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 12px 20px; border-radius: var(--ds-radius-md); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; white-space: nowrap; }
-.primary { background: var(--ds-primary); color: var(--ds-on-primary, var(--ds-primary-ink)); border: 1px solid transparent; }
+.primary { background: var(--ds-primary); color: var(--ds-primary-ink, var(--ds-primary-ink)); border: 1px solid transparent; }
 .primary:hover { text-decoration: underline; text-underline-offset: .2em; }
 .primary:disabled { opacity: .6; cursor: default; text-decoration: none; }
 .secondary, .share { background: transparent; color: var(--ds-text-1); border: 1px solid var(--ds-border-2); }
@@ -44,18 +44,18 @@
 
 .diagram { position: relative; row-gap: 24px; align-items: center; padding-block: 32px; min-height: 440px; }
 .parties { display: flex; flex-direction: column; gap: 16px; position: relative; z-index: 1; }
-.node { display: flex; flex-direction: column; gap: 4px; padding: 16px; background: var(--ds-inverted-bg); border: 1px solid var(--ds-inverted-border); border-radius: var(--ds-radius-md); position: relative; z-index: 1; }
+.node { display: flex; flex-direction: column; gap: 4px; padding: 16px; background: var(--ds-inverted-bg); border: 1px solid var(--landing-on-brand-muted); border-radius: var(--ds-radius-md); position: relative; z-index: 1; }
 .node strong { font-size: 14px; font-weight: 600; }
 .node strong small { font-size: 13px; font-weight: 500; opacity: .8; margin-left: 4px; }
 .node > span { font-size: 13px; line-height: 1.5; opacity: .85; }
 .node svg { opacity: .9; }
-.portNode { background: var(--ds-inverted-surface); border-color: var(--ds-inverted-text); }
+.portNode { background: var(--landing-brand-raised); border-color: var(--ds-inverted-text); }
 .portNode ul { list-style: none; margin: 8px 0 0; padding: 8px 0 0; display: grid; gap: 4px; }
 .portNode li { font-size: 13px; line-height: 1.45; display: flex; gap: 8px; align-items: center; }
 .portNode li::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--ds-inverted-text); flex-shrink: 0; }
-.hub { position: relative; z-index: 2; padding: 20px 16px 8px; border: 1px solid var(--ds-inverted-text); border-radius: var(--ds-radius-lg); background: var(--ds-inverted-surface); text-align: center; }
+.hub { position: relative; z-index: 2; padding: 20px 16px 8px; border: 1px solid var(--ds-inverted-text); border-radius: var(--ds-radius-lg); background: var(--landing-brand-raised); text-align: center; }
 .hubLogo { height: 22px; width: auto; filter: brightness(0) invert(1); margin: 0 auto 12px; display: block; }
-.hub > strong { display: block; font: 600 var(--type-h3)/1.2 var(--ds-font-display); }
+.hub > strong { display: block; font: 600 var(--type-h3)/1.2 var(--landing-font-display); }
 .hubCaption { display: block; font-size: 13px; margin: 4px 0 12px; opacity: .85; }
 .hub dl { margin: 0; text-align: left; }
 .hub dl > div { display: grid; grid-template-columns: 48px 1fr; gap: 8px; padding-block: 8px; }
@@ -69,7 +69,7 @@
 .beamPulse[data-reverse='true'] { animation-name: beamTravelBack; }
 @keyframes beamTravel { from { stroke-dashoffset: 1.26; } to { stroke-dashoffset: -1; } }
 @keyframes beamTravelBack { from { stroke-dashoffset: -1; } to { stroke-dashoffset: 1.26; } }
-.diagramLegend { margin: 24px 0 0; max-width: 68ch; padding: 16px 20px; border: 1px solid var(--ds-inverted-text); border-radius: var(--ds-radius-md); background: var(--ds-inverted-surface); font-size: var(--type-body); font-weight: 500; line-height: 1.55; }
+.diagramLegend { margin: 24px 0 0; max-width: 68ch; padding: 16px 20px; border: 1px solid var(--ds-inverted-text); border-radius: var(--ds-radius-md); background: var(--landing-brand-raised); font-size: var(--type-body); font-weight: 500; line-height: 1.55; }
 .diagramLegend strong { font-weight: 700; }
 
 .handshakes { row-gap: 32px; margin-top: 48px; padding-top: 32px; }
@@ -184,7 +184,7 @@
 .chips { grid-column: 2; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
 .chip { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 16px; border-radius: var(--ds-radius-md); border: 1px solid var(--ds-border-2); background: var(--ds-surface-1); color: var(--ds-text-1); font: inherit; font-size: var(--type-small); font-weight: 500; cursor: pointer; transition: background var(--ds-dur-2) var(--ds-ease-standard), border-color var(--ds-dur-2) var(--ds-ease-standard); }
 .chip:hover { background: var(--ds-surface-2); }
-.chip[aria-pressed='true'] { background: var(--ds-primary); border-color: var(--ds-primary); color: var(--ds-on-primary, var(--ds-primary-ink)); }
+.chip[aria-pressed='true'] { background: var(--ds-primary); border-color: var(--ds-primary); color: var(--ds-primary-ink, var(--ds-primary-ink)); }
 .chipsNote { flex-basis: 100%; font-size: 13px; color: var(--ds-text-2); }
 .openGroup { margin-top: 32px; }
 .groupNav { display: flex; justify-content: space-between; gap: 12px; margin-top: 24px; }

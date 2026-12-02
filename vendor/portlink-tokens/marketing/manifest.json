@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "packageVersion": "3.0.0",
+  "status": "specimen",
+  "sourceHash": "f7d0a6a21aabcd0f231b332d0c57554ad974ab05fa6e501d36bc9fa8df24b559",
+  "outputs": {
+    "email-announcement.html": "1ed8f6176fda0fd5badaf5380f5d571b9a407b2702821ae4d8c4ba4b184c43ac",
+    "email-demo-invitation.html": "3dbe28c1d236fbe9bb4030dd79aaaac22004e886d19078de396ba51061e7c430",
+    "email-newsletter.html": "8d598086495cde61b8c08aef9067cd08414ffa8d16390efe75e8021e62059cae",
+    "email-onboarding.html": "49ec9b9ecb67db6513a6419c56ebd62f6255919ec373111c6cccaa1dc05b78ca",
+    "index.html": "4a58d8ea969b6fb21295a1781bcda1e2b7803752f4a4d9ed5b82732e015121d0",
+    "landing.html": "9331c05c7c82544615995334d39b6408ae9f18984da38e8eac549e76641ca9d0",
+    "library.css": "42f302dfdc2adaf0becc5a48c7f18bd5030e92c1d2436c01140e94d3fc7f4355",
+    "logos.html": "26ea4748dbd681af81576945c231a0d3a05b5875541689aa865f5d16772af397",
+    "logos/portlink-mark.svg": "2f4a48a0a371b25f45c5887d06fc49fe09740867fd089058f0b5c9a9e6c7508e",
+    "logos/portlink-wordmark.svg": "21df7366f405c1d3a2cd0a1fad0ecf66d4c9ab18c509564e146c86d137c14ec1",
+    "one-page.html": "4c7e701af82d3c17b9cb08282d421e1adf58e8201fde3ca064a64092d6d84b02",
+    "presentation.html": "2b8322699f71a1f0a963ab6a73a19192c03404b47917c94bfbe23454d4833578",
+    "sections/contact.html": "a993afeac14f8c6d759cbb6799141e9a5ff4de10fcd914bf6f7c44aafa0ecfb4",
+    "sections/introduction.html": "7b9bafba9ed9763b93f90cec940e21a17dc37bc2d3950164687cb1df1d182604",
+    "sections/product-relationship.html": "6ad1faa0ad6c0cc96ce9b564d4b79a8e6ca7d14a7aad972f245c519ca5499c3b",
+    "sections/workflow.html": "c18f8a642ee51ba54c77d89c469cdef0fa50f48fba61a65c2b7f0c00e04370b5",
+    "social-banner.svg": "172ce3996a246e61c77ea89afde3d792ac28f42ad60688f21ff3048995cec39f",
+    "social-post.svg": "5fcd3b7992dfa5d345e3f1db3d21fb216f24544b2fd482a666d38ef9327f1764",
+    "source.json": "b17ea7d59109f122ca39e73c593b5aa271494cebadaa9710b765cfa10572057d"
+  }
+}

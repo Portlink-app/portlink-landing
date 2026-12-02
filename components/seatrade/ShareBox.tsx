@@ -29,14 +29,14 @@ export default function ShareBox({ url, code, prize }: { url: string; code: stri
     display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8,
     minHeight: 44, padding: '10px 14px', borderRadius: 'var(--ds-radius-pill)',
     border: '1px solid var(--border)', background: 'var(--surface-plain)', color: 'var(--text-primary)',
-    fontFamily: 'inherit', fontSize: 'var(--ds-text-sm)', fontWeight: 600, textDecoration: 'none', cursor: 'pointer',
+    fontFamily: 'inherit', fontSize: 'var(--pl-text-14)', fontWeight: 600, textDecoration: 'none', cursor: 'pointer',
   }
 
   return (
-    <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 'var(--ds-radius-xl)', padding: 'var(--ds-gap-5)' }}>
+    <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 'var(--ds-radius-xl)', padding: 'var(--pl-space-5)' }}>
       <p style={{ margin: '0 0 4px', fontSize: 'var(--ds-text-xs)', color: 'var(--text-muted)', fontWeight: 600 }}>Your invitation link</p>
-      <p style={{ margin: '0 0 10px', fontSize: 'var(--ds-text-sm)', wordBreak: 'break-all', color: 'var(--text-primary)' }}>{url}</p>
-      <p style={{ margin: '0 0 14px', fontSize: 'var(--ds-text-sm)', color: 'var(--text-secondary)' }}>
+      <p style={{ margin: '0 0 10px', fontSize: 'var(--pl-text-14)', wordBreak: 'break-all', color: 'var(--text-primary)' }}>{url}</p>
+      <p style={{ margin: '0 0 14px', fontSize: 'var(--pl-text-14)', color: 'var(--text-secondary)' }}>
         Code to read out: <strong style={{ fontFamily: 'var(--ds-font-mono)', fontSize: '1.05rem', letterSpacing: '0.08em', color: 'var(--text-primary)' }}>{code}</strong>
       </p>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>

@@ -1,7 +1,7 @@
 /*
  * Live interactive Portlink Platform & Wheelhouse D14 surfaces (Wave 2).
- * Uses D14 Platform navy rail + light mist canvas tokens so every screen renders
- * with crisp typography on both light chapters and dark brand sections.
+ * Uses canonical @portlink/tokens v3.0.0 light tokens via data-theme="light" on
+ * PlatformAppShell / mobile frames plus the Portlink navy rail (--landing-brand).
  * Honest branding boundary: company name updates across workspace chrome via
  * <VisitorName />; operator admin chrome keeps fixed D14 tokens.
  */
@@ -9,34 +9,11 @@
 [data-unified] :is(.pl-shell, .pl-phone),
 :is(.pl-shell, .pl-phone) {
   color-scheme: light;
-  --pl-rail: var(--ds-brand, #0a2342);
+  --pl-rail: var(--landing-brand, #0a2342);
   --pl-rail-hover: rgba(255, 255, 255, 0.08);
   --pl-rail-border: rgba(255, 255, 255, 0.12);
-  --pl-rail-ink: var(--ds-on-brand, #f2f5f9);
-  --pl-rail-muted: var(--ds-on-brand-muted, #a9b9ce);
-  --ds-canvas: #f2f5f9;
-  --ds-surface-1: #ffffff;
-  --ds-surface-2: #f8fafc;
-  --ds-surface-3: #eaeff5;
-  --ds-border-1: #dee5ee;
-  --ds-border-2: #c3cddb;
-  --ds-text-1: #0d1420;
-  --ds-text-2: #3a4455;
-  --ds-text-3: #59606e;
-  --ds-primary: #1e3a5f;
-  --ds-primary-hover: #15304f;
-  --ds-on-primary: #ffffff;
-  --ds-primary-faint: rgba(30, 58, 95, 0.08);
-  --ds-accent: #2c5b96;
-  --ds-accent-subtle: #e9edf4;
-  --ds-success: #1d5224;
-  --ds-success-bg: #e8f0e6;
-  --ds-warning: #75470c;
-  --ds-warning-bg: #f5eadc;
-  --ds-danger: #82251a;
-  --ds-danger-bg: #f3dfdb;
-  --ds-info: #1e3f63;
-  --ds-info-bg: #e2e8ef;
+  --pl-rail-ink: var(--landing-on-brand, #f2f5f9);
+  --pl-rail-muted: var(--landing-on-brand-muted, #a9b9ce);
 }
 
 [data-unified] :is(.pl-shell, .pl-phone) :is(button, a, [role="button"], input, select):focus-visible,
@@ -57,7 +34,7 @@
   border: 1px solid var(--ds-border-1);
   border-radius: 12px;
   overflow: hidden;
-  font-family: var(--ds-font-sans, "Manrope", sans-serif);
+  font-family: var(--landing-font-sans);
   font-size: 13px;
   line-height: 1.4;
   text-align: left;
@@ -84,7 +61,7 @@
 .pl-shell h4 {
   margin: 0;
   max-width: none;
-  font-family: var(--ds-font-display, "Schibsted Grotesk", sans-serif);
+  font-family: var(--landing-font-display);
   color: var(--ds-text-1);
 }
 
@@ -249,8 +226,8 @@
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: var(--ds-brand-raised);
-  color: var(--ds-on-primary);
+  background: var(--landing-brand-raised);
+  color: var(--ds-primary-ink);
   font-size: 12px;
   font-weight: 700;
   flex: none;
@@ -387,7 +364,7 @@
 
 [data-unified] .pl-shell .pl-page-title,
 .pl-page-title {
-  font-family: var(--ds-font-display, "Schibsted Grotesk", sans-serif);
+  font-family: var(--landing-font-display);
   font-size: 18px;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -489,7 +466,7 @@
 .pl-filter-btn[aria-pressed="true"] {
   background: var(--ds-primary);
   border-color: var(--ds-primary);
-  color: var(--ds-on-primary);
+  color: var(--ds-primary-ink);
 }
 
 /* ── Semantic Chips & Mono Telemetry ─────────────────────────────────────── */
@@ -513,7 +490,7 @@
 .pls-chip--ok { background: var(--ds-success-bg); color: var(--ds-success); }
 .pls-chip--warn { background: var(--ds-warning-bg); color: var(--ds-warning); }
 .pls-chip--alert { background: var(--ds-danger-bg); color: var(--ds-danger); }
-.pls-chip--info { background: var(--ds-info-bg); color: var(--ds-info); }
+.pls-chip--info { background: var(--ds-info-bg); color: var(--ds-focus-ground); }
 .pls-chip--neutral { background: var(--ds-surface-3); color: var(--ds-text-2); }
 
 .pl-dot {
@@ -589,7 +566,7 @@
 }
 
 .pl-kpi-value {
-  font-family: var(--ds-font-display, "Schibsted Grotesk", sans-serif);
+  font-family: var(--landing-font-display);
   font-size: 20px;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -641,7 +618,7 @@
 }
 
 .pl-card-title {
-  font-family: var(--ds-font-display, "Schibsted Grotesk", sans-serif);
+  font-family: var(--landing-font-display);
   font-size: 14px;
   font-weight: 700;
   color: var(--ds-text-1);
@@ -844,7 +821,7 @@
   position: absolute;
   top: -27.5%;
   left: -32.6%;
-  width: max(var(--ds-container), 177.8%);
+  width: max(var(--landing-container), 177.8%);
   max-width: none;
   height: auto;
   display: block;
@@ -865,7 +842,7 @@
 }
 
 .pl-voyage-hud strong {
-  color: var(--ds-on-primary);
+  color: var(--ds-primary-ink);
   font-weight: 700;
 }
 
@@ -1071,7 +1048,7 @@
   background: var(--ds-canvas);
   color: var(--ds-text-1);
   border: 1px solid var(--ds-border-2);
-  font-family: var(--ds-font-sans, "Manrope", sans-serif);
+  font-family: var(--landing-font-sans);
   font-size: 13px;
   line-height: 1.4;
   text-align: left;
@@ -1116,7 +1093,7 @@
 }
 
 .pl-phone-title {
-  font-family: var(--ds-font-display, "Schibsted Grotesk", sans-serif);
+  font-family: var(--landing-font-display);
   font-size: 18px;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -1155,7 +1132,7 @@
 }
 
 .pl-phone-kpi strong {
-  font-family: var(--ds-font-display, "Schibsted Grotesk", sans-serif);
+  font-family: var(--landing-font-display);
   font-size: 14px;
   font-weight: 700;
   color: var(--ds-text-1);
@@ -1237,7 +1214,7 @@
   border: 0;
   border-radius: 8px;
   background: var(--ds-primary);
-  color: var(--ds-on-primary);
+  color: var(--ds-primary-ink);
   font-size: 13px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -1556,7 +1533,7 @@
 
 .wh-cal-cell[data-today="true"] .wh-cal-daynum {
   background: var(--ds-primary);
-  color: var(--ds-on-primary);
+  color: var(--ds-primary-ink);
 }
 
 .wh-cal-event {
@@ -1661,7 +1638,7 @@
 }
 
 .wh-mobile-navbtn[data-active="true"] {
-  color: var(--ds-on-primary);
+  color: var(--ds-primary-ink);
   background: rgba(255, 255, 255, 0.12);
 }
 

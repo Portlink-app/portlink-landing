@@ -145,7 +145,7 @@
 
 [data-unified] .doc-switcher a[aria-current="page"] {
   background: var(--ds-primary);
-  color: var(--ds-on-primary);
+  color: var(--ds-primary-ink);
 }
 
 [data-unified] .doc-search-wrap {
@@ -195,7 +195,7 @@
 }
 
 [data-unified] .doc-search-clear:hover {
-  background: var(--ds-border-subtle);
+  background: var(--ds-border-1);
 }
 
 [data-unified] .doc-search-status {
@@ -692,7 +692,7 @@
 
 [data-unified] .doc-toc a:hover {
   color: var(--ds-text-1);
-  border-inline-start-color: var(--ds-border-strong);
+  border-inline-start-color: var(--ds-border-2);
 }
 
 [data-unified] .doc-toc a[aria-current="location"] {
@@ -911,7 +911,7 @@
 [data-unified] .doc-prose blockquote {
   margin: var(--pl-space-6) 0;
   padding: var(--pl-space-4) var(--pl-space-5);
-  border-inline-start: 4px solid var(--ds-border-strong);
+  border-inline-start: 4px solid var(--ds-border-2);
   border-radius: 0;
   border-start-end-radius: var(--ds-radius-md);
   border-end-end-radius: var(--ds-radius-md);

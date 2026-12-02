@@ -1,27 +1,28 @@
-/* Unified preview only. See DIRECTION.md. Do not edit app/_ds. */
+/* Unified marketing surface contract (DIRECTION.md).
+   All --ds-* and --wh-lane-* semantic tokens come directly from @portlink/tokens v3.0.0
+   (vendor/portlink-tokens/tokens.css + generated vendor/tokens.d14.css). Never define or
+   redefine --ds-* or --wh-lane-* here. */
 
 [data-unified] {
-  --ds-brand: #0a2342;
-  --ds-brand-raised: #1e3a5f;
+  /* Portlink editorial brand navy grounds (non-DS marketing surface vars). */
+  --landing-brand: #0a2342;
+  --landing-brand-raised: #1e3a5f;
+  --landing-on-brand: #f2f5f9;
+  --landing-on-brand-muted: #a9b9ce;
+
   /* Portlink's own motion colours (C6): the showreel shaders and the P sculpture read these once at
      init (components/showreel/tokens.ts). Portlink surfaces: never the visitor brand. */
   --pl-gl-deep: #040d1b;
-  --pl-gl-navy: var(--ds-brand);
-  --pl-gl-raised: var(--ds-brand-raised);
+  --pl-gl-navy: var(--landing-brand);
+  --pl-gl-raised: var(--landing-brand-raised);
   --pl-gl-cyan: #5fd1e0;
   --pl-gl-teal: #176e7a;
   --pl-metal: #a7b3c1;
   --pl-metal-rim: #c9d6e6;
-  --ds-on-brand: #f2f5f9;
-  --ds-on-brand-muted: #a9b9ce;
 
-  --ds-font-display: var(--acq-display, "Schibsted Grotesk"), sans-serif;
-  --ds-font-sans: var(--acq-body, "Manrope"), sans-serif;
-
-  --ds-radius-sm: 4px;
-  --ds-radius-md: 8px;
-  --ds-radius-lg: 12px;
-  --ds-radius-xl: 16px;
+  /* Editorial typography stacks: inherit canonical --ds-font-* with acquisition / script override. */
+  --landing-font-display: var(--acq-display, var(--ds-font-display));
+  --landing-font-sans: var(--acq-body, var(--ds-font-sans));
 }
 
 /* The grid contract (ASSESSMENT-2026-11-28.md F, DIRECTION.md:105), on the DS space scale.
@@ -30,7 +31,7 @@
    scripts/check-grid.mjs fails on off-scale spacing, other container widths and other radii, and
    --live measures every section-level block against these column lines at 4 widths. */
 [data-unified] {
-  --ds-container: 80rem;                 /* 1 280 */
+  --landing-container: 80rem;            /* 1 280 */
   --u-gutter: var(--pl-space-7);         /* 32 */
   --u-cols: 12;
   --u-gap: var(--pl-space-6);            /* 24 */
@@ -43,7 +44,7 @@
 @media (max-width: 767px) {
   [data-unified] { --u-gutter: var(--pl-space-5); --u-cols: 4; --u-gap: var(--pl-space-4); --u-section: var(--pl-space-9); }  /* 20, 16, 48 */
 }
-[data-unified] .unified-wrap { width: min(var(--ds-container), 100% - 2 * var(--u-gutter)); margin-inline: auto; }
+[data-unified] .unified-wrap { width: min(var(--landing-container), 100% - 2 * var(--u-gutter)); margin-inline: auto; }
 [data-unified] .u-grid { display: grid; grid-template-columns: var(--u-tracks); column-gap: var(--u-gap); }
 [data-unified] .u-grid > * { min-width: 0; grid-column: 1 / -1; }
 @media (min-width: 1024px) {
@@ -64,126 +65,43 @@
   color-scheme: light;
   background: var(--ds-canvas);
   color: var(--ds-text-1);
-
-  --ds-canvas: #eef0f4;
-  --ds-surface-1: #ffffff;
-  --ds-surface-2: #f7f8fa;
-  --ds-surface-3: #e5e7eb;
-
-  --ds-border-subtle: #d6d9de;
-  --ds-border-strong: #73787f;
-
-  --ds-text-1: #111418;
-  --ds-text-2: #5a5e65;
-
-  --ds-primary: #25272b;
-  --ds-on-primary: #ffffff;
-
-  --ds-accent: #176d7a;
-  --ds-on-accent: #ffffff;
-  --ds-accent-strong: #105663;
-  --ds-accent-subtle: #e0f2f2;
-
-  --ds-focus: #4b53c2;
-  --ds-success: #217632;
-  --ds-warning: #8c5a18;
-  --ds-danger: #b91c1c;
-  --ds-info: #4b53c2;
-
-  --wh-lane-1: #4e5661;
-  --wh-lane-2: #2b88c0;
-  --wh-lane-3: #6f4bac;
-  --wh-lane-4: #84862d;
-  --wh-lane-5: #b54d98;
-  --wh-lane-6: #0c7b60;
 }
 
 [data-unified][data-theme="dark"],
-[data-unified] [data-theme="dark"],
-[data-unified][data-ds-scope="brand"],
-[data-unified] [data-ds-scope="brand"] {
+[data-unified] [data-theme="dark"] {
   color-scheme: dark;
   background: var(--ds-canvas);
   color: var(--ds-text-1);
-
-  --ds-canvas: #0c0e12;
-  --ds-surface-1: #16191d;
-  --ds-surface-2: #1e2126;
-  --ds-surface-3: #282b30;
-
-  --ds-border-subtle: #32363c;
-  --ds-border-strong: #767b82;
-
-  --ds-text-1: #eef0f3;
-  --ds-text-2: #a7abb1;
-
-  --ds-primary: #eaf0f4;
-  --ds-on-primary: #25272b;
-
-  --ds-accent: #5fd1e0;
-  --ds-on-accent: #031a1e;
-  --ds-accent-strong: #97e7f2;
-  --ds-accent-subtle: #052f35;
-
-  --ds-focus: #abb9fe;
-  --ds-success: #69ca77;
-  --ds-warning: #fabb41;
-  --ds-danger: #f97770;
-  --ds-info: #93a3fc;
-
-  --wh-lane-1: #9da5b1;
-  --wh-lane-2: #79c0f1;
-  --wh-lane-3: #ae94e6;
-  --wh-lane-4: #c2c564;
-  --wh-lane-5: #e492c9;
-  --wh-lane-6: #58c1a0;
 }
 
 [data-unified][data-ds-scope="brand"],
 [data-unified] [data-ds-scope="brand"] {
-  --ds-text-1: var(--ds-on-brand);
-  --ds-text-2: var(--ds-on-brand-muted);
-
-  background: var(--ds-brand);
-  color: var(--ds-on-brand);
+  color-scheme: dark;
+  background: var(--landing-brand);
+  color: var(--landing-on-brand);
 }
 
-/* Rebind aliases at each scope. Inherited aliases must not retain
-   values resolved in a different parent theme. */
+/* Rebind thin non-DS aliases at each theme boundary so inherited aliases resolve
+   against the active @portlink/tokens scope. */
 [data-unified],
 [data-unified] [data-theme],
 [data-unified] [data-ds-scope="brand"] {
-  --ds-text-3: var(--ds-text-2);
-  --ds-text-disabled: var(--ds-text-2);
-  --ds-text-invert: var(--ds-on-primary);
-
-  --ds-border-1: var(--ds-border-subtle);
-  --ds-border-2: var(--ds-border-strong);
-
-  --ds-primary-ink: var(--ds-on-primary);
-  --ds-primary-hover: var(--ds-primary);
-  --ds-primary-faint: var(--ds-surface-3);
-
-  --ds-success-bg: var(--ds-surface-2);
-  --ds-warning-bg: var(--ds-surface-2);
-  --ds-danger-bg: var(--ds-surface-2);
-  --ds-info-bg: var(--ds-surface-2);
-
-  --ds-inverted-bg: var(--ds-brand);
-  --ds-inverted-surface: var(--ds-brand-raised);
-  --ds-inverted-text: var(--ds-on-brand);
-  --ds-inverted-border: var(--ds-on-brand-muted);
-
   --bg: var(--ds-canvas);
   --surface: var(--ds-surface-1);
-  --brand: var(--ds-brand);
-  --font-sans: var(--ds-font-sans);
+  --brand: var(--landing-brand);
+  --font-sans: var(--landing-font-sans);
+
+  --demo-brand: var(--ds-primary);
+  --demo-on-brand: var(--ds-primary-ink);
+  --demo-brand-hover: var(--ds-primary-hover);
+  --demo-brand-faint: var(--ds-primary-faint);
+  --demo-brand-tint: var(--ds-accent-subtle);
 }
 
 [data-unified] {
   background: var(--ds-canvas);
   color: var(--ds-text-1);
-  font-family: var(--ds-font-sans);
+  font-family: var(--landing-font-sans);
 }
 
 [data-unified] .surface-1 {
@@ -206,7 +124,7 @@
   gap: 8px;
   padding: 12px 20px;
   background: var(--ds-primary);
-  color: var(--ds-on-primary);
+  color: var(--ds-primary-ink);
   border: 1px solid transparent;
   border-radius: var(--ds-radius-md);
   min-height: 44px;
@@ -223,7 +141,7 @@
 [data-unified] .commit-action:disabled {
   background: var(--ds-surface-3);
   color: var(--ds-text-2);
-  border-color: var(--ds-border-subtle);
+  border-color: var(--ds-border-1);
   cursor: not-allowed;
   text-decoration: none;
 }
@@ -237,6 +155,7 @@
 [data-unified] .lane-label {
   color: var(--ds-text-1);
 }
+
 [data-unified] {
   --type-display: clamp(2.25rem, 1.1rem + 4.3vw, 4.5rem);
   --type-h2: clamp(1.75rem, 1.1rem + 2.4vw, 3.25rem);
@@ -248,7 +167,7 @@
 }
 
 [data-unified] h1 {
-  font-family: var(--ds-font-display);
+  font-family: var(--landing-font-display);
   font-size: var(--type-display);
   font-weight: 600;
   line-height: 1;
@@ -258,7 +177,7 @@
 }
 
 [data-unified] h2 {
-  font-family: var(--ds-font-display);
+  font-family: var(--landing-font-display);
   font-size: var(--type-h2);
   font-weight: 600;
   line-height: 1.08;
@@ -268,7 +187,7 @@
 }
 
 [data-unified] h3 {
-  font-family: var(--ds-font-display);
+  font-family: var(--landing-font-display);
   font-size: var(--type-h3);
   font-weight: 600;
   line-height: 1.2;
@@ -295,25 +214,25 @@
   font: inherit;
 }
 
-/* ── Brand contract (fix plan step 6) ─────────────────────────────────────────
+/* Brand contract (fix plan step 6).
    One mapping rule. The pre-paint script (components/brand/visitor-script.ts) and applyVisitorBrand
    (components/brand/useBrand.ts) write --visitor-* on <html> only when the visitor chose a colour.
    A coded sample opts in with data-brand-scope ("dark" on navy grounds); nothing else ever reads the
-   visitor colour, so Portlink's header, footer, sculpture and shaders keep Portlink's tokens. */
+   visitor colour, so Portlink's header, footer, sculpture and shaders keep Portlink's tokens.
+   Scoped under --demo-brand-* so canonical --ds-* tokens are never redefined downstream. */
 [data-visitor-brand] [data-brand-scope] {
-  --ds-primary: var(--visitor-ink);
-  --ds-on-primary: var(--visitor-on-ink);
-  --ds-primary-ink: var(--visitor-on-ink);
-  --ds-primary-hover: var(--visitor-ink);
-  --ds-primary-faint: var(--visitor-tint);
-  --ds-accent-subtle: var(--visitor-tint);
+  --demo-brand: var(--visitor-ink);
+  --demo-on-brand: var(--visitor-on-ink);
+  --demo-brand-hover: var(--visitor-ink);
+  --demo-brand-faint: var(--visitor-tint);
+  --demo-brand-tint: var(--visitor-tint);
 }
 [data-visitor-brand] [data-brand-scope="dark"] {
-  --ds-primary: var(--visitor-ink-on-dark);
-  --ds-on-primary: var(--visitor-on-ink-on-dark);
-  --ds-primary-ink: var(--visitor-on-ink-on-dark);
-  --ds-primary-hover: var(--visitor-ink-on-dark);
+  --demo-brand: var(--visitor-ink-on-dark);
+  --demo-on-brand: var(--visitor-on-ink-on-dark);
+  --demo-brand-hover: var(--visitor-ink-on-dark);
 }
+
 /* VisitorName: one line with ellipsis and the full name in title (E6); data-clamp allows two lines. */
 /* VisitorName: the inline grid's minmax(0, max-content) track gives it no min-content width, so a long
    name ellipsises inside any card instead of widening it; the inner span holds the text (E6). */

@@ -185,7 +185,7 @@ export default function VerticalLandingPage({ vertical }: { vertical: VerticalCo
       </section>
 
       {/* Band 5: Nordic Payments, Accounting & Invoicing (navy chapter) */}
-      <section id="payments" className="u-chapter" data-ds-scope="brand" aria-labelledby="payments-title">
+      <section id="payments" className="u-chapter" data-ds-scope="brand" data-theme="dark" aria-labelledby="payments-title">
         <div className="unified-wrap u-pair u-pair--flip">
           <div className="u-copy">
             <h2 id="payments-title">{vertical.payments.heading}</h2>

@@ -1,110 +1,221 @@
 #!/usr/bin/env node
 /**
- * check-ds-version.mjs — prebuild guard for portlink-landing.
+ * check-ds-version.mjs: canonical @portlink/tokens parity guard for portlink-landing
+ * (Portlink Rule #51).
  *
- * Ensures the vendored DS distribution in app/_ds is a real, present,
- * parseable version. In dev (when the DS repo is present as a sibling
- * directory), also checks that the vendored VERSION isn't behind the DS.
- *
- * Fails fast (exit 1) if:
- *   - app/_ds/VERSION is missing or empty
- *   - app/_ds/portlink-tokens.dist.css is missing
- *   - In --strict mode: vendored VERSION is older than ../portlink-design-system's
- *     design-system-v3/VERSION (tells the dev to run `npm run ds:sync` in the DS repo).
- *
- * Emits a warning (nonfatal) if the sibling DS repo is newer but --strict
- * isn't set (so CI builds continue even when the DS repo isn't checked out).
+ * Enforces:
+ *   1. vendor/portlink-tokens/ matches its shipped CHECKSUMS.txt (verify.mjs).
+ *   2. app/_ds/tokens.d14.css matches scripts/tokens-d14.mjs --check verbatim.
+ *   3. Retired legacy v4.1.3 files in app/_ds/ do not return.
+ *   4. Zero downstream --ds-* or --wh-lane-* definitions outside vendor/portlink-tokens/
+ *      and generated app/_ds/tokens.d14.css.
+ *   5. Zero Tailwind arbitrary value utilities (bg-[#...], p-[...], text-[...], etc. with
+ *      literal color or size values) in app/ and components/.
  *
  * Flags:
- *   --strict    fail on drift against sibling DS repo
- *   --quiet     suppress "in sync" success output
+ *   --selftest  run pass and fail arms on synthetic inputs before trusting the gate
+ *   --quiet     suppress success summary line
  */
 
-import { readFileSync, existsSync, readdirSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 
-const STRICT = process.argv.includes("--strict") || process.env.DS_STRICT === "1";
 const QUIET = process.argv.includes("--quiet");
+const SELFTEST = process.argv.includes("--selftest");
 
-const VENDOR_DIR = path.join(ROOT, "app/_ds");
-const VENDOR_VERSION = path.join(VENDOR_DIR, "VERSION");
-const VENDOR_TOKENS = path.join(VENDOR_DIR, "portlink-tokens.dist.css");
+const VENDOR_DIR = path.join(ROOT, "vendor/portlink-tokens");
+const VENDOR_VERIFY = path.join(VENDOR_DIR, "verify.mjs");
+const D14_SCRIPT = path.join(ROOT, "scripts/tokens-d14.mjs");
+const D14_OUT = path.join(ROOT, "vendor/tokens.d14.css");
+
+const RETIRED_FILES = [
+  "app/_ds/portlink-tokens.dist.css",
+  "app/_ds/VERSION",
+  "app/_ds/manifest.json",
+  "app/_ds/ds-styles.css",
+  "app/_ds/ds-styles.bundle.css",
+];
+
+// Matches downstream custom property definitions for canonical --ds-* and --wh-lane-* tokens
+// in CSS declarations, inline JSX style object keys, or CSSStyleDeclaration.setProperty calls.
+const DOWNSTREAM_DS_DEF_RE =
+  /(?:(?:^|[\s{;])(--(?:ds|wh-lane)-[a-zA-Z0-9_-]+)\s*:|['"`](--(?:ds|wh-lane)-[a-zA-Z0-9_-]+)['"`]\s*:|setProperty\(\s*['"`](--(?:ds|wh-lane)-[a-zA-Z0-9_-]+)['"`])/gm;
+
+// Matches Tailwind arbitrary value classes carrying literal colors or sizes (e.g. bg-[#fff], p-[12px], text-[1.2rem], gap-[10px]).
+const TW_ARBITRARY_RE =
+  /(?:^|[\s"'`])(?:[a-z0-9-]+:)*(?:bg|text|border|ring|outline|fill|stroke|from|via|to|p|px|py|pt|pr|pb|pl|ps|pe|m|mx|my|mt|mr|mb|ml|ms|me|gap|gap-x|gap-y|space-x|space-y|w|h|min-w|max-w|min-h|max-h|size|rounded|rounded-[trblse]{1,2}|leading|tracking|shadow|top|right|bottom|left|inset|inset-x|inset-y)-\[(?:#[0-9a-fA-F]{3,8}|rgba?\([^)\]]+\)|hsla?\([^)\]]+\)|oklch\([^)\]]+\)|-?\d*\.?\d+(?:px|rem|em|vh|vw|svh|dvh|%|ch)(?:_[-\d.a-z%]+)*)\](?=$|[\s"'`])/g;
+
+function stripComments(source, isCss) {
+  let out = source.replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, " "));
+  if (!isCss) {
+    out = out.replace(/(^|[^:\\])\/\/[^\n]*/g, "$1");
+  }
+  return out;
+}
+
+export function scanDownstreamTokenDefs(relFile, source) {
+  const isCss = relFile.endsWith(".css");
+  const clean = stripComments(source, isCss);
+  const hits = [];
+  for (const m of clean.matchAll(DOWNSTREAM_DS_DEF_RE)) {
+    const token = m[1] || m[2] || m[3];
+    const line = clean.slice(0, m.index).split("\n").length;
+    hits.push(`${relFile}:${line} defines ${token}`);
+  }
+  return hits;
+}
+
+export function scanTailwindArbitraryValues(relFile, source) {
+  if (!/\.(tsx?|jsx?)$/.test(relFile)) return [];
+  const clean = stripComments(source, false);
+  const hits = [];
+  for (const m of clean.matchAll(TW_ARBITRARY_RE)) {
+    const token = m[0].trim().replace(/^["'`]/, "");
+    const line = clean.slice(0, m.index).split("\n").length;
+    hits.push(`${relFile}:${line} uses Tailwind arbitrary value ${token}`);
+  }
+  return hits;
+}
+
+function walkFiles(dir, out = []) {
+  if (!existsSync(dir)) return out;
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walkFiles(full, out);
+    else if (/\.(css|tsx?|jsx?|mjs)$/.test(entry.name)) out.push(full);
+  }
+  return out;
+}
+
+function runSelftest() {
+  const failures = [];
+  const check = (ok, msg) => {
+    if (!ok) failures.push(msg);
+  };
+
+  // Pass arm: canonical consumption and scoped non-DS custom properties
+  check(
+    scanDownstreamTokenDefs("app/master-palette.css", "[data-unified] { --landing-brand: #0a2342; color: var(--ds-text-1); }").length === 0,
+    "pass arm failed: scoped --landing-* and var(--ds-*) triggered downstream def check"
+  );
+  check(
+    scanDownstreamTokenDefs("app/globals.css", "/* --ds-text-1: #000; */\nbody { color: var(--ds-text-1); }").length === 0,
+    "pass arm failed: commented --ds-* line triggered downstream def check"
+  );
+  check(
+    scanTailwindArbitraryValues("components/Card.tsx", '<div className="bg-surface text-text-primary p-4 rounded-md" />').length === 0,
+    "pass arm failed: standard Tailwind classes triggered arbitrary value check"
+  );
+  check(
+    scanTailwindArbitraryValues("components/Card.tsx", '<div className="bg-[var(--ds-surface-1)]" />').length === 0,
+    "pass arm failed: var(--ds-*) token reference triggered literal arbitrary value check"
+  );
+
+  // Fail arm: downstream --ds-* and --wh-lane-* definitions
+  check(
+    scanDownstreamTokenDefs("app/master-palette.css", "[data-unified] {\n  --ds-canvas: #eef0f4;\n}").length === 1,
+    "fail arm failed: downstream --ds-canvas definition was missed"
+  );
+  check(
+    scanDownstreamTokenDefs("app/master-palette.css", "[data-unified] {\n  --wh-lane-1: #4e5661;\n}").length === 1,
+    "fail arm failed: downstream --wh-lane-1 definition was missed"
+  );
+  check(
+    scanDownstreamTokenDefs("components/Demo.tsx", "const s = { '--ds-primary': '#000' }").length === 1,
+    "fail arm failed: inline TSX --ds-primary definition was missed"
+  );
+
+  // Fail arm: Tailwind arbitrary literal color and size values
+  check(
+    scanTailwindArbitraryValues("components/Bad.tsx", '<div className="bg-[#0a2342] p-[14px] hover:text-[18px]" />').length === 3,
+    "fail arm failed: Tailwind arbitrary literal values (bg-[#...], p-[14px], hover:text-[18px]) were not all caught"
+  );
+
+  if (failures.length) {
+    console.error(`[ds-guard] selftest FAIL:\n  ${failures.join("\n  ")}`);
+    process.exit(1);
+  }
+  console.log("[ds-guard] selftest ok (4 pass cases + 4 fail cases verified)");
+}
 
 function fail(msg) {
   console.error(`[ds-guard] FAIL ${msg}`);
-  console.error(`[ds-guard]   fix: cd ../portlink-design-system && npm run ds:release`);
   process.exit(1);
 }
 
-function parseSemver(v) {
-  const m = /^v?(\d+)\.(\d+)\.(\d+)/.exec(v.trim());
-  if (!m) return null;
-  return { major: +m[1], minor: +m[2], patch: +m[3], raw: v.trim() };
-}
+function main() {
+  if (SELFTEST) {
+    runSelftest();
+    return;
+  }
 
-function cmp(a, b) {
-  if (a.major !== b.major) return a.major - b.major;
-  if (a.minor !== b.minor) return a.minor - b.minor;
-  return a.patch - b.patch;
-}
+  // 1. Vendored @portlink/tokens package checksum verification
+  if (!existsSync(VENDOR_VERIFY)) {
+    fail("missing vendored @portlink/tokens verify script at vendor/portlink-tokens/verify.mjs");
+  }
+  try {
+    execFileSync(process.execPath, [VENDOR_VERIFY, VENDOR_DIR], { cwd: ROOT, stdio: "pipe" });
+  } catch (err) {
+    const stderr = (err.stderr || err.stdout || "").toString().trim();
+    fail(`vendor/portlink-tokens/verify.mjs failed:\n${stderr}`);
+  }
 
-// ------------------------------------------------------------------
-// Sanity: vendored artifacts exist
-// ------------------------------------------------------------------
-if (!existsSync(VENDOR_TOKENS)) {
-  fail(`missing vendored DS tokens at app/_ds/portlink-tokens.dist.css`);
-}
-if (!existsSync(VENDOR_VERSION)) {
-  fail(`missing vendored VERSION at app/_ds/VERSION`);
-}
-const vendored = readFileSync(VENDOR_VERSION, "utf8").trim();
-if (!vendored) fail(`VERSION file is empty`);
+  // 2. Generated D14 stylesheet parity check
+  if (!existsSync(D14_SCRIPT) || !existsSync(D14_OUT)) {
+    fail("missing scripts/tokens-d14.mjs or generated vendor/tokens.d14.css");
+  }
+  try {
+    execFileSync(process.execPath, [D14_SCRIPT, "--check"], { cwd: ROOT, stdio: "pipe" });
+  } catch (err) {
+    const stderr = (err.stderr || err.stdout || "").toString().trim();
+    fail(`scripts/tokens-d14.mjs --check failed:\n${stderr}`);
+  }
 
-const vendoredSemver = parseSemver(vendored);
-if (!vendoredSemver) fail(`VERSION not in vX.Y.Z form: "${vendored}"`);
+  // 3. Retired v4.1.3 files must stay deleted
+  const resurrected = RETIRED_FILES.filter((f) => existsSync(path.join(ROOT, f)));
+  if (resurrected.length) {
+    fail(`retired legacy DS files present (use vendor/portlink-tokens/ instead):\n  ${resurrected.join("\n  ")}`);
+  }
 
-// ------------------------------------------------------------------
-// Optional: compare against sibling DS repo
-// ------------------------------------------------------------------
-const dsSiblingVersion = path.resolve(ROOT, "../portlink-design-system/design-system-v3/VERSION");
-if (existsSync(dsSiblingVersion)) {
-  const latest = readFileSync(dsSiblingVersion, "utf8").trim();
-  const latestSemver = parseSemver(latest);
-  if (latestSemver && cmp(vendoredSemver, latestSemver) < 0) {
-    const msg = `vendored DS is ${vendored}, sibling repo has ${latest}`;
-    if (STRICT) fail(msg);
-    console.warn(`[ds-guard] WARN ${msg} (run \`npm run ds:release\` in the DS repo)`);
+  // 4 & 5. Scan app/ and components/ (excluding generated app/_ds/tokens.d14.css)
+  const files = [...walkFiles(path.join(ROOT, "app")), ...walkFiles(path.join(ROOT, "components"))].filter((abs) => {
+    const rel = path.relative(ROOT, abs).split(path.sep).join("/");
+    return rel !== "app/_ds/tokens.d14.css";
+  });
+
+  const dsDefViolations = [];
+  const twArbitraryViolations = [];
+  for (const abs of files) {
+    const rel = path.relative(ROOT, abs).split(path.sep).join("/");
+    const src = readFileSync(abs, "utf8");
+    dsDefViolations.push(...scanDownstreamTokenDefs(rel, src));
+    twArbitraryViolations.push(...scanTailwindArbitraryValues(rel, src));
+  }
+
+  if (dsDefViolations.length) {
+    fail(
+      `downstream --ds-* or --wh-lane-* definitions found (Portlink Rule #51 forbids downstream token overrides):\n  ${dsDefViolations.join("\n  ")}`
+    );
+  }
+  if (twArbitraryViolations.length) {
+    fail(
+      `Tailwind arbitrary literal values found in app/ or components/ (use @portlink/tokens semantic roles):\n  ${twArbitraryViolations.join("\n  ")}`
+    );
+  }
+
+  const pkg = JSON.parse(readFileSync(path.join(VENDOR_DIR, "package.json"), "utf8"));
+  if (!QUIET) {
+    console.log(
+      `[ds-guard] ok: @portlink/tokens ${pkg.version} verified, tokens.d14.css fresh, 0 downstream --ds-* defs, 0 Tailwind arbitrary literals (${files.length} files scanned)`
+    );
   }
 }
 
-// ------------------------------------------------------------------
-// app/_ds/ds-styles.css is the DS base profile: it carries no component
-// styles. A DS component class in source would render unstyled, silently.
-// ------------------------------------------------------------------
-const read = (f) => readFileSync(path.join(VENDOR_DIR, f), "utf8");
-if (read("ds-styles.css").includes("BASE PROFILE")) {
-  const classes = (css) => new Set([...css.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/\.((?:ds|pl|wh|pp)-[\w-]+)/g)].map((m) => m[1]));
-  const kept = classes(read("ds-styles.css"));
-  const dropped = [...classes(read("ds-styles.bundle.css"))].filter((c) => !kept.has(c));
-  if (!dropped.length) fail("component-class check found no classes in ds-styles.bundle.css: parser is blind");
-  // Local stylesheets may define their own rule under the same prefix.
-  const files = ["app", "components", "lib"].flatMap((dir) =>
-    readdirSync(path.join(ROOT, dir), { recursive: true })
-      .map((f) => path.join(dir, String(f)))
-      .filter((f) => /\.(tsx?|jsx?|mjs|css)$/.test(f) && !f.startsWith("app/_ds")));
-  const sources = files.map((f) => [f, readFileSync(path.join(ROOT, f), "utf8")]);
-  const local = new Set(sources.filter(([f]) => f.endsWith(".css")).flatMap(([, t]) => [...classes(t)]));
-  const used = sources.filter(([f]) => !f.endsWith(".css")).flatMap(([f, t]) =>
-    dropped.filter((c) => !local.has(c) && new RegExp(`(?<![\\w-])${c}(?![\\w-])`).test(t)).map((c) => `${f}: .${c}`));
-  if (used.length) {
-    fail(`DS component classes used, but landing ships the base profile (change the profile in the DS repo):\n  ${used.join("\n  ")}`);
-  }
-}
-
-if (!QUIET) {
-  console.log(`[ds-guard] ok — DS ${vendored} vendored at app/_ds/`);
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main();
 }

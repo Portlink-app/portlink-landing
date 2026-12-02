@@ -13,8 +13,8 @@
  * @import (same families, weights and font-display), as a current desktop Chrome, downloads every
  * woff2 it names, and writes the @font-face rules back VERBATIM with only the url() changed to a
  * relative path. The families keep their real names ("Plus Jakarta Sans", "Inter", "JetBrains
- * Mono"), so the design-system stacks in app/_ds/portlink-tokens.dist.css resolve unchanged and no
- * DS token is redefined here (../portlink-design-system/CONSUMERS.md: no local token overrides).
+ * Mono"), so the canonical @portlink/tokens stacks resolve unchanged and no
+ * DS token is redefined downstream (Portlink Rule #51).
  *
  * Chose local woff2 + verbatim @font-face, over next/font/google, because next/font renames each
  * family to a hashed name (`__Plus_Jakarta_Sans_…`), so every DS font token would need a local

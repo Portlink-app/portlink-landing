@@ -33,7 +33,7 @@ function Bar({ label, count, total }: { label: string; count: number; total: num
   return (
     <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 44px', gap: 10, alignItems: 'center', marginBottom: 8 }}>
       <div>
-        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--ds-text-sm)', marginBottom: 4 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--pl-text-14)', marginBottom: 4 }}>
           <span style={{ color: 'var(--text-primary)' }}>{label}</span>
           <span style={{ color: 'var(--text-muted)' }}>{count}</span>
         </div>
@@ -41,7 +41,7 @@ function Bar({ label, count, total }: { label: string; count: number; total: num
           <div style={{ width: `${p}%`, height: '100%', background: 'var(--brand)', borderRadius: 'var(--ds-radius-pill)' }} />
         </div>
       </div>
-      <span style={{ fontSize: 'var(--ds-text-sm)', fontWeight: 600, textAlign: 'right' }}>{p}%</span>
+      <span style={{ fontSize: 'var(--pl-text-14)', fontWeight: 600, textAlign: 'right' }}>{p}%</span>
     </div>
   )
 }
@@ -51,10 +51,10 @@ export default async function ReportPage() {
   if (!stats) {
     return (
       <SeatradeShell wide>
-        <h1 style={{ fontSize: 'clamp(1.75rem, 6vw, 2.5rem)', fontWeight: 700, lineHeight: 1.1, letterSpacing: 'var(--ds-track-title)', margin: '0 0 var(--ds-gap-3)' }}>
+        <h1 style={{ fontSize: 'clamp(1.75rem, 6vw, 2.5rem)', fontWeight: 700, lineHeight: 1.1, letterSpacing: 'var(--ds-track-title)', margin: '0 0 var(--pl-space-3)' }}>
           The benchmark is not available right now
         </h1>
-        <p style={{ color: 'var(--text-secondary)', lineHeight: 1.6, margin: '0 0 var(--ds-gap-7)', fontSize: 'var(--ds-text-body)' }}>
+        <p style={{ color: 'var(--text-secondary)', lineHeight: 1.6, margin: '0 0 var(--pl-space-7)', fontSize: 'var(--ds-text-body)' }}>
           The live results could not be read. Your answers are safe; try this page again in a few minutes, or score your own port calls in the meantime.
         </p>
         <Link href="/seatrade/" style={{ display: 'inline-block', background: 'var(--brand)', color: 'var(--ds-primary-ink)', padding: '14px 28px', borderRadius: 'var(--ds-radius-md)', fontWeight: 600, textDecoration: 'none' }}>Score your port calls</Link>
@@ -66,10 +66,10 @@ export default async function ReportPage() {
   return (
     <SeatradeShell wide>
       <p style={{ fontSize: 'var(--ds-text-xs)', color: 'var(--text-muted)', fontWeight: 600, margin: '0 0 8px' }}>Live benchmark</p>
-      <h1 style={{ fontSize: 'clamp(1.75rem, 6vw, 2.5rem)', fontWeight: 700, lineHeight: 1.1, letterSpacing: 'var(--ds-track-title)', margin: '0 0 var(--ds-gap-3)' }}>
+      <h1 style={{ fontSize: 'clamp(1.75rem, 6vw, 2.5rem)', fontWeight: 700, lineHeight: 1.1, letterSpacing: 'var(--ds-track-title)', margin: '0 0 var(--pl-space-3)' }}>
         How {EVENT.name.replace('Cruise ', '')} scores on port call friction
       </h1>
-      <p style={{ color: 'var(--text-secondary)', lineHeight: 1.6, margin: '0 0 var(--ds-gap-7)', fontSize: 'var(--ds-text-body)' }}>
+      <p style={{ color: 'var(--text-secondary)', lineHeight: 1.6, margin: '0 0 var(--pl-space-7)', fontSize: 'var(--ds-text-body)' }}>
         Every scorecard from {EVENT.city}, aggregated. Counts and shares only, no names, no companies. Updates as people answer.
       </p>
 
@@ -80,7 +80,7 @@ export default async function ReportPage() {
         </div>
       ) : (
         <>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 12, marginBottom: 'var(--ds-gap-7)' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 12, marginBottom: 'var(--pl-space-7)' }}>
             <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 'var(--ds-radius-lg)', padding: '18px 16px' }}>
               <span style={{ display: 'block', fontSize: 'var(--ds-text-xs)', color: 'var(--text-muted)', fontWeight: 600 }}>Scorecards</span>
               <span style={{ display: 'block', fontSize: '2.25rem', fontWeight: 800, lineHeight: 1.1 }}>{n}</span>
@@ -122,7 +122,7 @@ export default async function ReportPage() {
             </section>
           ))}
 
-          <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 'var(--ds-radius-xl)', padding: 'var(--ds-gap-6)', textAlign: 'center' }}>
+          <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 'var(--ds-radius-xl)', padding: 'var(--pl-space-6)', textAlign: 'center' }}>
             <p style={{ fontSize: 'var(--ds-text-body)', color: 'var(--text-secondary)', margin: '0 0 var(--ds-gap-4)', lineHeight: 1.6 }}>Not in the benchmark yet? Seven taps, about a minute.</p>
             <Link href="/seatrade/" style={{ display: 'inline-block', background: 'var(--brand)', color: 'var(--ds-primary-ink)', padding: '14px 28px', borderRadius: 'var(--ds-radius-pill)', fontWeight: 600, textDecoration: 'none' }}>Score your port calls</Link>
           </div>

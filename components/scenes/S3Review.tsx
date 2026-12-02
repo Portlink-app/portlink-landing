@@ -305,8 +305,8 @@ export default function S3Review() {
                   style={{
                     padding: '8px 10px',
                     borderRadius: 'var(--ds-radius-md)',
-                    background: s.state === 'current' ? 'var(--ds-primary-faint)' : 'var(--ds-surface-2)',
-                    border: s.state === 'current' ? '1px solid var(--ds-primary)' : '1px solid var(--ds-border-1)',
+                    background: s.state === 'current' ? 'var(--demo-brand-faint)' : 'var(--ds-surface-2)',
+                    border: s.state === 'current' ? '1px solid var(--demo-brand)' : '1px solid var(--ds-border-1)',
                     display: 'flex',
                     alignItems: 'center',
                     gap: 8,

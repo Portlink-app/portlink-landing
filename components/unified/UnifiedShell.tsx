@@ -43,7 +43,7 @@ export function UnifiedFooter({ note }: { note?: ReactNode }) {
   const lHref = (href: string) => localizeHref(href, locale)
 
   return (
-    <footer className="unified-footer" data-ds-scope="brand">
+    <footer className="unified-footer" data-ds-scope="brand" data-theme="dark">
       <div className="unified-wrap unified-footer-grid">
         <div>
           <Link href={lHref('/')} className="unified-wordmark unified-footer-lockup" aria-label={tNav('homeAria')}>

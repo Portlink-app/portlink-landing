@@ -70,7 +70,7 @@ export function judge(prop, value) {
   if (/^(margin|padding)(-[a-z]+)*$|^(row-|column-)?gap$/.test(p)) {
     for (const l of lengths(value)) if (!SCALE.has(Math.round(l.v * 100) / 100)) out.push(`spacing ${l.raw} is off the --pl-space scale`)
   } else if (/^(max-|min-)?(width|inline-size)$|^max-inline-size$/.test(p)) {
-    if (!/var\(--ds-container[,)]/.test(value)) for (const l of lengths(value)) if (l.v >= 720) out.push(`container width ${l.raw}: use var(--ds-container)`)
+    if (!/var\(--landing-container[,)]/.test(value)) for (const l of lengths(value)) if (l.v >= 720) out.push(`container width ${l.raw}: use var(--landing-container)`)
   } else if (/^border(-[a-z]+)*-radius$/.test(p)) {
     for (const l of lengths(value)) if (!RADII.has(l.v)) out.push(`radius ${l.raw} is not 4, 8, 12 or 16`)
     for (const m of value.matchAll(/(\d+)%/g)) if (m[1] !== '50') out.push(`radius ${m[0]} is not 50 %`)
@@ -121,7 +121,7 @@ export function lint(entries, allow) {
 const allowPath = join(ROOT, 'scripts/grid-allowlist.txt')
 
 if (process.argv.includes('--selftest')) {
-  const planted = [{ file: 'x.css', src: `.a{padding:14px 16px}.b{max-width:1100px}.c{border-radius:2rem}.d{gap:clamp(28px,4vw,44px)}.ok{padding:var(--pl-space-4) 24px;max-width:var(--ds-container);width:min(100%,390px);border-radius:50%}.e{margin:0 0 .9rem}.f{border-radius:20px}.g{padding:1px}` },
+  const planted = [{ file: 'x.css', src: `.a{padding:14px 16px}.b{max-width:1100px}.c{border-radius:2rem}.d{gap:clamp(28px,4vw,44px)}.ok{padding:var(--pl-space-4) 24px;max-width:var(--landing-container);width:min(100%,390px);border-radius:50%}.e{margin:0 0 .9rem}.f{border-radius:20px}.g{padding:1px}` },
     { file: 'y.tsx', src: `<div style={{ padding: 18, maxWidth: '1100px', borderRadius: 9999, gap: 12 }} />` }]
   const allow = loadAllowlist('x.css :: padding:1px :: planted exception')
   const { problems } = lint(planted, allow)

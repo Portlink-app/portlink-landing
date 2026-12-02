@@ -1,0 +1,36 @@
+{
+  "name": "@portlink/tokens",
+  "version": "3.0.0",
+  "description": "Portlink design tokens: the resolved values of the one source of truth, per theme arm.",
+  "files": [
+    "fonts.css",
+    "assets",
+    "presets",
+    "tokens.css",
+    "tokens.dark.css",
+    "tokens.print.css",
+    "tokens.json",
+    "tokens.d.ts",
+    "output-profiles.json",
+    "output-profiles.d.ts",
+    "marketing",
+    "CHECKSUMS.txt",
+    "verify.mjs",
+    "README.md"
+  ],
+  "exports": {
+    ".": "./tokens.json",
+    "./css/fonts": "./fonts.css",
+    "./css": "./tokens.css",
+    "./css/dark": "./tokens.dark.css",
+    "./css/themes": "./tokens.dark.css",
+    "./css/presets/*": "./presets/*.css",
+    "./css/print": "./tokens.print.css",
+    "./types": "./tokens.d.ts",
+    "./outputs": "./output-profiles.json",
+    "./outputs/types": "./output-profiles.d.ts",
+    "./marketing/*": "./marketing/*"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}

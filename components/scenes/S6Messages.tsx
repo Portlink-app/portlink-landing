@@ -98,8 +98,8 @@ function ContextCard({ compact = false }: { compact?: boolean }) {
                       width: 24,
                       height: 24,
                       borderRadius: '50%',
-                      background: 'var(--ds-primary-faint)',
-                      color: 'var(--ds-primary)',
+                      background: 'var(--demo-brand-faint)',
+                      color: 'var(--demo-brand)',
                       fontSize: 12,
                       fontWeight: 700,
                       display: 'inline-flex',
@@ -130,7 +130,7 @@ function Thread() {
           key={m.when}
           style={{
             border: '1px solid var(--ds-border-1)',
-            borderLeft: `3px solid ${m.internal ? 'var(--ds-warning)' : m.own ? 'var(--ds-primary)' : 'var(--ds-border-2)'}`,
+            borderLeft: `3px solid ${m.internal ? 'var(--ds-warning)' : m.own ? 'var(--demo-brand)' : 'var(--ds-border-2)'}`,
             borderRadius: 'var(--ds-radius-md)',
             padding: '10px 12px',
             background: m.internal ? 'color-mix(in srgb, var(--ds-warning) 10%, var(--ds-surface-2))' : 'var(--ds-surface-2)',
@@ -166,7 +166,7 @@ function Thread() {
                 whiteSpace: 'nowrap',
               }}
             >
-              <span style={{ color: 'var(--ds-primary)', fontWeight: 700 }}>PDF</span>
+              <span style={{ color: 'var(--demo-brand)', fontWeight: 700 }}>PDF</span>
               {m.attachment}
             </span>
           )}
@@ -196,8 +196,8 @@ function Composer() {
         style={{
           fontSize: 13,
           fontWeight: 600,
-          color: 'var(--ds-on-primary)',
-          background: 'var(--ds-primary)',
+          color: 'var(--demo-on-brand)',
+          background: 'var(--demo-brand)',
           padding: '5px 12px',
           borderRadius: 'var(--ds-radius-md)',
           flexShrink: 0,

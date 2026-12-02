@@ -17,24 +17,24 @@
   margin: 0 auto;
 }
 .h1 {
-  font-size: var(--ds-display-1);
-  line-height: var(--ds-leading-display);
-  letter-spacing: var(--ds-track-display);
-  font-weight: var(--ds-display-weight);
+  font-size: var(--harbour-display-1);
+  line-height: var(--harbour-leading-display);
+  letter-spacing: var(--harbour-track-display);
+  font-weight: var(--harbour-display-weight);
   margin: 0;
   max-width: 14ch;
 }
 .h2 {
-  font-size: var(--ds-display-2);
-  line-height: var(--ds-leading-display-2);
-  letter-spacing: var(--ds-track-display-2);
-  font-weight: var(--ds-display-weight);
+  font-size: var(--harbour-display-2);
+  line-height: var(--harbour-leading-display-2);
+  letter-spacing: var(--harbour-track-display-2);
+  font-weight: var(--harbour-display-weight);
   margin: 0;
   max-width: 16ch;
 }
 .line {
-  font-size: var(--ds-text-lead);
-  line-height: var(--ds-leading-lead);
+  font-size: var(--harbour-text-lead);
+  line-height: var(--harbour-leading-lead);
   max-width: 56ch;
   margin: 24px 0 0;
   color: var(--ds-text-2);
@@ -93,20 +93,20 @@
 /* ---- Stage: motion enhancement ---- */
 .track {
   position: relative;
-  background: var(--ds-stage-bg);
+  background: var(--harbour-stage-bg);
 }
 .stage {
   position: sticky;
   top: 0;
   height: 100svh;
   overflow: hidden;
-  background: var(--ds-stage-bg);
-  color: var(--ds-stage-text);
+  background: var(--harbour-stage-bg);
+  color: var(--harbour-stage-text);
 }
 .copy {
   position: absolute;
-  left: var(--ds-stage-frame);
-  right: var(--ds-stage-frame);
+  left: var(--harbour-stage-frame);
+  right: var(--harbour-stage-frame);
   top: 0;
   bottom: 0;
   display: flex;
@@ -120,21 +120,21 @@
    heading at any scroll position. */
 @media (min-width: 900px) {
   .copy {
-    right: calc(var(--ds-capture-hold-min) + 4vw + 3vw);
+    right: calc(var(--harbour-capture-hold-min) + 4vw + 3vw);
   }
   .copy .h2 {
-    font-size: min(var(--ds-display-2), 3.2vw);
+    font-size: min(var(--harbour-display-2), 3.2vw);
   }
   .copy.copyHero {
-    right: var(--ds-stage-frame);
+    right: var(--harbour-stage-frame);
   }
 }
 .copy .h1,
 .copy .h2 {
-  color: var(--ds-stage-text);
+  color: var(--harbour-stage-text);
 }
 .copy .line {
-  color: var(--ds-stage-text-2);
+  color: var(--harbour-stage-text-2);
 }
 .copy a,
 .copy button {
@@ -142,23 +142,23 @@
 }
 .btnSun {
   composes: btn;
-  background: var(--ds-signal);
-  color: var(--ds-signal-ink);
+  background: var(--harbour-signal);
+  color: var(--harbour-signal-ink);
   border: 0;
   cursor: pointer;
   font-family: inherit;
 }
 .btnSun:hover {
-  background: var(--ds-signal-hover);
+  background: var(--harbour-signal-hover);
 }
 .btnSunGhost {
   composes: btn;
-  background: var(--ds-stage-surface);
-  color: var(--ds-stage-text);
+  background: var(--harbour-stage-surface);
+  color: var(--harbour-stage-text);
 }
 .btnSun:focus-visible,
 .btnSunGhost:focus-visible {
-  outline: 2px solid var(--ds-signal);
+  outline: 2px solid var(--harbour-signal);
   outline-offset: 2px;
 }
 /* The one neutral scrim under text on footage: 0.70 holds 5.4:1 over white ice. */
@@ -199,7 +199,7 @@
 .scrim {
   position: absolute;
   inset: 0;
-  background: var(--ds-stage-scrim);
+  background: var(--harbour-stage-scrim);
   pointer-events: none;
 }
 
@@ -207,14 +207,14 @@
 .map {
   position: absolute;
   /* On the copy's margin, so the stage and the page share one frame. */
-  left: var(--ds-stage-frame);
-  bottom: var(--ds-threadmap-inset);
-  width: var(--ds-threadmap-w);
-  min-height: var(--ds-threadmap-h);
+  left: var(--harbour-stage-frame);
+  bottom: var(--harbour-threadmap-inset);
+  width: var(--harbour-threadmap-w);
+  min-height: var(--harbour-threadmap-h);
   box-sizing: border-box;
   padding: 12px;
-  background: var(--ds-stage-surface);
-  border-radius: var(--ds-capture-radius);
+  background: var(--harbour-stage-surface);
+  border-radius: var(--harbour-capture-radius);
   z-index: 3;
 }
 .mapList {
@@ -234,10 +234,10 @@
   background: transparent;
   border: 0;
   padding: 0;
-  color: var(--ds-stage-text-2);
-  font-family: var(--ds-telemetry-font);
-  font-size: var(--ds-telemetry-size);
-  line-height: var(--ds-telemetry-leading);
+  color: var(--harbour-stage-text-2);
+  font-family: var(--harbour-telemetry-font);
+  font-size: var(--harbour-telemetry-size);
+  line-height: var(--harbour-telemetry-leading);
   font-variant-numeric: tabular-nums;
   cursor: pointer;
   text-align: left;
@@ -247,35 +247,35 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--ds-stage-line);
+  background: var(--harbour-stage-line);
   flex: none;
 }
 .mapNode:focus-visible {
-  outline: 2px solid var(--ds-signal);
+  outline: 2px solid var(--harbour-signal);
   outline-offset: 2px;
 }
 .mapNodeOn {
-  color: var(--ds-stage-text);
+  color: var(--harbour-stage-text);
   font-weight: 700;
 }
 .mapNodeOn::before {
   width: 10px;
   height: 10px;
-  background: var(--ds-signal);
+  background: var(--harbour-signal);
 }
 
 /* Telemetry strip: bottom right, sans, tabular figures. */
 .telemetry {
   position: absolute;
-  right: var(--ds-stage-frame);
-  bottom: var(--ds-threadmap-inset);
+  right: var(--harbour-stage-frame);
+  bottom: var(--harbour-threadmap-inset);
   margin: 0;
-  font-family: var(--ds-telemetry-font);
-  font-size: var(--ds-telemetry-size);
-  line-height: var(--ds-telemetry-leading);
-  letter-spacing: var(--ds-telemetry-track);
+  font-family: var(--harbour-telemetry-font);
+  font-size: var(--harbour-telemetry-size);
+  line-height: var(--harbour-telemetry-leading);
+  letter-spacing: var(--harbour-telemetry-track);
   font-variant-numeric: tabular-nums;
-  color: var(--ds-telemetry-color);
+  color: var(--harbour-telemetry-color);
   z-index: 3;
 }
 
@@ -287,20 +287,20 @@
   display: block;
   width: 100%;
   height: auto;
-  border-radius: var(--ds-capture-radius);
+  border-radius: var(--harbour-capture-radius);
 }
 .captureNote {
   margin-top: 8px;
-  font-family: var(--ds-telemetry-font);
-  font-size: var(--ds-telemetry-size);
-  line-height: var(--ds-telemetry-leading);
+  font-family: var(--harbour-telemetry-font);
+  font-size: var(--harbour-telemetry-size);
+  line-height: var(--harbour-telemetry-leading);
   color: var(--ds-text-3);
 }
 .stageCapture {
   position: absolute;
   right: 4vw;
   top: 50%;
-  width: var(--ds-capture-hold-min);
+  width: var(--harbour-capture-hold-min);
   margin: 0;
   transform: translateY(-50%);
   z-index: 2;
@@ -325,7 +325,7 @@
   bottom: 0;
   height: fit-content;
   margin: auto 0;
-  width: var(--ds-capture-hold-min);
+  width: var(--harbour-capture-hold-min);
   z-index: 2;
   visibility: hidden;
   transform-origin: 50% 50%;
@@ -336,7 +336,7 @@
 }
 .stageCapture .captureNote,
 .stageLift .captureNote {
-  color: var(--ds-telemetry-color);
+  color: var(--harbour-telemetry-color);
 }
 /* Tablet: copy at the top, capture below it, the stop list gives way to the telemetry line. */
 @media (max-width: 899px) {
@@ -348,7 +348,7 @@
     left: 24px;
     right: 24px;
     top: auto;
-    bottom: calc(var(--ds-threadmap-inset) + 32px);
+    bottom: calc(var(--harbour-threadmap-inset) + 32px);
     width: auto;
     transform: none;
   }
@@ -356,7 +356,7 @@
     left: 24px;
     right: 24px;
     top: auto;
-    bottom: calc(var(--ds-threadmap-inset) + 32px);
+    bottom: calc(var(--harbour-threadmap-inset) + 32px);
     margin: 0;
     width: auto;
   }

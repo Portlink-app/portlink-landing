@@ -27,7 +27,7 @@ export type SpotlightRegion = { x: number; y: number; w: number; h: number }
  * so that is what it declares. Lazy images lead with `auto`: the browser then uses the laid-out
  * width, whatever the column (HTML `sizes=auto`, Chromium 126+). The rest is the fallback for
  * engines without `auto` and for the eager camera image: the box from its column span on the grid
- * contract (`--ds-container` 1 280, 32 px gutters, 24 px gaps from 1024; one column below), capped
+ * contract (`--landing-container` 1 280, 32 px gutters, 24 px gaps from 1024; one column below), capped
  * at `maxPx` for phone frames. Below 640 px (and below 1 120 px container width for wide captures)
  * the raster is hidden behind its coded surface, so 1px.
  */

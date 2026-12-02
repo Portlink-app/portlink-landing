@@ -82,6 +82,34 @@ export function scanTailwindArbitraryValues(relFile, source) {
   return hits;
 }
 
+export function scanUndefinedDsRefs(relFile, source, definedTokens) {
+  const isCss = relFile.endsWith(".css");
+  const clean = stripComments(source, isCss);
+  const hits = [];
+  for (const m of clean.matchAll(/var\(\s*(--(?:ds|wh-lane)-[a-zA-Z0-9_-]+)/g)) {
+    const token = m[1];
+    if (!definedTokens.has(token)) {
+      const line = clean.slice(0, m.index).split("\n").length;
+      hits.push(`${relFile}:${line} references undefined ${token}`);
+    }
+  }
+  return hits;
+}
+
+export function scanBrandScopeWithoutDarkTheme(relFile, source) {
+  if (!/\.(tsx|jsx)$/.test(relFile)) return [];
+  const clean = stripComments(source, false);
+  const hits = [];
+  for (const m of clean.matchAll(/<[a-zA-Z][^>]*data-ds-scope=(?:"brand"|'brand'|\{[^}]*['"]brand['"][^}]*\})[^>]*>/g)) {
+    const tag = m[0];
+    if (!/\bdata-theme\s*=/.test(tag)) {
+      const line = clean.slice(0, m.index).split("\n").length;
+      hits.push(`${relFile}:${line} sets data-ds-scope="brand" without data-theme="dark"`);
+    }
+  }
+  return hits;
+}
+
 function walkFiles(dir, out = []) {
   if (!existsSync(dir)) return out;
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -136,11 +164,30 @@ function runSelftest() {
     "fail arm failed: Tailwind arbitrary literal values (bg-[#...], p-[14px], hover:text-[18px]) were not all caught"
   );
 
+  // Pass & fail arms: undefined --ds-* references and dark brand scope without data-theme
+  const sampleDefined = new Set(["--ds-accent", "--ds-text-1"]);
+  check(
+    scanUndefinedDsRefs("components/Ok.css", ".ok { color: var(--ds-accent); }", sampleDefined).length === 0,
+    "pass arm failed: defined --ds-accent triggered undefined ref check"
+  );
+  check(
+    scanUndefinedDsRefs("components/Bad.css", ".bad { color: var(--ds-on-brand); }", sampleDefined).length === 1,
+    "fail arm failed: retired --ds-on-brand reference was missed"
+  );
+  check(
+    scanBrandScopeWithoutDarkTheme("components/Ok.tsx", '<section data-ds-scope="brand" data-theme="dark">hi</section>').length === 0,
+    "pass arm failed: brand scope with data-theme=\"dark\" triggered check"
+  );
+  check(
+    scanBrandScopeWithoutDarkTheme("components/Bad.tsx", '<section className="cs-hero" data-ds-scope="brand">hi</section>').length === 1,
+    "fail arm failed: data-ds-scope=\"brand\" without data-theme was missed"
+  );
+
   if (failures.length) {
     console.error(`[ds-guard] selftest FAIL:\n  ${failures.join("\n  ")}`);
     process.exit(1);
   }
-  console.log("[ds-guard] selftest ok (4 pass cases + 4 fail cases verified)");
+  console.log("[ds-guard] selftest ok (6 pass cases + 6 fail cases verified)");
 }
 
 function fail(msg) {
@@ -188,13 +235,24 @@ function main() {
     return rel !== "app/_ds/tokens.d14.css";
   });
 
+  const definedTokens = new Set(
+    [
+      ...(readFileSync(D14_OUT, "utf8").matchAll(/(--(?:ds|wh-lane)-[a-zA-Z0-9_-]+)\s*:/g)),
+      ...(readFileSync(path.join(VENDOR_DIR, "tokens.css"), "utf8").matchAll(/(--(?:ds|wh-lane)-[a-zA-Z0-9_-]+)\s*:/g)),
+    ].map((m) => m[1])
+  );
+
   const dsDefViolations = [];
   const twArbitraryViolations = [];
+  const undefinedDsRefViolations = [];
+  const brandScopeViolations = [];
   for (const abs of files) {
     const rel = path.relative(ROOT, abs).split(path.sep).join("/");
     const src = readFileSync(abs, "utf8");
     dsDefViolations.push(...scanDownstreamTokenDefs(rel, src));
     twArbitraryViolations.push(...scanTailwindArbitraryValues(rel, src));
+    undefinedDsRefViolations.push(...scanUndefinedDsRefs(rel, src, definedTokens));
+    brandScopeViolations.push(...scanBrandScopeWithoutDarkTheme(rel, src));
   }
 
   if (dsDefViolations.length) {
@@ -207,11 +265,21 @@ function main() {
       `Tailwind arbitrary literal values found in app/ or components/ (use @portlink/tokens semantic roles):\n  ${twArbitraryViolations.join("\n  ")}`
     );
   }
+  if (undefinedDsRefViolations.length) {
+    fail(
+      `undefined --ds-* or --wh-lane-* references found in app/ or components/:\n  ${undefinedDsRefViolations.join("\n  ")}`
+    );
+  }
+  if (brandScopeViolations.length) {
+    fail(
+      `data-ds-scope="brand" without data-theme="dark" found (breaks dark D14 semantic tokens on navy ground):\n  ${brandScopeViolations.join("\n  ")}`
+    );
+  }
 
   const pkg = JSON.parse(readFileSync(path.join(VENDOR_DIR, "package.json"), "utf8"));
   if (!QUIET) {
     console.log(
-      `[ds-guard] ok: @portlink/tokens ${pkg.version} verified, tokens.d14.css fresh, 0 downstream --ds-* defs, 0 Tailwind arbitrary literals (${files.length} files scanned)`
+      `[ds-guard] ok: @portlink/tokens ${pkg.version} verified, tokens.d14.css fresh, 0 downstream --ds-* defs, 0 undefined --ds-* refs, 0 unthemed brand scopes, 0 Tailwind arbitrary literals (${files.length} files scanned)`
     );
   }
 }

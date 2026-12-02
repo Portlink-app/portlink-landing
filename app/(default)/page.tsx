@@ -2,13 +2,14 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import UnifiedShell from '@/components/unified/UnifiedShell'
 import Showreel from '@/components/showreel/Showreel'
-import ProductEvidence from '@/components/unified/ProductEvidence'
 import EmbarkDeparturesSurface from '@/components/embark-surfaces/EmbarkDeparturesSurface'
+import PlatformDeploymentSurface from '@/components/platform-surfaces/PlatformDeploymentSurface'
+import PlatformReadinessSurface from '@/components/platform-surfaces/PlatformReadinessSurface'
+import WheelhouseBoardSurface from '@/components/wheelhouse-surfaces/WheelhouseBoardSurface'
 import ContextualGallery from '@/components/unified/ContextualGallery'
 import AccessSection from '@/components/sections/AccessSection'
 import PlatformExplorer from '@/components/scenes/PlatformExplorer'
 import TeamProofSection from '@/components/sections/TeamProofSection'
-import { UNIFIED_MEDIA } from '@/lib/unified-media'
 import ProductMark from '@/components/brand/ProductMark'
 import { PRODUCT_MARKS } from '@/lib/brand/product-marks'
 import { robotsFor } from '@/lib/routes'
@@ -49,21 +50,18 @@ export default function Home() {
       cta: tHome('suitePlatformCta'),
       title: tHome('suitePlatformTitle'),
       body: tHome('suitePlatformBody'),
-      asset: UNIFIED_MEDIA.readiness,
     },
     {
       product: 'embark',
       cta: tHome('suiteEmbarkCta'),
       title: tHome('suiteEmbarkTitle'),
       body: tHome('suiteEmbarkBody'),
-      asset: UNIFIED_MEDIA.departures,
     },
     {
       product: 'wheelhouse',
       cta: tHome('suiteWheelhouseCta'),
       title: tHome('suiteWheelhouseTitle'),
       body: tHome('suiteWheelhouseBody'),
-      asset: UNIFIED_MEDIA.wheelhouseBoard,
     },
   ] as const
 
@@ -138,8 +136,16 @@ export default function Home() {
                   <EmbarkDeparturesSurface compact />
                   <figcaption>{tHome('suiteEmbarkCaption')}</figcaption>
                 </figure>
+              ) : product.product === 'platform' ? (
+                <figure className="unified-evidence">
+                  <PlatformReadinessSurface compact />
+                  <figcaption>Portlink Platform port-call readiness. Live interactive preview.</figcaption>
+                </figure>
               ) : (
-                <ProductEvidence asset={product.asset} span={12} />
+                <figure className="unified-evidence">
+                  <WheelhouseBoardSurface compact />
+                  <figcaption>Wheelhouse port operations board. Live interactive preview.</figcaption>
+                </figure>
               )}
             </article>
           ))}
@@ -164,7 +170,10 @@ export default function Home() {
           {roles.map(([label, href, text]) => <li key={href}><Link href={href}>{label}</Link><p>{text}</p></li>)}
         </ul>
         <div className="u-figures-single">
-          <ProductEvidence asset={UNIFIED_MEDIA.deployment} span={12} />
+          <figure className="unified-evidence">
+            <PlatformDeploymentSurface compact />
+            <figcaption>Season deployment and multi-vessel readiness. Live interactive preview.</figcaption>
+          </figure>
         </div>
       </div>
     </section>

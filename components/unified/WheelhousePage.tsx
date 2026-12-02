@@ -6,16 +6,15 @@ import UnifiedShell from './UnifiedShell'
 import Hero from './Hero'
 import AccessSection from '@/components/sections/AccessSection'
 import CameraStage from './CameraStage'
-import ProductEvidence from './ProductEvidence'
 import ContextualGallery from './ContextualGallery'
 import { WheelhouseAutomationSample } from '@/components/product/WheelhouseAutomationSample'
 import InlineBrandBar from '@/components/brand/InlineBrandBar'
-import { UNIFIED_MEDIA } from '@/lib/unified-media'
-import CaptureFrame from '@/components/unified/CaptureFrame'
+import WheelhouseCalendarSurface from '@/components/wheelhouse-surfaces/WheelhouseCalendarSurface'
+import WheelhouseMobileSurface from '@/components/wheelhouse-surfaces/WheelhouseMobileSurface'
+import WheelhousePipelineSurface from '@/components/wheelhouse-surfaces/WheelhousePipelineSurface'
+import WheelhouseTimelineSurface from '@/components/wheelhouse-surfaces/WheelhouseTimelineSurface'
 import { getActiveLocale, getServerTranslator } from '@/lib/i18n/request-locale'
 import { localizeHref } from '@/lib/i18n/routing'
-
-const mobile = UNIFIED_MEDIA.wheelhouseMobile
 
 export default function WheelhousePage() {
   const locale = getActiveLocale()
@@ -24,7 +23,8 @@ export default function WheelhousePage() {
 
   return <UnifiedShell>
     <Hero product="wheelhouse" title={t('heroTitle')} description={t('heroDesc')} explore={{ href: '#views', label: t('heroExplore') }}>
-      <CameraStage asset={UNIFIED_MEDIA.wheelhouseBoard} steps={[
+      <InlineBrandBar placeholder="Nordkyst Cruise Line" />
+      <CameraStage liveSurface="wheelhouse-board" caption="Wheelhouse port operations board. Live interactive preview." steps={[
         { title: t('step1Title'), body: t('step1Body'), region: { x: 0.18, y: 0.16, w: 0.55, h: 0.14 } },
         { title: t('step2Title'), body: t('step2Body'), region: { x: 0.19, y: 0.3, w: 0.41, h: 0.56 } },
         { title: t('step3Title'), body: t('step3Body'), region: { x: 0.6, y: 0.3, w: 0.4, h: 0.56 } },
@@ -103,8 +103,14 @@ export default function WheelhousePage() {
           <p>{t('viewsLead')}</p>
         </div>
         <div className="u-figures">
-          <ProductEvidence asset={UNIFIED_MEDIA.wheelhouseTimeline} span={6} />
-          <ProductEvidence asset={UNIFIED_MEDIA.wheelhouseCalendar} span={6} />
+          <figure className="unified-evidence">
+            <WheelhouseTimelineSurface compact />
+            <figcaption>Wheelhouse point-scheduled timeline. Live interactive preview.</figcaption>
+          </figure>
+          <figure className="unified-evidence">
+            <WheelhouseCalendarSurface compact />
+            <figcaption>Wheelhouse monthly calendar view. Live interactive preview.</figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -115,7 +121,10 @@ export default function WheelhousePage() {
           <h2 id="pipeline-title">{t('pipelineTitle')}</h2>
           <p>{t('pipelineLead')}</p>
         </div>
-        <ProductEvidence asset={UNIFIED_MEDIA.wheelhousePipeline} span={6} />
+        <figure className="unified-evidence">
+          <WheelhousePipelineSurface compact />
+          <figcaption>Wheelhouse commercial pipeline in native currencies. Live interactive preview.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -126,9 +135,9 @@ export default function WheelhousePage() {
           <p className="u-status">{t('iphoneStatus')}</p>
           <p>{t('iphoneBody')}</p>
         </div>
-        <figure className="u-phone u-phone--scroll">
-          <CaptureFrame asset={mobile} frameRatio={10 / 16} maxPx={320} />
-          <figcaption>{mobile.caption}</figcaption>
+        <figure className="u-phone">
+          <WheelhouseMobileSurface />
+          <figcaption>Wheelhouse mobile web workspace in a phone browser. Live interactive preview.</figcaption>
         </figure>
       </div>
     </section>

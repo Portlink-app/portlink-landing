@@ -2,10 +2,11 @@
 
 import { useState } from 'react'
 import { ArrowRight, Film as FilmIcon, Layers, MonitorPlay, ShoppingBag } from 'lucide-react'
-import Film from '@/components/clone/Film'
-import { PORTLINK_D14_ASSETS } from '@/components/product/d14Assets'
 import EmbarkDispatchSurface from '@/components/embark-surfaces/EmbarkDispatchSurface'
 import EmbarkWidgetInvoicesSurface from '@/components/embark-surfaces/EmbarkWidgetInvoicesSurface'
+import PlatformDeploymentSurface from '@/components/platform-surfaces/PlatformDeploymentSurface'
+import PlatformGangwayMobileSurface from '@/components/platform-surfaces/PlatformGangwayMobileSurface'
+import PlatformVoyageSurface from '@/components/platform-surfaces/PlatformVoyageSurface'
 import {
   EmbarkCruiseTradeBridge,
   EmbarkQuayCheckInSample,
@@ -15,9 +16,6 @@ import {
   PortlinkPdaFdaDiffSample,
 } from '@/components/product/PortlinkLiveWorkspaceSample'
 import EmbarkWidgetPreview from '@/components/embark-verticals/EmbarkWidgetPreview'
-import CaptureFrame from '@/components/unified/CaptureFrame'
-import ProductEvidence from '@/components/unified/ProductEvidence'
-import { UNIFIED_MEDIA } from '@/lib/unified-media'
 import type { AcquisitionAudience, AcquisitionProduct } from '@/lib/acquisition-preferences'
 import type { VerticalWidgetScenario } from '@/lib/embark-verticals/types'
 import type { DemoRecord } from './journey-content'
@@ -148,16 +146,7 @@ export default function ProductFragment({
             <PortlinkLiveWorkspaceSample />
           ) : (
             <figure className="unified-evidence">
-              <CaptureFrame asset={UNIFIED_MEDIA.voyage}>
-                <Film
-                  src={PORTLINK_D14_ASSETS.ch3VoyageAis.filmBase}
-                  poster={PORTLINK_D14_ASSETS.ch3VoyageAis.desktop}
-                  alt={UNIFIED_MEDIA.voyage.alt}
-                  width={PORTLINK_D14_ASSETS.ch3VoyageAis.width}
-                  height={PORTLINK_D14_ASSETS.ch3VoyageAis.height}
-                  className="u-film-media"
-                />
-              </CaptureFrame>
+              <PlatformVoyageSurface compact />
               <figcaption>Portlink Platform voyage planning. Historical demonstration data.</figcaption>
             </figure>
           )}
@@ -185,7 +174,7 @@ export default function ProductFragment({
               onClick={() => setPlatformCoordTab('captures')}
             >
               <MonitorPlay size={15} aria-hidden="true" />
-              Product captures
+              Product screens
             </button>
           </div>
 
@@ -194,14 +183,13 @@ export default function ProductFragment({
           ) : (
             <div className="u-fragment-pair">
               <figure className="u-phone">
-                <CaptureFrame
-                  asset={UNIFIED_MEDIA.gangway}
-                  frameRatio={UNIFIED_MEDIA.gangway.width / UNIFIED_MEDIA.gangway.height}
-                  maxPx={390}
-                />
-                <figcaption>{UNIFIED_MEDIA.gangway.caption}</figcaption>
+                <PlatformGangwayMobileSurface />
+                <figcaption>On-board departure report and dual gangway sign-off. Live interactive preview.</figcaption>
               </figure>
-              <ProductEvidence asset={UNIFIED_MEDIA.deployment} />
+              <figure className="unified-evidence">
+                <PlatformDeploymentSurface compact />
+                <figcaption>Season deployment and multi-vessel readiness. Live interactive preview.</figcaption>
+              </figure>
             </div>
           )}
         </div>

@@ -14,6 +14,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useMotionAllowed } from '@/components/film/useFilm'
 import CaptureFrame from '@/components/unified/CaptureFrame'
 import EmbarkDeparturesSurface from '@/components/embark-surfaces/EmbarkDeparturesSurface'
+import PlatformReadinessSurface from '@/components/platform-surfaces/PlatformReadinessSurface'
+import WheelhouseBoardSurface from '@/components/wheelhouse-surfaces/WheelhouseBoardSurface'
 import { isSharp, type ProductEvidence } from '@/lib/unified-media'
 
 export type CameraStep = { title: string; body: string; region: { x: number; y: number; w: number; h: number } }
@@ -28,7 +30,7 @@ export default function CameraStage({
   steps,
 }: {
   asset?: ProductEvidence
-  liveSurface?: 'embark-departures'
+  liveSurface?: 'embark-departures' | 'platform-readiness' | 'wheelhouse-board'
   caption?: string
   steps: CameraStep[]
 }) {
@@ -95,6 +97,14 @@ export default function CameraStage({
             {liveSurface === 'embark-departures' ? (
               <div className="u-camera-live">
                 <EmbarkDeparturesSurface activeStep={activeStep} />
+              </div>
+            ) : liveSurface === 'platform-readiness' ? (
+              <div className="u-camera-live">
+                <PlatformReadinessSurface activeStep={activeStep} />
+              </div>
+            ) : liveSurface === 'wheelhouse-board' ? (
+              <div className="u-camera-live">
+                <WheelhouseBoardSurface activeStep={activeStep} />
               </div>
             ) : asset ? (
               <CaptureFrame asset={asset} focus={centre(steps[0].region)} spotlight={pan ? steps[0].region : undefined} eager />

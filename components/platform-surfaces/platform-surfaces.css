@@ -82,7 +82,7 @@
   min-height: 36px;
 }
 
-[data-unified] .unified-evidence .pl-shell img,
+[data-unified] .unified-evidence .pl-shell img:not(.pl-voyage-map-media),
 [data-unified] .u-phone .pl-phone img {
   width: auto;
   max-width: 100%;
@@ -828,6 +828,7 @@
  * (x: 18.33%..74.65%, y: 19.56%..90.67%) so only the real nautical chart shows inside
  * our live React D14 shell, keeping underlying media >= 1220px wide for sharp >= 11px labels.
  */
+[data-unified] .unified-evidence .pl-shell .pl-voyage-map-media,
 [data-unified] .pl-shell .pl-voyage-map-media,
 .pl-voyage-map-media {
   position: absolute;

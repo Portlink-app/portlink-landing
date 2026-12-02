@@ -106,7 +106,7 @@ html[data-motion="off"] .bp[open] .bp-body { animation: none; }
 .bp .bp-swatches .bp-custom > span { background: rgb(255 255 255 / 0.14); }
 .bp-custom input[type="color"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; border: 0; padding: 0; }
 .bp .bp-error { margin: 0; font-size: 13px; color: var(--bp-danger); }
-.bp-actions { display: flex; justify-content: space-between; gap: 8px; }
+.bp-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .bp .bp-actions :is(.bp-reset, .bp-done) {
   min-height: 44px;
   padding: 0 16px;

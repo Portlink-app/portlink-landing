@@ -121,6 +121,7 @@
 [data-unified] .doc-switcher {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: var(--pl-space-2);
   margin-top: var(--pl-space-6);
 }
@@ -193,6 +194,10 @@
   font-weight: 600;
 }
 
+[data-unified] .doc-search-clear:hover {
+  background: var(--ds-border-subtle);
+}
+
 [data-unified] .doc-search-status {
   margin-top: var(--pl-space-3);
   font-size: var(--type-small);
@@ -246,6 +251,7 @@
 [data-unified] .doc-jump {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: var(--pl-space-2);
   margin-top: var(--pl-space-5);
 }
@@ -1066,14 +1072,6 @@
   align-items: center;
   gap: var(--pl-space-5);
   margin-top: var(--pl-space-6);
-}
-
-[data-unified] .doc-cta-actions .commit-action {
-  display: inline-flex;
-  align-items: center;
-  padding: var(--pl-space-3) var(--pl-space-5);
-  font-weight: 600;
-  text-decoration: none;
 }
 
 @media (max-width: 767px) {

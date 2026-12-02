@@ -35,8 +35,12 @@ const RADII = new Set([0, 4, 8, 12, 16])
  *  correction 28.11.2026: every page on the new design). The bodies still kept as they are
  *  (components/seatrade/*, InnovasjonNorgeSection and the /harbour/ film) stay out until rebuilt. */
 export const SCOPE = [
+  'app/globals.css',
   'app/master-palette.css',
+  'app/(default)/(product)/product.css',
   'components/unified', 'components/showreel', 'components/product', 'components/brand',
+  'components/platform-surfaces', 'components/embark-surfaces', 'components/i18n',
+  'components/acquisition/ProductJourney.module.css',
   'components/sections/AccessSection.tsx', 'components/sections/AccessSection.module.css',
   'components/sections/TeamProofSection.tsx', 'components/sections/TeamProofSection.module.css',
   'components/scenes/PlatformExplorer.tsx', 'components/scenes/PlatformExplorer.module.css',

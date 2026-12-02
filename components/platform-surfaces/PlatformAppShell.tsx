@@ -196,19 +196,19 @@ export default function PlatformAppShell({
 
         <div className="pl-main">
           <div className="pl-topbar">
-            <div className="pl-breadcrumb">
+            <div className="pls-breadcrumb">
               <span className="pl-mobile-mark">
                 <ProductMark product={product} size={18} showName={false} />
               </span>
-              <span className="pl-breadcrumb-company">
+              <span className="pls-breadcrumb-company">
                 <VisitorName fallback="Nordkyst Cruise Line" />
               </span>
-              <span className="pl-breadcrumb-sep" aria-hidden="true">/</span>
-              <span className="pl-breadcrumb-section">{sectionLabel}</span>
+              <span className="pls-breadcrumb-sep" aria-hidden="true">/</span>
+              <span className="pls-breadcrumb-section">{sectionLabel}</span>
               {contextLabel && (
                 <>
-                  <span className="pl-breadcrumb-sep pl-breadcrumb-ext" aria-hidden="true">/</span>
-                  <span className="pl-breadcrumb-context pl-breadcrumb-ext">{contextLabel}</span>
+                  <span className="pls-breadcrumb-sep pls-breadcrumb-ext" aria-hidden="true">/</span>
+                  <span className="pls-breadcrumb-context pls-breadcrumb-ext">{contextLabel}</span>
                 </>
               )}
             </div>

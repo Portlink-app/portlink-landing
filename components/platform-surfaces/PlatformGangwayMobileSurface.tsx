@@ -29,7 +29,7 @@ export default function PlatformGangwayMobileSurface() {
           <ChevronLeft size={16} aria-hidden="true" />
           Port calls / Bergen
         </span>
-        <span className="pl-chip pl-chip--ok">6 / 6 reviewed</span>
+        <span className="pls-chip pls-chip--ok">6 / 6 reviewed</span>
       </div>
 
       <div className="pl-phone-card">
@@ -58,7 +58,7 @@ export default function PlatformGangwayMobileSurface() {
                 <strong>{svc.name}</strong>
                 <span>{svc.detail}</span>
               </div>
-              <span className={`pl-chip pl-chip--${svc.tone} pl-mono`}>
+              <span className={`pls-chip pls-chip--${svc.tone} pl-mono`}>
                 {formatNokWhole(svc.amountNok)}
               </span>
             </div>

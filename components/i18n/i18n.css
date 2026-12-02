@@ -35,7 +35,7 @@
 }
 
 .pl-lang-trigger:focus-visible {
-  outline: 2px solid var(--ds-accent, #176d7a);
+  outline: 2px solid var(--ds-focus);
   outline-offset: 2px;
 }
 
@@ -130,9 +130,13 @@
 }
 
 .pl-lang-search:focus {
-  outline: 2px solid var(--ds-accent, #176d7a);
+  background: var(--ds-surface-1, #ffffff);
+}
+
+.pl-lang-search:focus-visible {
+  outline: 2px solid var(--ds-focus);
   outline-offset: -1px;
-  background: #ffffff;
+  background: var(--ds-surface-1, #ffffff);
 }
 
 .pl-lang-list {

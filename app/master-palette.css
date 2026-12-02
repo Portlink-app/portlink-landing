@@ -86,7 +86,7 @@
 
   --ds-focus: #4b53c2;
   --ds-success: #217632;
-  --ds-warning: #f9ad26;
+  --ds-warning: #8c5a18;
   --ds-danger: #b91c1c;
   --ds-info: #4b53c2;
 
@@ -200,16 +200,32 @@
 }
 
 [data-unified] .commit-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
   background: var(--ds-primary);
   color: var(--ds-on-primary);
   border: 1px solid transparent;
   border-radius: var(--ds-radius-md);
   min-height: 44px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
 }
 
-[data-unified] .commit-action:hover {
+[data-unified] .commit-action:hover:not(:disabled) {
   text-decoration: underline;
   text-underline-offset: 0.2em;
+}
+
+[data-unified] .commit-action:disabled {
+  background: var(--ds-surface-3);
+  color: var(--ds-text-2);
+  border-color: var(--ds-border-subtle);
+  cursor: not-allowed;
+  text-decoration: none;
 }
 
 [data-unified] .interactive-link {

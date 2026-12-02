@@ -226,7 +226,7 @@ export default function SiteHeader({ access = '#access' }: { access?: string }) 
       >
         <div className="unified-menu-top">
           <span className="unified-wordmark"><PortlinkWordmark height={24} /></span>
-          <button type="button" onClick={() => setOpen(false)}>{tNav('closeMenu')}</button>
+          <button type="button" className="unified-menu-close" onClick={() => setOpen(false)}>{tNav('closeMenu')}</button>
         </div>
         <nav
           aria-label={tNav('mobileNavAria')}

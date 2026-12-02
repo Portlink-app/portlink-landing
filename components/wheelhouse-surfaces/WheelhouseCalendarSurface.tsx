@@ -33,7 +33,7 @@ export default function WheelhouseCalendarSurface({
       contextLabel="Calendar"
       pageTitle="September 2026"
       pageSubtitle="Board cards plotted by due date across the month"
-      statusBadge={<span className="pl-chip pl-chip--info">Today · Thu 03.09</span>}
+      statusBadge={<span className="pls-chip pls-chip--info">Today · Thu 03.09</span>}
       compact={compact}
       testId="wheelhouse-calendar-surface"
     >

@@ -54,6 +54,20 @@ export const VELA_NORDIC = {
   partnerStatus: 'Founding DMC partner',
   accreditations: ['Børsen Gazelle 2026', 'Associate Member of FCCA & AECO'] as const,
   photoCredit: 'Photography: Jolly Schwarz / Vela Nordic',
+  /** Audit provenance tying every public claim to live Portlink Platform code and verified workspace counts (02.12.2026). */
+  verifiedAgainst: {
+    auditedAt: '2026-12-02',
+    platformCommit: '4fcf72ca5',
+    workspaceId: '70b5a108-68af-4316-9f5b-5350fa693820',
+    liveCounts: {
+      excursions: 173,
+      greenlandPorts: 26,
+      contacts: 251,
+      costLinesDkk: 56,
+      wheelhouseBoards: 2,
+      activeProposalLinks: 1,
+    },
+  },
   founder: {
     name: 'Karoline Handberg',
     role: 'Founder, Vela Nordic',
@@ -76,20 +90,20 @@ export const VELA_NORDIC = {
   meta: {
     title: 'Vela Nordic Customer Story · Greenland Shorex on Portlink',
     description:
-      'How Vela Nordic manages 173 shore excursions, multi-supplier DKK pricing, per-ship manifests, and 13+ Greenland ports across Portlink Platform, Wheelhouse, and Embark.',
+      'How Vela Nordic manages 173 shore excursions across 26 Greenland ports, multi-supplier DKK pricing, live cruise-line proposals, and Wheelhouse boards on Portlink.',
   },
   hero: {
     title: 'Vela Nordic in Greenland.',
     lead:
-      'From Ilulissat to remote Arctic settlements, Vela Nordic coordinates 173 shore excursions, multi-supplier DKK pricing, and per-ship manifests across Denmark and Greenland.',
+      'From Ilulissat to remote Arctic settlements, Vela Nordic manages 173 shore excursions across 26 Greenland ports with multi-supplier DKK pricing and live cruise-line proposals.',
     primaryCta: 'Book a walkthrough',
     secondaryCta: 'Visit velanordic.com',
   },
   testimonial: {
     pullQuote:
-      "Opening straight onto the live dashboard and printing today's manifest per ship lets each coordinator run their own vessel without chasing spreadsheets. Having our Greenland excursions, DKK supplier breakdowns, and cruise-line proposals in one place matches how we actually operate.",
+      'We imported over 120 Greenland tours straight from spreadsheets into one live workspace. Having our multi-supplier DKK cost breakdowns, cruise-line price tiers, and interactive proposals in one place matches how we actually operate.',
     extendedQuote:
-      'We loaded over 120 Greenland tours straight in by spreadsheet and built out our multi-supplier DKK pricing, cruise-line price tiers, and per-ship manifests together with the Portlink team. When you are coordinating shuttles, boats, local centres, and remote settlements across Greenland, one live workspace beats scattered files every time.',
+      'When you are coordinating local shuttles, boats, museums, and remote settlements across 26 Greenlandic ports, scattered spreadsheets fall behind fast. Building our excursion catalogue, cruise-line RFP exports, and Wheelhouse boards in Portlink keeps Denmark and Ilulissat working from the same record.',
     contextNote:
       'Vela Nordic operates as a founding DMC partner across Denmark and Greenland, with active team workspaces for Karoline Handberg, Freya Tilka, and Navarana.',
   },
@@ -100,19 +114,19 @@ export const VELA_NORDIC = {
       detail: 'Active Greenland and Nordic tours managed in the live Portlink tour catalogue.',
     },
     {
-      value: '13+',
+      value: '26',
       label: 'Greenland ports',
-      detail: 'Ilulissat, Nuuk, Sisimiut, Qaqortoq, Tasiilaq, Ittoqqortoormiit, and remote settlements.',
+      detail: 'Ilulissat, Nuuk, Sisimiut, Qaqortoq, Tasiilaq, Ittoqqortoormiit, Kangerlussuaq, and remote settlements.',
     },
     {
       value: 'DKK',
       label: 'Multi-supplier pricing',
-      detail: 'NET supplier cost breakdowns, cruise-line price tiers, and seasonal RFP expiry tracking.',
+      detail: '56 NET supplier cost lines, cruise-line price tiers, and contract expiry tracking.',
     },
     {
-      value: '3',
-      label: 'Connected products',
-      detail: 'Portlink Platform for shorex operations, Wheelhouse boards, and Embark excursion sharing.',
+      value: '251',
+      label: 'Partner contacts',
+      detail: 'Local suppliers, guides, and cruise-line buyers linked across Platform and Wheelhouse.',
     },
   ] as readonly OperationalFact[],
   ports: [
@@ -122,50 +136,54 @@ export const VELA_NORDIC = {
     'Qaqortoq',
     'Tasiilaq',
     'Ittoqqortoormiit',
+    'Kangerlussuaq',
+    'Qaanaaq',
+    'Upernavik',
     'Nanortalik',
     'Narsaq',
-    'Narsarsuaq',
     'Paamiut',
     'Maniitsoq',
     'Qeqertarsuaq',
     'Uummannaq',
+    'Igaliku',
+    'Qassiarsuk',
   ] as const,
   operationalStory: {
-    heading: 'Built for live ship calls.',
+    heading: 'Built for Arctic shorex.',
     lead:
-      'Every feature Vela uses in Portlink was shaped alongside real Greenlandic shorex delivery, from spreadsheet onboarding to vessel-by-vessel dispatch.',
+      'Vela Nordic shaped Portlink DMC workflows around real Greenlandic shorex delivery, from spreadsheet catalogue import to live cruise-line proposals.',
     milestones: [
       {
         id: 'pricing-proposals',
         title: 'Multi-supplier DKK pricing',
         summary:
-          'Complex shore excursions combine local shuttles, museums, the Icefjord Centre, and UNESCO fees into one clear cruise-line sales price.',
+          'Complex shore excursions combine local shuttles, museums, the Icefjord Centre, and local fees into one clear cruise-line sales price.',
         details: [
-          'NET supplier cost breakdowns in DKK with instant margin visibility.',
-          'Cruise-line-specific price tiers, RFP completeness, and seasonal expiry tracking.',
-          'Interactive cruise-line proposals and order confirmations shared by live link.',
+          'NET supplier cost breakdowns in DKK with instant margin visibility across 56 cost lines.',
+          'Cruise-line price overrides, contract and insurance expiry tracking, and RFP form exports.',
+          'Interactive cruise-line proposal links with live PDF and Excel price-list downloads.',
         ],
       },
       {
-        id: 'ship-manifests',
-        title: 'Per-ship manifests',
+        id: 'catalogue-rotations',
+        title: 'Spreadsheet import and rotations',
         summary:
-          'Coordinators land straight on a live dashboard showing minute-level refresh status and print manifests filtered to their own vessel.',
+          'Vela onboarded over 120 Greenland tours straight from spreadsheets and structures excursions for multi-rotation departures and guest lists.',
         details: [
-          'Per-ship manifest printing so each coordinator manages their assigned ship.',
-          'Structured support for Kaffemik rotations and Open Town whole-ship calls.',
-          'Initial catalogue loaded cleanly via spreadsheet import across 120+ Greenland tours.',
+          'Spreadsheet tour import built directly into workspace onboarding.',
+          'Multi-rotation departure scheduling with per-rotation capacity and weight checks.',
+          'In-app booking confirmations and direct guest-list sharing with cruise lines and operators.',
         ],
       },
       {
         id: 'greenland-network',
-        title: 'Denmark and Greenland',
+        title: 'Denmark and Greenland aligned',
         summary:
-          '251 supplier and partner contacts, Greenlandic port names, and cruise-line project boards keep offices in Denmark and Ilulissat aligned.',
+          '251 supplier and partner contacts, 26 Greenlandic ports, and cruise-line project boards keep offices in Denmark and Ilulissat working off one record.',
         details: [
-          'Full Greenlandic port naming across 13+ ports and remote coastal settlements.',
-          'Wheelhouse boards organised per cruise line across expedition and Disko Bay programmes.',
-          'Shared Embark excursion connectivity reducing duplicate entry with local operators.',
+          'Full Greenlandic port coverage from Disko Bay to Tasiilaq, Qaanaaq, and Ittoqqortoormiit.',
+          'Two active Wheelhouse boards organised around cruise-line programmes across Greenland.',
+          'Embark operator trade enabled on Vela workspace, ready to connect local operators directly.',
         ],
       },
     ] as readonly WorkflowMilestone[],
@@ -234,7 +252,7 @@ export const VELA_NORDIC = {
       href: '/platform/#dmc',
       title: 'Portlink Platform',
       summary:
-        '173 shore excursions, multi-supplier DKK cost breakdowns, cruise-line price tiers, interactive proposals, and per-ship manifest printing.',
+        '173 shore excursions across 26 Greenland ports, 56 multi-supplier DKK cost lines, cruise-line RFP exports, and live interactive proposal links.',
       cta: 'Explore Portlink Platform',
     },
     {
@@ -242,7 +260,7 @@ export const VELA_NORDIC = {
       href: '/wheelhouse/',
       title: 'Wheelhouse',
       summary:
-        'Cruise-line project boards linking Vela teams across Denmark and Ilulissat around Disko Bay and expedition programmes.',
+        'Two active cruise-line project boards connecting Vela teams across Denmark and Ilulissat around Greenland and expedition programmes.',
       cta: 'Explore Wheelhouse',
     },
     {
@@ -250,43 +268,43 @@ export const VELA_NORDIC = {
       href: '/embark/',
       title: 'Embark',
       summary:
-        'Connected local operator excursion sharing so Greenlandic tours flow directly into cruise shorex calls without re-keying departures.',
+        'Excursion call sharing enabled in the shared Portlink suite so local tour operators using Embark can link directly into cruise shorex trade.',
       cta: 'Explore Embark',
     },
   ] as readonly ConnectedProductUsage[],
   homeProof: {
     heading: 'In service with Vela Nordic.',
     summary:
-      'Managing 173 shore excursions and 251 partner contacts across 13+ Greenland ports on Portlink Platform, Wheelhouse, and Embark.',
+      'Managing 173 shore excursions and 251 partner contacts across 26 Greenland ports on Portlink Platform and Wheelhouse.',
     cta: 'Read the Vela Nordic story',
   },
   productStrips: {
     platform: {
       heading: 'Vela Nordic on Platform.',
       summary:
-        'Vela Nordic manages 173 shore excursions, multi-supplier DKK cost breakdowns, interactive cruise-line proposals, and per-ship manifest printing across 13+ Greenland ports.',
-      fact: '173 excursions · 13+ Greenland ports · DKK supplier pricing',
+        'Vela Nordic manages 173 shore excursions across 26 Greenland ports, 56 multi-supplier DKK cost lines, cruise-line RFP exports, and live interactive proposal links.',
+      fact: '173 excursions · 26 Greenland ports · DKK supplier pricing',
       cta: 'Read the Vela Nordic story',
     },
     wheelhouse: {
       heading: 'Vela Nordic on Wheelhouse.',
       summary:
-        'Vela Nordic organises Denmark and Greenland shorex work on dedicated cruise-line boards in Wheelhouse, keeping expedition and Disko Bay programmes aligned across both offices.',
-      fact: 'Denmark & Ilulissat teams · Cruise-line boards · 251 contacts',
+        'Vela Nordic organises Denmark and Greenland shorex work on dedicated cruise-line boards in Wheelhouse, keeping expedition programmes aligned across both offices.',
+      fact: 'Denmark & Ilulissat teams · 2 active boards · 251 contacts',
       cta: 'Read the Vela Nordic story',
     },
     embark: {
-      heading: 'Vela Nordic on Embark.',
+      heading: 'Built to link with DMCs.',
       summary:
-        'With excursion call sharing enabled between Portlink Platform and Embark, Vela Nordic connects Greenlandic boat and kayak operators directly into visiting cruise programmes.',
-      fact: 'Connected operator catalogues · 173 excursions · 13+ Greenland ports',
+        'Founding DMCs like Vela Nordic already run 173 Greenland shore excursions on Portlink Platform with Embark call sharing enabled for direct local operator trade.',
+      fact: '173 DMC excursions · 26 Greenland ports · Embark trade enabled',
       cta: 'Read the Vela Nordic story',
     },
   } as const satisfies Record<ProductKey, ProductStripCopy>,
   walkthrough: {
     heading: 'See Portlink in operation.',
     description:
-      'Walk through the same DMC excursion catalogue, DKK multi-supplier pricing, per-ship manifests, and Wheelhouse boards Vela Nordic runs across Greenland.',
+      'Walk through the same DMC excursion catalogue, DKK multi-supplier pricing, live cruise-line proposals, and Wheelhouse boards Vela Nordic runs across Greenland.',
   },
 } as const
 

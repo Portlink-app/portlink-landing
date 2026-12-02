@@ -18,6 +18,7 @@ export default function CustomerProofSection() {
       id="customer-proof"
       className="u-chapter"
       data-ds-scope="brand"
+      data-theme="dark"
       aria-labelledby="customer-proof-title"
     >
       <div className="unified-wrap cp-home-grid">

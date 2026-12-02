@@ -16,7 +16,7 @@ export default function VelaNordicStoryPage() {
 
   return (
     <UnifiedShell>
-      <section className="cs-hero" data-ds-scope="brand" aria-labelledby="vela-story-title">
+      <section className="cs-hero" data-ds-scope="brand" data-theme="dark" aria-labelledby="vela-story-title">
         <div className="unified-wrap cs-hero-grid">
           <div className="cs-hero-copy">
             <div className="cs-brand-row">
@@ -231,9 +231,9 @@ export default function VelaNordicStoryPage() {
             </figure>
 
             <div className="cs-ports-panel">
-              <h3>13+ Greenland ports</h3>
+              <h3>26 Greenland ports</h3>
               <p>
-                Vela Nordic operates across major Greenlandic destinations and remote coastal
+                Vela Nordic manages live tours across 26 Greenlandic ports and remote coastal
                 settlements, backed by 251 partner and supplier contacts in Portlink.
               </p>
               <ul className="cs-ports-list" aria-label="Greenland ports served by Vela Nordic">

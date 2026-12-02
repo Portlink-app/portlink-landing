@@ -68,8 +68,8 @@
 [data-unified] .cs-accreditations li {
   padding: 4px 12px;
   border-radius: var(--ds-radius-sm);
-  background: var(--ds-brand-raised);
-  color: var(--ds-on-brand);
+  background: var(--landing-brand-raised);
+  color: var(--landing-on-brand);
   font-weight: 600;
 }
 
@@ -96,7 +96,7 @@
 }
 
 [data-unified] [data-ds-scope="brand"] .cs-frame {
-  background: var(--ds-brand-raised);
+  background: var(--landing-brand-raised);
 }
 
 [data-unified] .cs-frame--landscape {
@@ -426,7 +426,7 @@
   font-weight: 600;
   line-height: 1.35;
   letter-spacing: -0.015em;
-  color: var(--ds-on-brand);
+  color: var(--landing-on-brand);
   max-width: 42ch;
 }
 
@@ -445,7 +445,7 @@
   align-items: baseline;
   gap: 8px;
   font-size: var(--type-small);
-  color: var(--ds-on-brand-muted);
+  color: var(--landing-on-brand-muted);
 }
 
 [data-unified] .cp-home-facts strong {
@@ -453,7 +453,7 @@
   font-size: var(--type-lead);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  color: var(--ds-on-brand);
+  color: var(--landing-on-brand);
 }
 
 [data-unified] .cp-home-products {
@@ -467,7 +467,7 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: var(--ds-on-brand);
+  color: var(--landing-on-brand);
   font-size: var(--type-small);
   font-weight: 600;
   text-decoration: underline;

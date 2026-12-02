@@ -27,6 +27,7 @@ export default function CustomerProofStrip({
       className="u-chapter"
       data-tone={tone === 'surface' ? 'surface' : undefined}
       data-ds-scope={tone === 'brand' ? 'brand' : undefined}
+      data-theme={tone === 'brand' ? 'dark' : undefined}
       aria-labelledby={headingId}
     >
       <div className="unified-wrap cp-strip-grid">

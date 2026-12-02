@@ -147,6 +147,7 @@ const ROUTES = [
   '/platform/',
   '/embark/',
   '/wheelhouse/',
+  '/customers/vela-nordic/',
   '/portlink/planning/',
   '/portlink/coordination/',
   '/portlink/accounts/',

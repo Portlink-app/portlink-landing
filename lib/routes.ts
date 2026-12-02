@@ -70,6 +70,7 @@ export const SITE_ROUTES: readonly SiteRoute[] = [
   page('/platform/', 'weekly', 0.9),
   page('/embark/', 'weekly', 0.9),
   page('/wheelhouse/', 'weekly', 0.9),
+  page('/customers/vela-nordic/', 'monthly', 0.85),
   ...topics.platform.map((t) => page(`/portlink/${t.id}/`, 'monthly', 0.7)),
   ...topics.embark.map((t) => page(`/embark/${t.id}/`, 'monthly', 0.7)),
   page('/embark/for/', 'weekly', 0.8),

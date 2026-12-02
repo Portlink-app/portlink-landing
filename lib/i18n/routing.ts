@@ -12,6 +12,7 @@ export const CORE_LOCALIZED_ROUTES = [
 ] as const
 
 export const LOCALIZED_CONTENT_PREFIXES = [
+  '/customers/',
   '/embark/for/',
   '/embark/help/',
   '/embark/guides/',

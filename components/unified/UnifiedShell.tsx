@@ -74,6 +74,7 @@ export function UnifiedFooter({ note }: { note?: ReactNode }) {
         </nav>
         <nav aria-label={tNav('companyGroup')}>
           <p className="unified-footer-heading">{tNav('companyGroup')}</p>
+          <FooterLink href="/customers/vela-nordic/" locale={locale}>Customer story: Vela Nordic</FooterLink>
           <FooterLink href="/team/#mission" locale={locale}>{tNav('teamAndEthos')}</FooterLink>
           <FooterLink href="/contact/" locale={locale}>{tNav('contact')}</FooterLink>
           <FooterLink href="/privacy/" locale={locale}>{tNav('privacy')}</FooterLink>

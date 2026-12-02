@@ -186,6 +186,9 @@
   font-size: var(--type-small);
   font-weight: 600;
 }
+[data-unified] .ev-brand-reset:hover {
+  background: var(--ds-surface-2);
+}
 
 /* Band 3: Interactive Direct Booking Widget + Experience Photo */
 [data-unified] .ev-widget-grid {
@@ -273,6 +276,7 @@
 [data-unified] .ev-choice-row {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
 }
 [data-unified] .ev-choice-btn {
@@ -285,6 +289,9 @@
   color: var(--ds-text-1);
   font-size: var(--type-small);
   font-weight: 600;
+}
+[data-unified] .ev-choice-btn:hover:not(.is-active) {
+  background: var(--ds-surface-2);
 }
 [data-unified] .ev-choice-btn.is-active {
   background: var(--ds-primary);
@@ -310,6 +317,10 @@
   color: var(--ds-text-1);
   font-size: var(--type-small);
   text-align: start;
+}
+[data-unified] .ev-slot-btn:hover:not(.is-active) {
+  border-color: var(--ds-border-strong);
+  background: var(--ds-surface-1);
 }
 [data-unified] .ev-slot-btn.is-active {
   border-color: var(--ds-primary);
@@ -369,6 +380,10 @@
   font-size: var(--type-small);
   text-align: start;
 }
+[data-unified] .ev-addon-btn:hover:not(.is-active) {
+  border-color: var(--ds-border-strong);
+  background: var(--ds-surface-2);
+}
 [data-unified] .ev-addon-btn.is-active {
   border-color: var(--ds-primary);
   background: var(--ds-accent-subtle);
@@ -390,6 +405,7 @@
 [data-unified] .ev-pay-toggle {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
 }
 [data-unified] .ev-widget-total-row {

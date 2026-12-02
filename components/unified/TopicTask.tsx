@@ -44,14 +44,17 @@ export default function TopicTask({ topicId, outcome }: { topicId: string; outco
           >
             Continue to account setup
           </button>
-          <button
-            type="button"
-            className="interactive-link"
-            disabled={!!record.unavailable || reviewed}
-            onClick={() => s.review(topicId)}
-          >
-            {record.action}
-          </button>
+          {record.unavailable || reviewed ? (
+            <span className="u-task-status">{record.action}</span>
+          ) : (
+            <button
+              type="button"
+              className="interactive-link"
+              onClick={() => s.review(topicId)}
+            >
+              {record.action}
+            </button>
+          )}
         </div>
       </div>
     </div>

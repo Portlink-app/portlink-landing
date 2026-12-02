@@ -69,7 +69,7 @@ export default function PlatformVoyageSurface({
       contextLabel="Western Fjords & Møre"
       pageTitle="Western Fjords & Møre"
       pageSubtitle="MS Aster Brisa · 06.08 to 08.08.2026 · 3 legs · 257,0 NM total"
-      statusBadge={<span className="pl-chip pl-chip--info">In transit · 14,3 kn</span>}
+      statusBadge={<span className="pls-chip pls-chip--info">In transit · 14,3 kn</span>}
       compact={compact}
       testId="platform-voyage-surface"
     >

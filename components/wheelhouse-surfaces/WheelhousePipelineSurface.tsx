@@ -28,7 +28,7 @@ export default function WheelhousePipelineSurface({
       pageTitle="Commercial pipeline"
       pageSubtitle="29 open deals tracked in native currencies beside operational boards"
       statusBadge={
-        <span className="pl-chip pl-chip--ok">Won: 421 500 EUR · 179 700 USD</span>
+        <span className="pls-chip pls-chip--ok">Won: 421 500 EUR · 179 700 USD</span>
       }
       compact={compact}
       testId="wheelhouse-pipeline-surface"

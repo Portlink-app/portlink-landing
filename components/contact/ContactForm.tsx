@@ -841,21 +841,20 @@ export default function ContactForm({
                     </p>
                   )}
 
-                  <div style={{ display: 'flex', gap: 12, marginTop: 24 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 24 }}>
                     <button type="button" onClick={() => go('who', -1)} disabled={submitting}
-                      style={{ ...backButton, opacity: submitting ? 0.5 : 1 }}>
+                      style={{ ...backButton, cursor: submitting ? 'not-allowed' : 'pointer', opacity: submitting ? 0.5 : 1 }}>
                       {rtlSign < 0 ? <ChevronRight size={15} /> : <ChevronLeft size={15} />} {t('formBack')}
                     </button>
                     <button
                       type="submit"
+                      className="contact-submit-btn"
                       disabled={submitting}
                       style={{
                         ...primaryButton,
                         cursor: submitting ? 'not-allowed' : 'pointer',
                         opacity: submitting ? 0.7 : 1,
                       }}
-                      onMouseEnter={(e) => { if (!submitting) e.currentTarget.style.background = 'var(--brand-bright)' }}
-                      onMouseLeave={(e) => { if (!submitting) e.currentTarget.style.background = 'var(--brand)' }}
                     >
                       {submitting
                         ? t('formSending')

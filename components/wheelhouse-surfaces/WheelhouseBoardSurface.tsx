@@ -48,7 +48,7 @@ function LaneColumn({
           <div className="wh-card-meta">
             {card.priority && (
               <span
-                className={`pl-chip pl-chip--${card.priority === 'Urgent' ? 'alert' : 'warn'}`}
+                className={`pls-chip pls-chip--${card.priority === 'Urgent' ? 'alert' : 'warn'}`}
               >
                 {card.priority}
               </span>
@@ -99,7 +99,7 @@ export default function WheelhouseBoardSurface({
       contextLabel="Port Operations"
       pageTitle="Port Operations"
       pageSubtitle="43 cards linked to live port calls, vessels, voyages and commercial deals"
-      statusBadge={<span className="pl-chip pl-chip--info">4 lanes · active</span>}
+      statusBadge={<span className="pls-chip pls-chip--info">4 lanes · active</span>}
       compact={compact}
       activeRegion={activeRegion}
       testId="wheelhouse-board-surface"

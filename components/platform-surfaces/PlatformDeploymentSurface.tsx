@@ -33,7 +33,7 @@ export default function PlatformDeploymentSurface({
       contextLabel="Season 2026"
       pageTitle="Season deployment & multi-vessel readiness"
       pageSubtitle="3 vessels · 11 Norwegian ports · 42 of 42 calls assigned"
-      statusBadge={<span className="pl-chip pl-chip--ok">40 / 42 berths confirmed</span>}
+      statusBadge={<span className="pls-chip pls-chip--ok">40 / 42 berths confirmed</span>}
       compact={compact}
       testId="platform-deployment-surface"
       headerAction={
@@ -124,7 +124,7 @@ export default function PlatformDeploymentSurface({
                 <span className="pl-item-sub pl-deploy-agent">{call.agent}</span>
                 <span className="pl-item-sub pl-deploy-agent">{call.dmc}</span>
                 <span>
-                  <span className={`pl-chip pl-chip--${call.tone}`}>{call.readiness}</span>
+                  <span className={`pls-chip pls-chip--${call.tone}`}>{call.readiness}</span>
                 </span>
                 <span className="pl-item-title pl-mono" style={{ textAlign: 'right' }}>
                   {call.pda}

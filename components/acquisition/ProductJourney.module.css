@@ -236,6 +236,7 @@
 
 .brandSwatches {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
   gap: 8px;
 }
@@ -296,6 +297,7 @@
 
 .brandPopoverActions {
   display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: 8px;
 }
@@ -363,6 +365,7 @@
 
 .demoNavSteps {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
   gap: 8px;
 }
@@ -533,6 +536,7 @@
 
 .stageSubTabs {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
   gap: 8px;
 }
@@ -592,6 +596,7 @@
 
 .roleGateActions {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
   gap: 8px;
 }
@@ -662,7 +667,7 @@
 }
 
 .miniTag {
-  padding: 2px 6px;
+  padding: 4px 8px;
   border-radius: 4px;
   font-size: 12px;
   font-weight: 700;
@@ -708,7 +713,7 @@
 .dispatchBrandChip {
   display: inline-flex;
   align-items: center;
-  padding: 2px 8px;
+  padding: 4px 8px;
   border-radius: 4px;
   font-size: 12px;
   font-weight: 600;
@@ -733,7 +738,7 @@
 .statusTag {
   display: inline-flex;
   align-items: center;
-  padding: 6px 12px;
+  padding: 8px 12px;
   border-radius: 4px;
   font-size: 13px;
   font-weight: 600;
@@ -765,6 +770,7 @@
 
 .capacityHeader {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 8px;
@@ -804,7 +810,7 @@
 
 .conflictAlert svg {
   flex: none;
-  margin-top: 2px;
+  margin-top: 4px;
 }
 
 .dispatchControlsGrid {
@@ -883,6 +889,7 @@
 
 .manifestHeadActions {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
   gap: 8px;
 }
@@ -935,7 +942,7 @@
 
 .manifestRowInfo {
   display: grid;
-  gap: 2px;
+  gap: 4px;
   flex: 1 1 200px;
   min-width: 0;
 }
@@ -960,7 +967,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 8px;
   min-height: 44px;
   min-width: 124px;
   padding: 8px 12px;
@@ -1032,7 +1039,7 @@
 
 .signoffBtn span {
   display: grid;
-  gap: 2px;
+  gap: 4px;
 }
 
 .signoffBtn strong {
@@ -1188,7 +1195,7 @@
 
 .recordConfirmMeta {
   display: grid;
-  gap: 2px;
+  gap: 4px;
 }
 
 .recordConfirmMeta strong {
@@ -1498,7 +1505,7 @@
 .signupGuarantee svg {
   flex: none;
   color: var(--ds-accent, #176d7a);
-  margin-top: 2px;
+  margin-top: 4px;
 }
 
 .dialog .signupGuarantee p {
@@ -1583,6 +1590,7 @@
 
 .selfServeSpec div {
   display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: 16px;
   font-size: 14px;

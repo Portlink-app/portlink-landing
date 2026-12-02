@@ -170,7 +170,7 @@ export default function EmbarkDeparturesSurface({
                 <div key={call.id} className="es-call-row">
                   <div className="es-call-info">
                     <strong>
-                      <Ship size={14} aria-hidden="true" style={{ display: 'inline', verticalAlign: '-2px', marginRight: 6 }} />
+                      <Ship size={14} aria-hidden="true" style={{ display: 'inline', verticalAlign: '-2px', marginRight: 8 }} />
                       {call.vessel} · {call.berth}
                     </strong>
                     <div className="es-call-meta">

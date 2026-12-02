@@ -143,6 +143,10 @@
   font-weight: 600;
 }
 
+[data-unified] .ib-reset:hover {
+  background: var(--ds-surface-2);
+}
+
 [data-unified] .ib-status {
   flex: 1 0 100%;
   margin: 0;

@@ -28,7 +28,7 @@ export default function WheelhouseTimelineSurface({
       contextLabel="Timeline"
       pageTitle="Point-scheduled timeline"
       pageSubtitle="Cards sit on their linked port call's target week"
-      statusBadge={<span className="pl-chip pl-chip--neutral">10 Aug to 7 Sep</span>}
+      statusBadge={<span className="pls-chip pls-chip--neutral">10 Aug to 7 Sep</span>}
       compact={compact}
       testId="wheelhouse-timeline-surface"
     >

@@ -1,5 +1,6 @@
 # Exceptions to the grid contract (scripts/check-grid.mjs). One per line: file :: text in the declaration :: reason.
 # Keep it short; a line nothing matches fails the check, so the list cannot rot.
 components/brand/brand-panel.css :: margin: -1px :: visually-hidden pattern (1px clip box), not layout spacing
+app/(default)/(product)/product.css :: margin: -1px :: visually-hidden pattern (.pp .sr-only 1px clip box), not layout spacing
 components/product/product-surface.css :: padding: 2px 8px :: status chip inside the coded product surface; 2px vertical keeps the chip at the product's own density, not page layout
 components/havn/havn.module.css :: max-width: 720px :: raster density cap, not a container: the 1 440 px story captures stay at 2x or more on tablets (check:rasters)

@@ -44,7 +44,7 @@ export default function PlatformReadinessSurface({
       contextLabel="MS Aster Brisa · Bergen"
       pageTitle="MS Aster Brisa at Bergen"
       pageSubtitle="Skolten North (Berth 3) · 06.08.2026 kl. 08.00 to 18.00 · 940 guests, 380 crew"
-      statusBadge={<span className="pl-chip pl-chip--warn">5 of 7 arranged</span>}
+      statusBadge={<span className="pls-chip pls-chip--warn">5 of 7 arranged</span>}
       compact={compact}
       activeRegion={activeRegion}
       testId="platform-readiness-surface"
@@ -59,7 +59,7 @@ export default function PlatformReadinessSurface({
         <div className="pl-kpi-card pl-region" data-region="readiness">
           <div className="pl-kpi-top">
             <span className="pl-kpi-label">Pre-arrival readiness</span>
-            <span className="pl-chip pl-chip--warn">2 due &lt; 24 h</span>
+            <span className="pls-chip pls-chip--warn">2 due &lt; 24 h</span>
           </div>
           <span className="pl-kpi-value">5 of 7 arranged</span>
           <div className="pl-seg-bar" aria-hidden="true">
@@ -77,7 +77,7 @@ export default function PlatformReadinessSurface({
         <div className="pl-kpi-card pl-region" data-region="readiness">
           <div className="pl-kpi-top">
             <span className="pl-kpi-label">Proforma PDA</span>
-            <span className="pl-chip pl-chip--ok">Approved</span>
+            <span className="pls-chip pls-chip--ok">Approved</span>
           </div>
           <span className="pl-kpi-value">412 380,00 kr</span>
           <span className="pl-kpi-note">PDA #BGO-2026-104 · Vestkyst Maritime Agency</span>
@@ -86,7 +86,7 @@ export default function PlatformReadinessSurface({
         <div className="pl-kpi-card pl-region" data-region="readiness">
           <div className="pl-kpi-top">
             <span className="pl-kpi-label">Next deadline</span>
-            <span className="pl-chip pl-chip--alert">Action required</span>
+            <span className="pls-chip pls-chip--alert">Action required</span>
           </div>
           <span className="pl-kpi-value">05.08 kl. 12.00</span>
           <span className="pl-kpi-note">Confirm tug slot (BB Borgøy) · Upload FAL 2 &amp; 3</span>
@@ -134,7 +134,7 @@ export default function PlatformReadinessSurface({
                       <span className="pl-item-sub pl-checklist-detail">{item.detail}</span>
                       <span className="pl-item-sub pl-mono pl-checklist-due">{item.due}</span>
                       <span className="pl-checklist-status">
-                        <span className={`pl-chip pl-chip--${item.tone}`}>{item.status}</span>
+                        <span className={`pls-chip pls-chip--${item.tone}`}>{item.status}</span>
                       </span>
                     </button>
                   )
@@ -184,7 +184,7 @@ export default function PlatformReadinessSurface({
                     <span className="pl-item-sub pl-checklist-detail">{svc.schedule}</span>
                     <span className="pl-item-sub pl-mono pl-checklist-due">{svc.amount}</span>
                     <span className="pl-checklist-status">
-                      <span className={`pl-chip pl-chip--${svc.tone}`}>{svc.status}</span>
+                      <span className={`pls-chip pls-chip--${svc.tone}`}>{svc.status}</span>
                     </span>
                   </div>
                 ))}
@@ -220,7 +220,7 @@ export default function PlatformReadinessSurface({
 
             <div className="pl-activity-foot">
               <span>Updates land on the shared call with timestamps</span>
-              <span className="pl-chip pl-chip--info">Live log</span>
+              <span className="pls-chip pls-chip--info">Live log</span>
             </div>
           </div>
         )}

@@ -47,7 +47,7 @@ export default function EmbarkStartLink({
           style={
             isButtonClass
               ? { cursor: 'pointer' }
-              : { background: 'none', border: 0, padding: 0, font: 'inherit', color: 'inherit', cursor: 'pointer' }
+              : { background: 'none', border: 0, padding: 0, font: 'inherit', cursor: 'pointer' }
           }
         >
           {label ?? 'Start with Embark'}

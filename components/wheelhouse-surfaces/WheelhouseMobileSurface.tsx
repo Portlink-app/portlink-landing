@@ -26,7 +26,7 @@ export default function WheelhouseMobileSurface() {
     >
       <div className="wh-mobile-urlbar">
         <span className="pl-mono">app.portlink.app/wheelhouse</span>
-        <span className="pl-chip pl-chip--neutral">Mobile web</span>
+        <span className="pls-chip pls-chip--neutral">Mobile web</span>
       </div>
 
       <div className="pl-phone-topbar">
@@ -34,7 +34,7 @@ export default function WheelhouseMobileSurface() {
           <ProductMark product="wheelhouse" size={18} showName={false} />
           <VisitorName fallback="Nordkyst Cruise Line" />
         </span>
-        <span className="pl-chip pl-chip--info">43 cards</span>
+        <span className="pls-chip pls-chip--info">43 cards</span>
       </div>
 
       <div className="pl-btn-group" role="group" aria-label="Wheelhouse lanes">
@@ -66,7 +66,7 @@ export default function WheelhouseMobileSurface() {
             <div className="wh-card-meta">
               {card.priority && (
                 <span
-                  className={`pl-chip pl-chip--${card.priority === 'Urgent' ? 'alert' : 'warn'}`}
+                  className={`pls-chip pls-chip--${card.priority === 'Urgent' ? 'alert' : 'warn'}`}
                 >
                   {card.priority}
                 </span>

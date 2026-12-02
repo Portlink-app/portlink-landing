@@ -19,6 +19,7 @@ import EmbarkWidgetPreview from '@/components/embark-verticals/EmbarkWidgetPrevi
 import type { AcquisitionAudience, AcquisitionProduct } from '@/lib/acquisition-preferences'
 import type { VerticalWidgetScenario } from '@/lib/embark-verticals/types'
 import type { DemoRecord } from './journey-content'
+import { resolveDemoHandoff } from './demo-handoff'
 import EmbarkDepartureStudio from './EmbarkDepartureStudio'
 import PlatformCoordinationStudio from './PlatformCoordinationStudio'
 import styles from './ProductJourney.module.css'
@@ -295,7 +296,7 @@ export default function ProductFragment({
                     className={styles.inlineSignupCta}
                     onClick={onContinueToSignup}
                   >
-                    Continue to account setup
+                    {resolveDemoHandoff(product, audience).ctaLabel}
                     <ArrowRight size={15} aria-hidden="true" />
                   </button>
                 )}

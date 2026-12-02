@@ -1,10 +1,11 @@
 'use client'
 
-import { ArrowRight, Check, CheckCircle2, RotateCcw, UserPlus } from 'lucide-react'
+import { ArrowRight, Calendar, Check, CheckCircle2, RotateCcw, UserPlus } from 'lucide-react'
 import ProductFragment from './ProductFragment'
 import DemoSignupTransition from './DemoSignupTransition'
 import VisitorName from '@/components/brand/VisitorName'
 import { useProductSession } from './ProductSession'
+import { resolveDemoHandoff } from './demo-handoff'
 import { audienceLabels, demoRecord, demoTopicMeta, topics } from './journey-content'
 import type { AcquisitionAudience } from '@/lib/acquisition-preferences'
 import styles from './ProductJourney.module.css'
@@ -13,6 +14,7 @@ const PLATFORM_ROLES: readonly AcquisitionAudience[] = ['cruise', 'agent', 'tour
 
 export default function ProductDemo({ topic }: { topic: string }) {
   const session = useProductSession()
+  const handoff = resolveDemoHandoff(session.product, session.preferences.audience)
   const topicList = topics[session.product]
   const isSignup = topic === 'signup'
   const currentTopicIndex = topicList.findIndex((t) => t.id === topic)
@@ -37,7 +39,7 @@ export default function ProductDemo({ topic }: { topic: string }) {
   return (
     <div className={styles.studioContainer}>
       {/* Step progression bar */}
-      <nav className={styles.demoNav} aria-label="Demo steps and account setup">
+      <nav className={styles.demoNav} aria-label={handoff.navAriaLabel}>
         <div className={styles.demoNavSteps}>
           {topicList.map((t, idx) => {
             const active = t.id === topic
@@ -68,8 +70,8 @@ export default function ProductDemo({ topic }: { topic: string }) {
           data-testid="demo-nav-signup"
           onClick={() => session.open('signup')}
         >
-          <UserPlus size={15} aria-hidden="true" />
-          <span>Account setup</span>
+          {handoff.isSelfServe ? <UserPlus size={15} aria-hidden="true" /> : <Calendar size={15} aria-hidden="true" />}
+          <span>{handoff.navLabel}</span>
         </button>
       </nav>
 
@@ -188,9 +190,9 @@ export default function ProductDemo({ topic }: { topic: string }) {
             </div>
 
             <div className={styles.railProgressCard}>
-              <h3 className={styles.railTitle}>Ready to set up your account?</h3>
+              <h3 className={styles.railTitle}>{handoff.railHeading}</h3>
               <p className={styles.railNote}>
-                Your company name and brand colour carry straight into account setup.
+                {handoff.railNote}
               </p>
 
               <div className={styles.railCtaStack}>
@@ -200,7 +202,7 @@ export default function ProductDemo({ topic }: { topic: string }) {
                   data-testid="demo-rail-signup-cta"
                   onClick={() => session.open('signup')}
                 >
-                  <span>Continue to account setup</span>
+                  <span>{handoff.ctaLabel}</span>
                   <ArrowRight size={16} aria-hidden="true" />
                 </button>
 

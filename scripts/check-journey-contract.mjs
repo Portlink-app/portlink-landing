@@ -191,9 +191,23 @@ for (const token of [
 ]) {
   assert.ok(fragmentSrc.includes(token), `ProductFragment.tsx missing stage integration: ${token}`)
 }
+const demoHandoffSrc = read('components/acquisition/demo-handoff.ts')
+assert.ok(demoHandoffSrc.includes('resolveAcquisitionEntry('), 'demo-handoff.ts must delegate self-serve vs walkthrough mode to resolveAcquisitionEntry')
+for (const rel of [
+  'components/acquisition/DemoShell.tsx',
+  'components/acquisition/ProductDemo.tsx',
+  'components/acquisition/DemoSignupTransition.tsx',
+  'components/acquisition/ProductFragment.tsx',
+  'components/acquisition/DemoBrandBar.tsx',
+  'components/unified/TopicTask.tsx',
+]) {
+  const src = code(rel)
+  assert.ok(src.includes('resolveDemoHandoff('), `${rel} must derive its next-step copy from resolveDemoHandoff`)
+  assert.ok(!/Continue to account setup|Request your .* account/i.test(src), `${rel} must not hardcode account-setup copy when walkthrough mode may be active`)
+}
 const signupTransitionSrc = read('components/acquisition/DemoSignupTransition.tsx')
 for (const token of [
-  'resolveAcquisitionEntry(',
+  'resolveDemoHandoff(',
   'resolveBrandHandoffForm(',
   '<ContactForm',
   'intent="pilot"',

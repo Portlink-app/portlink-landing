@@ -8,12 +8,13 @@ import ProductMark from '@/components/brand/ProductMark'
 import VisitorName from '@/components/brand/VisitorName'
 import { BRAND_PRESETS } from '@/components/brand/BrandPanel'
 import { setBrand, useBrand } from '@/components/brand/useBrand'
-import { resolveAcquisitionEntry, resolveBrandHandoffForm } from '@/lib/acquisition'
+import { resolveBrandHandoffForm } from '@/lib/acquisition'
 import { customerBrand } from '@/lib/customer-brand'
-import { embarkSelfServeUrl, selfServeUrl } from '@/lib/site'
+import { embarkSelfServeUrl } from '@/lib/site'
 import type { PilotRole } from '@/lib/access/eligibility'
 import type { AcquisitionAudience } from '@/lib/acquisition-preferences'
 import { useProductSession } from './ProductSession'
+import { resolveDemoHandoff } from './demo-handoff'
 import { audienceLabels, demoTopicMeta, topics } from './journey-content'
 import styles from './ProductJourney.module.css'
 
@@ -28,7 +29,7 @@ export default function DemoSignupTransition() {
   const session = useProductSession()
   const { brand } = useBrand()
   const headingRef = useRef<HTMLHeadingElement>(null)
-  const [showAssistedForm, setShowAssistedForm] = useState(false)
+  const [showWalkthroughForm, setShowWalkthroughForm] = useState(false)
 
   useEffect(() => {
     headingRef.current?.focus({ preventScroll: true })
@@ -36,16 +37,12 @@ export default function DemoSignupTransition() {
 
   const product = session.product
   const audience = session.preferences.audience
-  const productLabel = product === 'embark' ? 'Embark' : 'Portlink Platform'
   const mappedRole = AUDIENCE_TO_PILOT_ROLE[audience]
 
-  const entry = resolveAcquisitionEntry(
-    new URLSearchParams({ product, audience }),
-    selfServeUrl,
-    embarkSelfServeUrl,
-  )
+  const handoff = resolveDemoHandoff(product, audience)
+  const { isSelfServe, productLabel } = handoff
+  const showingSelfServe = isSelfServe && !showWalkthroughForm
   const embarkHandoff = resolveBrandHandoffForm(product, brand, embarkSelfServeUrl)
-  const isSelfServe = entry.kind === 'trial'
   const activeColor = brand.brandColor ? customerBrand(brand.brandColor) : customerBrand('#0a2342')
   const topicList = topics[product]
   const exploredCount = topicList.filter((t) => session.progress[t.id]).length
@@ -61,31 +58,39 @@ export default function DemoSignupTransition() {
         >
           <div className={styles.signupPreviewHead}>
             <ProductMark product={product} size={28} ground="light" />
-            <span className={styles.sampleTag}>Ready for setup</span>
+            <span className={styles.sampleTag}>
+              {showingSelfServe ? 'Ready to create' : 'Guided walkthrough'}
+            </span>
           </div>
 
           <h3 ref={headingRef} tabIndex={-1} className={styles.signupHeading}>
-            Set up {productLabel} for <VisitorName fallback="your team" />
+            {showingSelfServe ? (
+              <>Create {productLabel} for <VisitorName fallback="your team" /></>
+            ) : (
+              <>See {productLabel} for <VisitorName fallback="your team" /></>
+            )}
           </h3>
           <p className={styles.signupLead}>
-            {isSelfServe
+            {showingSelfServe
               ? 'Your company name and brand colour carry straight into account creation with no re-typing.'
-              : 'Your company details, selected product and brand colour are already carried into the setup form beside this summary.'}
+              : 'Your selected product, brand preview and explored topics stay attached to your walkthrough request.'}
           </p>
 
-          {/* Quick inline brand editor inside signup preview */}
+          {/* Inline brand controls: omit Company name input when ContactForm is active beside it */}
           <div className={styles.signupBrandQuick}>
-            <label className={styles.signupQuickField}>
-              <span>Company name</span>
-              <input
-                type="text"
-                value={brand.companyName}
-                maxLength={100}
-                autoComplete="organization"
-                placeholder="Type your company name"
-                onChange={(e) => setBrand({ companyName: e.target.value })}
-              />
-            </label>
+            {showingSelfServe && (
+              <label className={styles.signupQuickField}>
+                <span>Company name</span>
+                <input
+                  type="text"
+                  value={brand.companyName}
+                  maxLength={100}
+                  autoComplete="organization"
+                  placeholder="Type your company name"
+                  onChange={(e) => setBrand({ companyName: e.target.value })}
+                />
+              </label>
+            )}
             <div className={styles.signupQuickColors}>
               <span className={styles.signupQuickLabel}>Brand colour</span>
               <div className={styles.brandSwatches}>
@@ -138,9 +143,9 @@ export default function DemoSignupTransition() {
           <div className={styles.signupGuarantee}>
             <ShieldCheck size={18} aria-hidden="true" />
             <p>
-              {isSelfServe
-                ? 'No card is charged during workspace setup. Payments and live channels stay off until you configure them.'
-                : 'Within 48 hours our team sends proposed times for a working session on your own operation and helps configure your workspace.'}
+              {showingSelfServe
+                ? 'No card is charged during account creation. Payments and live channels stay off until you configure them.'
+                : 'Within 48 hours our team sends proposed times for a live walkthrough on your own operation.'}
             </p>
           </div>
 
@@ -155,10 +160,13 @@ export default function DemoSignupTransition() {
         </div>
       </aside>
 
-      {/* Right column: self-serve creation OR embedded assisted onboarding form */}
-      <section className={styles.signupFormCol} aria-label="Account setup">
-        {isSelfServe && !showAssistedForm ? (
-          <div className={styles.selfServeCard}>
+      {/* Right column: direct self-serve creation OR walkthrough request (never mixed) */}
+      <section
+        className={styles.signupFormCol}
+        aria-label={showingSelfServe ? 'Create account' : 'Book a walkthrough'}
+      >
+        {showingSelfServe ? (
+          <div className={styles.selfServeCard} data-testid="demo-self-serve-card">
             <div className={styles.selfServeBadge}>
               <CheckCircle2 size={18} aria-hidden="true" />
               <span>Workspace ready to create</span>
@@ -166,7 +174,7 @@ export default function DemoSignupTransition() {
             <h4 className={styles.selfServeTitle}>Create your {productLabel} account</h4>
             <p className={styles.selfServeCopy}>
               {product === 'embark'
-                ? 'Continue straight into Embark workspace creation with your company name and brand colour attached.'
+                ? 'Continue straight into Embark account creation with your company name and brand colour attached.'
                 : `Continue into Portlink Platform onboarding tailored for ${audienceLabels[audience]}.`}
             </p>
 
@@ -214,13 +222,14 @@ export default function DemoSignupTransition() {
             <button
               type="button"
               className={styles.secondaryLinkBtn}
-              onClick={() => setShowAssistedForm(true)}
+              data-testid="demo-switch-walkthrough"
+              onClick={() => setShowWalkthroughForm(true)}
             >
-              Prefer a guided onboarding walkthrough instead?
+              Want a live walkthrough first? Book a walkthrough instead
             </button>
           </div>
         ) : (
-          <div className={styles.assistedFormCard}>
+          <div className={styles.assistedFormCard} data-testid="demo-walkthrough-card">
             <div className={styles.assistedFormHead}>
               <div className={styles.assistedContextRow}>
                 <span className={styles.assistedContextChip}>
@@ -230,15 +239,16 @@ export default function DemoSignupTransition() {
                   <button
                     type="button"
                     className={styles.secondaryLinkBtn}
-                    onClick={() => setShowAssistedForm(false)}
+                    data-testid="demo-switch-self-serve"
+                    onClick={() => setShowWalkthroughForm(false)}
                   >
-                    Switch to direct account creation
+                    Back to direct account creation
                   </button>
                 )}
               </div>
-              <h4 className={styles.assistedFormTitle}>Request your {productLabel} account</h4>
+              <h4 className={styles.assistedFormTitle}>{handoff.walkthroughHeading}</h4>
               <p className={styles.assistedFormSub}>
-                Confirm your contact details below. Your product, organisation type and brand settings are prefilled.
+                Share your contact details below and we will follow up with proposed times.
               </p>
             </div>
             <MotionProvider>

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ComponentType } from 'react'
 import { ArrowRight, X } from 'lucide-react'
 import ProductMark from '@/components/brand/ProductMark'
 import { useProductSession } from './ProductSession'
+import { resolveDemoHandoff } from './demo-handoff'
 import { demoTopicMeta } from './journey-content'
 import DemoBrandBar from './DemoBrandBar'
 import styles from './ProductJourney.module.css'
@@ -54,9 +55,10 @@ export default function DemoShell({
   }, [topic])
 
   const isSignup = topic === 'signup'
+  const handoff = resolveDemoHandoff(s.product, s.preferences.audience)
   const topicMeta = demoTopicMeta[s.product][topic]
   const headerTitle = isSignup
-    ? 'Account setup'
+    ? handoff.headerTitle
     : (topicMeta?.tabLabel ?? 'Interactive demo')
 
   // data-unified: the modal is part of the unified design, so CaptureFrame and tokens apply inside it.
@@ -97,7 +99,7 @@ export default function DemoShell({
               {headerTitle}
             </h2>
             <span className={styles.sampleTag}>
-              {isSignup ? 'Account handoff' : 'Interactive sample'}
+              {isSignup ? handoff.headerBadge : 'Interactive sample'}
             </span>
           </div>
 
@@ -110,7 +112,7 @@ export default function DemoShell({
                 data-testid="demo-header-signup-cta"
                 onClick={() => s.open('signup')}
               >
-                <span>Continue to account setup</span>
+                <span>{handoff.ctaLabel}</span>
                 <ArrowRight size={15} aria-hidden="true" />
               </button>
             )}

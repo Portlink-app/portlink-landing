@@ -6,14 +6,18 @@ import { BRAND_PRESETS } from '@/components/brand/BrandPanel'
 import { clearBrand, setBrand, useBrand } from '@/components/brand/useBrand'
 import VisitorName from '@/components/brand/VisitorName'
 import { customerBrand } from '@/lib/customer-brand'
+import { useProductSession } from './ProductSession'
+import { resolveDemoHandoff } from './demo-handoff'
 import styles from './ProductJourney.module.css'
 
 /**
  * Compact inline brand preview control inside the demo studio header.
  * Reads and writes the shared browser-only brand store (components/brand/useBrand.ts)
- * so changes re-theme every coded demo surface immediately and prefill account setup.
+ * so changes re-theme every coded demo surface immediately and carry into the next step.
  */
 export default function DemoBrandBar() {
+  const session = useProductSession()
+  const handoff = resolveDemoHandoff(session.product, session.preferences.audience)
   const { brand } = useBrand()
   const id = useId()
   const [open, setOpen] = useState(false)
@@ -88,7 +92,7 @@ export default function DemoBrandBar() {
         >
           <p className={styles.brandPopoverTitle}>Preview with your brand</p>
           <p className={styles.brandPopoverNote}>
-            Updates this workspace live and carries over into account setup.
+            {handoff.brandNote}
           </p>
 
           <label className={styles.brandField}>

@@ -1,15 +1,17 @@
 'use client'
 
 import { useProductSession } from '@/components/acquisition/ProductSession'
+import { resolveDemoHandoff } from '@/components/acquisition/demo-handoff'
 import { demoRecord, demoTopicMeta } from '@/components/acquisition/journey-content'
 import VisitorName from '@/components/brand/VisitorName'
 
 /**
  * A topic page's one task: the sample record for the visitor's role, its action and what that action
- * changes, plus direct entry into the interactive demo and account setup handoff.
+ * changes, plus direct entry into the interactive demo and its configured next step.
  */
 export default function TopicTask({ topicId, outcome }: { topicId: string; outcome: string }) {
   const s = useProductSession()
+  const handoff = resolveDemoHandoff(s.product, s.preferences.audience)
   const reviewed = !!s.progress[topicId]
   const record = demoRecord(s.product, s.preferences.audience, topicId, reviewed)
   const label = demoTopicMeta[s.product][topicId]?.shortLabel ?? topicId
@@ -42,7 +44,7 @@ export default function TopicTask({ topicId, outcome }: { topicId: string; outco
             className="interactive-link"
             onClick={(e) => s.open('signup', e.currentTarget)}
           >
-            Continue to account setup
+            {handoff.ctaLabel}
           </button>
           {record.unavailable || reviewed ? (
             <span className="u-task-status">{record.action}</span>

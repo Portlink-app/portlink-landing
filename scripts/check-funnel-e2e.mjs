@@ -158,10 +158,12 @@ try {
   assert.equal(storedBrand?.brand?.companyName, 'Hurtigruten')
   assert.equal(storedBrand?.brand?.brandColor, '#d52b1e')
 
-  // 2b. Interactive Embark demo (#demo-departures) -> interact -> bookings widget -> smooth transition to Account setup
+  // 2b. Interactive Embark demo (#demo-departures) -> interact -> bookings widget -> clean walkthrough handoff (self-serve off)
   await page.goto(`${base}/embark/#demo-departures`, { waitUntil: 'load' })
   const demoDialog = page.locator('[data-testid="product-demo-dialog"]')
   await demoDialog.waitFor({ state: 'visible' })
+  assert.match(await demoDialog.locator('[data-testid="demo-header-signup-cta"]').textContent(), /Book a walkthrough/i, 'Demo CTA must say Book a walkthrough when self-serve is disabled')
+  assert.match(await demoDialog.locator('[data-testid="demo-nav-signup"]').textContent(), /Book a walkthrough/i, 'Demo nav tab must say Book a walkthrough when self-serve is disabled')
   const departureStudio = demoDialog.locator('[data-testid="embark-departure-studio"]')
   await departureStudio.waitFor({ state: 'visible' })
   await departureStudio.getByRole('button', { name: /10-seat Coastal Kayaks/i }).click()
@@ -178,12 +180,14 @@ try {
   await demoDialog.locator('[data-testid="demo-header-signup-cta"]').click()
   const signupPanel = demoDialog.locator('[data-testid="demo-signup-transition"]')
   await signupPanel.waitFor({ state: 'visible' })
+  assert.match(await signupPanel.locator('[data-testid="demo-walkthrough-card"] h4').textContent(), /Book an Embark walkthrough/i, 'Embark walkthrough panel must be titled Book an Embark walkthrough')
+  assert.equal(await signupPanel.locator('input[autocomplete="organization"]').count(), 1, 'Walkthrough panel must not duplicate the company name input beside ContactForm')
   const signupCompany = signupPanel.locator('form[name="contact-who"] input[autocomplete="organization"]')
-  assert.equal(await signupCompany.inputValue(), 'Hurtigruten', 'Demo signup form should prefill visitor company name')
+  assert.equal(await signupCompany.inputValue(), 'Hurtigruten', 'Demo walkthrough form should prefill visitor company name')
   const signupOrg = signupPanel.locator('form[name="contact-who"] select:has(option[value="Tour Operator"])')
-  assert.equal(await signupOrg.inputValue(), 'Tour Operator', 'Embark demo signup form should preselect Tour Operator')
+  assert.equal(await signupOrg.inputValue(), 'Tour Operator', 'Embark demo walkthrough form should preselect Tour Operator')
 
-  // 2c. Interactive Platform demo (#demo-planning) -> role switcher -> coordination -> Account setup
+  // 2c. Interactive Platform demo (#demo-planning) -> role switcher -> coordination -> walkthrough handoff
   await page.goto(`${base}/platform/#demo-planning`, { waitUntil: 'load' })
   await demoDialog.waitFor({ state: 'visible' })
   await demoDialog.locator('[data-testid="portlink-live-workspace-sample"]').waitFor({ state: 'visible' })
@@ -191,6 +195,8 @@ try {
   await demoDialog.locator('[data-testid="platform-coordination-studio"]').waitFor({ state: 'visible' })
   await demoDialog.locator('[data-testid="demo-nav-signup"]').click()
   await signupPanel.waitFor({ state: 'visible' })
+  assert.match(await signupPanel.locator('[data-testid="demo-walkthrough-card"] h4').textContent(), /Book a Portlink Platform walkthrough/i, 'Platform walkthrough panel must be titled Book a Portlink Platform walkthrough')
+  assert.equal(await signupPanel.locator('input[autocomplete="organization"]').count(), 1, 'Platform walkthrough panel must not duplicate the company name input')
   await desktop.close()
 
   // 2d. Non-reduced-motion desktop (1440x900, Lenis active): real mouse.wheel scroll inside demo dialog + restore on close

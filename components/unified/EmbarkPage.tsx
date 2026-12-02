@@ -4,6 +4,7 @@ import Hero from './Hero'
 import AccessSection from '@/components/sections/AccessSection'
 import InlineBrandBar from '@/components/brand/InlineBrandBar'
 import EmbarkChapters from './EmbarkChapters'
+import CustomerProofStrip from '@/components/customers/CustomerProofStrip'
 import CameraStage from './CameraStage'
 import { getActiveLocale, getServerTranslator } from '@/lib/i18n/request-locale'
 import { localizeHref } from '@/lib/i18n/routing'
@@ -43,6 +44,7 @@ export default function EmbarkPage() {
       </div>
     </section>
     <EmbarkChapters />
+    <CustomerProofStrip product="embark" tone="surface" />
     <AccessSection defaultProduct="embark" walkthrough={{ heading: t('walkthroughHeading'), description: t('walkthroughDesc') }} />
   </UnifiedShell>
 }

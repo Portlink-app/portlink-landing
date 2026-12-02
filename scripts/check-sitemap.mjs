@@ -36,6 +36,7 @@ const DYNAMIC = {
 
 // On-demand ISR localized content routes stay noindex, follow on non-English until INDEXED_CONTENT_LOCALES enables them.
 const ON_DEMAND_LOCALIZED = new Set([
+  'app/[locale]/customers/vela-nordic',
   'app/[locale]/(product)/embark/for',
   'app/[locale]/(product)/embark/for/[slug]',
   'app/[locale]/(product)/embark/help',

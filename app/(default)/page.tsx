@@ -7,6 +7,7 @@ import PlatformDeploymentSurface from '@/components/platform-surfaces/PlatformDe
 import PlatformReadinessSurface from '@/components/platform-surfaces/PlatformReadinessSurface'
 import WheelhouseBoardSurface from '@/components/wheelhouse-surfaces/WheelhouseBoardSurface'
 import ContextualGallery from '@/components/unified/ContextualGallery'
+import CustomerProofSection from '@/components/customers/CustomerProofSection'
 import AccessSection from '@/components/sections/AccessSection'
 import PlatformExplorer from '@/components/scenes/PlatformExplorer'
 import TeamProofSection from '@/components/sections/TeamProofSection'
@@ -177,6 +178,8 @@ export default function Home() {
         </div>
       </div>
     </section>
+
+    <CustomerProofSection />
 
     <ContextualGallery
       id="in-the-field"

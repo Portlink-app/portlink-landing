@@ -3,6 +3,7 @@ import Hero from './Hero'
 import AccessSection from '@/components/sections/AccessSection'
 import InlineBrandBar from '@/components/brand/InlineBrandBar'
 import PlatformChapters from './PlatformChapters'
+import CustomerProofStrip from '@/components/customers/CustomerProofStrip'
 import CameraStage from './CameraStage'
 import { getActiveLocale, getServerTranslator } from '@/lib/i18n/request-locale'
 
@@ -20,6 +21,7 @@ export default function PlatformPage() {
       ]} />
     </Hero></div>
     <PlatformChapters />
+    <CustomerProofStrip product="platform" tone="surface" />
     <AccessSection walkthrough={{ heading: t('walkthroughHeading'), description: t('walkthroughDesc') }} />
   </UnifiedShell>
 }

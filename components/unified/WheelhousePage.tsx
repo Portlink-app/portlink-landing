@@ -5,6 +5,7 @@ import Link from 'next/link'
 import UnifiedShell from './UnifiedShell'
 import Hero from './Hero'
 import AccessSection from '@/components/sections/AccessSection'
+import CustomerProofStrip from '@/components/customers/CustomerProofStrip'
 import CameraStage from './CameraStage'
 import ContextualGallery from './ContextualGallery'
 import { WheelhouseAutomationSample } from '@/components/product/WheelhouseAutomationSample'
@@ -141,6 +142,8 @@ export default function WheelhousePage() {
         </figure>
       </div>
     </section>
+
+    <CustomerProofStrip product="wheelhouse" tone="brand" />
 
     <AccessSection walkthrough={{ heading: t('walkthroughHeading'), description: t('walkthroughDesc') }} />
   </UnifiedShell>

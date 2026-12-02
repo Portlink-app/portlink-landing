@@ -66,6 +66,8 @@ export function contrastRatio(fg, bg) {
   return (lighter + 0.05) / (darker + 0.05)
 }
 
+export const ARABIC_FONT_RE = /Geeza Pro|SF Arabic|Noto Sans Arabic/i
+
 function runSelftest() {
   const failures = []
   const assert = (cond, msg) => { if (!cond) failures.push(msg) }
@@ -87,11 +89,19 @@ function runSelftest() {
   const statusGood = contrastRatio({ r: 90, g: 94, b: 101, a: 1 }, { r: 238, g: 240, b: 244, a: 1 })
   assert(statusGood >= 4.5, `expected #5a5e65 on #eef0f4 >= 4.5, got ${statusGood.toFixed(2)}`)
 
+  // Known-bad: default Latin body stack containing Segoe UI must NOT match Arabic font check
+  const latinStack = '"Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif'
+  assert(!ARABIC_FONT_RE.test(latinStack), `expected Latin stack not to match ARABIC_FONT_RE: ${latinStack}`)
+
+  // Known-good: Arabic script stack must match Arabic font check
+  const arabicStack = "'Geeza Pro', 'SF Arabic', 'Tahoma', 'Segoe UI', 'Noto Sans Arabic', sans-serif"
+  assert(ARABIC_FONT_RE.test(arabicStack), `expected Arabic stack to match ARABIC_FONT_RE: ${arabicStack}`)
+
   if (failures.length) {
     console.error(`check-controls-live selftest: FAIL\n  ${failures.join('\n  ')}`)
     process.exit(1)
   }
-  console.log(`check-controls-live selftest: ok (bad doc-tag ${docTagBad.toFixed(2)}:1 caught, good ${docTagGood.toFixed(2)}:1 passes, opacity-0.6 ${disabledRatio.toFixed(2)}:1 caught, muted status ${statusGood.toFixed(2)}:1 passes)`)
+  console.log(`check-controls-live selftest: ok (bad doc-tag ${docTagBad.toFixed(2)}:1 caught, good ${docTagGood.toFixed(2)}:1 passes, opacity-0.6 ${disabledRatio.toFixed(2)}:1 caught, muted status ${statusGood.toFixed(2)}:1 passes, Arabic font regex calibrated)`)
   process.exit(0)
 }
 
@@ -244,7 +254,7 @@ async function auditPage(page, label, route, viewport) {
         issues.push(`[rtl] ${label}: expected <html dir="rtl">, got "${document.documentElement.dir}"`)
       }
       const bodyFont = getComputedStyle(document.body).fontFamily
-      if (!/Geeza Pro|SF Arabic|Tahoma|Segoe UI|Noto Sans Arabic/i.test(bodyFont)) {
+      if (!/Geeza Pro|SF Arabic|Noto Sans Arabic/i.test(bodyFont)) {
         issues.push(`[i18n-font] ${label}: body font-family missing Arabic stack (${bodyFont})`)
       }
     }
@@ -410,8 +420,13 @@ async function main() {
       const page = await ctx.newPage()
 
       for (const route of ROUTES) {
-        await page.goto(baseUrl + route, { waitUntil: 'load' })
+        const res = await page.goto(baseUrl + route, { waitUntil: 'load' })
         const label = `${w}x${h} ${route}`
+        if (!res || res.status() !== 200) {
+          allIssues.push(`[http-status] ${label}: expected HTTP 200, got ${res ? res.status() : 'no response'}`)
+          pagesChecked++
+          continue
+        }
         const issues = await auditPage(page, label, route, [w, h])
         allIssues.push(...issues)
         pagesChecked++
@@ -419,26 +434,42 @@ async function main() {
         // Interactive check 1: open Demo modal on /portlink/planning/ at desktop
         if (w === 1440 && route === '/portlink/planning/') {
           const demoBtn = page.locator('.u-next .commit-action').first()
-          if (await demoBtn.count()) {
-            await demoBtn.click()
-            await page.waitForSelector('dialog[open]', { timeout: 5000 }).catch(() => {})
-            const modalIssues = await auditPage(page, `${w}x${h} ${route} [demo-modal]`, route, [w, h])
-            allIssues.push(...modalIssues)
+          if (!(await demoBtn.count())) {
+            allIssues.push(`[modal-open] ${label}: missing .u-next .commit-action trigger`)
             pagesChecked++
-            await page.keyboard.press('Escape')
+          } else {
+            await demoBtn.click()
+            const opened = await page.waitForSelector('dialog[open]', { timeout: 5000 }).then(() => true, () => false)
+            if (!opened) {
+              allIssues.push(`[modal-open] ${label}: dialog[open] did not open after clicking trigger`)
+              pagesChecked++
+            } else {
+              const modalIssues = await auditPage(page, `${label} [demo-modal]`, route, [w, h])
+              allIssues.push(...modalIssues)
+              pagesChecked++
+              await page.keyboard.press('Escape')
+            }
           }
         }
 
         // Interactive check 2: open Mobile menu on / at 390x844
         if (w === 390 && route === '/') {
           const menuBtn = page.locator('.unified-menu-trigger').first()
-          if (await menuBtn.count() && await menuBtn.isVisible()) {
-            await menuBtn.click()
-            await page.waitForSelector('#unified-menu[open]', { timeout: 5000 }).catch(() => {})
-            const menuIssues = await auditPage(page, `${w}x${h} ${route} [mobile-menu]`, route, [w, h])
-            allIssues.push(...menuIssues)
+          if (!(await menuBtn.count()) || !(await menuBtn.isVisible())) {
+            allIssues.push(`[menu-open] ${label}: missing or hidden .unified-menu-trigger`)
             pagesChecked++
-            await page.keyboard.press('Escape')
+          } else {
+            await menuBtn.click()
+            const opened = await page.waitForSelector('#unified-menu[open]', { timeout: 5000 }).then(() => true, () => false)
+            if (!opened) {
+              allIssues.push(`[menu-open] ${label}: #unified-menu[open] did not open after clicking trigger`)
+              pagesChecked++
+            } else {
+              const menuIssues = await auditPage(page, `${label} [mobile-menu]`, route, [w, h])
+              allIssues.push(...menuIssues)
+              pagesChecked++
+              await page.keyboard.press('Escape')
+            }
           }
         }
       }

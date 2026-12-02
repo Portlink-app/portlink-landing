@@ -107,8 +107,8 @@ export default function VoyageSeenSection() {
                 style={{
                   borderRadius: 'var(--ds-radius-lg)',
                   overflow: 'hidden',
-                  border: '1px solid var(--ds-inverted-border)',
-                  background: 'var(--ds-inverted-surface)',
+                  border: '1px solid var(--landing-on-brand-muted)',
+                  background: 'var(--landing-brand-raised)',
                   lineHeight: 0,
                 }}
               >

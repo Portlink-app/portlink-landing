@@ -113,7 +113,7 @@ export function PlanningChapter({ bar = true }: { bar?: boolean }) {
   const locale = getActiveLocale()
   const t = getServerTranslator('platform', locale)
 
-  return <section id="planning" className="u-chapter" data-ds-scope="brand" aria-labelledby="planning-title">
+  return <section id="planning" className="u-chapter" data-ds-scope="brand" data-theme="dark" aria-labelledby="planning-title">
     <span id="voyage-ais" aria-hidden="true" />
     <div className="unified-wrap">
       <div className="u-intro">
@@ -190,7 +190,7 @@ export function CostPilotChapter() {
   const t = getServerTranslator('platform', locale)
   const lHref = (href: string) => localizeHref(href, locale)
 
-  return <section id="cost-pilot" className="u-chapter" data-ds-scope="brand" aria-labelledby="cost-pilot-title">
+  return <section id="cost-pilot" className="u-chapter" data-ds-scope="brand" data-theme="dark" aria-labelledby="cost-pilot-title">
     <span id="demo" aria-hidden="true" />
     <div className="unified-wrap u-pair">
       <div className="u-copy">

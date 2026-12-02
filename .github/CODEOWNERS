@@ -1,4 +1,13 @@
-# Every path: both founders own it (David via the Bakke-Co factory login, Kris via Nautiqs).
-# Code-owner review is not required by the ruleset; this file names who is asked.
-# Mirrors Portlink-app/portlink-platform (14.11.2026).
-* @Bakke-Co @Nautiqs
+# Portlink Design System centralization ownership (Portlink Rule #51)
+# Changes to canonical tokens, generated D14 output, CSS architecture or parity gates
+# require founder review.
+/vendor/portlink-tokens/ @Bakke-Co @Nautiqs
+/vendor/tokens.d14.css @Bakke-Co @Nautiqs
+/app/_ds/ @Bakke-Co @Nautiqs
+/app/globals.css @Bakke-Co @Nautiqs
+/app/master-palette.css @Bakke-Co @Nautiqs
+/scripts/tokens-d14.mjs @Bakke-Co @Nautiqs
+/scripts/check-ds-version.mjs @Bakke-Co @Nautiqs
+/scripts/check-controls-live.mjs @Bakke-Co @Nautiqs
+/.claude/skills/design-system/ @Bakke-Co @Nautiqs
+/.github/workflows/ci.yml @Bakke-Co @Nautiqs

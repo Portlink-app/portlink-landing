@@ -2,7 +2,7 @@
  * Unified Interactive Demo Studio & Account Setup Handoff (DemoShell, ProductDemo,
  * EmbarkDepartureStudio, PlatformCoordinationStudio, DemoBrandBar, DemoSignupTransition).
  * Uses Portlink unified tokens (--ds-*, --acq-display, --acq-body), --pl-space scale,
- * radii 4/8/12/16px (50% for round swatch dots only), and var(--ds-container).
+ * radii 4/8/12/16px (50% for round swatch dots only), and var(--landing-container).
  */
 
 .dialog {
@@ -37,7 +37,7 @@
 }
 
 .demoHeaderInner {
-  width: min(var(--ds-container, 80rem), 100% - 48px);
+  width: min(var(--landing-container, 80rem), 100% - 48px);
   margin-inline: auto;
   min-height: 72px;
   padding-block: 12px;
@@ -56,7 +56,7 @@
 }
 
 .headerDivider {
-  color: var(--ds-border-strong, #73787f);
+  color: var(--ds-border-2, #73787f);
   font-weight: 400;
 }
 
@@ -100,8 +100,8 @@
   padding: 8px 16px;
   border: 0;
   border-radius: 8px;
-  background: var(--ds-brand, #0a2342);
-  color: var(--ds-on-brand, #f2f5f9);
+  background: var(--landing-brand, #0a2342);
+  color: var(--landing-on-brand, #f2f5f9);
   font-size: 14px;
   font-weight: 600;
   line-height: 1.2;
@@ -110,7 +110,7 @@
 }
 
 .headerSignupBtn:hover {
-  background: var(--ds-brand-raised, #1e3a5f);
+  background: var(--landing-brand-raised, #1e3a5f);
 }
 
 .closeBtn {
@@ -121,7 +121,7 @@
   min-height: 44px;
   min-width: 44px;
   padding: 8px 12px;
-  border: 1px solid var(--ds-border-subtle, #d6d9de);
+  border: 1px solid var(--ds-border-1, #d6d9de);
   border-radius: 8px;
   background: var(--ds-surface-1, #ffffff);
   color: var(--ds-text-1, #111418);
@@ -132,7 +132,7 @@
 
 .closeBtn:hover {
   background: var(--ds-surface-2, #f7f8fa);
-  border-color: var(--ds-border-strong, #73787f);
+  border-color: var(--ds-border-2, #73787f);
 }
 
 /* ── Inline Brand Bar inside header ──────────────────────────────────────── */
@@ -148,7 +148,7 @@
   min-height: 44px;
   max-width: 220px;
   padding: 8px 12px;
-  border: 1px solid var(--ds-border-subtle, #d6d9de);
+  border: 1px solid var(--ds-border-1, #d6d9de);
   border-radius: 8px;
   background: var(--ds-surface-2, #f7f8fa);
   color: var(--ds-text-1, #111418);
@@ -159,7 +159,7 @@
 }
 
 .brandTrigger:hover {
-  border-color: var(--ds-border-strong, #73787f);
+  border-color: var(--ds-border-2, #73787f);
 }
 
 .brandTriggerText {
@@ -186,23 +186,23 @@
   gap: 16px;
   padding: 20px;
   border-radius: 12px;
-  background: var(--ds-brand, #0a2342);
-  color: var(--ds-on-brand, #f2f5f9);
-  border: 1px solid var(--ds-brand-raised, #1e3a5f);
+  background: var(--landing-brand, #0a2342);
+  color: var(--landing-on-brand, #f2f5f9);
+  border: 1px solid var(--landing-brand-raised, #1e3a5f);
 }
 
 .brandPopoverTitle {
   margin: 0;
   font-size: 16px;
   font-weight: 700;
-  color: var(--ds-on-brand, #f2f5f9);
+  color: var(--landing-on-brand, #f2f5f9);
 }
 
 .brandPopoverNote {
   margin: 0;
   font-size: 13px;
   line-height: 1.45;
-  color: var(--ds-on-brand-muted, #a9b9ce);
+  color: var(--landing-on-brand-muted, #a9b9ce);
 }
 
 .brandField,
@@ -218,7 +218,7 @@
 .brandFieldLabel {
   font-size: 13px;
   font-weight: 600;
-  color: var(--ds-on-brand, #f2f5f9);
+  color: var(--landing-on-brand, #f2f5f9);
   padding: 0;
 }
 
@@ -227,7 +227,7 @@
   width: 100%;
   min-height: 44px;
   padding: 8px 12px;
-  border: 1px solid var(--ds-brand-raised, #1e3a5f);
+  border: 1px solid var(--landing-brand-raised, #1e3a5f);
   border-radius: 8px;
   background: #ffffff;
   color: #111418;
@@ -334,14 +334,14 @@
 }
 
 .studioContainer {
-  width: min(var(--ds-container, 80rem), 100% - 48px);
+  width: min(var(--landing-container, 80rem), 100% - 48px);
   margin-inline: auto;
   display: grid;
   gap: 24px;
 }
 
 .loadingState {
-  width: min(var(--ds-container, 80rem), 100% - 48px);
+  width: min(var(--landing-container, 80rem), 100% - 48px);
   margin-inline: auto;
   padding: 48px 24px;
   border-radius: 12px;
@@ -360,7 +360,7 @@
   padding: 8px;
   border-radius: 12px;
   background: var(--ds-surface-1, #ffffff);
-  border: 1px solid var(--ds-border-subtle, #d6d9de);
+  border: 1px solid var(--ds-border-1, #d6d9de);
 }
 
 .demoNavSteps {
@@ -392,20 +392,20 @@
 
 .demoTabActive {
   background: var(--ds-surface-2, #f7f8fa);
-  border-color: var(--ds-border-strong, #73787f);
+  border-color: var(--ds-border-2, #73787f);
   color: var(--ds-text-1, #111418);
 }
 
 .demoTabSignup {
-  border-color: var(--ds-brand, #0a2342);
-  color: var(--ds-brand, #0a2342);
+  border-color: var(--landing-brand, #0a2342);
+  color: var(--landing-brand, #0a2342);
 }
 
 .demoTabSignup:hover,
 .demoTabSignupActive {
-  background: var(--ds-brand, #0a2342);
-  border-color: var(--ds-brand, #0a2342);
-  color: var(--ds-on-brand, #f2f5f9);
+  background: var(--landing-brand, #0a2342);
+  border-color: var(--landing-brand, #0a2342);
+  color: var(--landing-on-brand, #f2f5f9);
 }
 
 .stepBadge {
@@ -441,7 +441,7 @@
   padding: 24px;
   border-radius: 12px;
   background: var(--ds-surface-1, #ffffff);
-  border: 1px solid var(--ds-border-subtle, #d6d9de);
+  border: 1px solid var(--ds-border-1, #d6d9de);
 }
 
 .stageTopBar {
@@ -503,7 +503,7 @@
   padding: 4px;
   border-radius: 8px;
   background: var(--ds-surface-2, #f7f8fa);
-  border: 1px solid var(--ds-border-subtle, #d6d9de);
+  border: 1px solid var(--ds-border-1, #d6d9de);
 }
 
 .roleBtn {
@@ -523,8 +523,8 @@
 }
 
 .roleBtnActive {
-  background: var(--ds-brand, #0a2342);
-  color: var(--ds-on-brand, #f2f5f9);
+  background: var(--landing-brand, #0a2342);
+  color: var(--landing-on-brand, #f2f5f9);
 }
 
 /* ── Stage sub-tabs and role-gate notice ─────────────────────────────────── */
@@ -547,7 +547,7 @@
   gap: 8px;
   min-height: 44px;
   padding: 8px 16px;
-  border: 1px solid var(--ds-border-subtle, #d6d9de);
+  border: 1px solid var(--ds-border-1, #d6d9de);
   border-radius: 8px;
   background: var(--ds-surface-2, #f7f8fa);
   color: var(--ds-text-1, #111418);
@@ -557,13 +557,13 @@
 }
 
 .subTabBtn:hover {
-  border-color: var(--ds-border-strong, #73787f);
+  border-color: var(--ds-border-2, #73787f);
 }
 
 .subTabBtnActive {
-  background: var(--ds-primary, #25272b);
-  border-color: var(--ds-primary, #25272b);
-  color: var(--ds-on-primary, #ffffff);
+  background: var(--demo-brand, #25272b);
+  border-color: var(--demo-brand, #25272b);
+  color: var(--demo-on-brand, #ffffff);
 }
 
 .roleGateNotice {
@@ -575,7 +575,7 @@
   padding: 16px;
   border-radius: 8px;
   background: var(--ds-surface-2, #f7f8fa);
-  border: 1px solid var(--ds-border-strong, #73787f);
+  border: 1px solid var(--ds-border-2, #73787f);
 }
 
 .roleGateCopy {
@@ -610,7 +610,7 @@
   border: 0;
   border-radius: 8px;
   background: var(--ds-accent, #176d7a);
-  color: var(--ds-on-accent, #ffffff);
+  color: var(--demo-on-brand, #ffffff);
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
@@ -634,7 +634,7 @@
   gap: 4px;
   min-height: 64px;
   padding: 12px 16px;
-  border: 1px solid var(--ds-border-subtle, #d6d9de);
+  border: 1px solid var(--ds-border-1, #d6d9de);
   border-radius: 8px;
   background: var(--ds-surface-2, #f7f8fa);
   color: var(--ds-text-1, #111418);
@@ -643,13 +643,13 @@
 }
 
 .departureTab:hover {
-  border-color: var(--ds-border-strong, #73787f);
+  border-color: var(--ds-border-2, #73787f);
 }
 
 .departureTabActive {
   background: var(--ds-surface-1, #ffffff);
-  border-color: var(--ds-primary, #25272b);
-  outline: 2px solid var(--ds-primary, #25272b);
+  border-color: var(--demo-brand, #25272b);
+  outline: 2px solid var(--demo-brand, #25272b);
   outline-offset: -2px;
 }
 
@@ -674,7 +674,7 @@
 }
 
 .miniTagOk {
-  background: var(--ds-accent-subtle, #e0f2f2);
+  background: var(--demo-brand-tint, #e0f2f2);
   color: var(--ds-accent-strong, #105663);
 }
 
@@ -689,7 +689,7 @@
   padding: 20px;
   border-radius: 12px;
   background: var(--ds-surface-1, #ffffff);
-  border: 1px solid var(--ds-border-subtle, #d6d9de);
+  border: 1px solid var(--ds-border-1, #d6d9de);
 }
 
 .dispatchCardHead {
@@ -787,7 +787,7 @@
 .capacityFill {
   display: block;
   height: 100%;
-  background: var(--ds-primary, #176d7a);
+  background: var(--demo-brand, #25272b);
   transition: width 180ms ease;
 }
 
@@ -843,7 +843,7 @@
   gap: 4px;
   min-height: 56px;
   padding: 12px;
-  border: 1px solid var(--ds-border-subtle, #d6d9de);
+  border: 1px solid var(--ds-border-1, #d6d9de);
   border-radius: 8px;
   background: var(--ds-surface-2, #f7f8fa);
   color: var(--ds-text-1, #111418);
@@ -853,13 +853,13 @@
 }
 
 .optionBtn:hover {
-  border-color: var(--ds-border-strong, #73787f);
+  border-color: var(--ds-border-2, #73787f);
 }
 
 .optionBtnActive {
-  background: var(--ds-primary, #25272b);
-  border-color: var(--ds-primary, #25272b);
-  color: var(--ds-on-primary, #ffffff);
+  background: var(--demo-brand, #25272b);
+  border-color: var(--demo-brand, #25272b);
+  color: var(--demo-on-brand, #ffffff);
 }
 
 .optionBtn span {
@@ -900,7 +900,7 @@
   gap: 8px;
   min-height: 44px;
   padding: 8px 12px;
-  border: 1px solid var(--ds-border-strong, #73787f);
+  border: 1px solid var(--ds-border-2, #73787f);
   border-radius: 8px;
   background: var(--ds-surface-1, #ffffff);
   color: var(--ds-text-1, #111418);
@@ -932,7 +932,7 @@
   padding: 12px 16px;
   border-radius: 8px;
   background: var(--ds-surface-2, #f7f8fa);
-  border: 1px solid var(--ds-border-subtle, #d6d9de);
+  border: 1px solid var(--ds-border-1, #d6d9de);
 }
 
 .manifestRowChecked {
@@ -971,10 +971,10 @@
   min-height: 44px;
   min-width: 124px;
   padding: 8px 12px;
-  border: 1px solid var(--ds-primary, #25272b);
+  border: 1px solid var(--demo-brand, #25272b);
   border-radius: 8px;
   background: var(--ds-surface-1, #ffffff);
-  color: var(--ds-primary, #25272b);
+  color: var(--demo-brand, #25272b);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -1003,15 +1003,15 @@
   padding: 8px 16px;
   border: 0;
   border-radius: 8px;
-  background: var(--ds-brand, #0a2342);
-  color: var(--ds-on-brand, #f2f5f9);
+  background: var(--landing-brand, #0a2342);
+  color: var(--landing-on-brand, #f2f5f9);
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
 }
 
 .inlineSignupCta:hover {
-  background: var(--ds-brand-raised, #1e3a5f);
+  background: var(--landing-brand-raised, #1e3a5f);
 }
 
 /* ── Platform coordination signoff bar ───────────────────────────────────── */
@@ -1029,7 +1029,7 @@
   gap: 12px;
   min-height: 56px;
   padding: 12px 16px;
-  border: 1px solid var(--ds-border-strong, #73787f);
+  border: 1px solid var(--ds-border-2, #73787f);
   border-radius: 8px;
   background: var(--ds-surface-1, #ffffff);
   color: var(--ds-text-1, #111418);
@@ -1084,7 +1084,7 @@
   padding: 20px;
   border-radius: 12px;
   background: var(--ds-surface-2, #f7f8fa);
-  border: 1px solid var(--ds-border-subtle, #d6d9de);
+  border: 1px solid var(--ds-border-1, #d6d9de);
 }
 
 .bookingContextCard h4 {
@@ -1126,13 +1126,13 @@
   padding: 20px;
   border-radius: 12px;
   background: var(--ds-surface-1, #ffffff);
-  border: 1px solid var(--ds-border-subtle, #d6d9de);
+  border: 1px solid var(--ds-border-1, #d6d9de);
 }
 
 .railProgressCard {
-  background: var(--ds-brand, #0a2342);
-  border-color: var(--ds-brand, #0a2342);
-  color: var(--ds-on-brand, #f2f5f9);
+  background: var(--landing-brand, #0a2342);
+  border-color: var(--landing-brand, #0a2342);
+  color: var(--landing-on-brand, #f2f5f9);
 }
 
 .railCardHead {
@@ -1151,7 +1151,7 @@
 }
 
 .dialog .railProgressCard .railTitle {
-  color: var(--ds-on-brand, #f2f5f9);
+  color: var(--landing-on-brand, #f2f5f9);
 }
 
 .guidedList {
@@ -1179,7 +1179,7 @@
   height: 24px;
   border-radius: 4px;
   background: var(--ds-surface-2, #f7f8fa);
-  border: 1px solid var(--ds-border-subtle, #d6d9de);
+  border: 1px solid var(--ds-border-1, #d6d9de);
   font-size: 12px;
   font-weight: 700;
   color: var(--ds-text-2, #5a5e65);
@@ -1216,10 +1216,10 @@
   width: 100%;
   min-height: 44px;
   padding: 8px 16px;
-  border: 1px solid var(--ds-primary, #25272b);
+  border: 1px solid var(--demo-brand, #25272b);
   border-radius: 8px;
-  background: var(--ds-primary, #25272b);
-  color: var(--ds-on-primary, #ffffff);
+  background: var(--demo-brand, #25272b);
+  color: var(--demo-on-brand, #ffffff);
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
@@ -1227,7 +1227,7 @@
 
 .recordActionBtn:disabled {
   background: var(--ds-surface-3, #e5e7eb);
-  border-color: var(--ds-border-subtle, #d6d9de);
+  border-color: var(--ds-border-1, #d6d9de);
   color: var(--ds-text-2, #5a5e65);
   cursor: not-allowed;
 }
@@ -1251,7 +1251,7 @@
 }
 
 .dialog .railProgressCard .railNote {
-  color: var(--ds-on-brand-muted, #a9b9ce);
+  color: var(--landing-on-brand-muted, #a9b9ce);
 }
 
 .dialog .sampleBoundaryNote {
@@ -1325,7 +1325,7 @@
 }
 
 .railProgressCard .quietBtn {
-  color: var(--ds-on-brand-muted, #a9b9ce);
+  color: var(--landing-on-brand-muted, #a9b9ce);
 }
 
 .quietBtn:hover {
@@ -1363,7 +1363,7 @@
   padding: 24px;
   border-radius: 12px;
   background: var(--ds-surface-1, #ffffff);
-  border: 1px solid var(--ds-border-subtle, #d6d9de);
+  border: 1px solid var(--ds-border-1, #d6d9de);
 }
 
 .signupPreviewHead {
@@ -1396,7 +1396,7 @@
   padding: 16px;
   border-radius: 8px;
   background: var(--ds-surface-2, #f7f8fa);
-  border: 1px solid var(--ds-border-subtle, #d6d9de);
+  border: 1px solid var(--ds-border-1, #d6d9de);
 }
 
 .signupQuickField {
@@ -1411,7 +1411,7 @@
   width: 100%;
   min-height: 44px;
   padding: 8px 12px;
-  border: 1px solid var(--ds-border-strong, #73787f);
+  border: 1px solid var(--ds-border-2, #73787f);
   border-radius: 8px;
   background: #ffffff;
   color: #111418;
@@ -1470,7 +1470,7 @@
 
 .signupTopicLink:hover {
   background: var(--ds-surface-2, #f7f8fa);
-  border-color: var(--ds-border-subtle, #d6d9de);
+  border-color: var(--ds-border-1, #d6d9de);
 }
 
 .topicCheck {
@@ -1480,7 +1480,7 @@
   width: 20px;
   height: 20px;
   border-radius: 4px;
-  border: 1px solid var(--ds-border-strong, #73787f);
+  border: 1px solid var(--ds-border-2, #73787f);
   background: #ffffff;
 }
 
@@ -1521,7 +1521,7 @@
   width: fit-content;
   min-height: 44px;
   padding: 8px 12px;
-  border: 1px solid var(--ds-border-subtle, #d6d9de);
+  border: 1px solid var(--ds-border-1, #d6d9de);
   border-radius: 8px;
   background: var(--ds-surface-1, #ffffff);
   color: var(--ds-text-1, #111418);
@@ -1545,7 +1545,7 @@
   padding: 32px;
   border-radius: 12px;
   background: var(--ds-surface-1, #ffffff);
-  border: 1px solid var(--ds-border-subtle, #d6d9de);
+  border: 1px solid var(--ds-border-1, #d6d9de);
 }
 
 .selfServeBadge {
@@ -1616,8 +1616,8 @@
   padding: 12px 24px;
   border: 0;
   border-radius: 8px;
-  background: var(--ds-brand, #0a2342);
-  color: var(--ds-on-brand, #f2f5f9);
+  background: var(--landing-brand, #0a2342);
+  color: var(--landing-on-brand, #f2f5f9);
   font-size: 15px;
   font-weight: 600;
   text-decoration: none;
@@ -1625,7 +1625,7 @@
 }
 
 .signupPrimaryBtn:hover {
-  background: var(--ds-brand-raised, #1e3a5f);
+  background: var(--landing-brand-raised, #1e3a5f);
 }
 
 .assistedFormHead {
@@ -1647,7 +1647,7 @@
   align-items: center;
   padding: 4px 12px;
   border-radius: 4px;
-  background: var(--ds-accent-subtle, #e0f2f2);
+  background: var(--demo-brand-tint, #e0f2f2);
   color: var(--ds-accent-strong, #105663);
   font-size: 13px;
   font-weight: 600;

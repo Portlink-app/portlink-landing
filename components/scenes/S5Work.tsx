@@ -97,8 +97,8 @@ function ViewSwitch({ active, compact = false }: { active: string; compact?: boo
             fontWeight: 600,
             padding: '4px 9px',
             borderRadius: 'var(--ds-radius-sm)',
-            background: v === active ? 'var(--ds-primary)' : 'transparent',
-            color: v === active ? 'var(--ds-on-primary)' : 'var(--ds-text-2)',
+            background: v === active ? 'var(--demo-brand)' : 'transparent',
+            color: v === active ? 'var(--demo-on-brand)' : 'var(--ds-text-2)',
           }}
         >
           {v}

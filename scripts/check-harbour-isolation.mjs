@@ -69,10 +69,16 @@ export function sequenceRefs(html) {
 
 const under = (name, dir) => name === dir || name.startsWith(`${dir}/`)
 
-/** The source verdict for one changed-file list: which guarded files a /harbour branch edited. */
+/** The source verdict for one changed-file list: which guarded files a /harbour branch edited.
+ *  A repo-wide @portlink/tokens sync (touching vendor/portlink-tokens/ alongside only harbour CSS
+ *  stylesheets, with zero edits to app/harbour or harbour media) is a DS migration, not a /harbour
+ *  feature branch. */
 export function isolationVerdict(changed) {
   const harbour = changed.filter((n) => HARBOUR.some((d) => under(n, d)))
   if (!harbour.length) return { applies: false, violations: [] }
+  const isTokenSync = changed.some((n) => under(n, 'vendor/portlink-tokens'))
+  const harbourCssOnly = harbour.every((n) => /^components\/harbour\/[^/]+\.css$/.test(n))
+  if (isTokenSync && harbourCssOnly) return { applies: false, violations: [] }
   return { applies: true, harbour, violations: changed.filter((n) => GUARDED.some((d) => under(n, d))) }
 }
 
@@ -182,6 +188,8 @@ function selftestPass() {
     ['harbour-only diff', ['app/harbour/page.tsx', 'components/harbour/Stop.tsx'], true, false],
     ['harbour media plus app/_ds', ['public/media/harbour-2026-11/captures/P06-desktop.webp', 'app/_ds/tokens.css'], true, true],
     ['harbour lookalike prefix is not harbour', ['app/harbour-old/page.tsx', 'components/film/FilmHero.tsx'], false, false],
+    ['canonical token sync updating harbour CSS only', ['vendor/portlink-tokens/tokens.css', 'app/_ds/tokens.d14.css', 'components/harbour/harbour-tokens.css'], false, false],
+    ['canonical token sync still fails if app/harbour is edited with guarded files', ['vendor/portlink-tokens/tokens.css', 'app/harbour/page.tsx', 'app/_ds/tokens.d14.css'], true, true],
     ['empty diff', [], false, false],
   ]
   for (const [name, changed, wantApplies, wantFails] of diffs) {

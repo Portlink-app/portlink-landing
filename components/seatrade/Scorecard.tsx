@@ -76,7 +76,7 @@ const primaryButton: CSSProperties = {
   minHeight: 52,
 }
 
-const labelStyle: CSSProperties = { fontSize: 'var(--ds-text-sm)', fontWeight: 500, color: 'var(--text-secondary)' }
+const labelStyle: CSSProperties = { fontSize: 'var(--pl-text-14)', fontWeight: 500, color: 'var(--text-secondary)' }
 
 
 function StatPill({ stats }: { stats: LiveStats | null }) {
@@ -90,7 +90,7 @@ function StatPill({ stats }: { stats: LiveStats | null }) {
         display: 'inline-flex', alignItems: 'center', gap: 8,
         background: 'var(--surface)', border: '1px solid var(--border)',
         borderRadius: 'var(--ds-radius-pill)', padding: '6px 14px',
-        fontSize: 'var(--ds-text-sm)', color: 'var(--text-secondary)', fontWeight: 500,
+        fontSize: 'var(--pl-text-14)', color: 'var(--text-secondary)', fontWeight: 500,
       }}
     >
       <span aria-hidden style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--ds-success)', animation: 'pulse-live 2s ease-in-out infinite' }} />
@@ -198,15 +198,15 @@ export default function Scorecard() {
     return (
       <section aria-labelledby="sc-title">
         {ref && (
-          <div style={{ background: 'var(--brand-faint)', border: '1px solid var(--brand)', borderRadius: 'var(--ds-radius-lg)', padding: '10px 14px', marginBottom: 'var(--ds-gap-4)', fontSize: 'var(--ds-text-sm)', color: 'var(--text-primary)' }}>
+          <div style={{ background: 'var(--brand-faint)', border: '1px solid var(--brand)', borderRadius: 'var(--ds-radius-lg)', padding: '10px 14px', marginBottom: 'var(--ds-gap-4)', fontSize: 'var(--pl-text-14)', color: 'var(--text-primary)' }}>
             {invitedBy ? <><strong>{invitedBy}</strong> invited you to score your port calls.</> : <>You came through an invitation link.</>} Confirm your work email after scoring and you are both in the draw.
           </div>
         )}
-        <div style={{ marginBottom: 'var(--ds-gap-6)' }}>
-          <h1 id="sc-title" style={{ fontSize: 'clamp(1.75rem, 6vw, 2.5rem)', fontWeight: 700, lineHeight: 1.1, letterSpacing: 'var(--ds-track-title)', margin: '0 0 var(--ds-gap-3)' }}>
+        <div style={{ marginBottom: 'var(--pl-space-6)' }}>
+          <h1 id="sc-title" style={{ fontSize: 'clamp(1.75rem, 6vw, 2.5rem)', fontWeight: 700, lineHeight: 1.1, letterSpacing: 'var(--ds-track-title)', margin: '0 0 var(--pl-space-3)' }}>
             What is your port call friction score?
           </h1>
-          <p style={{ fontSize: 'var(--ds-text-body)', color: 'var(--text-secondary)', lineHeight: 1.55, margin: '0 0 var(--ds-gap-3)' }}>
+          <p style={{ fontSize: 'var(--ds-text-body)', color: 'var(--text-secondary)', lineHeight: 1.55, margin: '0 0 var(--pl-space-3)' }}>
             Seven taps, about a minute. See how much still runs on email, and how you compare.
           </p>
           {/* The prize chip, the draw rule and the consent requirement are ONE card on purpose.
@@ -226,33 +226,33 @@ export default function Scorecard() {
           <div style={{ margin: '0 0 var(--ds-gap-4)', background: 'var(--surface-plain)', border: '1px solid var(--border)', borderRadius: 'var(--ds-radius-lg)', padding: 12 }}>
             <div style={{ display: 'flex', gap: 14, alignItems: 'center' }}>
               <PrizeChip size={64} />
-              <p style={{ fontSize: 'var(--ds-text-sm)', color: 'var(--text-secondary)', lineHeight: 1.5, margin: 0 }}>
+              <p style={{ fontSize: 'var(--pl-text-14)', color: 'var(--text-secondary)', lineHeight: 1.5, margin: 0 }}>
                 Confirm your work email to enter the draw for <strong style={{ color: 'var(--text-primary)' }}>{PRIZE_NAME}</strong>. Every confirmed invite adds an entry. <Link href={TERMS_PATH} style={{ color: 'var(--text-muted)' }}>Terms</Link>
               </p>
             </div>
-            <p style={{ fontSize: 'var(--ds-text-sm)', color: 'var(--text-secondary)', lineHeight: 1.5, margin: '8px 0 0', paddingTop: 8, borderTop: '1px solid var(--border)' }}>
+            <p style={{ fontSize: 'var(--pl-text-14)', color: 'var(--text-secondary)', lineHeight: 1.5, margin: '8px 0 0', paddingTop: 8, borderTop: '1px solid var(--border)' }}>
               Entering the draw includes the Portlink newsletter, with no end date. Unsubscribe anytime; your entry stays.
             </p>
           </div>
           <StatPill stats={stats} />
         </div>
 
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8, fontSize: 'var(--ds-text-sm)', color: 'var(--text-muted)' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8, fontSize: 'var(--pl-text-14)', color: 'var(--text-muted)' }}>
           <span>{index + 1} of {total}</span>
           {index > 0 && (
-            <button type="button" onClick={back} style={{ background: 'none', border: 'none', color: 'var(--text-secondary)', cursor: 'pointer', fontFamily: 'inherit', fontSize: 'var(--ds-text-sm)', display: 'inline-flex', alignItems: 'center', gap: 4, padding: 4 }}>
+            <button type="button" onClick={back} style={{ background: 'none', border: 'none', color: 'var(--text-secondary)', cursor: 'pointer', fontFamily: 'inherit', fontSize: 'var(--pl-text-14)', display: 'inline-flex', alignItems: 'center', gap: 4, padding: 4 }}>
               <ArrowLeft size={14} /> Back
             </button>
           )}
         </div>
-        <div style={{ height: 3, background: 'var(--border)', borderRadius: 'var(--ds-radius-pill)', overflow: 'hidden', marginBottom: 'var(--ds-gap-6)' }}>
+        <div style={{ height: 3, background: 'var(--border)', borderRadius: 'var(--ds-radius-pill)', overflow: 'hidden', marginBottom: 'var(--pl-space-6)' }}>
           <motion.div animate={{ width: `${((index + 1) / total) * 100}%` }} transition={{ duration: 0.35 }} style={{ height: '100%', background: 'var(--brand)' }} />
         </div>
 
         <MotionConfig reducedMotion="user">
           <motion.div key={question.id} initial={enter(dir)} animate={{ x: 0, opacity: 1 }} transition={{ duration: 0.18 }}>
             <h2 style={{ fontSize: 'clamp(1.25rem, 4.5vw, 1.5rem)', fontWeight: 700, lineHeight: 1.25, margin: '0 0 6px' }}>{question.title}</h2>
-            {question.hint && <p style={{ fontSize: 'var(--ds-text-sm)', color: 'var(--text-muted)', margin: '0 0 var(--ds-gap-5)', lineHeight: 1.5 }}>{question.hint}</p>}
+            {question.hint && <p style={{ fontSize: 'var(--pl-text-14)', color: 'var(--text-muted)', margin: '0 0 var(--pl-space-5)', lineHeight: 1.5 }}>{question.hint}</p>}
             {!question.hint && <div style={{ height: 'var(--ds-gap-4)' }} />}
             <div role="group" aria-label={question.title} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               {question.options.map(opt => {
@@ -291,12 +291,12 @@ export default function Scorecard() {
     const isOther = answers.role === 'other'
     return (
       <section aria-labelledby="res-title">
-        <button type="button" onClick={back} style={{ background: 'none', border: 'none', color: 'var(--text-secondary)', cursor: 'pointer', fontFamily: 'inherit', fontSize: 'var(--ds-text-sm)', display: 'inline-flex', alignItems: 'center', gap: 4, padding: 0, marginBottom: 'var(--ds-gap-4)' }}>
+        <button type="button" onClick={back} style={{ background: 'none', border: 'none', color: 'var(--text-secondary)', cursor: 'pointer', fontFamily: 'inherit', fontSize: 'var(--pl-text-14)', display: 'inline-flex', alignItems: 'center', gap: 4, padding: 0, marginBottom: 'var(--ds-gap-4)' }}>
           <ArrowLeft size={14} /> Change an answer
         </button>
 
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}
-          style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 'var(--ds-radius-xl)', padding: 'var(--ds-gap-6)', marginBottom: 'var(--ds-gap-5)' }}>
+          style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 'var(--ds-radius-xl)', padding: 'var(--pl-space-6)', marginBottom: 'var(--pl-space-5)' }}>
           <p style={{ fontSize: 'var(--ds-text-xs)', color: 'var(--text-muted)', fontWeight: 600, margin: '0 0 6px' }}>Your port call friction score</p>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}>
             <span id="res-title" style={{ fontSize: 'clamp(3.5rem, 16vw, 5rem)', fontWeight: 800, lineHeight: 1, letterSpacing: '-0.03em' }}>{local.score}</span>
@@ -307,29 +307,29 @@ export default function Scorecard() {
           </span>
           <p style={{ margin: 'var(--ds-gap-4) 0 0', fontSize: 'var(--ds-text-body)', color: 'var(--text-secondary)', lineHeight: 1.6 }}>{local.band.descriptor}</p>
           {stats && stats.n >= 5 && stats.avg !== null && (
-            <p style={{ margin: 'var(--ds-gap-3) 0 0', fontSize: 'var(--ds-text-sm)', color: 'var(--text-muted)' }}>
+            <p style={{ margin: 'var(--pl-space-3) 0 0', fontSize: 'var(--pl-text-14)', color: 'var(--text-muted)' }}>
               Show average so far: <strong style={{ color: 'var(--text-primary)' }}>{stats.avg}</strong> from {stats.n} scorecards.
             </p>
           )}
         </motion.div>
 
-        <ol style={{ listStyle: 'none', padding: 0, margin: '0 0 var(--ds-gap-7)', display: 'flex', flexDirection: 'column', gap: 10 }}>
+        <ol style={{ listStyle: 'none', padding: 0, margin: '0 0 var(--pl-space-7)', display: 'flex', flexDirection: 'column', gap: 10 }}>
           {local.findings.map((f, i) => (
             <li key={i} style={{ display: 'flex', gap: 12, background: 'var(--surface-plain)', border: '1px solid var(--border)', borderRadius: 'var(--ds-radius-lg)', padding: '14px 16px' }}>
               <span style={{ color: 'var(--brand)', fontWeight: 700, flexShrink: 0 }}>{i + 1}.</span>
               <span>
                 <span style={{ display: 'block', fontWeight: 600, lineHeight: 1.4, marginBottom: 4 }}>{f.title}</span>
-                <span style={{ display: 'block', fontSize: 'var(--ds-text-sm)', color: 'var(--text-secondary)', lineHeight: 1.55 }}>{f.body}</span>
+                <span style={{ display: 'block', fontSize: 'var(--pl-text-14)', color: 'var(--text-secondary)', lineHeight: 1.55 }}>{f.body}</span>
               </span>
             </li>
           ))}
         </ol>
 
-        <form onSubmit={submit} noValidate style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 'var(--ds-radius-xl)', padding: 'var(--ds-gap-6)' }}>
+        <form onSubmit={submit} noValidate style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 'var(--ds-radius-xl)', padding: 'var(--pl-space-6)' }}>
           <h2 style={{ fontSize: 'clamp(1.2rem, 4.5vw, 1.4rem)', fontWeight: 700, margin: '0 0 6px', display: 'flex', alignItems: 'center', gap: 8 }}>
             <Mail size={20} color="var(--brand)" /> Email me the full scorecard
           </h2>
-          <p style={{ fontSize: 'var(--ds-text-sm)', color: 'var(--text-secondary)', lineHeight: 1.55, margin: '0 0 var(--ds-gap-5)' }}>
+          <p style={{ fontSize: 'var(--pl-text-14)', color: 'var(--text-secondary)', lineHeight: 1.55, margin: '0 0 var(--pl-space-5)' }}>
             Your findings, the live Seatrade Med benchmark, and your entry in the draw for {PRIZE_NAME}. Work email only: the draw is for people in the industry, and the domain is how we see where you work.
           </p>
 
@@ -360,15 +360,15 @@ export default function Scorecard() {
             <label aria-hidden style={{ position: 'absolute', left: -9999, top: 0, width: 1, height: 1, overflow: 'hidden' }}>
               Website <input tabIndex={-1} autoComplete="off" value={website} onChange={e => setWebsite(e.target.value)} />
             </label>
-            <label style={{ display: 'flex', gap: 10, alignItems: 'flex-start', fontSize: 'var(--ds-text-sm)', color: 'var(--text-secondary)', lineHeight: 1.5, cursor: 'pointer' }}>
+            <label style={{ display: 'flex', gap: 10, alignItems: 'flex-start', fontSize: 'var(--pl-text-14)', color: 'var(--text-secondary)', lineHeight: 1.5, cursor: 'pointer' }}>
               <input type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)} style={{ marginTop: 3, width: 18, height: 18, accentColor: 'var(--brand)', flexShrink: 0 }} />
               <span>Send my scorecard, enter me in the draw, and subscribe me to the Portlink newsletter: email about port call operations and the product, with no end date. Unsubscribe anytime. <Link href={TERMS_PATH} style={{ color: 'var(--text-muted)' }}>Draw terms</Link>.</span>
             </label>
           </div>
 
-          {error && <p role="alert" style={{ color: 'var(--danger)', fontSize: 'var(--ds-text-sm)', margin: '14px 0 0' }}>{error}</p>}
+          {error && <p role="alert" style={{ color: 'var(--danger)', fontSize: 'var(--pl-text-14)', margin: '14px 0 0' }}>{error}</p>}
 
-          <button type="submit" disabled={submitting || !consent} style={{ ...primaryButton, marginTop: 'var(--ds-gap-5)', opacity: submitting || !consent ? 0.6 : 1, cursor: submitting || !consent ? 'not-allowed' : 'pointer' }}>
+          <button type="submit" disabled={submitting || !consent} style={{ ...primaryButton, marginTop: 'var(--pl-space-5)', opacity: submitting || !consent ? 0.6 : 1, cursor: submitting || !consent ? 'not-allowed' : 'pointer' }}>
             {submitting ? 'Sending…' : 'Send my scorecard'} {!submitting && <ArrowRight size={16} />}
           </button>
           <p style={{ fontSize: 'var(--ds-text-xs)', color: 'var(--text-muted)', margin: '12px 0 0', lineHeight: 1.5, textAlign: 'center' }}>
@@ -386,20 +386,20 @@ export default function Scorecard() {
     return (
       <section aria-labelledby="sent-title">
         <motion.div initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.35 }}
-          style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 'var(--ds-radius-xl)', padding: 'var(--ds-gap-6)', textAlign: 'center', marginBottom: 'var(--ds-gap-4)' }}>
+          style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 'var(--ds-radius-xl)', padding: 'var(--pl-space-6)', textAlign: 'center', marginBottom: 'var(--ds-gap-4)' }}>
           <span style={{ display: 'inline-flex', width: 56, height: 56, borderRadius: '50%', background: response.verified ? 'var(--ds-success-bg)' : 'var(--brand-faint)', color: response.verified ? 'var(--ds-success)' : 'var(--brand)', alignItems: 'center', justifyContent: 'center', marginBottom: 'var(--ds-gap-4)' }}>
             {response.verified ? <Check size={28} /> : <MailCheck size={28} />}
           </span>
           <h1 id="sent-title" style={{ fontSize: 'clamp(1.5rem, 6vw, 2rem)', fontWeight: 700, margin: '0 0 8px', lineHeight: 1.15 }}>
             {response.verified ? 'Sent. Your entry is active.' : 'One more tap, in your inbox'}
           </h1>
-          <p style={{ color: 'var(--text-secondary)', lineHeight: 1.6, margin: '0 0 var(--ds-gap-5)', fontSize: 'var(--ds-text-body)' }}>
+          <p style={{ color: 'var(--text-secondary)', lineHeight: 1.6, margin: '0 0 var(--pl-space-5)', fontSize: 'var(--ds-text-body)' }}>
             {response.verified
               ? <>Your scorecard is on its way to {email}.</>
               : <>Your scorecard is on its way to <strong style={{ color: 'var(--text-primary)' }}>{email}</strong>. Open it and press <strong style={{ color: 'var(--text-primary)' }}>Confirm my email</strong> to activate your entry in the draw for {PRIZE_NAME}. If it is not there in a minute, check spam and look for pilot@portlink.app.</>}
           </p>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, margin: '0 0 var(--ds-gap-5)' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, margin: '0 0 var(--pl-space-5)' }}>
             <div style={{ background: tone.bg, borderRadius: 'var(--ds-radius-lg)', padding: '14px 12px' }}>
               <span style={{ display: 'block', fontSize: 'var(--ds-text-xs)', color: tone.fg, fontWeight: 700 }}>You</span>
               <span style={{ display: 'block', fontSize: '2rem', fontWeight: 800, lineHeight: 1.1, color: 'var(--text-primary)' }}>{response.score}</span>
@@ -412,17 +412,17 @@ export default function Scorecard() {
             </div>
           </div>
 
-          <p style={{ fontSize: 'var(--ds-text-sm)', color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0, textAlign: 'left' }}>{roleLine}</p>
+          <p style={{ fontSize: 'var(--pl-text-14)', color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0, textAlign: 'left' }}>{roleLine}</p>
         </motion.div>
 
-        <p style={{ fontSize: 'var(--ds-text-sm)', color: 'var(--text-secondary)', lineHeight: 1.55, margin: '0 0 10px' }}>
+        <p style={{ fontSize: 'var(--pl-text-14)', color: 'var(--text-secondary)', lineHeight: 1.55, margin: '0 0 10px' }}>
           <strong style={{ color: 'var(--text-primary)' }}>More entries:</strong> every colleague or partner who scores their port calls through your link and confirms their work email adds one, up to {REFERRAL_CAP}. Entries close {DRAW.closesLabel}.
         </p>
         <ShareBox url={response.referralUrl} code={response.referralCode} prize={PRIZE_NAME} />
 
         <OpenQuestions leadId={response.id} />
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 'var(--ds-gap-5)' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 'var(--pl-space-5)' }}>
           <a href={response.mePath} style={{ ...primaryButton, textDecoration: 'none' }}>My entries <ArrowRight size={16} /></a>
           <Link href="/seatrade/report/" style={{ ...primaryButton, background: 'transparent', color: 'var(--text-secondary)', border: '1px solid var(--border)', textDecoration: 'none' }}>See the live benchmark</Link>
         </div>

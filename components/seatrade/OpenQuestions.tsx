@@ -41,7 +41,7 @@ export default function OpenQuestions({ leadId }: { leadId: string }) {
     return (
       <div style={{ ...card, display: 'flex', gap: 12, alignItems: 'flex-start' }}>
         <span style={{ color: 'var(--ds-success)', flexShrink: 0, marginTop: 2 }}><Check size={20} /></span>
-        <p style={{ margin: 0, fontSize: 'var(--ds-text-sm)', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
+        <p style={{ margin: 0, fontSize: 'var(--pl-text-14)', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
           Thank you. That goes straight to Portlink&rsquo;s leadership, and it is the kind of detail a score cannot carry.
         </p>
       </div>
@@ -53,13 +53,13 @@ export default function OpenQuestions({ leadId }: { leadId: string }) {
       <h2 style={{ fontSize: 'clamp(1.1rem, 4vw, 1.3rem)', fontWeight: 700, margin: '0 0 6px', display: 'flex', alignItems: 'center', gap: 8 }}>
         <MessageSquareText size={20} color="var(--brand)" /> Two questions, if you have a minute
       </h2>
-      <p style={{ fontSize: 'var(--ds-text-sm)', color: 'var(--text-secondary)', lineHeight: 1.55, margin: '0 0 var(--ds-gap-5)' }}>
+      <p style={{ fontSize: 'var(--pl-text-14)', color: 'var(--text-secondary)', lineHeight: 1.55, margin: '0 0 var(--pl-space-5)' }}>
         Optional, and nothing here changes your entry. It is already in.
       </p>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
         {OPEN_QUESTIONS.map(q => (
-          <label key={q.id} style={{ fontSize: 'var(--ds-text-sm)', fontWeight: 500, color: 'var(--text-primary)', lineHeight: 1.45 }}>
+          <label key={q.id} style={{ fontSize: 'var(--pl-text-14)', fontWeight: 500, color: 'var(--text-primary)', lineHeight: 1.45 }}>
             {q.label}
             <textarea
               value={values[q.id]}
@@ -74,7 +74,7 @@ export default function OpenQuestions({ leadId }: { leadId: string }) {
       </div>
 
       {state === 'error' && (
-        <p role="alert" style={{ color: 'var(--danger)', fontSize: 'var(--ds-text-sm)', margin: '14px 0 0', lineHeight: 1.55 }}>
+        <p role="alert" style={{ color: 'var(--danger)', fontSize: 'var(--pl-text-14)', margin: '14px 0 0', lineHeight: 1.55 }}>
           That did not save. Your entry is not affected. Try once more, or reply to the email.
         </p>
       )}
@@ -90,8 +90,8 @@ const card: CSSProperties = {
   background: 'var(--surface)',
   border: '1px solid var(--border)',
   borderRadius: 'var(--ds-radius-xl)',
-  padding: 'var(--ds-gap-6)',
-  marginTop: 'var(--ds-gap-5)',
+  padding: 'var(--pl-space-6)',
+  marginTop: 'var(--pl-space-5)',
 }
 
 const textarea: CSSProperties = {
@@ -117,7 +117,7 @@ const button: CSSProperties = {
   alignItems: 'center',
   justifyContent: 'center',
   gap: 8,
-  marginTop: 'var(--ds-gap-5)',
+  marginTop: 'var(--pl-space-5)',
   background: 'transparent',
   color: 'var(--text-secondary)',
   border: '1px solid var(--border)',

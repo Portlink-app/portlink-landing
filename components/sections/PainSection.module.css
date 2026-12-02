@@ -13,7 +13,7 @@
 .question[open] summary svg { transform: rotate(45deg); }
 .answer { padding: 0 0 24px; }
 .connected { border-left: 2px solid var(--ds-primary); padding-left: 18px; margin-top: 20px; }
-.connected > span { font: 11px var(--ds-font-sans); font-variant-numeric: tabular-nums; line-height: 1.6; color: var(--ds-accent-strong); }
+.connected > span { font: 11px var(--landing-font-sans); font-variant-numeric: tabular-nums; line-height: 1.6; color: var(--ds-accent-strong); }
 .connected p { margin-top: 8px; }
 .connected a { display: inline-flex; gap: 12px; align-items: center; min-height: 44px; margin-top: 8px; color: var(--ds-primary); font-size: 14px; font-weight: 600; text-decoration: none; }
 .connected a:hover { text-decoration: underline; }

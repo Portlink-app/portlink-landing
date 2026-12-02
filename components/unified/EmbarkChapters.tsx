@@ -91,7 +91,7 @@ export function PaymentsChapter() {
   const locale = getActiveLocale()
   const t = getServerTranslator('embark', locale)
 
-  return <section id="payments" className="u-chapter" data-ds-scope="brand" aria-labelledby="payments-title">
+  return <section id="payments" className="u-chapter" data-ds-scope="brand" data-theme="dark" aria-labelledby="payments-title">
     <div className="unified-wrap">
       <div className="u-intro">
         <h2 id="payments-title">{t('paymentsTitle')}</h2>

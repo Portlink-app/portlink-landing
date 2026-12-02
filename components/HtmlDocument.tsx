@@ -84,7 +84,7 @@ export default function HtmlDocument({
   const clientMessages = getClientMessages(activeLocale)
 
   return (
-    <html lang={activeLocale} dir={activeDir} data-theme="light">
+    <html lang={activeLocale} dir={activeDir} data-design-theme="d14" data-theme="light" data-density="comfortable">
       <body>
         {/* First focusable thing on the page. Without it a keyboard or switch user tabs the whole
             navigation before reaching any content, on every visit and every page. It is offscreen

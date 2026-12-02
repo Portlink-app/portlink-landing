@@ -1,8 +1,7 @@
 # portlink-landing
 
 The public Portlink marketing site: Next.js 16, live at **https://portlink.app**.
-It vendors the Portlink design system into `app/_ds/` at a pinned version; see
-`../portlink-design-system/CONSUMERS.md`.
+It vendors canonical `@portlink/tokens` from `Portlink-app/portlink-platform` (`packages/portlink-tokens`) into `vendor/portlink-tokens/` and generates `vendor/tokens.d14.css` via `scripts/tokens-d14.mjs` (Portlink Rule #51; see `.claude/skills/design-system/SKILL.md`). Downstream `--ds-*` and `--wh-lane-*` overrides are prohibited and enforced by `npm run ds:parity`.
 Canonical domain terms and retired synonyms live in [GLOSSARY.md](GLOSSARY.md); review-time code standards, Studio Website Pipeline checks, and the 12 Fowler structural smells live in [CODING_STANDARDS.md](CODING_STANDARDS.md).
 
 ## Services and connections
@@ -92,6 +91,6 @@ before external work.
 | Squash-merging a PR to `main`, carrying a change **nobody asked for** | **David approves** | it publishes portlink.app, the company's public front door. An agent-initiated edit to the public site stays his |
 | `git push v2 ...` | **avoid** | that remote is a stale parallel repo and deploys nothing; pushing there splits history |
 | Changing the custom domain or DNS for portlink.app | **David only** | it takes the company's public site offline |
-| Bumping the vendored DS version in `app/_ds/` | **David approves** | it is a visual change to the public site; keep `CONSUMERS.md` in step |
+| Bumping vendored `@portlink/tokens` in `vendor/portlink-tokens/` + `vendor/tokens.d14.css` | **Founder review (`CODEOWNERS`)** | Portlink Rule #51: sync verbatim from `Portlink-app/portlink-platform`, update `PORTLINK_COMMIT` in `scripts/tokens-d14.mjs`, and pass `npm run ds:parity` + `npm run verify` |
 
 **Local server loopback binding:** `npm run dev` (`scripts/dev.sh`) and `npm run start` bind `-H 127.0.0.1` by default on the shared host so `next-server` never listens on `*:port`. Any direct `npx next dev` or `npx next start` invocation must also include `-H 127.0.0.1`.

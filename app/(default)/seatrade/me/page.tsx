@@ -20,7 +20,7 @@ const BAND_TONE: Record<string, { fg: string; bg: string }> = {
   heavy:  { fg: 'var(--ds-danger)',  bg: 'var(--ds-danger-bg)' },
 }
 
-const card: React.CSSProperties = { background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 'var(--ds-radius-xl)', padding: 'var(--ds-gap-6)' }
+const card: React.CSSProperties = { background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 'var(--ds-radius-xl)', padding: 'var(--pl-space-6)' }
 const label: React.CSSProperties = { display: 'block', fontSize: 'var(--ds-text-xs)', color: 'var(--text-muted)', fontWeight: 600 }
 
 export default async function MePage({ searchParams }: { searchParams: Promise<{ t?: string; confirmed?: string }> }) {
@@ -32,7 +32,7 @@ export default async function MePage({ searchParams }: { searchParams: Promise<{
       <SeatradeShell>
         <div style={{ ...card, textAlign: 'center' }}>
           <h1 style={{ fontSize: 'clamp(1.4rem, 5vw, 1.8rem)', fontWeight: 700, margin: '0 0 10px' }}>This link is not valid.</h1>
-          <p style={{ color: 'var(--text-secondary)', lineHeight: 1.6, margin: '0 0 var(--ds-gap-5)' }}>Use the link in your scorecard email from pilot@portlink.app, or score your port calls to get one.</p>
+          <p style={{ color: 'var(--text-secondary)', lineHeight: 1.6, margin: '0 0 var(--pl-space-5)' }}>Use the link in your scorecard email from pilot@portlink.app, or score your port calls to get one.</p>
           <Link href="/seatrade/" style={{ display: 'inline-block', background: 'var(--brand)', color: 'var(--ds-primary-ink)', padding: '14px 28px', borderRadius: 'var(--ds-radius-pill)', fontWeight: 600, textDecoration: 'none' }}>Score your port calls</Link>
         </div>
       </SeatradeShell>
@@ -50,20 +50,20 @@ export default async function MePage({ searchParams }: { searchParams: Promise<{
   return (
     <SeatradeShell>
       {confirmed === '1' && (
-        <div role="status" style={{ background: 'var(--ds-success-bg)', color: 'var(--ds-success)', borderRadius: 'var(--ds-radius-lg)', padding: '12px 16px', fontWeight: 600, marginBottom: 'var(--ds-gap-4)', fontSize: 'var(--ds-text-sm)' }}>
+        <div role="status" style={{ background: 'var(--ds-success-bg)', color: 'var(--ds-success)', borderRadius: 'var(--ds-radius-lg)', padding: '12px 16px', fontWeight: 600, marginBottom: 'var(--ds-gap-4)', fontSize: 'var(--pl-text-14)' }}>
           Email confirmed. Your entry is active.
         </div>
       )}
 
       <p style={{ ...label, marginBottom: 8 }}>{first}, {lead.company}</p>
-      <h1 style={{ fontSize: 'clamp(1.75rem, 6vw, 2.4rem)', fontWeight: 700, lineHeight: 1.1, letterSpacing: 'var(--ds-track-title)', margin: '0 0 var(--ds-gap-5)' }}>
+      <h1 style={{ fontSize: 'clamp(1.75rem, 6vw, 2.4rem)', fontWeight: 700, lineHeight: 1.1, letterSpacing: 'var(--ds-track-title)', margin: '0 0 var(--pl-space-5)' }}>
         {lead.verifiedAt ? `You hold ${tally.entries} ${tally.entries === 1 ? 'entry' : 'entries'}` : 'Your entry is not active yet'}
       </h1>
 
       {!lead.verifiedAt && (
         <div style={{ ...card, borderColor: 'var(--ds-warning)', marginBottom: 'var(--ds-gap-4)' }}>
           <p style={{ margin: '0 0 6px', fontWeight: 700 }}>Confirm your work email to activate it.</p>
-          <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: 'var(--ds-text-sm)', lineHeight: 1.6 }}>
+          <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: 'var(--pl-text-14)', lineHeight: 1.6 }}>
             Open the email from pilot@portlink.app titled &ldquo;Your port call friction score&rdquo; and press <strong>Confirm my email</strong>. Invitations you send count once you are confirmed.
           </p>
         </div>
@@ -89,7 +89,7 @@ export default async function MePage({ searchParams }: { searchParams: Promise<{
 
       <div style={{ ...card, marginBottom: 'var(--ds-gap-4)' }}>
         <p style={{ margin: '0 0 8px', fontWeight: 700 }}>Invitations</p>
-        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 'var(--ds-text-sm)' }}>
+        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 'var(--pl-text-14)' }}>
           <tbody>
             <tr><td style={{ padding: '6px 0', color: 'var(--text-secondary)' }}>Confirmed their work email</td><td style={{ padding: '6px 0', textAlign: 'right', fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>{tally.verifiedReferrals}</td></tr>
             <tr><td style={{ padding: '6px 0', color: 'var(--text-secondary)' }}>Signed up, not confirmed yet</td><td style={{ padding: '6px 0', textAlign: 'right', fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>{tally.pendingReferrals}</td></tr>
@@ -107,7 +107,7 @@ export default async function MePage({ searchParams }: { searchParams: Promise<{
         <div style={card}><p style={{ margin: 0, color: 'var(--text-secondary)' }}>Entries closed on {DRAW.closesLabel}. The draw is on {DRAW.drawLabel}; the winner is notified by email.</p></div>
       )}
 
-      <p style={{ margin: 'var(--ds-gap-5) 0 0', fontSize: 'var(--ds-text-xs)', color: 'var(--text-muted)', lineHeight: 1.6 }}>
+      <p style={{ margin: 'var(--pl-space-5) 0 0', fontSize: 'var(--ds-text-xs)', color: 'var(--text-muted)', lineHeight: 1.6 }}>
         The draw for {PRIZE_NAME}: entries close {DRAW.closesLabel}, drawn {DRAW.drawLabel}. <Link href={TERMS_PATH} style={{ color: 'var(--text-muted)' }}>Terms</Link> · <Link href="/seatrade/report/" style={{ color: 'var(--text-muted)' }}>Live benchmark</Link>
       </p>
     </SeatradeShell>

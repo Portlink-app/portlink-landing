@@ -100,7 +100,7 @@ export default function Showreel() {
           <div className="sr-scene">
             <div className="sr-rig" data-sr="rig">
               <div className="sr-carousel" data-sr="carousel">
-                <div className="sr-card sr-hero" data-sr="hero" data-ds-scope="brand">
+                <div className="sr-card sr-hero" data-sr="hero" data-ds-scope="brand" data-theme="dark">
                   <div className="sr-hero-light" data-sr-slot="hero-light" aria-hidden="true" />
                   <div className="sr-hero-copy" data-sr="heroCopy">
                     <h1 id="hero-title" aria-label={title}><Letters text={title} kind="hero" keepWordsWhole={keepWordsWhole} /></h1>
@@ -157,7 +157,7 @@ export default function Showreel() {
                 </div>
               </div>
 
-              <div className="sr-finale" data-sr="finale" data-ds-scope="brand" aria-hidden="true">
+              <div className="sr-finale" data-sr="finale" data-ds-scope="brand" data-theme="dark" aria-hidden="true">
                 <div className="sr-sculpture" data-sr-slot="sculpture">
                   <svg viewBox="0 0 64 64"><PMark className="sr-finale-ink" /></svg>
                 </div>

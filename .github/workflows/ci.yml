@@ -1,4 +1,5 @@
-# Minimal CI for portlink-landing (14.11.2026). Runs the repo's own `npm run verify` on GitHub's hosted
+# Minimal CI for portlink-landing (14.11.2026; updated 02.12.2026 for Portlink Rule #51).
+# Runs explicit DS token parity, control integrity and full `npm run verify` on GitHub's hosted
 # runner. Chose: ubuntu-latest. Over: the shared self-hosted `portlink-studio` runners. Because: this repo
 # is public and accepts fork PRs, so a self-hosted runner would execute outside code on a founder's server,
 # and hosted minutes are free on public repos. Revisit-if: the repo goes private.
@@ -29,4 +30,7 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - name: Install Playwright Chromium for check-controls-live
         run: npm install --no-save playwright && npx playwright install --with-deps chromium
-      - run: npm run verify
+      - name: DS token parity gate (@portlink/tokens checksums, D14 freshness, zero downstream overrides)
+        run: npm run ds:parity
+      - name: Full site verification (static gates, build, postbuild, Playwright check:controls-live)
+        run: npm run verify

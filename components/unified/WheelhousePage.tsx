@@ -76,7 +76,7 @@ export default function WheelhousePage() {
       ]}
     />
 
-    <section id="records" className="u-chapter" data-ds-scope="brand" aria-labelledby="records-title">
+    <section id="records" className="u-chapter" data-ds-scope="brand" data-theme="dark" aria-labelledby="records-title">
       <div className="unified-wrap u-pair">
         <div className="u-copy">
           <h2 id="records-title">{t('recordsTitle')}</h2>

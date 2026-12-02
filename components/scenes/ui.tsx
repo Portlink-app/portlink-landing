@@ -14,7 +14,7 @@ export type Tone = 'neutral' | 'primary' | 'success' | 'warning' | 'danger' | 'i
 
 const toneFg: Record<Tone, string> = {
   neutral: 'var(--ds-text-2)',
-  primary: 'var(--ds-primary)',
+  primary: 'var(--demo-brand)',
   success: 'var(--ds-success)',
   warning: 'color-mix(in srgb, var(--ds-warning) 30%, var(--ds-text-1))',
   danger: 'var(--ds-danger)',
@@ -23,7 +23,7 @@ const toneFg: Record<Tone, string> = {
 
 const toneBg: Record<Tone, string> = {
   neutral: 'var(--ds-surface-3, var(--ds-surface-2))',
-  primary: 'var(--ds-primary-faint)',
+  primary: 'var(--demo-brand-faint)',
   success: 'color-mix(in srgb, var(--ds-success) 12%, var(--ds-surface-1))',
   warning: 'color-mix(in srgb, var(--ds-warning) 18%, var(--ds-surface-1))',
   danger: 'color-mix(in srgb, var(--ds-danger) 12%, var(--ds-surface-1))',
@@ -90,7 +90,7 @@ export function Num({ children, style }: { children: React.ReactNode; style?: Re
   return (
     <span
       style={{
-        fontFamily: 'var(--ds-font-sans)',
+        fontFamily: 'var(--landing-font-sans)',
         fontVariantNumeric: 'tabular-nums',
         fontSize: 13,
         color: 'var(--ds-text-1)',

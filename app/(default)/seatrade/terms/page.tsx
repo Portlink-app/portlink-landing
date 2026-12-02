@@ -5,8 +5,8 @@ import { robotsFor } from '@/lib/routes'
 
 export const metadata = { robots: robotsFor('/seatrade/terms/'), title: 'Draw terms · Seatrade Med · Portlink', description: `Terms of the Portlink Seatrade Cruise Med 2026 draw for ${PRIZE_NAME}.` }
 
-const h: React.CSSProperties = { fontSize: '1.05rem', fontWeight: 700, margin: 'var(--ds-gap-6) 0 6px' }
-const p: React.CSSProperties = { margin: '0 0 10px', color: 'var(--text-secondary)', lineHeight: 1.65, fontSize: 'var(--ds-text-sm)' }
+const h: React.CSSProperties = { fontSize: '1.05rem', fontWeight: 700, margin: 'var(--pl-space-6) 0 6px' }
+const p: React.CSSProperties = { margin: '0 0 10px', color: 'var(--text-secondary)', lineHeight: 1.65, fontSize: 'var(--pl-text-14)' }
 
 /** Plain-language terms. Reviewed by Portlink AS before publication; one place to edit. */
 export default function TermsPage() {
@@ -40,7 +40,7 @@ export default function TermsPage() {
       <h2 style={h}>The rest</h2>
       <p style={p}>The draw is not sponsored, endorsed or administered by the organisers of {EVENT.name}, by Apple, or by any other third party. Portlink may cancel or amend the draw if it cannot be run as planned. Norwegian law applies. By entering you accept these terms.</p>
 
-      <p style={{ ...p, marginTop: 'var(--ds-gap-6)' }}><Link href="/seatrade/" style={{ color: 'var(--brand)', fontWeight: 600 }}>Score your port calls</Link></p>
+      <p style={{ ...p, marginTop: 'var(--pl-space-6)' }}><Link href="/seatrade/" style={{ color: 'var(--brand)', fontWeight: 600 }}>Score your port calls</Link></p>
     </SeatradeShell>
   )
 }

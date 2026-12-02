@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "locale": "en",
+  "status": "specimen",
+  "company": "Portlink",
+  "website": "https://portlink.app/",
+  "products": [
+    {
+      "name": "Portlink Platform",
+      "audience": "Cruise lines, port agents and destination teams",
+      "description": "Keep port-call operations, services and the conversation about each call together."
+    },
+    {
+      "name": "Wheelhouse (by Portlink)",
+      "audience": "Teams managing projects and customer relationships",
+      "description": "Organise work on shared boards and keep customer context close to the task."
+    },
+    {
+      "name": "Embark (by Portlink)",
+      "audience": "Small tour operators",
+      "description": "Manage bookings and tour operations while keeping your own identity in guest-facing experiences."
+    }
+  ],
+  "emails": [
+    {
+      "id": "announcement",
+      "title": "Meet the Portlink family",
+      "preheader": "Three products for different kinds of work.",
+      "body": [
+        "Portlink Platform, Wheelhouse and Embark share a design language. Each serves a different working day.",
+        "Start with the product that fits your team. Your operational context and customer identity remain part of the work."
+      ],
+      "action": "Explore Portlink",
+      "marketing": true
+    },
+    {
+      "id": "newsletter",
+      "title": "A closer look at the work",
+      "preheader": "Port calls, team projects and tour operations.",
+      "body": [
+        "A port call connects people with different responsibilities. A useful workspace keeps those responsibilities clear and the relevant conversation nearby.",
+        "This edition introduces the three products in the Portlink family and the teams each one serves."
+      ],
+      "action": "Explore the products",
+      "marketing": true
+    },
+    {
+      "id": "demo-invitation",
+      "title": "Bring your working day",
+      "preheader": "Use a real workflow to guide a product conversation.",
+      "body": [
+        "Choose a workflow your team knows well: preparing a port call, moving a project forward or organising a tour booking.",
+        "A product walkthrough is most useful when it starts with the handoffs, questions and decisions your team actually handles."
+      ],
+      "action": "Visit Portlink",
+      "marketing": true
+    },
+    {
+      "id": "onboarding",
+      "title": "Find your starting point",
+      "preheader": "Choose the product that matches your team's work.",
+      "body": [
+        "Portlink Platform supports maritime operations. Wheelhouse supports team projects and customer relationships. Embark supports small tour operators.",
+        "Start with the relevant product and follow your workspace's invitation. If you are unsure which workspace you need, ask the person who invited you."
+      ],
+      "action": "Open Portlink",
+      "marketing": false
+    }
+  ],
+  "landing": {
+    "title": "Work with the right context",
+    "introduction": "Portlink builds software for maritime operations, team projects and tour operators.",
+    "action": "Find your product",
+    "sections": [
+      "introduction",
+      "product-relationship",
+      "workflow",
+      "contact"
+    ],
+    "workflowTitle": "Keep the handoff clear",
+    "workflowBody": "A useful workspace shows the task, the people responsible and the context needed to move it forward. Choose the product built around your team's work.",
+    "contactTitle": "Start with your workflow",
+    "contactBody": "Tell us which work your team needs to organise and which handoffs take the most attention."
+  },
+  "formats": {
+    "social-post": {
+      "width": 1080,
+      "height": 1080,
+      "title": "Work with the right context"
+    },
+    "social-banner": {
+      "width": 1584,
+      "height": 396,
+      "title": "Software for the working day"
+    },
+    "presentation": {
+      "width": 1600,
+      "height": 900
+    },
+    "one-page": {
+      "widthMm": 210,
+      "heightMm": 297
+    }
+  }
+}

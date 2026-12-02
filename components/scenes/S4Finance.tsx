@@ -53,7 +53,7 @@ function TotalBar() {
         </span>
       </div>
       <div style={{ marginTop: 10, height: 6, borderRadius: 'var(--ds-radius-pill)', background: 'var(--ds-border-1)', overflow: 'hidden', display: 'flex' }}>
-        <span style={{ width: `${(pdaTotal / fdaTotal) * 100}%`, background: 'var(--ds-primary)' }} />
+        <span style={{ width: `${(pdaTotal / fdaTotal) * 100}%`, background: 'var(--demo-brand)' }} />
         <span style={{ flex: 1, background: 'var(--ds-warning)' }} />
       </div>
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap', marginTop: 7 }}>

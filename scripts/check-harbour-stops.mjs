@@ -1,7 +1,7 @@
 // The One Harbour stop gate (DIRECTION.md 12.4, 12.8 WP4): at every station stop the camera and the
 // ship rest on the station from arrive to depart, desktop and phone; every lifted capture exists,
 // holds for at least 0,7 screens between its lift and its pull-back, and is laid out at least 55 % of
-// the viewport wide (the --ds-capture-hold-min token). --selftest proves the instrument sees a miss:
+// the viewport wide (the --harbour-capture-hold-min token). --selftest proves the instrument sees a miss:
 // a 0,6 hold and a 50vw token must fail, the shipped values must pass.
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -15,8 +15,8 @@ const MIN_HOLD = 0.7
 const MIN_VW = 55
 
 const tokenVw = (css) => {
-  const m = css.match(/--ds-capture-hold-min:\s*([\d.]+)vw/)
-  assert.ok(m, 'no --ds-capture-hold-min in vw')
+  const m = css.match(/--harbour-capture-hold-min:\s*([\d.]+)vw/)
+  assert.ok(m, 'no --harbour-capture-hold-min in vw')
   return Number(m[1])
 }
 const holdOk = (stop) => holdScreens(stop) >= MIN_HOLD - 1e-9
@@ -24,7 +24,7 @@ const holdOk = (stop) => holdScreens(stop) >= MIN_HOLD - 1e-9
 if (process.argv.includes('--selftest')) {
   const short = { ...STOPS[1], depart: STOPS[1].arrive + 0.6 + 2 * LIFT_SCREENS }
   assert.ok(!holdOk(short), 'selftest: a 0,6 hold should fail')
-  assert.ok(tokenVw('--ds-capture-hold-min: 50vw;') < MIN_VW, 'selftest: a 50vw token should fail')
+  assert.ok(tokenVw('--harbour-capture-hold-min: 50vw;') < MIN_VW, 'selftest: a 50vw token should fail')
   assert.ok(tokenVw(tokens) >= MIN_VW, 'selftest: the shipped token should pass')
   const s = STOPS[0]
   assert.equal(liftAt(s, s.arrive - 0.1), 0)
@@ -34,7 +34,7 @@ if (process.argv.includes('--selftest')) {
   process.exit(0)
 }
 
-assert.ok(tokenVw(tokens) >= MIN_VW, `--ds-capture-hold-min ${tokenVw(tokens)}vw is under ${MIN_VW}vw`)
+assert.ok(tokenVw(tokens) >= MIN_VW, `--harbour-capture-hold-min ${tokenVw(tokens)}vw is under ${MIN_VW}vw`)
 const lines = []
 for (const stop of STOPS) {
   const st = world.stations[stop.station]

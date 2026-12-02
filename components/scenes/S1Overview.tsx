@@ -34,8 +34,8 @@ function Tile({ w, picked = false }: { w: Widget; picked?: boolean }) {
     <div
       style={{
         gridColumn: `span ${w.span}`,
-        background: picked ? 'var(--ds-primary-faint)' : 'var(--ds-surface-2)',
-        border: picked ? '1px solid var(--ds-primary)' : '1px solid var(--ds-border-1)',
+        background: picked ? 'var(--demo-brand-faint)' : 'var(--ds-surface-2)',
+        border: picked ? '1px solid var(--demo-brand)' : '1px solid var(--ds-border-1)',
         borderRadius: 'var(--ds-radius-md)',
         padding: '12px 14px',
         transform: picked ? 'translateY(-2px)' : 'none',
@@ -43,7 +43,7 @@ function Tile({ w, picked = false }: { w: Widget; picked?: boolean }) {
     >
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
         <Caps>{w.title}</Caps>
-        <span aria-hidden="true" style={{ color: picked ? 'var(--ds-primary)' : 'var(--ds-text-3)', fontSize: 13, letterSpacing: '0.12em', lineHeight: 1 }}>
+        <span aria-hidden="true" style={{ color: picked ? 'var(--demo-brand)' : 'var(--ds-text-3)', fontSize: 13, letterSpacing: '0.12em', lineHeight: 1 }}>
           ⠿
         </span>
       </div>
@@ -111,7 +111,7 @@ export default function S1Overview() {
                     }}
                   >
                     <span>{item}</span>
-                    <span aria-hidden="true" style={{ color: 'var(--ds-primary)', fontSize: 15, fontWeight: 600, lineHeight: 1 }}>+</span>
+                    <span aria-hidden="true" style={{ color: 'var(--demo-brand)', fontSize: 15, fontWeight: 600, lineHeight: 1 }}>+</span>
                   </div>
                 ))}
               </div>
@@ -127,8 +127,8 @@ export default function S1Overview() {
               <div
                 key={w.title}
                 style={{
-                  background: i === 2 ? 'var(--ds-primary-faint)' : 'var(--ds-surface-2)',
-                  border: i === 2 ? '1px solid var(--ds-primary)' : '1px solid var(--ds-border-1)',
+                  background: i === 2 ? 'var(--demo-brand-faint)' : 'var(--ds-surface-2)',
+                  border: i === 2 ? '1px solid var(--demo-brand)' : '1px solid var(--ds-border-1)',
                   borderRadius: 'var(--ds-radius-md)',
                   padding: '12px 14px',
                   display: 'flex',
@@ -144,7 +144,7 @@ export default function S1Overview() {
                     <span style={{ fontSize: 13, color: 'var(--ds-text-2)' }}>{w.note}</span>
                   </span>
                 </span>
-                <span aria-hidden="true" style={{ display: 'flex', flexDirection: 'column', gap: 6, alignItems: 'center', color: i === 2 ? 'var(--ds-primary)' : 'var(--ds-text-3)', flexShrink: 0 }}>
+                <span aria-hidden="true" style={{ display: 'flex', flexDirection: 'column', gap: 6, alignItems: 'center', color: i === 2 ? 'var(--demo-brand)' : 'var(--ds-text-3)', flexShrink: 0 }}>
                   <span style={{ fontSize: 13, lineHeight: 1 }}>▲</span>
                   <span style={{ fontSize: 13, lineHeight: 1 }}>▼</span>
                 </span>

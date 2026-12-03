@@ -13,7 +13,7 @@ import { OPEN_ANSWER_MAX, OPEN_QUESTIONS, type OpenQuestionId } from '@/lib/seat
  * the draw. The send button IS inert while both boxes are empty, because there is nothing to
  * send; that is a property of this form, never a condition on the draw.
  */
-export default function OpenQuestions({ leadId }: { leadId: string }) {
+export default function OpenQuestions({ notesToken }: { notesToken: string }) {
   const [values, setValues] = useState<Record<OpenQuestionId, string>>({ friction: '', wish: '' })
   const [state, setState] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle')
 
@@ -27,7 +27,7 @@ export default function OpenQuestions({ leadId }: { leadId: string }) {
       const res = await fetch('/api/seatrade/notes/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ t: leadId, answers: values }),
+        body: JSON.stringify({ notesToken, answers: values }),
       })
       const data = (await res.json()) as { ok?: boolean }
       if (!res.ok || !data.ok) throw new Error('save failed')

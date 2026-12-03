@@ -13,11 +13,12 @@
  */
 import { NextResponse } from 'next/server'
 import { Resend } from 'resend'
-import { ADMIN_EMAIL, FROM, ME_PATH, RESEND_AUDIENCE_ID, SEQUENCE, VERIFY_REMINDER_HOURS, referralUrl, scheduleAt } from '@/lib/seatrade/config'
+import { clientIp } from '@/lib/rateLimit'
+import { ADMIN_EMAIL, FROM, RESEND_AUDIENCE_ID, SEQUENCE, VERIFY_REMINDER_HOURS, referralUrl, scheduleAt } from '@/lib/seatrade/config'
 import { cleanCode, domainMatch, emailDomain, normalizeEmail, workEmailProblem } from '@/lib/seatrade/eligibility'
 import { renderAdmin, renderE1, renderE2, renderE3, renderE4, renderVerifyReminder, unsubscribeHeaders, type LeadEmailInput } from '@/lib/seatrade/emails'
 import { cleanSource, isComplete, score, type Answers } from '@/lib/seatrade/scorecard'
-import { findLeadByCode, findLeadByEmail, getStats, invalidateStats, newLeadId, newReferralCode, saveLead, type Lead } from '@/lib/seatrade/store'
+import { checkSeatradeRateLimit, findLeadByCode, findLeadByEmail, getStats, invalidateStats, newLeadId, newNotesToken, newReferralCode, saveLead, type Lead } from '@/lib/seatrade/store'
 
 export const dynamic = 'force-dynamic'
 
@@ -76,11 +77,63 @@ export async function POST(request: Request) {
   const domain = emailDomain(email)
   const result = score(answers)
   const now = new Date()
+
+  // Persistent rate limit before any Resend email is sent.
+  const limit = await checkSeatradeRateLimit(clientIp(request), email, now.getTime())
+  if (!limit.ok) {
+    return NextResponse.json(
+      { error: 'Too many requests. Please try again in a few minutes.' },
+      { status: 429, headers: { 'Retry-After': String(limit.retryAfterSec) } },
+    )
+  }
+
   const resend = new Resend(process.env.RESEND_API_KEY)
 
   // ── Store (dedupe by email) ──
   const existing = await findLeadByEmail(email)
   const isNew = !existing
+
+  // Never silently overwrite an already-verified lead from an unauthenticated POST.
+  // Deliver the scorecard and manage link to the verified inbox only, and return no bearer token.
+  if (existing?.verifiedAt) {
+    const existingInput: LeadEmailInput = {
+      id: existing.id,
+      name: existing.name,
+      email: existing.email,
+      company: existing.company,
+      answers: existing.answers,
+      result: score(existing.answers),
+      referralCode: existing.referralCode,
+    }
+    const e1 = renderE1(existingInput, { confirmed: true })
+    const e1Res = await resend.emails.send({
+      from: FROM,
+      to: existing.email,
+      replyTo: ADMIN_EMAIL,
+      subject: e1.subject,
+      html: e1.html,
+      text: e1.text,
+      headers: { ...unsubscribeHeaders(existing.id), 'X-Portlink-Seatrade': 'e1' },
+    })
+    if (e1Res.error) {
+      console.error('[seatrade] verified e1 resend failed', e1Res.error)
+      return NextResponse.json({ error: 'We could not send your scorecard. Please try again.' }, { status: 502 })
+    }
+    const stats = await getStats()
+    return NextResponse.json({
+      ok: true,
+      score: result.score,
+      band: result.band,
+      findings: result.findings,
+      stats: { n: stats.n, avg: stats.avg, emailShare: stats.emailShare, topEntries: stats.topEntries },
+      isNew: false,
+      verified: true,
+      referralCode: null,
+      referralUrl: null,
+      notesToken: null,
+      invitedBy: null,
+    })
+  }
 
   // Referral: only on a first submission, only a code that exists, never your own.
   let referrer: Lead | null = null
@@ -107,6 +160,7 @@ export async function POST(request: Request) {
       }
     : {
         id: newLeadId(),
+        notesToken: newNotesToken(),
         createdAt: now.toISOString(),
         updatedAt: now.toISOString(),
         source: cleanSource(body.source),
@@ -214,16 +268,15 @@ export async function POST(request: Request) {
 
   return NextResponse.json({
     ok: true,
-    id: lead.id,
     score: result.score,
     band: result.band,
     findings: result.findings,
     stats: { n: stats.n, avg: stats.avg, emailShare: stats.emailShare, topEntries: stats.topEntries },
     isNew,
     verified: !!lead.verifiedAt,
-    referralCode: lead.referralCode,
-    referralUrl: referralUrl(lead.referralCode),
-    mePath: `${ME_PATH}?t=${lead.id}`,
+    referralCode: isNew ? lead.referralCode : null,
+    referralUrl: isNew ? referralUrl(lead.referralCode) : null,
+    notesToken: isNew ? (lead.notesToken ?? null) : null,
     invitedBy: referrer ? referrer.name.split(/\s+/)[0] : null,
   })
 }

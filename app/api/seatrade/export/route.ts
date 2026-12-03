@@ -5,14 +5,21 @@
  * email, and a 10-minute throttle caps that. Nothing is returned to the caller but a status.
  * The admin notification for every lead links here, so David is one click from a fresh list.
  */
+import { cookies } from 'next/headers'
 import { NextResponse } from 'next/server'
 import { Resend } from 'resend'
+import { ADMIN_COOKIE } from '@/lib/intel/config'
+import { isAdminCookie } from '@/lib/intel/token'
 import { ADMIN_EMAIL, EXPORT_MIN_INTERVAL_MS, FROM } from '@/lib/seatrade/config'
 import { computeStats, getMeta, leadsToCsv, listLeads, setMeta } from '@/lib/seatrade/store'
 
 export const dynamic = 'force-dynamic'
 
 export async function GET() {
+  const jar = await cookies()
+  if (!isAdminCookie(jar.get(ADMIN_COOKIE)?.value)) {
+    return new NextResponse('Not found', { status: 404 })
+  }
   const last = await getMeta('last-export')
   const since = last ? Date.now() - Date.parse(last) : Infinity
   if (since < EXPORT_MIN_INTERVAL_MS) {

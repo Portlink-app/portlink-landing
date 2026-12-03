@@ -21,17 +21,15 @@ interface LiveStats { n: number; avg: number | null; emailShare: number | null; 
 interface SubmitResponse {
   ok: boolean
   error?: string
-  /** The lead id. Also the handle /seatrade/me/ and the open questions post back with. */
-  id: string
   score: number
   band: Band
   findings: Finding[]
   stats: LiveStats
   isNew: boolean
   verified: boolean
-  referralCode: string
-  referralUrl: string
-  mePath: string
+  referralCode: string | null
+  referralUrl: string | null
+  notesToken: string | null
   invitedBy: string | null
 }
 
@@ -131,10 +129,12 @@ export default function Scorecard() {
       if (code) window.sessionStorage.setItem('seatrade-ref', code)
       else code = cleanCode(window.sessionStorage.getItem('seatrade-ref'))
     } catch { /* storage blocked: the code from the URL still applies for this page view */ }
-    if (src) setSource(src)
-    else if (code) setSource('referral')
+    queueMicrotask(() => {
+      if (src) setSource(src)
+      else if (code) setSource('referral')
+      if (code) setRef(code)
+    })
     if (code) {
-      setRef(code)
       fetch(`/api/seatrade/ref/?c=${code}`)
         .then(r => (r.ok ? r.json() : null))
         .then((d: { ok: boolean; firstName?: string } | null) => { if (d?.ok && d.firstName) setInvitedBy(d.firstName) })
@@ -415,19 +415,22 @@ export default function Scorecard() {
           <p style={{ fontSize: 'var(--pl-text-14)', color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0, textAlign: 'left' }}>{roleLine}</p>
         </motion.div>
 
-        <p style={{ fontSize: 'var(--pl-text-14)', color: 'var(--text-secondary)', lineHeight: 1.55, margin: '0 0 10px' }}>
-          <strong style={{ color: 'var(--text-primary)' }}>More entries:</strong> every colleague or partner who scores their port calls through your link and confirms their work email adds one, up to {REFERRAL_CAP}. Entries close {DRAW.closesLabel}.
-        </p>
-        <ShareBox url={response.referralUrl} code={response.referralCode} prize={PRIZE_NAME} />
+        {response.referralCode && response.referralUrl && (
+          <>
+            <p style={{ fontSize: 'var(--pl-text-14)', color: 'var(--text-secondary)', lineHeight: 1.55, margin: '0 0 10px' }}>
+              <strong style={{ color: 'var(--text-primary)' }}>More entries:</strong> every colleague or partner who scores their port calls through your link and confirms their work email adds one, up to {REFERRAL_CAP}. Entries close {DRAW.closesLabel}.
+            </p>
+            <ShareBox url={response.referralUrl} code={response.referralCode} prize={PRIZE_NAME} />
+          </>
+        )}
 
-        <OpenQuestions leadId={response.id} />
+        {response.notesToken && <OpenQuestions notesToken={response.notesToken} />}
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 'var(--pl-space-5)' }}>
-          <a href={response.mePath} style={{ ...primaryButton, textDecoration: 'none' }}>My entries <ArrowRight size={16} /></a>
-          <Link href="/seatrade/report/" style={{ ...primaryButton, background: 'transparent', color: 'var(--text-secondary)', border: '1px solid var(--border)', textDecoration: 'none' }}>See the live benchmark</Link>
+          <Link href="/seatrade/report/" style={{ ...primaryButton, textDecoration: 'none' }}>See the live benchmark <ArrowRight size={16} /></Link>
         </div>
         <p style={{ fontSize: 'var(--ds-text-xs)', color: 'var(--text-muted)', margin: '14px 0 0', lineHeight: 1.5, textAlign: 'center' }}>
-          Want to see Portlink on one of your own port calls? Reply to the email and we will find you at the terminal.
+          Your personal entries link is in the email we just sent. Want to see Portlink on one of your own port calls? Reply to the email and we will find you at the terminal.
         </p>
       </section>
     )

@@ -54,6 +54,9 @@ export interface Lead {
   resend: Partial<Record<ResendStep, string>>
   unsubscribedAt?: string
   submissions: number
+  /** Single-purpose bearer token for POST /api/seatrade/notes/ on the initial sent screen.
+   *  Never valid for verify, /seatrade/me/, or unsubscribe. */
+  notesToken?: string
   /** Set on leads created during verification so they never count in the benchmark or the draw. */
   test?: boolean
   userAgent?: string
@@ -94,15 +97,79 @@ export async function getLead(id: string): Promise<Lead | null> {
   return (await leadStore().get(`lead/${id}`, { type: 'json' })) as Lead | null
 }
 
+export async function findLeadByNotesToken(token: string): Promise<Lead | null> {
+  if (!/^[0-9a-f-]{36}$/.test(token)) return null
+  const store = leadStore()
+  const ref = (await store.get(`notes/${token}`, { type: 'json' })) as { id: string } | null
+  if (!ref?.id) return null
+  return (await store.get(`lead/${ref.id}`, { type: 'json' })) as Lead | null
+}
+
 export async function saveLead(lead: Lead): Promise<void> {
   const store = leadStore()
   await store.setJSON(`lead/${lead.id}`, lead)
   await store.setJSON(emailKey(lead.email), { id: lead.id })
   if (lead.referralCode) await store.setJSON(`code/${lead.referralCode}`, { id: lead.id })
+  if (lead.notesToken) await store.setJSON(`notes/${lead.notesToken}`, { id: lead.id })
 }
 
 export function newLeadId(): string {
   return randomUUID()
+}
+
+export function newNotesToken(): string {
+  return randomUUID()
+}
+
+const RL_WINDOW_MS = 15 * 60 * 1000
+const RL_IP_MAX = 5
+const RL_EMAIL_MAX = 2
+
+export interface RateLimitStore {
+  get(key: string, opts: { type: 'json' }): Promise<unknown>
+  setJSON(key: string, value: unknown): Promise<unknown>
+}
+
+async function readBucket(store: RateLimitStore, key: string, max: number, nowMs: number): Promise<{ ok: true; hits: number[] } | { ok: false; retryAfterSec: number }> {
+  const raw = (await store.get(key, { type: 'json' })) as { hits?: number[] } | null
+  const cutoff = nowMs - RL_WINDOW_MS
+  const hits = Array.isArray(raw?.hits) ? raw.hits.filter(ts => typeof ts === 'number' && ts > cutoff) : []
+  if (hits.length >= max) {
+    const oldest = Math.min(...hits)
+    const retryAfterSec = Math.max(1, Math.ceil((oldest + RL_WINDOW_MS - nowMs) / 1000))
+    return { ok: false, retryAfterSec }
+  }
+  return { ok: true, hits }
+}
+
+/**
+ * Persistent rate limit backed by Netlify Blobs, checked before any Resend email is sent.
+ * Reads BOTH per-IP and per-email buckets before writing either so an IP-blocked caller
+ * cannot exhaust or lock out a victim email bucket.
+ */
+export async function checkSeatradeRateLimit(
+  ip: string | null,
+  email: string,
+  nowMs = Date.now(),
+  store: RateLimitStore = leadStore(),
+): Promise<{ ok: true } | { ok: false; retryAfterSec: number }> {
+  const emailHash = createHash('sha256').update(email.trim().toLowerCase()).digest('hex')
+  const emailKeyName = `rl/email/${emailHash}`
+  const ipKeyName = ip ? `rl/ip/${createHash('sha256').update(ip.trim()).digest('hex')}` : null
+
+  const [emailCheck, ipCheck] = await Promise.all([
+    readBucket(store, emailKeyName, RL_EMAIL_MAX, nowMs),
+    ipKeyName ? readBucket(store, ipKeyName, RL_IP_MAX, nowMs) : Promise.resolve(null),
+  ])
+
+  if (ipCheck && !ipCheck.ok) return ipCheck
+  if (!emailCheck.ok) return emailCheck
+
+  await Promise.all([
+    store.setJSON(emailKeyName, { hits: [...emailCheck.hits, nowMs] }),
+    ipKeyName && ipCheck ? store.setJSON(ipKeyName, { hits: [...ipCheck.hits, nowMs] }) : Promise.resolve(),
+  ])
+  return { ok: true }
 }
 
 /** A fresh 6-character code that no lead holds yet. */
@@ -296,7 +363,9 @@ export function leadsToCsv(leads: Lead[]): string {
     'unsubscribedAt', 'submissions', 'test', 'id']
   const esc = (v: unknown) => {
     const s = v === undefined || v === null ? '' : String(v)
-    return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s
+    // Neutralize CSV formula injection (=, +, -, @, tab, CR) in spreadsheet apps.
+    const safe = /^[=+\-@\t\r]/.test(s) ? `'${s}` : s
+    return /[",\n\r]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe
   }
   const rows = leads.map(l => {
     const t = tallyFor(l.id, tallies)

@@ -10,7 +10,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { leadsToCsv } from '../lib/seatrade/store.ts'
+import { checkSeatradeRateLimit, leadsToCsv } from '../lib/seatrade/store.ts'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 
@@ -63,9 +63,36 @@ assert.ok(lines[1].includes(`"'=HYPERLINK`), 'leading = must be neutralized')
 assert.ok(lines[1].includes(`'+cmd`), 'leading + must be neutralized')
 assert.ok(lines[1].includes(`'-1+1`), 'leading - must be neutralized')
 assert.ok(lines[1].includes(`'@SUM`), 'leading @ must be neutralized')
-// Allow: normal cells stay unquoted/unprefixed
+// Allow: normal cells stay unquoted/unprefixed, and embedded CR is quoted
 assert.ok(lines[2].includes(',Ada Lovelace,ops@example-shipping.com,'), 'normal name/email preserved')
 assert.ok(lines[2].includes(',Nordic Port Agency,'), 'normal company preserved')
+const crCsv = leadsToCsv([{ ...normalLead, company: 'Line1\rLine2' }])
+assert.ok(crCsv.includes('"Line1\rLine2"'), 'embedded CR must be quoted in CSV')
+
+// 1b. Behavioral rate-limit test: IP-blocked caller must NOT pollute victim email bucket
+{
+  const mem = new Map()
+  const store = {
+    async get(key) { return mem.get(key) ?? null },
+    async setJSON(key, value) { mem.set(key, value) },
+  }
+  const t0 = 1_796_300_000_000
+  // Exhaust IP quota (5 hits) across distinct addresses from attacker IP
+  for (let i = 0; i < 5; i++) {
+    const res = await checkSeatradeRateLimit('203.0.113.9', `u${i}@corp.example`, t0 + i * 1000, store)
+    assert.equal(res.ok, true, `hit ${i + 1} within IP limit should be allowed`)
+  }
+  // 6th hit from attacker IP targeting victim@corp.example must be denied WITHOUT writing victim's email bucket
+  const blocked = await checkSeatradeRateLimit('203.0.113.9', 'victim@corp.example', t0 + 6000, store)
+  assert.equal(blocked.ok, false, '6th hit from attacker IP must be rate-limited')
+  // Victim submitting from their own clean IP must STILL succeed twice (full email allowance intact)
+  const v1 = await checkSeatradeRateLimit('198.51.100.42', 'victim@corp.example', t0 + 7000, store)
+  const v2 = await checkSeatradeRateLimit('198.51.100.42', 'victim@corp.example', t0 + 8000, store)
+  const v3 = await checkSeatradeRateLimit('198.51.100.42', 'victim@corp.example', t0 + 9000, store)
+  assert.equal(v1.ok, true, 'victim 1st hit from own IP must be allowed')
+  assert.equal(v2.ok, true, 'victim 2nd hit from own IP must be allowed')
+  assert.equal(v3.ok, false, 'victim 3rd hit within 15m must be email-rate-limited')
+}
 
 // 2. POST /api/seatrade/ route invariants
 const seatradeSrc = fs.readFileSync(path.join(ROOT, 'app/api/seatrade/route.ts'), 'utf8')

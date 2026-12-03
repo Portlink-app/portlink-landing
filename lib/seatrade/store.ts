@@ -125,8 +125,12 @@ const RL_WINDOW_MS = 15 * 60 * 1000
 const RL_IP_MAX = 5
 const RL_EMAIL_MAX = 2
 
-async function checkBucket(key: string, max: number, nowMs: number): Promise<{ ok: true } | { ok: false; retryAfterSec: number }> {
-  const store = leadStore()
+export interface RateLimitStore {
+  get(key: string, opts: { type: 'json' }): Promise<unknown>
+  setJSON(key: string, value: unknown): Promise<unknown>
+}
+
+async function readBucket(store: RateLimitStore, key: string, max: number, nowMs: number): Promise<{ ok: true; hits: number[] } | { ok: false; retryAfterSec: number }> {
   const raw = (await store.get(key, { type: 'json' })) as { hits?: number[] } | null
   const cutoff = nowMs - RL_WINDOW_MS
   const hits = Array.isArray(raw?.hits) ? raw.hits.filter(ts => typeof ts === 'number' && ts > cutoff) : []
@@ -135,28 +139,36 @@ async function checkBucket(key: string, max: number, nowMs: number): Promise<{ o
     const retryAfterSec = Math.max(1, Math.ceil((oldest + RL_WINDOW_MS - nowMs) / 1000))
     return { ok: false, retryAfterSec }
   }
-  hits.push(nowMs)
-  await store.setJSON(key, { hits })
-  return { ok: true }
+  return { ok: true, hits }
 }
 
 /**
  * Persistent rate limit backed by Netlify Blobs, checked before any Resend email is sent.
- * Limits both per-IP and per-email bursts over a 15-minute sliding window.
+ * Reads BOTH per-IP and per-email buckets before writing either so an IP-blocked caller
+ * cannot exhaust or lock out a victim email bucket.
  */
 export async function checkSeatradeRateLimit(
   ip: string | null,
   email: string,
   nowMs = Date.now(),
+  store: RateLimitStore = leadStore(),
 ): Promise<{ ok: true } | { ok: false; retryAfterSec: number }> {
   const emailHash = createHash('sha256').update(email.trim().toLowerCase()).digest('hex')
-  const emailCheck = await checkBucket(`rl/email/${emailHash}`, RL_EMAIL_MAX, nowMs)
+  const emailKeyName = `rl/email/${emailHash}`
+  const ipKeyName = ip ? `rl/ip/${createHash('sha256').update(ip.trim()).digest('hex')}` : null
+
+  const [emailCheck, ipCheck] = await Promise.all([
+    readBucket(store, emailKeyName, RL_EMAIL_MAX, nowMs),
+    ipKeyName ? readBucket(store, ipKeyName, RL_IP_MAX, nowMs) : Promise.resolve(null),
+  ])
+
+  if (ipCheck && !ipCheck.ok) return ipCheck
   if (!emailCheck.ok) return emailCheck
-  if (ip) {
-    const ipHash = createHash('sha256').update(ip.trim()).digest('hex')
-    const ipCheck = await checkBucket(`rl/ip/${ipHash}`, RL_IP_MAX, nowMs)
-    if (!ipCheck.ok) return ipCheck
-  }
+
+  await Promise.all([
+    store.setJSON(emailKeyName, { hits: [...emailCheck.hits, nowMs] }),
+    ipKeyName && ipCheck ? store.setJSON(ipKeyName, { hits: [...ipCheck.hits, nowMs] }) : Promise.resolve(),
+  ])
   return { ok: true }
 }
 
@@ -353,7 +365,7 @@ export function leadsToCsv(leads: Lead[]): string {
     const s = v === undefined || v === null ? '' : String(v)
     // Neutralize CSV formula injection (=, +, -, @, tab, CR) in spreadsheet apps.
     const safe = /^[=+\-@\t\r]/.test(s) ? `'${s}` : s
-    return /[",\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe
+    return /[",\n\r]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe
   }
   const rows = leads.map(l => {
     const t = tallyFor(l.id, tallies)

@@ -16,20 +16,20 @@ import { Resend } from 'resend'
 import { ADMIN_EMAIL, FROM } from '@/lib/seatrade/config'
 import { renderOpenAnswers } from '@/lib/seatrade/emails'
 import { cleanOpenAnswers, sameOpenAnswers } from '@/lib/seatrade/openQuestions'
-import { getLead, saveLead } from '@/lib/seatrade/store'
+import { findLeadByNotesToken, saveLead } from '@/lib/seatrade/store'
 
 export const dynamic = 'force-dynamic'
 
 export async function POST(request: Request) {
-  let body: { t?: unknown; answers?: unknown }
+  let body: { notesToken?: unknown; answers?: unknown }
   try {
-    body = (await request.json()) as { t?: unknown; answers?: unknown }
+    body = (await request.json()) as { notesToken?: unknown; answers?: unknown }
   } catch {
     return NextResponse.json({ ok: false, error: 'Invalid JSON' }, { status: 400 })
   }
 
-  const id = typeof body.t === 'string' ? body.t : ''
-  const lead = await getLead(id)
+  const token = typeof body.notesToken === 'string' ? body.notesToken : ''
+  const lead = await findLeadByNotesToken(token)
   if (!lead) return NextResponse.json({ ok: false, error: 'Unknown entry.' }, { status: 404 })
 
   const answers = cleanOpenAnswers(body.answers)

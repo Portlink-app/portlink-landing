@@ -54,6 +54,9 @@ export interface Lead {
   resend: Partial<Record<ResendStep, string>>
   unsubscribedAt?: string
   submissions: number
+  /** Single-purpose bearer token for POST /api/seatrade/notes/ on the initial sent screen.
+   *  Never valid for verify, /seatrade/me/, or unsubscribe. */
+  notesToken?: string
   /** Set on leads created during verification so they never count in the benchmark or the draw. */
   test?: boolean
   userAgent?: string
@@ -94,15 +97,67 @@ export async function getLead(id: string): Promise<Lead | null> {
   return (await leadStore().get(`lead/${id}`, { type: 'json' })) as Lead | null
 }
 
+export async function findLeadByNotesToken(token: string): Promise<Lead | null> {
+  if (!/^[0-9a-f-]{36}$/.test(token)) return null
+  const store = leadStore()
+  const ref = (await store.get(`notes/${token}`, { type: 'json' })) as { id: string } | null
+  if (!ref?.id) return null
+  return (await store.get(`lead/${ref.id}`, { type: 'json' })) as Lead | null
+}
+
 export async function saveLead(lead: Lead): Promise<void> {
   const store = leadStore()
   await store.setJSON(`lead/${lead.id}`, lead)
   await store.setJSON(emailKey(lead.email), { id: lead.id })
   if (lead.referralCode) await store.setJSON(`code/${lead.referralCode}`, { id: lead.id })
+  if (lead.notesToken) await store.setJSON(`notes/${lead.notesToken}`, { id: lead.id })
 }
 
 export function newLeadId(): string {
   return randomUUID()
+}
+
+export function newNotesToken(): string {
+  return randomUUID()
+}
+
+const RL_WINDOW_MS = 15 * 60 * 1000
+const RL_IP_MAX = 5
+const RL_EMAIL_MAX = 2
+
+async function checkBucket(key: string, max: number, nowMs: number): Promise<{ ok: true } | { ok: false; retryAfterSec: number }> {
+  const store = leadStore()
+  const raw = (await store.get(key, { type: 'json' })) as { hits?: number[] } | null
+  const cutoff = nowMs - RL_WINDOW_MS
+  const hits = Array.isArray(raw?.hits) ? raw.hits.filter(ts => typeof ts === 'number' && ts > cutoff) : []
+  if (hits.length >= max) {
+    const oldest = Math.min(...hits)
+    const retryAfterSec = Math.max(1, Math.ceil((oldest + RL_WINDOW_MS - nowMs) / 1000))
+    return { ok: false, retryAfterSec }
+  }
+  hits.push(nowMs)
+  await store.setJSON(key, { hits })
+  return { ok: true }
+}
+
+/**
+ * Persistent rate limit backed by Netlify Blobs, checked before any Resend email is sent.
+ * Limits both per-IP and per-email bursts over a 15-minute sliding window.
+ */
+export async function checkSeatradeRateLimit(
+  ip: string | null,
+  email: string,
+  nowMs = Date.now(),
+): Promise<{ ok: true } | { ok: false; retryAfterSec: number }> {
+  const emailHash = createHash('sha256').update(email.trim().toLowerCase()).digest('hex')
+  const emailCheck = await checkBucket(`rl/email/${emailHash}`, RL_EMAIL_MAX, nowMs)
+  if (!emailCheck.ok) return emailCheck
+  if (ip) {
+    const ipHash = createHash('sha256').update(ip.trim()).digest('hex')
+    const ipCheck = await checkBucket(`rl/ip/${ipHash}`, RL_IP_MAX, nowMs)
+    if (!ipCheck.ok) return ipCheck
+  }
+  return { ok: true }
 }
 
 /** A fresh 6-character code that no lead holds yet. */
@@ -296,7 +351,9 @@ export function leadsToCsv(leads: Lead[]): string {
     'unsubscribedAt', 'submissions', 'test', 'id']
   const esc = (v: unknown) => {
     const s = v === undefined || v === null ? '' : String(v)
-    return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s
+    // Neutralize CSV formula injection (=, +, -, @, tab, CR) in spreadsheet apps.
+    const safe = /^[=+\-@\t\r]/.test(s) ? `'${s}` : s
+    return /[",\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe
   }
   const rows = leads.map(l => {
     const t = tallyFor(l.id, tallies)

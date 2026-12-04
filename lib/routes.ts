@@ -10,6 +10,7 @@ import type { MetadataRoute } from 'next'
 import { topics } from '@/components/acquisition/journey-content'
 import { loadAll } from '@/lib/embark-docs'
 import { PUBLISHED_VERTICALS, verticalHref } from '@/lib/embark-verticals/registry'
+import { SIGN_IN_DOORS } from '@/lib/sign-in-doors'
 import { isProduction } from '@/lib/site'
 import {
   DEFAULT_LOCALE,
@@ -104,8 +105,11 @@ export const SITE_ROUTES: readonly SiteRoute[] = [
   hidden('/this-page-does-not-exist/', true, 404),
 ]
 
-/** Not pages: answered with a redirect, checked by check:acquisition:http. */
-export const REDIRECT_ROUTES: readonly string[] = ['/start/']
+/**
+ * Not pages: answered with a redirect. `/start/` is checked by check:acquisition:http, the sign-in
+ * front doors by check:sign-in-doors.
+ */
+export const REDIRECT_ROUTES: readonly string[] = ['/start/', ...SIGN_IN_DOORS.map((door) => door.path)]
 
 /** Where unknown URLs land (app/not-found.tsx). */
 export const NOT_FOUND_PATH = '/this-page-does-not-exist/'

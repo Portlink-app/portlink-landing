@@ -39,7 +39,7 @@
  * exemption is how reference files would come back unnoticed. Revisit-if: David asks for another
  * clone preview; then scope the exemption to that branch, never to every preview.
  *
- * Adding a family is a deliberate act: self-host it through scripts/sync-fonts.mjs (licence
+ * Adding a family is a deliberate act: load it with next/font/local from app/_fonts/ (licence
  * checked), or copy it from our own @portlink/tokens package with its licence, and add it to
  * FAMILIES below in the same commit.
  */
@@ -53,9 +53,8 @@ const rootArg = process.argv.indexOf('--root')
 const ROOT = rootArg > -1 ? path.resolve(process.argv[rootArg + 1] ?? '') : path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const DIRS = ['app', 'components', 'lib', 'hooks', 'public']
 
-// Our self-hosted families: the file prefix scripts/sync-fonts.mjs writes, and the CSS name.
+// Our self-hosted families: the font file prefix in app/_fonts/, and the CSS name.
 const FAMILIES = [
-  { file: 'plus-jakarta-sans-', css: 'Plus Jakarta Sans' },
   // D14 product faces, copied from our own @portlink/tokens 1.3.0 with their OFL licences; the clone pages' swap target.
   { file: 'schibsted-grotesk-', css: 'Schibsted Grotesk' },
   { file: 'manrope-', css: 'Manrope' },
@@ -122,7 +121,7 @@ function walk(dir, out = []) {
 // Self-test first: a check that cannot see the defect must not report a clean site.
 if (!textHits('@font-face{font-family:DieGrotesk;src:url(/a.woff2) format("woff2")}').length) fail('self-test: a foreign @font-face was not seen.', 2)
 if (!textHits("@font-face { font-family: 'ABC Diatype'; src: url(x.woff2) }").length) fail('self-test: a quoted foreign @font-face was not seen.', 2)
-if (textHits("@font-face {\n  font-family: 'Plus Jakarta Sans';\n  src: url(./a.woff2);\n}").length) fail('self-test: our own @font-face was refused.', 2)
+if (textHits("@font-face {\n  font-family: 'Manrope';\n  src: url(./a.woff2);\n}").length) fail('self-test: our own @font-face was refused.', 2)
 if (!textHits('body{color:red}/*!sc*/').length) fail('self-test: styled-components output was not seen.', 2)
 if (!textHits('/*# sourceMappingURL=2836d44e2fdcb041.css.map*/').length) fail('self-test: a chunk source map was not seen.', 2)
 if (textHits('font-family: var(--font-display); /* never ship a reference site\'s bundle */').length) fail('self-test: plain authored CSS was refused.', 2)
@@ -131,7 +130,7 @@ if (!textHits('.wb .zagma_f56dd2b7-module__v7H3wa__className{}').length) fail('s
 if (!textHits('.bt .__className_8d5843{}').length) fail('self-test: a next/font class was not seen.', 2)
 if (textHits('<div class="em-header-main em-header-main--1">').length) fail('self-test: our own renamed classes were refused.', 2)
 if (!fontHits('public/x/5fb8d156cdd6d753-s.p.woff2').length) fail('self-test: a font outside app/_fonts was not seen.', 2)
-if (fontHits('app/_fonts/plus-jakarta-sans-v12-latin.woff2').length) fail('self-test: our own font was refused.', 2)
+if (fontHits('app/_fonts/manrope-latin.woff2').length) fail('self-test: our own font was refused.', 2)
 
 if (!fs.existsSync(path.join(ROOT, 'package.json'))) fail(`${ROOT} is not a checkout of this site.`, 2)
 const files = DIRS.flatMap((d) => walk(path.join(ROOT, d)))

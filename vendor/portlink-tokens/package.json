@@ -1,6 +1,6 @@
 {
   "name": "@portlink/tokens",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "Portlink design tokens: the resolved values of the one source of truth, per theme arm.",
   "files": [
     "fonts.css",

@@ -1,4 +1,4 @@
-# @portlink/tokens 3.0.0
+# @portlink/tokens 3.1.0
 
 The resolved design token values of Portlink's one source of truth, per theme arm.
 
@@ -13,7 +13,7 @@ node verify.mjs .    # does this copy still match what it shipped as?
 - `tokens.print.css` - complete declared print contexts (opt in)
 - `tokens.json` - compatible light/dark fields plus complete contexts and preset enumeration
 - `tokens.d.ts` - the token names as a union type
-- `output-profiles.json` + `output-profiles.d.ts` - fixed email/PDF presentation, independent from screen preferences; import `@portlink/tokens/outputs` and read `email` or `pdf`. Email sizes/radii use px; PDF type sizes use pt.
+- `output-profiles.json` + `output-profiles.d.ts` - fixed email, PDF, presentation, and motion contracts, independent from screen preferences; import `@portlink/tokens/outputs` and read `email`, `pdf`, `presentation`, or `motion`. Email and presentation sizes/radii use px; PDF type sizes use pt.
 - `marketing/` - editable D14 company specimens (landing sections, one-page, presentation, four company emails, social formats, logo sheet) with a `manifest.json` of output hashes; not approved campaigns. Email client testing and publication stay with the consumer.
 
 **Do not edit these files.** A copy that is edited is a fork with a version number on it, which is the

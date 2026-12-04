@@ -25,7 +25,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const PKG = join(ROOT, "vendor/portlink-tokens");
 const OUT = join(ROOT, "vendor/tokens.d14.css");
-const PORTLINK_COMMIT = "4fcf72ca5328d31b18c2f1b7b454a9ec9e4bf26a"; // portlink-platform#3591 @portlink/tokens v3.0.0
+const PORTLINK_COMMIT = "414097afbcaeb55e8de396c6733563985e293381"; // portlink-platform#3599 @portlink/tokens v3.1.0
 const PRESET = "d14";
 
 const source = readFileSync(join(PKG, "tokens.dark.css"), "utf8");

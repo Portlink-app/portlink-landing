@@ -95,5 +95,162 @@ export type OutputProfiles = {
       "onBrandLand": 0.1,
       "onBrandCoast": 0.45
     }
+  },
+  "presentation": {
+    "stages": {
+      "widescreen": {
+        "aspectRatio": "16:9",
+        "width": 1920,
+        "height": 1080,
+        "safeMarginX": 96,
+        "safeMarginY": 72
+      },
+      "portrait": {
+        "aspectRatio": "4:5",
+        "width": 1080,
+        "height": 1350,
+        "safeMarginX": 72,
+        "safeMarginY": 84
+      },
+      "vertical": {
+        "aspectRatio": "9:16",
+        "width": 1080,
+        "height": 1920,
+        "safeMarginX": 72,
+        "safeMarginY": 160
+      },
+      "square": {
+        "aspectRatio": "1:1",
+        "width": 1080,
+        "height": 1080,
+        "safeMarginX": 72,
+        "safeMarginY": 72
+      }
+    },
+    "colors": {
+      "light": {
+        "canvas": "#efefef",
+        "surface": "#ffffff",
+        "surfaceSubtle": "#f4f4f5",
+        "text": "#131313",
+        "muted": "#636368",
+        "accent": "#176d7a",
+        "onAccent": "#ffffff",
+        "primary": "#25272b",
+        "onPrimary": "#ffffff",
+        "border": "#eaeaea",
+        "borderStrong": "#88888d"
+      },
+      "dark": {
+        "canvas": "#0e0e10",
+        "surface": "#19191c",
+        "surfaceSubtle": "#121214",
+        "text": "#f2f2f3",
+        "muted": "#a6a6ad",
+        "accent": "#6bd9d4",
+        "onAccent": "#0e0e10",
+        "primary": "#eaf0f4",
+        "onPrimary": "#162334",
+        "border": "#26262b",
+        "borderStrong": "#6e6e76"
+      }
+    },
+    "fonts": {
+      "display": "'Schibsted Grotesk', 'Schibsted Grotesk Fallback', ui-sans-serif, system-ui, sans-serif",
+      "body": "'Manrope', 'Manrope Fallback', ui-sans-serif, system-ui, sans-serif",
+      "mono": "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "type": {
+      "display": 72,
+      "title": 48,
+      "section": 32,
+      "body": 24,
+      "label": 16,
+      "monoMetric": 64
+    },
+    "leading": {
+      "display": 1.05,
+      "title": 1.15,
+      "body": 1.45
+    },
+    "geometry": {
+      "hairlineWidth": 1,
+      "cardRadius": 24,
+      "controlRadius": 13,
+      "pillRadius": 999
+    },
+    "maxHeadlineLines": 2
+  },
+  "motion": {
+    "fps": 60,
+    "bpm": 120,
+    "beatMs": 500,
+    "beatFrames": 30,
+    "staggerMs": 60,
+    "staggerFrames": 4,
+    "maxEntranceMs": 600,
+    "maxEntranceFrames": 36,
+    "springs": {
+      "snappy": {
+        "damping": 24,
+        "stiffness": 320,
+        "mass": 0.8
+      },
+      "settle": {
+        "damping": 28,
+        "stiffness": 180,
+        "mass": 1
+      },
+      "camera": {
+        "damping": 34,
+        "stiffness": 110,
+        "mass": 1.2
+      }
+    },
+    "easing": {
+      "standard": [
+        0.2,
+        0,
+        0,
+        1
+      ],
+      "entrance": [
+        0.2,
+        0,
+        0,
+        1
+      ],
+      "out": [
+        0.2,
+        0,
+        0,
+        1
+      ],
+      "move": [
+        0.23,
+        1,
+        0.32,
+        1
+      ],
+      "leave": [
+        0.4,
+        0,
+        1,
+        1
+      ],
+      "spring": [
+        0.34,
+        1.56,
+        0.64,
+        1
+      ]
+    },
+    "durationsMs": {
+      "micro": 110,
+      "fast": 150,
+      "base": 200,
+      "moderate": 260,
+      "exit": 110
+    }
   }
 };

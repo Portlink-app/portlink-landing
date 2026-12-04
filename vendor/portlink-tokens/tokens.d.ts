@@ -1,4 +1,4 @@
-/* @portlink/tokens 3.0.0. Generated - do not edit. */
+/* @portlink/tokens 3.1.0. Generated - do not edit. */
 export type TokenName =
   | "--ds-accent"
   | "--ds-accent-hover"

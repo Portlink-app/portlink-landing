@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next'
+import { SIGN_IN_DOORS } from './lib/sign-in-doors'
 
 /**
  * ⛔ SECURITY HEADERS LIVE HERE, NOT ONLY IN netlify.toml, AND THE SPLIT IS MEASURED.
@@ -54,6 +55,15 @@ const nextConfig: NextConfig = {
     // Next's default loader selects the sole allowed quality in both SSR and client markup.
     qualities: process.env.NETLIFY === 'true' ? [50] : [75],
     formats: ['image/avif', 'image/webp'],
+  },
+  // Sign-in front doors (lib/sign-in-doors.ts). Temporary on purpose: the destination is an app
+  // origin that may change, and a cached permanent redirect would outlive that change.
+  async redirects() {
+    return SIGN_IN_DOORS.map(({ path, destination }) => ({
+      source: path.replace(/\/$/, ''),
+      destination,
+      permanent: false,
+    }))
   },
   async headers() {
     return [

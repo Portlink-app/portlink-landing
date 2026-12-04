@@ -111,7 +111,7 @@ export default function LanguagePicker({ variant = 'header', onSelect }: Languag
       >
         <Globe size={15} aria-hidden="true" />
         <span className={variant === 'header' ? 'pl-lang-code' : undefined}>{labelText}</span>
-        <ChevronDown size={14} className="pl-lang-chevron" aria-hidden="true" />
+        <ChevronDown size={14} className="pl-lang-chevron" aria-hidden="true" data-split-icon="" />
       </button>
 
       {open && (

@@ -3,17 +3,16 @@
  * sync-fonts.mjs: rebuild app/_fonts/ (fonts.css + the woff2 files) from Google Fonts.
  * Run by hand, never by the build: `node scripts/sync-fonts.mjs`, then commit what it wrote.
  *
- * The site serves its three families from its own origin. A visitor's browser never talks to
+ * The site serves its self-hosted family from its own origin. A visitor's browser never talks to
  * fonts.googleapis.com or fonts.gstatic.com, because that request hands the visitor's IP to Google
  * before any consent (LG München I, 20.01.2022, 3 O 17493/20), and /privacy/ says nothing but the
  * listed features collects anything. scripts/check-font-hosts.mjs fails the build if a Google font
  * URL comes back.
  *
- * What this does: asks Google's css2 API for exactly the three stylesheets the site used to
- * @import (same families, weights and font-display), as a current desktop Chrome, downloads every
+ * What this does: asks Google's css2 API for exactly the stylesheet the site still serves
+ * (same family, weights and font-display), as a current desktop Chrome, downloads every
  * woff2 it names, and writes the @font-face rules back VERBATIM with only the url() changed to a
- * relative path. The families keep their real names ("Plus Jakarta Sans", "Inter", "JetBrains
- * Mono"), so the canonical @portlink/tokens stacks resolve unchanged and no
+ * relative path. The family keeps its real name ("Plus Jakarta Sans"), so the canonical @portlink/tokens stacks resolve unchanged and no
  * DS token is redefined downstream (Portlink Rule #51).
  *
  * Chose local woff2 + verbatim @font-face, over next/font/google, because next/font renames each
@@ -35,14 +34,6 @@ const OUT = path.join(ROOT, 'app/_fonts')
 // The exact stylesheets app/globals.css imported from Google until 29.09.2026.
 const SHEETS = [
   'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=optional',
-  'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap',
-  'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap',
-  // The product pages (/portlink, /embark), added 06.11.2026: the open faces closest in metrics to
-  // the reference faces they replace (docs/PRODUCT-PAGES.md "Faces"). Nothing else uses them, and an
-  // @font-face downloads nothing until text is set in it.
-  'https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,300..500&display=swap',
-  'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&display=swap',
-  'https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@400&display=swap',
 ]
 // Faces copied from our own @portlink/tokens package rather than Google: this script must not
 // delete them as strays (scripts/check-provenance.mjs FAMILIES lists them).

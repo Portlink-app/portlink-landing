@@ -85,11 +85,11 @@ if (mode === 'source') {
   // Known positive: the self-hosted faces must be in the built CSS. Without them the scan above
   // passes on a site that silently lost its fonts, which is not the same thing as passing.
   const allCss = css.map((f) => fs.readFileSync(f, 'utf8')).join('\n')
-  for (const family of ['Plus Jakarta Sans', 'Inter', 'JetBrains Mono']) {
+  for (const family of ['Plus Jakarta Sans']) {
     const face = new RegExp(`@font-face\\s*\\{[^}]*font-family:\\s*['"]?${family}['"]?[^}]*url\\((?:\\.\\.?/|/_next/)[^)]*\\.woff2\\)`)
     if (!face.test(allCss)) fail(`no self-hosted @font-face for ${family} in the built CSS; app/_fonts/fonts.css is not reaching the bundle.`, 2)
   }
-  console.log(`check:font-hosts built: no Google font URL in ${html.length} pages, ${css.length} stylesheets, ${js.length} scripts; all three families self-hosted in the built CSS; self-test passed.`)
+  console.log(`check:font-hosts built: no Google font URL in ${html.length} pages, ${css.length} stylesheets, ${js.length} scripts; the self-hosted family present in the built CSS; self-test passed.`)
 } else {
   const arg = process.argv[process.argv.indexOf('--live') + 1] ?? ''
   const base = arg.startsWith('http') ? arg.replace(/\/$/, '') : 'https://portlink.app'

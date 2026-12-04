@@ -17,7 +17,7 @@
  * lib, hooks and public:
  *
  *   1. a font binary anywhere but app/_fonts/, or one there whose family is not ours;
- *   2. an @font-face whose font-family is not one of our three self-hosted families;
+ *   2. an @font-face whose font-family is not one of our self-hosted families;
  *   3. styled-components output (`/*!sc*\/`, `data-styled`): this app has no styled-components,
  *      so any such text is another site's compiled CSS;
  *   4. a sourceMappingURL pointing at a hashed Next.js chunk (`<16 hex>.css.map`): authored files
@@ -55,17 +55,10 @@ const DIRS = ['app', 'components', 'lib', 'hooks', 'public']
 
 // Our self-hosted families: the file prefix scripts/sync-fonts.mjs writes, and the CSS name.
 const FAMILIES = [
-  { file: 'inter-', css: 'Inter' },
-  { file: 'jetbrains-mono-', css: 'JetBrains Mono' },
   { file: 'plus-jakarta-sans-', css: 'Plus Jakarta Sans' },
   // D14 product faces, copied from our own @portlink/tokens 1.3.0 with their OFL licences; the clone pages' swap target.
   { file: 'schibsted-grotesk-', css: 'Schibsted Grotesk' },
   { file: 'manrope-', css: 'Manrope' },
-  // The product pages' faces (06.11.2026), self-hosted through scripts/sync-fonts.mjs with their OFL
-  // licences: the open faces closest in metrics to the reference faces (docs/PRODUCT-PAGES.md "Faces").
-  { file: 'source-serif-4-', css: 'Source Serif 4' },
-  { file: 'archivo-', css: 'Archivo' },
-  { file: 'red-hat-mono-', css: 'Red Hat Mono' },
 ]
 const FONT_DIR = 'app/_fonts'
 const FONT_FILE = /\.(woff2?|ttf|otf|eot)$/i
@@ -138,7 +131,7 @@ if (!textHits('.wb .zagma_f56dd2b7-module__v7H3wa__className{}').length) fail('s
 if (!textHits('.bt .__className_8d5843{}').length) fail('self-test: a next/font class was not seen.', 2)
 if (textHits('<div class="em-header-main em-header-main--1">').length) fail('self-test: our own renamed classes were refused.', 2)
 if (!fontHits('public/x/5fb8d156cdd6d753-s.p.woff2').length) fail('self-test: a font outside app/_fonts was not seen.', 2)
-if (fontHits('app/_fonts/inter-v20-latin.woff2').length) fail('self-test: our own font was refused.', 2)
+if (fontHits('app/_fonts/plus-jakarta-sans-v12-latin.woff2').length) fail('self-test: our own font was refused.', 2)
 
 if (!fs.existsSync(path.join(ROOT, 'package.json'))) fail(`${ROOT} is not a checkout of this site.`, 2)
 const files = DIRS.flatMap((d) => walk(path.join(ROOT, d)))

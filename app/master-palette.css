@@ -1,5 +1,5 @@
 /* Unified marketing surface contract (DIRECTION.md).
-   All --ds-* and --wh-lane-* semantic tokens come directly from @portlink/tokens v3.0.0
+   All --ds-* and --wh-lane-* semantic tokens come directly from @portlink/tokens v3.1.0
    (vendor/portlink-tokens/tokens.css + generated vendor/tokens.d14.css). Never define or
    redefine --ds-* or --wh-lane-* here. */
 
@@ -16,7 +16,7 @@
   --pl-gl-navy: var(--landing-brand);
   --pl-gl-raised: var(--landing-brand-raised);
   --pl-gl-cyan: #5fd1e0;
-  --pl-gl-teal: #176e7a;
+  --pl-gl-teal: var(--ds-accent);
   --pl-metal: #a7b3c1;
   --pl-metal-rim: #c9d6e6;
 

@@ -24,9 +24,9 @@ PROBE="${PAGE_PROBE:-$HOME/.buzz/bin/page-probe}"
 render() {
   local SRC="$1" OUT="$2"
   mkdir -p "$(dirname "$OUT")"
-  # The eval answers which self-hosted faces actually loaded. Both cards link app/_fonts/fonts.css;
+  # The eval answers which self-hosted faces actually loaded. Both cards link scripts/og/og-fonts.css;
   # before 02.10.2026 they did not, and every card shipped in the system fallback because nothing
-  # checked. A card with no Plus Jakarta Sans face loaded is refused, not written.
+  # checked. A card with no Manrope face loaded is refused, not written.
   local RESULT
   RESULT=$("$PROBE" \
     --url "file://$(pwd)/$SRC" \
@@ -35,8 +35,8 @@ render() {
     --screenshot "$OUT" \
     --eval '[...document.fonts].filter(f => f.status === "loaded").map(f => f.family).join(",")')
   case "$RESULT" in
-    *"Plus Jakarta Sans"*) ;;
-    *) rm -f "$OUT"; echo "build-og-card: FAIL, Plus Jakarta Sans did not load for $SRC: $RESULT" >&2; exit 1 ;;
+    *"Manrope"*) ;;
+    *) rm -f "$OUT"; echo "build-og-card: FAIL, Manrope did not load for $SRC: $RESULT" >&2; exit 1 ;;
   esac
 
   # The card must be exactly what the meta tags promise. `sips` is macOS-native and needs no install.

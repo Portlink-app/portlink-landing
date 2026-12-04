@@ -2,6 +2,7 @@
 
 The public Portlink marketing site: Next.js 16, live at **https://portlink.app**.
 It vendors canonical `@portlink/tokens` from `Portlink-app/portlink-platform` (`packages/portlink-tokens`) into `vendor/portlink-tokens/` and generates `vendor/tokens.d14.css` via `scripts/tokens-d14.mjs` (Portlink Rule #51; see `.claude/skills/design-system/SKILL.md`). Downstream `--ds-*` and `--wh-lane-*` overrides are prohibited and enforced by `npm run ds:parity`.
+Rule #39: `DIRECTION.md` plus a `0 FAIL` `website-verify` receipt at HEAD before reporting completion. Rule #51: tokens come only from `vendor/portlink-tokens` (`@portlink/tokens`); a new colour lands in the canonical source first.
 Canonical domain terms and retired synonyms live in [GLOSSARY.md](GLOSSARY.md); review-time code standards, Studio Website Pipeline checks, and the 12 Fowler structural smells live in [CODING_STANDARDS.md](CODING_STANDARDS.md).
 
 ## Services and connections

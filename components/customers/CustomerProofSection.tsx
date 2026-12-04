@@ -65,7 +65,7 @@ export default function CustomerProofSection() {
             &ldquo;{VELA_NORDIC.testimonial.pullQuote}&rdquo;
           </blockquote>
 
-          <ul className="cp-home-facts" aria-label="Vela Nordic operational footprint">
+          <ul className="cp-home-facts" aria-label={`${VELA_NORDIC.companyName} operational footprint`}>
             {VELA_NORDIC.facts.slice(0, 3).map((fact) => (
               <li key={fact.label}>
                 <strong>{fact.value}</strong>
@@ -80,7 +80,7 @@ export default function CustomerProofSection() {
             </Link>
           </div>
 
-          <div className="cp-home-products" aria-label="Portlink products used by Vela Nordic">
+          <div className="cp-home-products" aria-label={`Portlink products used by ${VELA_NORDIC.companyName}`}>
             {VELA_NORDIC.connectedProducts.map((item) => (
               <Link key={item.product} href={lHref(item.href)} className="cp-product-link">
                 <ProductMark product={item.product} ground="navy" size={20} />

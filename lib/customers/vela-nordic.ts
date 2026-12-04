@@ -46,15 +46,24 @@ export interface ProductStripCopy {
 export const VELA_NORDIC = {
   slug: 'vela-nordic',
   href: '/customers/vela-nordic/',
-  companyName: 'Vela Nordic',
-  legalEntities: 'Vela Nordic ApS (Denmark) and Vela Greenland ApS (Ilulissat, Greenland)',
+  companyName: 'Vela',
   websiteUrl: 'https://velanordic.com/greenland/',
   websiteLabel: 'velanordic.com',
-  location: 'Denmark & Ilulissat, Greenland',
-  partnerStatus: 'Founding DMC partner',
+  location: 'Greenland',
+  partnerStatus: 'DMC Partner',
   accreditations: ['Børsen Gazelle 2026', 'Associate Member of FCCA & AECO'] as const,
-  photoCredit: 'Photography: Jolly Schwarz / Vela Nordic',
-  /** Audit provenance tying every public claim to live Portlink Platform code and verified workspace counts (02.12.2026). */
+  photoCredit: 'Photography: Jolly Schwarz / Vela',
+  /** Public profiles the customer runs herself; linked from the photo band at her request (04.12.2026). */
+  social: [
+    { label: 'Instagram', href: 'https://instagram.com/velanordic' },
+    { label: 'Facebook', href: 'https://www.facebook.com/VelaNordic' },
+  ] as const,
+  /**
+   * Audit provenance tying every public claim to live Portlink Platform code and verified workspace counts (02.12.2026).
+   * Customer review 04.12.2026 (Karoline Handberg): the public copy uses the trading name "Vela", rounds the
+   * excursion and contact counts down (150+, 250+) and never publishes cost-line, board or pricing-structure
+   * detail. The exact counts below stay internal: they prove the rounded claims and are not rendered.
+   */
   verifiedAgainst: {
     auditedAt: '2026-12-02',
     platformCommit: '4fcf72ca5',
@@ -70,32 +79,32 @@ export const VELA_NORDIC = {
   },
   founder: {
     name: 'Karoline Handberg',
-    role: 'Founder, Vela Nordic',
-    attribution: 'Karoline Handberg, Founder, Vela Nordic',
+    role: 'Founder, Vela',
+    attribution: 'Karoline Handberg, Founder, Vela',
   },
   logos: {
     dark: {
       src: '/images/customers/vela-nordic/vela-logo-dark.png',
       width: 197,
       height: 137,
-      alt: 'Vela Nordic',
+      alt: 'Vela',
     },
     white: {
       src: '/images/customers/vela-nordic/vela-logo-white.png',
       width: 192,
       height: 137,
-      alt: 'Vela Nordic',
+      alt: 'Vela',
     },
   },
   meta: {
-    title: 'Vela Nordic Customer Story · Greenland Shorex on Portlink',
+    title: 'Vela Customer Story · Greenland Shorex on Portlink',
     description:
-      'How Vela Nordic manages 173 shore excursions across 26 Greenland ports, multi-supplier DKK pricing, live cruise-line proposals, and Wheelhouse boards on Portlink.',
+      'How Vela runs more than 150 shore excursions across 26 Greenland ports, with live cruise-line proposals and Wheelhouse boards on Portlink.',
   },
   hero: {
-    title: 'Vela Nordic in Greenland.',
+    title: 'Vela in Greenland.',
     lead:
-      'From Ilulissat to remote Arctic settlements, Vela Nordic manages 173 shore excursions across 26 Greenland ports with multi-supplier DKK pricing and live cruise-line proposals.',
+      'From Ilulissat to remote Arctic settlements, Vela runs more than 150 shore excursions across 26 Greenland ports on Portlink, from tour catalogue to live cruise-line proposals.',
     primaryCta: 'Book a walkthrough',
     secondaryCta: 'Visit velanordic.com',
   },
@@ -105,13 +114,13 @@ export const VELA_NORDIC = {
     extendedQuote:
       'When you are coordinating local shuttles, boats, museums, and remote settlements across 26 Greenlandic ports, scattered spreadsheets fall behind fast. Building our excursion catalogue, cruise-line RFP exports, and Wheelhouse boards in Portlink keeps Denmark and Ilulissat working from the same record.',
     contextNote:
-      'Vela Nordic operates as a founding DMC partner across Denmark and Greenland, with active team workspaces for Karoline Handberg, Freya Tilka, and Navarana.',
+      'Vela is a Portlink DMC partner in Greenland, with active team workspaces for Karoline Handberg, Freya Tilka, and Navarana.',
   },
   facts: [
     {
-      value: '173',
+      value: '150+',
       label: 'Shore excursions',
-      detail: 'Active Greenland and Nordic tours managed in the live Portlink tour catalogue.',
+      detail: 'Greenland and Nordic tours managed in the live Portlink tour catalogue.',
     },
     {
       value: '26',
@@ -119,12 +128,7 @@ export const VELA_NORDIC = {
       detail: 'Ilulissat, Nuuk, Sisimiut, Qaqortoq, Tasiilaq, Ittoqqortoormiit, Kangerlussuaq, and remote settlements.',
     },
     {
-      value: 'DKK',
-      label: 'Multi-supplier pricing',
-      detail: '56 NET supplier cost lines, cruise-line price tiers, and contract expiry tracking.',
-    },
-    {
-      value: '251',
+      value: '250+',
       label: 'Partner contacts',
       detail: 'Local suppliers, guides, and cruise-line buyers linked across Platform and Wheelhouse.',
     },
@@ -151,24 +155,24 @@ export const VELA_NORDIC = {
   operationalStory: {
     heading: 'Built for Arctic shorex.',
     lead:
-      'Vela Nordic shaped Portlink DMC workflows around real Greenlandic shorex delivery, from spreadsheet catalogue import to live cruise-line proposals.',
+      'Vela shaped Portlink DMC workflows around real Greenlandic shorex delivery, from spreadsheet catalogue import to live cruise-line proposals.',
     milestones: [
       {
         id: 'pricing-proposals',
-        title: 'Multi-supplier DKK pricing',
+        title: 'Supplier pricing in one place',
         summary:
-          'Complex shore excursions combine local shuttles, museums, the Icefjord Centre, and local fees into one clear cruise-line sales price.',
+          'Complex shore excursions combine local shuttles, boats, museums, and local fees into one clear cruise-line sales price.',
         details: [
-          'NET supplier cost breakdowns in DKK with instant margin visibility across 56 cost lines.',
-          'Cruise-line price overrides, contract and insurance expiry tracking, and RFP form exports.',
-          'Interactive cruise-line proposal links with live PDF and Excel price-list downloads.',
+          'Supplier costs and cruise-line sales prices kept side by side for every excursion.',
+          'Cruise-line RFP form exports straight from the tour catalogue.',
+          'Interactive cruise-line proposal links with PDF and Excel price-list downloads.',
         ],
       },
       {
         id: 'catalogue-rotations',
         title: 'Spreadsheet import and rotations',
         summary:
-          'Vela onboarded over 120 Greenland tours straight from spreadsheets and structures excursions for multi-rotation departures and guest lists.',
+          'Vela brought its Greenland tour catalogue in straight from spreadsheets and structures excursions for multi-rotation departures and guest lists.',
         details: [
           'Spreadsheet tour import built directly into workspace onboarding.',
           'Multi-rotation departure scheduling with per-rotation capacity and weight checks.',
@@ -177,13 +181,13 @@ export const VELA_NORDIC = {
       },
       {
         id: 'greenland-network',
-        title: 'Denmark and Greenland aligned',
+        title: 'One record along the coast',
         summary:
-          '251 supplier and partner contacts, 26 Greenlandic ports, and cruise-line project boards keep offices in Denmark and Ilulissat working off one record.',
+          'Ports, partner contacts, and cruise-line project boards live in one shared workspace, so the whole team works from the same record.',
         details: [
-          'Full Greenlandic port coverage from Disko Bay to Tasiilaq, Qaanaaq, and Ittoqqortoormiit.',
-          'Two active Wheelhouse boards organised around cruise-line programmes across Greenland.',
-          'Embark operator trade enabled on Vela workspace, ready to connect local operators directly.',
+          'Greenlandic port coverage from Disko Bay to Tasiilaq, Qaanaaq, and Ittoqqortoormiit.',
+          'Wheelhouse boards organised around cruise-line programmes across Greenland.',
+          'Embark connectivity built in, ready to link local operators directly.',
         ],
       },
     ] as readonly WorkflowMilestone[],
@@ -194,9 +198,9 @@ export const VELA_NORDIC = {
       src: '/images/customers/vela-nordic/karoline-handberg.jpg',
       width: 1280,
       height: 1919,
-      alt: 'Karoline Handberg, Founder of Vela Nordic, standing on rocky Greenland coastline with icebergs in golden light',
-      caption: 'Karoline Handberg, Founder of Vela Nordic, on the Greenland coast.',
-      credit: 'Photography: Jolly Schwarz / Vela Nordic',
+      alt: 'Karoline Handberg, Founder of Vela, standing on rocky Greenland coastline with icebergs in golden light',
+      caption: 'Karoline Handberg, Founder of Vela, on the Greenland coast.',
+      credit: 'Photography: Jolly Schwarz / Vela',
       focus: { x: 0.5, y: 0.34 },
       objectPosition: '50% 34%',
       cardObjectPosition: '50% 32%',
@@ -207,8 +211,8 @@ export const VELA_NORDIC = {
       width: 1201,
       height: 800,
       alt: 'Overhead aerial view of a Greenland iceberg rimmed with turquoise meltwater in deep navy sea',
-      caption: 'Greenlandic waters where Vela Nordic coordinates expedition and cruise shore excursions.',
-      credit: 'Photography: Jolly Schwarz / Vela Nordic',
+      caption: 'Greenlandic waters where Vela coordinates expedition and cruise shore excursions.',
+      credit: 'Photography: Jolly Schwarz / Vela',
       focus: { x: 0.5, y: 0.5 },
       objectPosition: '50% 50%',
     },
@@ -219,7 +223,7 @@ export const VELA_NORDIC = {
       height: 800,
       alt: 'Local Greenland excursion vessel cruising across sunlit water in front of a massive Ilulissat iceberg',
       caption: 'Local excursion boat operating beneath the icebergs off Ilulissat.',
-      credit: 'Photography: Jolly Schwarz / Vela Nordic',
+      credit: 'Photography: Jolly Schwarz / Vela',
       focus: { x: 0.5, y: 0.62 },
       objectPosition: '50% 62%',
     },
@@ -230,7 +234,7 @@ export const VELA_NORDIC = {
       height: 724,
       alt: 'Two sea kayaks gliding past sculpted icebergs in calm Arctic fjord waters at golden hour',
       caption: 'Small-group kayaking departures coordinated with local Greenlandic guides.',
-      credit: 'Photography: Jolly Schwarz / Vela Nordic',
+      credit: 'Photography: Jolly Schwarz / Vela',
       focus: { x: 0.5, y: 0.64 },
       objectPosition: '50% 64%',
     },
@@ -239,9 +243,9 @@ export const VELA_NORDIC = {
       src: '/images/customers/vela-nordic/vela-team-greenland.jpg',
       width: 1280,
       height: 720,
-      alt: 'Vela Nordic team members standing together inside a natural Arctic coastal rock arch in Greenland',
-      caption: 'The Vela Nordic team in Greenland, bridging local port knowledge with visiting cruise lines.',
-      credit: 'Photography: Jolly Schwarz / Vela Nordic',
+      alt: 'Vela team members standing together inside a natural Arctic coastal rock arch in Greenland',
+      caption: 'The Vela team in Greenland, bridging local port knowledge with visiting cruise lines.',
+      credit: 'Photography: Jolly Schwarz / Vela',
       focus: { x: 0.5, y: 0.52 },
       objectPosition: '50% 52%',
     },
@@ -252,7 +256,7 @@ export const VELA_NORDIC = {
       href: '/platform/#dmc',
       title: 'Portlink Platform',
       summary:
-        '173 shore excursions across 26 Greenland ports, 56 multi-supplier DKK cost lines, cruise-line RFP exports, and live interactive proposal links.',
+        'More than 150 shore excursions across 26 Greenland ports, with supplier pricing, cruise-line RFP exports, and live interactive proposal links.',
       cta: 'Explore Portlink Platform',
     },
     {
@@ -260,7 +264,7 @@ export const VELA_NORDIC = {
       href: '/wheelhouse/',
       title: 'Wheelhouse',
       summary:
-        'Two active cruise-line project boards connecting Vela teams across Denmark and Ilulissat around Greenland and expedition programmes.',
+        'Cruise-line project boards that keep the Vela team aligned around Greenland and expedition programmes.',
       cta: 'Explore Wheelhouse',
     },
     {
@@ -273,38 +277,38 @@ export const VELA_NORDIC = {
     },
   ] as readonly ConnectedProductUsage[],
   homeProof: {
-    heading: 'In service with Vela Nordic.',
+    heading: 'In service with Vela.',
     summary:
-      'Managing 173 shore excursions and 251 partner contacts across 26 Greenland ports on Portlink Platform and Wheelhouse.',
-    cta: 'Read the Vela Nordic story',
+      'Running more than 150 shore excursions across 26 Greenland ports on Portlink Platform and Wheelhouse.',
+    cta: 'Read the Vela story',
   },
   productStrips: {
     platform: {
-      heading: 'Vela Nordic on Platform.',
+      heading: 'Vela on Platform.',
       summary:
-        'Vela Nordic manages 173 shore excursions across 26 Greenland ports, 56 multi-supplier DKK cost lines, cruise-line RFP exports, and live interactive proposal links.',
-      fact: '173 excursions · 26 Greenland ports · DKK supplier pricing',
-      cta: 'Read the Vela Nordic story',
+        'Vela runs more than 150 shore excursions across 26 Greenland ports, with supplier pricing, cruise-line RFP exports, and live interactive proposal links.',
+      fact: '150+ excursions · 26 Greenland ports · Live proposals',
+      cta: 'Read the Vela story',
     },
     wheelhouse: {
-      heading: 'Vela Nordic on Wheelhouse.',
+      heading: 'Vela on Wheelhouse.',
       summary:
-        'Vela Nordic organises Denmark and Greenland shorex work on dedicated cruise-line boards in Wheelhouse, keeping expedition programmes aligned across both offices.',
-      fact: 'Denmark & Ilulissat teams · 2 active boards · 251 contacts',
-      cta: 'Read the Vela Nordic story',
+        'Vela organises its Greenland shorex work on dedicated cruise-line boards in Wheelhouse, keeping expedition programmes aligned across the team.',
+      fact: 'Cruise-line boards · 26 Greenland ports · 250+ contacts',
+      cta: 'Read the Vela story',
     },
     embark: {
       heading: 'Built to link with DMCs.',
       summary:
-        'Founding DMCs like Vela Nordic already run 173 Greenland shore excursions on Portlink Platform with Embark call sharing enabled for direct local operator trade.',
-      fact: '173 DMC excursions · 26 Greenland ports · Embark trade enabled',
-      cta: 'Read the Vela Nordic story',
+        'DMCs like Vela already run more than 150 Greenland shore excursions on Portlink Platform, ready to link with local operators on Embark.',
+      fact: '150+ DMC excursions · 26 Greenland ports · Built for Embark',
+      cta: 'Read the Vela story',
     },
   } as const satisfies Record<ProductKey, ProductStripCopy>,
   walkthrough: {
     heading: 'See Portlink in operation.',
     description:
-      'Walk through the same DMC excursion catalogue, DKK multi-supplier pricing, live cruise-line proposals, and Wheelhouse boards Vela Nordic runs across Greenland.',
+      'Walk through the same DMC excursion catalogue, supplier pricing, live cruise-line proposals, and Wheelhouse boards Vela runs across Greenland.',
   },
 } as const
 

@@ -24,5 +24,5 @@ export const SHADER_COLORS = {
   u_navy: ['--pl-gl-navy', '#0a2342'],
   u_raised: ['--pl-gl-raised', '#1e3a5f'],
   u_cyan: ['--pl-gl-cyan', '#5fd1e0'],
-  u_teal: ['--pl-gl-teal', '#176e7a'],
+  u_teal: ['--pl-gl-teal', '#176d7a'],
 } as const

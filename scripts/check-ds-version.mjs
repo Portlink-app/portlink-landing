@@ -4,11 +4,14 @@
  * (Portlink Rule #51).
  *
  * Enforces:
- *   1. vendor/portlink-tokens/ matches its shipped CHECKSUMS.txt (verify.mjs).
- *   2. app/_ds/tokens.d14.css matches scripts/tokens-d14.mjs --check verbatim.
- *   3. Retired legacy v4.1.3 files in app/_ds/ do not return.
+ *   1. vendor/portlink-tokens/ matches its shipped CHECKSUMS.txt (verify.mjs) AND the
+ *      CHECKSUMS.txt SHA-256 equals the canonical release digest pinned below
+ *      (TOKEN_PACKAGE.md consumer step 3), so a copy that is behind or edited together
+ *      with its own CHECKSUMS.txt fails.
+ *   2. vendor/tokens.d14.css matches scripts/tokens-d14.mjs --check verbatim.
+ *   3. Retired legacy v4.1.3 files in app/_ds/ (path retired) do not return.
  *   4. Zero downstream --ds-* or --wh-lane-* definitions outside vendor/portlink-tokens/
- *      and generated app/_ds/tokens.d14.css.
+ *      and generated vendor/tokens.d14.css.
  *   5. Zero Tailwind arbitrary value utilities (bg-[#...], p-[...], text-[...], etc. with
  *      literal color or size values) in app/ and components/.
  *
@@ -18,6 +21,7 @@
  */
 
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -32,6 +36,22 @@ const VENDOR_DIR = path.join(ROOT, "vendor/portlink-tokens");
 const VENDOR_VERIFY = path.join(VENDOR_DIR, "verify.mjs");
 const D14_SCRIPT = path.join(ROOT, "scripts/tokens-d14.mjs");
 const D14_OUT = path.join(ROOT, "vendor/tokens.d14.css");
+
+// Canonical release pin: CHECKSUMS.txt SHA-256 of the released @portlink/tokens version, from
+// Portlink-app/portlink-platform src/design-system/package-releases.json at a main commit.
+// Bump both values together, only when vendoring a newer release.
+const PINNED_RELEASE = {
+  version: "3.1.0",
+  checksumsSha256: "40bf009fb104b35ad2400afda054b02496c4446742186060f70a17fe52704589",
+};
+
+export function checkReleasePin(version, checksumsBytes, pin = PINNED_RELEASE) {
+  const got = createHash("sha256").update(checksumsBytes).digest("hex");
+  if (version !== pin.version || got !== pin.checksumsSha256) {
+    return `vendored @portlink/tokens ${version} (CHECKSUMS sha256 ${got}) is not the pinned release ${pin.version} (${pin.checksumsSha256}); re-vendor packages/portlink-tokens from portlink-platform main and update PINNED_RELEASE`;
+  }
+  return null;
+}
 
 const RETIRED_FILES = [
   "app/_ds/portlink-tokens.dist.css",
@@ -183,11 +203,17 @@ function runSelftest() {
     "fail arm failed: data-ds-scope=\"brand\" without data-theme was missed"
   );
 
+  // Release pin: pass arm (exact pinned release) and fail arms (behind, or CHECKSUMS edited)
+  const samplePin = { version: "3.1.0", checksumsSha256: createHash("sha256").update("sample").digest("hex") };
+  check(checkReleasePin("3.1.0", "sample", samplePin) === null, "pass arm failed: pinned release rejected");
+  check(checkReleasePin("3.0.0", "sample", samplePin) !== null, "fail arm failed: older version accepted");
+  check(checkReleasePin("3.1.0", "sample edited", samplePin) !== null, "fail arm failed: edited CHECKSUMS accepted");
+
   if (failures.length) {
     console.error(`[ds-guard] selftest FAIL:\n  ${failures.join("\n  ")}`);
     process.exit(1);
   }
-  console.log("[ds-guard] selftest ok (6 pass cases + 6 fail cases verified)");
+  console.log("[ds-guard] selftest ok (7 pass cases + 8 fail cases verified)");
 }
 
 function fail(msg) {
@@ -210,6 +236,12 @@ function main() {
   } catch (err) {
     const stderr = (err.stderr || err.stdout || "").toString().trim();
     fail(`vendor/portlink-tokens/verify.mjs failed:\n${stderr}`);
+  }
+
+  {
+    const pkgVersion = JSON.parse(readFileSync(path.join(VENDOR_DIR, "package.json"), "utf8")).version;
+    const pinError = checkReleasePin(pkgVersion, readFileSync(path.join(VENDOR_DIR, "CHECKSUMS.txt")));
+    if (pinError) fail(pinError);
   }
 
   // 2. Generated D14 stylesheet parity check

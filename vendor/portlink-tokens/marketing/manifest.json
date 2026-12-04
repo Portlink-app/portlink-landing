@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "packageVersion": "3.0.0",
+  "packageVersion": "3.1.0",
   "status": "specimen",
   "sourceHash": "f7d0a6a21aabcd0f231b332d0c57554ad974ab05fa6e501d36bc9fa8df24b559",
   "outputs": {
@@ -8,7 +8,7 @@
     "email-demo-invitation.html": "3dbe28c1d236fbe9bb4030dd79aaaac22004e886d19078de396ba51061e7c430",
     "email-newsletter.html": "8d598086495cde61b8c08aef9067cd08414ffa8d16390efe75e8021e62059cae",
     "email-onboarding.html": "49ec9b9ecb67db6513a6419c56ebd62f6255919ec373111c6cccaa1dc05b78ca",
-    "index.html": "4a58d8ea969b6fb21295a1781bcda1e2b7803752f4a4d9ed5b82732e015121d0",
+    "index.html": "bf7e7a5cf04cebfc7d1ab3e21cac93e91540a413d759dc7859ab8352a9c0334f",
     "landing.html": "9331c05c7c82544615995334d39b6408ae9f18984da38e8eac549e76641ca9d0",
     "library.css": "42f302dfdc2adaf0becc5a48c7f18bd5030e92c1d2436c01140e94d3fc7f4355",
     "logos.html": "26ea4748dbd681af81576945c231a0d3a05b5875541689aa865f5d16772af397",

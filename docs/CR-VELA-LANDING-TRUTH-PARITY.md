@@ -24,3 +24,23 @@ An audit of `https://portlink.app/customers/vela-nordic/` against live `portlink
 - **Over:** Waiting for Platform PRs or adding a database dependency to `portlink-landing`.
 - **Because:** Every claim on `portlink.app` must match what is live in production today while keeping one static single-source data file.
 - **Revisit-if:** Cards `10e2bede` and `4d22be3f` ship to production on `portlink-platform` or Vela onboards active Greenlandic Embark operators.
+
+## 4. Customer review, 04.12.2026 (Karoline Handberg, by email to David)
+
+Karoline reviewed the live page and asked for these changes; all are applied in `lib/customers/vela-nordic.ts`
+and `components/customers/VelaNordicStoryPage.tsx`:
+
+1. Label beside the logo reads `DMC Partner · Greenland`.
+2. The public name is the trading name **Vela** everywhere (never "Vela Nordic" plus "Vela Greenland"). The route
+   `/customers/vela-nordic/` is unchanged.
+3. Hero copy is general: no pricing-structure detail.
+4. The `DKK` fact card is removed; cost-line counts are private. Counts are rounded down (`150+` excursions,
+   `250+` partner contacts); `26` ports stays exact.
+5. The three workflow cards describe Portlink capabilities without Vela's internal figures or workspace settings.
+6. The ports panel sits directly under the fact cards; the photo band links to Vela's Instagram and Facebook.
+
+- **Chose:** rounded public claims with exact counts kept only in the unrendered `verifiedAgainst` block.
+- **Over:** exact live counts on the public page.
+- **Because:** the customer decides what is shared about her company; rounded-down figures stay true.
+- **Revisit-if:** Vela sends a team introduction to replace the founder intro, asks for the ports to link
+  somewhere, or a customer-editable story profile ships in Platform (her request, not built).

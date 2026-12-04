@@ -33,7 +33,7 @@ export default function VelaNordicStoryPage() {
             </div>
             <h1 id="vela-story-title">{VELA_NORDIC.hero.title}</h1>
             <p className="lead">{VELA_NORDIC.hero.lead}</p>
-            <ul className="cs-accreditations" aria-label="Vela Nordic accreditations">
+            <ul className="cs-accreditations" aria-label={`${VELA_NORDIC.companyName} accreditations`}>
               {VELA_NORDIC.accreditations.map((item) => (
                 <li key={item}>{item}</li>
               ))}
@@ -80,8 +80,8 @@ export default function VelaNordicStoryPage() {
           <div className="u-intro">
             <h2 id="footprint-title">Live Greenland footprint.</h2>
             <p>
-              Verified operational scope across {VELA_NORDIC.legalEntities}, running active shore
-              excursion operations on Portlink.
+              {VELA_NORDIC.companyName} runs its Greenland shore excursion operations on Portlink,
+              along the whole coast.
             </p>
           </div>
           <ul className="cs-facts-grid">
@@ -93,6 +93,18 @@ export default function VelaNordicStoryPage() {
               </li>
             ))}
           </ul>
+          <div className="cs-ports-panel cs-ports-panel--lead">
+            <h3>26 Greenland ports</h3>
+            <p>
+              {VELA_NORDIC.companyName} runs live tours across 26 Greenlandic ports and remote
+              coastal settlements.
+            </p>
+            <ul className="cs-ports-list" aria-label={`Greenland ports served by ${VELA_NORDIC.companyName}`}>
+              {VELA_NORDIC.ports.map((port) => (
+                <li key={port}>{port}</li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -231,14 +243,20 @@ export default function VelaNordicStoryPage() {
             </figure>
 
             <div className="cs-ports-panel">
-              <h3>26 Greenland ports</h3>
-              <p>
-                Vela Nordic manages live tours across 26 Greenlandic ports and remote coastal
-                settlements, backed by 251 partner and supplier contacts in Portlink.
-              </p>
-              <ul className="cs-ports-list" aria-label="Greenland ports served by Vela Nordic">
-                {VELA_NORDIC.ports.map((port) => (
-                  <li key={port}>{port}</li>
+              <h3>Follow {VELA_NORDIC.companyName}</h3>
+              <p>More from the Greenland coast, straight from the {VELA_NORDIC.companyName} team.</p>
+              <ul className="cs-social-list" aria-label={`${VELA_NORDIC.companyName} on social media`}>
+                {VELA_NORDIC.social.map((item) => (
+                  <li key={item.label}>
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="interactive-link"
+                    >
+                      {item.label}
+                    </a>
+                  </li>
                 ))}
               </ul>
             </div>
@@ -251,8 +269,8 @@ export default function VelaNordicStoryPage() {
           <div className="u-intro">
             <h2 id="products-title">Three connected products.</h2>
             <p>
-              Vela Nordic runs shorex operations, internal cruise-line project boards, and local
-              excursion connectivity inside one shared Portlink workspace.
+              {VELA_NORDIC.companyName} runs shorex operations, internal cruise-line project
+              boards, and local excursion connectivity inside one shared Portlink workspace.
             </p>
           </div>
           <ul className="cs-products-list">

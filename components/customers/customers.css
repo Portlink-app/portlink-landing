@@ -1,4 +1,4 @@
-/* Customer story and proof sections (Vela Nordic). Strictly on app/master-palette.css tokens and grid contract. */
+/* Customer story and proof sections (Vela). Strictly on app/master-palette.css tokens and grid contract. */
 
 /* ---------- Story page hero (navy brand scope) ---------- */
 [data-unified] .cs-hero {
@@ -320,6 +320,19 @@
   background: var(--ds-surface-1);
 }
 
+[data-unified] .cs-ports-panel--lead {
+  margin-top: 24px;
+}
+
+[data-unified] .cs-social-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 [data-unified] .cs-ports-panel h3 {
   margin: 0;
 }
@@ -565,7 +578,7 @@
   }
 
   [data-unified] .cs-fact-card {
-    grid-column: span 3;
+    grid-column: span 4;
   }
 
   [data-unified] .cs-quote-grid > :first-child {

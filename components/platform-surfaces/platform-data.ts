@@ -573,7 +573,7 @@ export const WHEELHOUSE_CARDS: readonly WheelhouseCard[] = [
 
 export const WHEELHOUSE_UNDATED: readonly { id: string; title: string; lane: string }[] = [
   { id: 'wh-u1', title: 'Carnival TOG export adapter spec', lane: 'Review' },
-  { id: 'wh-u2', title: 'Onboard Vela Nordic to pilot', lane: 'Done' },
+  { id: 'wh-u2', title: 'Onboard Vela to pilot', lane: 'Done' },
 ]
 
 export const WHEELHOUSE_TIMELINE_WEEKS = ['10 Aug', '17 Aug', '24 Aug', '31 Aug', '7 Sep'] as const
@@ -711,7 +711,7 @@ export const WHEELHOUSE_PIPELINE_STAGES: readonly PipelineStage[] = [
     deals: [
       { id: 'dl-10', title: 'Seabourn shorex framework 2027', value: '216 500 NOK', linked: 'Shorex DMC intake' },
       { id: 'dl-11', title: 'Windstar shorex framework 2027', value: '157 700 EUR', linked: 'Fjord programme' },
-      { id: 'dl-12', title: 'Vela Nordic: Greenland DMC', owner: 'Karoline', value: '24 000 EUR', linked: 'Pilot onboarding' },
+      { id: 'dl-12', title: 'Vela: Greenland DMC', owner: 'Karoline', value: '24 000 EUR', linked: 'Pilot onboarding' },
     ],
   },
 ]

@@ -1,0 +1,17 @@
+/* The two D14 faces the share cards use, registered from the same files the site loads with
+   next/font/local (components/acquisition/fonts.ts). Cards are rendered offline by
+   scripts/build-og-card.sh, outside Next, so they need their own @font-face rules. */
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: block;
+  src: url(../../app/_fonts/schibsted-grotesk-latin.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: block;
+  src: url(../../app/_fonts/manrope-latin.woff2) format('woff2');
+}

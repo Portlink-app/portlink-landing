@@ -1,0 +1,54 @@
+name: Claude Security Review
+
+# Security scan of the PR diff via Claude Code's built-in /security-review command.
+# Mirrors Portlink-app/portlink-platform: findings land as PR comments; never approves
+# and never blocks merges on its own judgment. Skips cleanly when CLAUDE_CODE_OAUTH_TOKEN
+# is not configured on this repository or on fork PRs where secrets are unavailable.
+# show_full_output is intentionally false because this repository is public.
+
+on:
+  pull_request:
+    types: [opened, ready_for_review, synchronize]
+
+concurrency:
+  group: security-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  security:
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Check Claude token availability
+        id: gate
+        env:
+          CLAUDE_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          if [ -n "${CLAUDE_TOKEN:-}" ]; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Claude Security Review::CLAUDE_CODE_OAUTH_TOKEN is not configured; skipping automated Claude security scan."
+          fi
+
+      - name: Claude security scan
+        if: steps.gate.outputs.ok == 'true'
+        continue-on-error: true
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          show_full_output: false
+          prompt: |
+            Run /security-review on this pull request's diff. Report findings as a
+            single PR comment: severity, file:line, the concrete attack path, and a
+            suggested fix. If nothing is exploitable, say so in one line. Pay extra
+            attention to API routes, auth cookies, rate limiting, headers/CSP, and CSV exports.
+          claude_args: '--model claude-sonnet-5 --allowed-tools "Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(gh pr view:*)"'

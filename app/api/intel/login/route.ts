@@ -8,11 +8,37 @@
  */
 import { NextResponse } from 'next/server'
 import { ADMIN_COOKIE } from '@/lib/intel/config'
+import { checkIntelLoginRateLimit } from '@/lib/intel/rate-limit'
 import { adminCookieValue, isAdminSecret } from '@/lib/intel/token'
+import { clientIp } from '@/lib/rateLimit'
 
 export const dynamic = 'force-dynamic'
 
 export async function GET(request: Request) {
+  let rl
+  try {
+    rl = await checkIntelLoginRateLimit(clientIp(request))
+  } catch (err) {
+    console.error('[intel/login] unexpected rate-limit error', err)
+    return new NextResponse('Service unavailable', {
+      status: 503,
+      headers: { 'Retry-After': '60' },
+    })
+  }
+
+  if (!rl.ok) {
+    if (rl.reason === 'unavailable') {
+      return new NextResponse('Service unavailable', {
+        status: 503,
+        headers: { 'Retry-After': String(rl.retryAfterSec) },
+      })
+    }
+    return new NextResponse('Too many requests', {
+      status: 429,
+      headers: { 'Retry-After': String(rl.retryAfterSec) },
+    })
+  }
+
   const url = new URL(request.url)
   const value = adminCookieValue()
   if (!value || !isAdminSecret(url.searchParams.get('k'))) return new NextResponse('Not found', { status: 404 })

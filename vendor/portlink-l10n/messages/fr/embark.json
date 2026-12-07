@@ -1,10 +1,10 @@
 {
-  "heroTitle": "La réservation rejoint le quai.",
+  "heroTitle": "De la réservation à l'embarquement.",
   "heroDesc": "Réservations directes, paiement Vipps et carte, et enregistrement à quai en direct pour opérateurs d'excursions et d'activités.",
   "heroExplore": "Voir les départs du jour",
   "stageCaption": "Tableau des départs Embark. Aperçu interactif en direct.",
-  "step1Title": "Enregistrement sur le quai.",
-  "step1Body": "Participants enregistrés face à leur réservation, pendant l'embarquement du départ.",
+  "step1Title": "Enregistrement à quai.",
+  "step1Body": "Participants enregistrés face à leur réservation au fil de l'embarquement.",
   "step2Title": "Bateaux et guides pour la journée.",
   "step2Body": "La capacité flotte et guides derrière chaque départ, sur une seule ligne.",
   "step3Title": "Chaque départ et son manifeste.",
@@ -41,7 +41,7 @@
   "tradeTitle": "Captez la demande croisière.",
   "tradeLead": "Gérez demandes croisières et réservations partenaires à côté de vos départs quotidiens.",
   "howDmcsWork": "Fonctionnement des DMC dans Portlink",
-  "tradeDisclaimer": "Illustration d'une rencontre entre une demande DMC et un départ. Ne décrit pas une connexion active.",
+  "tradeDisclaimer": "Illustration du lien entre une demande DMC et un départ. Ne décrit pas une connexion active.",
   "tasksTitle": "Gardez le rythme sur le suivi.",
   "tasksBody": "Tout le travail autour d'un départ, des vérifications fournisseurs au suivi participant, trouve sa place dans Wheelhouse, l'outil de tâches de Portlink.",
   "pricingTitle": "Des tarifs adaptés à votre activité.",
@@ -54,7 +54,7 @@
   "contextItem1Role": "Bureau de répartition et réservations",
   "contextItem1Caption": "Suivez places disponibles, affectations de bateaux et recettes du jour dans une vue claire.",
   "contextItem2Role": "Guide sur le ponton",
-  "contextItem2Caption": "Enregistrez les participants sur mobile, ajoutez les ventes sur place et notez vos remarques au quai.",
+  "contextItem2Caption": "Enregistrez les participants sur mobile, ajoutez les ventes sur place et notez vos remarques au ponton.",
   "walkthroughHeading": "Voyez Embark dans votre quotidien.",
   "walkthroughDesc": "Parcourez vos réservations, départs et demandes partenaires avec notre équipe."
 }

@@ -70,12 +70,31 @@ assert.match(securityTxt, /^Preferred-Languages:\s+en, no$/m)
   const otherIp = await checkIntelLoginRateLimit('198.51.100.77', t0 + 12_000, store)
   assert.equal(otherIp.ok, true, 'distinct IP must remain allowed')
   // After 15 minutes the first IP is allowed again
-  const afterWindow = await checkIntelLoginRateLimit('203.0.113.10', t0 + 16 * 60 * 1000, store)
+  const afterWindow = await checkIntelLoginRateLimit('203.0.113.10', t0 + 16 * 60 * 1000, store, true)
   assert.equal(afterWindow.ok, true, 'IP must be allowed after 15m window expires')
+
+  // Throwing store in production MUST fail closed (unavailable -> 503), never allow
+  const failingStore = {
+    async get() { throw new Error('blobs unavailable') },
+    async setJSON() { throw new Error('blobs unavailable') },
+  }
+  const prodFail = await checkIntelLoginRateLimit('203.0.113.99', t0, failingStore, true)
+  assert.equal(prodFail.ok, false, 'throwing store in prod must fail closed')
+  assert.equal(prodFail.reason, 'unavailable', 'throwing store in prod must report unavailable')
+
+  // Throwing store outside production falls back to bounded in-memory throttle and still denies on 11th hit
+  for (let i = 0; i < 10; i++) {
+    const devHit = await checkIntelLoginRateLimit('192.0.2.55', t0 + i * 1000, failingStore, false)
+    assert.equal(devHit.ok, true, `dev fallback hit ${i + 1} within 10/15m limit must be allowed`)
+  }
+  const devBlocked = await checkIntelLoginRateLimit('192.0.2.55', t0 + 11_000, failingStore, false)
+  assert.equal(devBlocked.ok, false, 'dev fallback 11th hit must be rate-limited')
+  assert.equal(devBlocked.reason, 'rate_limited', 'dev fallback deny must report rate_limited')
 }
 
 const loginRouteSrc = fs.readFileSync(path.join(ROOT, 'app/api/intel/login/route.ts'), 'utf8')
 assert.ok(loginRouteSrc.includes('checkIntelLoginRateLimit('), '/api/intel/login/ must call checkIntelLoginRateLimit')
+assert.ok(loginRouteSrc.includes('status: 503'), '/api/intel/login/ must fail closed with 503 when rate-limit store is unavailable')
 assert.ok(
   loginRouteSrc.indexOf('checkIntelLoginRateLimit(') < loginRouteSrc.indexOf('isAdminSecret('),
   'rate limit must run before isAdminSecret check',

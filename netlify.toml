@@ -7,18 +7,20 @@
 
 # Pages stay uncached, so a content change is live the moment it deploys.
 #
-# The security headers ride on the same blanket rule. HSTS and X-Content-Type-Options were already
-# being sent by Netlify; these three were not. Deliberately NOT a Content-Security-Policy: Next
-# emits inline scripts for hydration and the flight payload, so a CSP here needs nonce plumbing and
-# gets one thing wrong in a way that blanks the page. That is its own work item, not a line in a
-# cache rule.
+# Full security headers ride on the blanket rule for CDN-served static assets;
+# Next.js runtime HTML/API responses mirror the same set in next.config.ts.
+# HSTS intentionally omits `preload` (founder-gated commitment).
 [[headers]]
   for = "/*"
   [headers.values]
     Cache-Control = "no-cache, no-store, must-revalidate"
+    X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     X-Frame-Options = "SAMEORIGIN"
-    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+    Strict-Transport-Security = "max-age=63072000; includeSubDomains"
+    Cross-Origin-Opener-Policy = "same-origin"
+    Content-Security-Policy = "default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.googletagmanager.com https://www.google-analytics.com; font-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; frame-src 'self'; form-action 'self' https://embark-web.onrender.com https://embark.portlink.app; frame-ancestors 'self'; upgrade-insecure-requests"
 
 # Media is cached hard, and the path carries the version that makes that safe:
 # a re-cut lands in a new dated directory rather than fighting a year-long

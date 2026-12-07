@@ -55,7 +55,7 @@ export const VELA_NORDIC = {
   photoCredit: 'Photography: Jolly Schwarz / Vela',
   /** Public profiles the customer runs herself; linked from the photo band at her request (04.12.2026). */
   social: [
-    { label: 'Instagram', href: 'https://instagram.com/velanordic' },
+    { label: 'Instagram', href: 'https://www.instagram.com/vela_greenland/' },
     { label: 'Facebook', href: 'https://www.facebook.com/VelaNordic' },
   ] as const,
   /**
@@ -112,9 +112,9 @@ export const VELA_NORDIC = {
     pullQuote:
       'We imported over 120 Greenland tours straight from spreadsheets into one live workspace. Having our multi-supplier DKK cost breakdowns, cruise-line price tiers, and interactive proposals in one place matches how we actually operate.',
     extendedQuote:
-      'When you are coordinating local shuttles, boats, museums, and remote settlements across 26 Greenlandic ports, scattered spreadsheets fall behind fast. Building our excursion catalogue, cruise-line RFP exports, and Wheelhouse boards in Portlink keeps Denmark and Ilulissat working from the same record.',
+      'When you are coordinating local shuttles, boats, museums, and remote settlements across 26 Greenlandic ports, scattered spreadsheets fall behind fast. Building our excursion catalogue, cruise-line RFP exports, and Wheelhouse boards in Portlink keeps the whole team working from the same record.',
     contextNote:
-      'Vela is a Portlink DMC partner in Greenland, with active team workspaces for Karoline Handberg, Freya Tilka, and Navarana.',
+      'Vela is a Portlink DMC partner in Greenland, with active team workspaces for Karoline Handberg, Freya, and Navarana.',
   },
   facts: [
     {

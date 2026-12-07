@@ -44,3 +44,18 @@ and `components/customers/VelaNordicStoryPage.tsx`:
 - **Because:** the customer decides what is shared about her company; rounded-down figures stay true.
 - **Revisit-if:** Vela sends a team introduction to replace the founder intro, asks for the ports to link
   somewhere, or a customer-editable story profile ships in Platform (her request, not built).
+
+## 5. Follow-up privacy and brand-accuracy edits, 07.12.2026
+
+Following Vela's second round of review, three targeted updates were applied in `lib/customers/vela-nordic.ts`:
+
+1. Removed the reference to Denmark from `testimonial.extendedQuote`, replacing "keeps Denmark and Ilulissat working from the same record." with "keeps the whole team working from the same record."
+2. Removed the colleague surname from `testimonial.contextNote`, leaving "Karoline Handberg, Freya, and Navarana."
+3. Updated the Instagram profile URL in `social` from `https://instagram.com/velanordic` to `https://www.instagram.com/vela_greenland/`.
+
+**Privacy note:** Do not publish colleague names or surnames on customer stories without explicit consent from the customer.
+
+- **Chose:** apply the exact requested removals and URL correction directly in the single-source customer record.
+- **Over:** removing the team context note entirely or keeping the old social handle.
+- **Because:** the customer explicitly specified the wording, privacy boundary, and active Greenland Instagram account.
+- **Revisit-if:** Vela provides updated team copy or explicit consent for additional named team members.

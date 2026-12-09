@@ -50,11 +50,11 @@ export default function CustomerProofStrip({
               height={logo.height}
               className="cs-vela-logo cs-vela-logo--compact"
             />
-            <p className="cs-meta-line">
-              {VELA_NORDIC.founder.attribution} · {VELA_NORDIC.location}
-            </p>
           </div>
           <h2 id={headingId}>{strip.heading}</h2>
+          <p className="cs-meta-line">
+            {VELA_NORDIC.founder.attribution} · {VELA_NORDIC.location}
+          </p>
           <p>{strip.summary}</p>
           <p className="cp-strip-fact">{strip.fact}</p>
         </div>

@@ -1,6 +1,6 @@
 {
   "schema": "portlink.seo-run/1",
-  "generatedAt": "2026-12-09T17:03:52.594Z",
+  "generatedAt": "2026-12-09T17:26:08.334Z",
   "site": "sc-domain:portlink.app",
   "serviceAccount": "seo-agent@portlink-seo-agent.iam.gserviceaccount.com",
   "permissionLevel": "siteOwner",
@@ -44,7 +44,7 @@
       },
       "sessions": 0,
       "keyEvents": 0,
-      "findings": 29
+      "findings": 32
     },
     "wheelhouse": {
       "search": {
@@ -61,7 +61,7 @@
       },
       "sessions": 0,
       "keyEvents": 0,
-      "findings": 3
+      "findings": 4
     },
     "platform": {
       "search": {
@@ -78,7 +78,7 @@
       },
       "sessions": 6,
       "keyEvents": 0,
-      "findings": 7
+      "findings": 9
     },
     "other": {
       "search": {
@@ -95,7 +95,7 @@
       },
       "sessions": 2,
       "keyEvents": 0,
-      "findings": 4
+      "findings": 1
     }
   },
   "sitemaps": [
@@ -111,60 +111,110 @@
   "suggestionsRead": 74,
   "findings": [
     {
-      "product": "platform",
+      "product": "embark",
       "kind": "wording",
-      "url": "https://portlink.app/",
-      "query": "port call management software",
-      "seed": "port call software",
-      "language": "English",
-      "coverage": 0.7,
+      "url": "https://portlink.app/nb/embark/",
+      "query": "bookingsystem for turoperatører",
+      "queries": [
+        "bookingsystem for turoperatører"
+      ],
+      "needs": [
+        "booking",
+        "turoperatør"
+      ],
+      "seed": "bookingsystem for turoperatører",
+      "language": "Norwegian",
+      "coverage": 0.5,
       "bodyCoverage": 1,
       "score": null,
-      "action": "Put \"port call management software\" (English) in the title, H1 or meta description of /: its text already answers it, its headline fields do not."
-    },
-    {
-      "product": "platform",
-      "kind": "wording",
-      "url": "https://portlink.app/customers/vela-nordic/",
-      "query": "shore excursion management software",
-      "seed": "shore excursion management software",
-      "language": "English",
-      "coverage": 0.7,
-      "bodyCoverage": 1,
-      "score": null,
-      "action": "Put \"shore excursion management software\" (English) in the title, H1 or meta description of /customers/vela-nordic/: its text already answers it, its headline fields do not."
-    },
-    {
-      "product": "platform",
-      "kind": "wording",
-      "url": "https://portlink.app/",
-      "query": "port call coordination",
-      "seed": "port call coordination",
-      "language": "English",
-      "coverage": 0.7,
-      "bodyCoverage": 1,
-      "score": null,
-      "action": "Put \"port call coordination\" (English) in the title, H1 or meta description of /: its text already answers it, its headline fields do not."
+      "action": "Put \"bookingsystem for turoperatører\" (Norwegian) in the title, H1 or meta description of /nb/embark/: its text already answers it, its headline fields do not."
     },
     {
       "product": "embark",
       "kind": "gap",
       "url": null,
-      "query": "bookingsystem for turoperatører",
-      "seed": "bookingsystem for turoperatører",
-      "language": "Norwegian",
-      "coverage": 0.5,
+      "query": "tour guide booking system",
+      "queries": [
+        "tour guide booking system"
+      ],
+      "needs": [
+        "tour",
+        "guide",
+        "book"
+      ],
+      "seed": "tour operator booking system",
+      "language": "English",
+      "coverage": 0.7,
+      "nearest": {
+        "url": "https://portlink.app/embark/help/",
+        "share": 0.7
+      },
       "score": null,
-      "action": "Write a page or guide in Norwegian that answers \"bookingsystem for turoperatører\" (Norwegian) for Embark buyers, linked from the product page."
+      "action": "Write a page or guide in English that answers \"tour guide booking system\" (English) for Embark buyers, linked from the product page. Closest page today: /embark/help/, which answers only 2 of its 3 words."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "rib safari booking system",
+      "queries": [
+        "rib safari booking system"
+      ],
+      "needs": [
+        "rib",
+        "safari",
+        "book"
+      ],
+      "seed": "rib safari booking system",
+      "language": "English",
+      "coverage": 0.7,
+      "nearest": {
+        "url": "https://portlink.app/embark/for/",
+        "share": 0.7
+      },
+      "score": null,
+      "action": "Write a page or guide in English that answers \"rib safari booking system\" (English) for Embark buyers, linked from the product page. Closest page today: /embark/for/, which answers only 2 of its 3 words."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "cruise ship tour booking",
+      "queries": [
+        "cruise ship tour booking"
+      ],
+      "needs": [
+        "cruise",
+        "ship",
+        "tour",
+        "book"
+      ],
+      "seed": "cruise passenger excursion booking",
+      "language": "English",
+      "coverage": 0.5,
+      "nearest": {
+        "url": "https://portlink.app/embark/help/",
+        "share": 0.8
+      },
+      "score": null,
+      "action": "Write a page or guide in English that answers \"cruise ship tour booking\" (English) for Embark buyers, linked from the product page. Closest page today: /embark/help/, which answers only 3 of its 4 words."
     },
     {
       "product": "embark",
       "kind": "gap",
       "url": null,
       "query": "booking system båtturer",
+      "queries": [
+        "booking system båtturer"
+      ],
+      "needs": [
+        "booking",
+        "battur"
+      ],
       "seed": "booking system båtturer",
       "language": "Norwegian",
       "coverage": 0.5,
+      "nearest": null,
       "score": null,
       "action": "Write a page or guide in Norwegian that answers \"booking system båtturer\" (Norwegian) for Embark buyers, linked from the product page."
     },
@@ -173,9 +223,17 @@
       "kind": "gap",
       "url": null,
       "query": "maritime crm",
+      "queries": [
+        "maritime crm"
+      ],
+      "needs": [
+        "maritime",
+        "crm"
+      ],
       "seed": "maritime crm",
       "language": "English",
       "coverage": 0.5,
+      "nearest": null,
       "score": null,
       "action": "Write a page or guide in English that answers \"maritime crm\" (English) for Wheelhouse buyers, linked from the product page."
     },
@@ -184,9 +242,17 @@
       "kind": "gap",
       "url": null,
       "query": "what is crm in shipping",
+      "queries": [
+        "what is crm in shipping"
+      ],
+      "needs": [
+        "crm",
+        "ship"
+      ],
       "seed": "maritime crm",
       "language": "English",
       "coverage": 0.5,
+      "nearest": null,
       "score": null,
       "action": "Write a page or guide in English that answers \"what is crm in shipping\" (English) for Wheelhouse buyers, linked from the product page."
     },
@@ -195,22 +261,176 @@
       "kind": "gap",
       "url": null,
       "query": "ship agency crm",
+      "queries": [
+        "ship agency crm"
+      ],
+      "needs": [
+        "ship",
+        "agency",
+        "crm"
+      ],
       "seed": "ship agency crm",
       "language": "English",
-      "coverage": 0.7,
+      "coverage": 0.3,
+      "nearest": null,
       "score": null,
       "action": "Write a page or guide in English that answers \"ship agency crm\" (English) for Wheelhouse buyers, linked from the product page."
+    },
+    {
+      "product": "wheelhouse",
+      "kind": "gap",
+      "url": null,
+      "query": "shipping sales pipeline",
+      "queries": [
+        "shipping sales pipeline"
+      ],
+      "needs": [
+        "ship",
+        "sale",
+        "pipeline"
+      ],
+      "seed": "shipping sales pipeline",
+      "language": "English",
+      "coverage": 0.3,
+      "nearest": null,
+      "score": null,
+      "action": "Write a page or guide in English that answers \"shipping sales pipeline\" (English) for Wheelhouse buyers, linked from the product page."
+    },
+    {
+      "product": "platform",
+      "kind": "gap",
+      "url": null,
+      "query": "port call management software",
+      "queries": [
+        "port call management software"
+      ],
+      "needs": [
+        "port",
+        "call",
+        "manage"
+      ],
+      "seed": "port call software",
+      "language": "English",
+      "coverage": 0.7,
+      "nearest": {
+        "url": "https://portlink.app/platform/",
+        "share": 0.7
+      },
+      "score": null,
+      "action": "Write a page or guide in English that answers \"port call management software\" (English) for Portlink Platform buyers, linked from the product page. Closest page today: /platform/, which answers only 2 of its 3 words."
     },
     {
       "product": "platform",
       "kind": "gap",
       "url": null,
       "query": "port call process",
+      "queries": [
+        "port call process"
+      ],
+      "needs": [
+        "port",
+        "call",
+        "process"
+      ],
       "seed": "port call software",
       "language": "English",
       "coverage": 0.7,
+      "nearest": {
+        "url": "https://portlink.app/platform/",
+        "share": 0.7
+      },
       "score": null,
-      "action": "Write a page or guide in English that answers \"port call process\" (English) for Portlink Platform buyers, linked from the product page."
+      "action": "Write a page or guide in English that answers \"port call process\" (English) for Portlink Platform buyers, linked from the product page. Closest page today: /platform/, which answers only 2 of its 3 words."
+    },
+    {
+      "product": "platform",
+      "kind": "gap",
+      "url": null,
+      "query": "shipping agent software platform",
+      "queries": [
+        "ship agent software",
+        "shipping agent software platform"
+      ],
+      "needs": [
+        "ship",
+        "agent"
+      ],
+      "seed": "port agent software",
+      "language": "English",
+      "coverage": 0.5,
+      "nearest": null,
+      "score": null,
+      "action": "Write a page or guide in English that answers \"ship agent software\" and \"shipping agent software platform\" (English) for Portlink Platform buyers, linked from the product page."
+    },
+    {
+      "product": "platform",
+      "kind": "gap",
+      "url": null,
+      "query": "shore excursion management software",
+      "queries": [
+        "shore excursion management software"
+      ],
+      "needs": [
+        "shore",
+        "excursion",
+        "manage"
+      ],
+      "seed": "shore excursion management software",
+      "language": "English",
+      "coverage": 0.7,
+      "nearest": {
+        "url": "https://portlink.app/platform/",
+        "share": 0.7
+      },
+      "score": null,
+      "action": "Write a page or guide in English that answers \"shore excursion management software\" (English) for Portlink Platform buyers, linked from the product page. Closest page today: /platform/, which answers only 2 of its 3 words."
+    },
+    {
+      "product": "platform",
+      "kind": "gap",
+      "url": null,
+      "query": "cruise port call management",
+      "queries": [
+        "cruise port call management"
+      ],
+      "needs": [
+        "cruise",
+        "port",
+        "call",
+        "manage"
+      ],
+      "seed": "cruise port call management",
+      "language": "English",
+      "coverage": 0.5,
+      "nearest": {
+        "url": "https://portlink.app/platform/",
+        "share": 0.8
+      },
+      "score": null,
+      "action": "Write a page or guide in English that answers \"cruise port call management\" (English) for Portlink Platform buyers, linked from the product page. Closest page today: /platform/, which answers only 3 of its 4 words."
+    },
+    {
+      "product": "platform",
+      "kind": "gap",
+      "url": null,
+      "query": "port call coordination",
+      "queries": [
+        "port call coordination"
+      ],
+      "needs": [
+        "port",
+        "call",
+        "coordinate"
+      ],
+      "seed": "port call coordination",
+      "language": "English",
+      "coverage": 0.7,
+      "nearest": {
+        "url": "https://portlink.app/platform/",
+        "share": 0.7
+      },
+      "score": null,
+      "action": "Write a page or guide in English that answers \"port call coordination\" (English) for Portlink Platform buyers, linked from the product page. Closest page today: /platform/, which answers only 2 of its 3 words."
     },
     {
       "product": "embark",
@@ -459,34 +679,6 @@
       "issue": "meta description 188 characters (aim 70 to 160)",
       "score": null,
       "action": "/contact/: meta description 188 characters (aim 70 to 160)."
-    },
-    {
-      "product": "other",
-      "kind": "technical",
-      "url": "https://portlink.app/fil/embark/",
-      "issue": "title 73 characters (over 60, cut in results)",
-      "score": null,
-      "action": "/fil/embark/: title 73 characters (over 60, cut in results)."
-    },
-    {
-      "product": "other",
-      "kind": "technical",
-      "url": "https://portlink.app/fil/contact/",
-      "issue": "meta description 215 characters (aim 70 to 160)",
-      "score": null,
-      "action": "/fil/contact/: meta description 215 characters (aim 70 to 160)."
-    },
-    {
-      "product": "other",
-      "kind": "technical",
-      "url": "https://portlink.app/privacy/",
-      "issue": "title shared by 2 pages",
-      "pages": [
-        "/privacy/",
-        "/fil/privacy/"
-      ],
-      "score": null,
-      "action": "Give each of /privacy/, /fil/privacy/ its own title (all read \"Privacy · Portlink\")."
     }
   ],
   "judgements": [],

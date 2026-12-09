@@ -91,7 +91,7 @@
     }
   },
   "relevance": {
-    "_doc": "A non-seed autocomplete phrase becomes a gap only if it holds one of its product's anchors AND one intent word, and no noise word. Terms match whole words with English plural and -ing endings (\"tour\" hits \"tours\", never \"tourism\"); a trailing * matches any ending, for Norwegian compounds. Coverage of a phrase by a page uses stems plus the synonyms below: first over title, H1, H2, meta description and URL slug (answered), then over the page's main text within about a paragraph (a wording finding, not a gap). norwegian lists marker words that label a phrase Norwegian. Seeds always count.",
+    "_doc": "A non-seed autocomplete phrase becomes a gap only if it holds one of its product's anchors AND one intent word, and no noise word. Terms match whole words with English plural and -ing endings (\"tour\" hits \"tours\", never \"tourism\"); a trailing * matches any ending, for Norwegian compounds. Coverage is judged per page, in the phrase's own language only (English = unprefixed pages, Norwegian = /nb/ with a light Norwegian stemmer and compound matching), and the phrase's terms must sit together in ONE passage (at most thresholds.phraseGap other words inside the window): first in a title, a heading, the meta description or the URL slug (answered), then in the page's main text (a wording finding, not a gap). Pages under skipPaths, noindex pages and non-200 pages never count. variants are true equivalents only (one lemma or an abbreviation) and apply to every phrase; productSynonyms are concept-level equivalences, each scoped to one product and justified in _why, and apply only to that product's phrases. Nothing broader is merged: ship, vessel and management never fold into maritime or coordination, because ship management is a different market. norwegian lists marker words that label a phrase Norwegian. Seeds always count.",
     "intent": [
       "system",
       "software",
@@ -143,22 +143,36 @@
       "til",
       "med"
     ],
-    "synonyms": {
-      "reservation": "book",
-      "bookingsystem": "book",
-      "company": "operator",
-      "marine": "maritime",
-      "shorex": "excursion",
-      "vessel": "maritime",
-      "ship": "maritime",
-      "project": "task",
-      "sale": "deal",
-      "management": "coordination",
-      "managing": "coordination",
-      "managed": "coordination",
-      "coordinate": "coordination",
-      "coordinating": "coordination",
-      "manage": "coordination"
+    "skipPaths": [
+      "/customers/",
+      "/privacy/",
+      "/terms/",
+      "/legal/",
+      "/cookies/"
+    ],
+    "variants": {
+      "management": "manage",
+      "managing": "manage",
+      "managed": "manage",
+      "coordination": "coordinate",
+      "coordinating": "coordinate",
+      "coordinated": "coordinate",
+      "shorex": "excursion"
+    },
+    "_variants_why": "manage and coordinate are each one lemma (management = manage, coordination = coordinate) but stay two different words; shorex is the trade abbreviation of shore excursion.",
+    "productSynonyms": {
+      "embark": {
+        "reservation": "book",
+        "company": "operator"
+      },
+      "wheelhouse": {
+        "marine": "maritime",
+        "project": "task"
+      }
+    },
+    "_productSynonyms_why": {
+      "embark": "Tour buyers say reservation for booking and tour company for tour operator; Embark's pages use booking and operator.",
+      "wheelhouse": "Wheelhouse is project management for maritime teams: boards, tasks and timelines. Its pages say maritime and tasks where a buyer types marine and project. Ship and vessel are NOT folded in: ship management is a different market."
     }
   },
   "thresholds": {
@@ -170,10 +184,12 @@
     "lowCtrFactor": 0.5,
     "cannibalShare": 0.15,
     "gapCoverage": 0.7,
-    "bodyCoverage": 0.7,
+    "bodyCoverage": 1,
     "titleMax": 60,
     "descriptionMin": 70,
     "descriptionMax": 160,
-    "judgeAfterDays": 28
+    "judgeAfterDays": 28,
+    "phraseGap": 2,
+    "ownPageGap": 8
   }
 }

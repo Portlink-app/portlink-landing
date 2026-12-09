@@ -10,6 +10,8 @@
  *   op run --env-file=.env.op -- node scripts/seo-engine.mjs --record --url /embark/ --kind title \
  *       --summary "Title leads with booking system" --pr 123 [--query "tour operator booking system"]...
  *                                                                        adds a shipped change to seo/ledger.json with its baseline
+ *   node scripts/seo-engine.mjs --snapshot seo/fixtures/live-pages-<date>.json --page / --page /wheelhouse/ ...
+ *                                                                        saves those live pages as parsed (the regression fixture the self-test judges)
  *   node scripts/seo-engine.mjs --selftest                              no network, no credential (npm run check:seo-engine)
  *   Flags: --no-crawl, --no-autocomplete, --end YYYY-MM-DD, --days N (default 28)
  *
@@ -25,11 +27,13 @@
  *   striking   a query ranking 8 to 20 with impressions: one push can bring it to page one
  *   ctr        a query whose click rate is under half the usual rate for its position: rewrite title and meta
  *   cannibal   one query split across several pages: pick one page, point the others at it
- *   wording    an on-target phrase that one page's main text answers but its title, headings and description
- *              do not: put the phrase in that page's title, H1 or description (no new page)
- *   gap        an autocomplete phrase buyers type that no page answers and we do not rank for: an article
- *              (only on-target phrases: a product anchor plus an intent word and no noise word, see relevant())
- *              wording and gap findings carry the phrase's language and the digest prints it
+ *   wording    an on-target phrase that one page's main text answers (all its words together in one passage) but its
+ *              title, headings and description do not: put the phrase in that page's title, H1 or description
+ *   gap        an autocomplete phrase buyers type that no page of its language answers and we do not rank for: an
+ *              article (only on-target phrases: a product anchor plus an intent word and no noise word, see relevant());
+ *              it names the closest page when one answers most of the words
+ *              wording and gap findings carry the phrase's language and the digest prints it; phrases with the
+ *              same needs on the same page are one finding listing all of them
  *   technical  missing, duplicate or overlong titles and descriptions, missing or repeated H1, noindex, non-200
  * score = extra clicks over the period if the finding is fixed (striking: reaching position 3; ctr: reaching
  * the usual rate). Gaps have no volume source yet, so their score is null and they rank after scored items.
@@ -78,7 +82,7 @@ export function expectedCtr(position) {
   return position <= 10 ? curve[Math.round(position) - 1] : Math.max(0.002, 0.015 * (10 / position) ** 2)
 }
 
-const LOCALE = /^\/[a-z]{2}(?:-[A-Z][A-Za-z]{1,3})?(?=\/)/
+const LOCALE = /^\/[a-z]{2,3}(?:-[A-Z][A-Za-z]{1,3})?(?=\/)/
 /** Path without host and locale prefix: https://portlink.app/zh-Hans/embark/ -> /embark/ */
 export function basePath(url) {
   let p
@@ -94,7 +98,7 @@ export function productOf(url, products) {
   return 'other'
 }
 
-const STOP = new Set('a an and the for of to in on with by at from is are how what best app apps software system systems tool tools online free i my your our vs or og for til med en et å'.split(' '))
+const STOP = new Set('a an and the for of to in on with by at from is are how what best app apps software system systems tool tools platform platforms online free i my your our vs or og for til med en et å'.split(' '))
 export const terms = (s) => (s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').match(/[a-z0-9æøå]+/g) ?? []).filter((t) => !STOP.has(t))
 
 const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
@@ -106,17 +110,126 @@ const has = (phrase, term) => {
   return new RegExp(`(?:^|[^a-z0-9æøå])${body}`).test(phrase)
 }
 
-/** Strips common English endings so "systems", "operators", "tours" and "booking" meet their stems. */
+/**
+ * Strips -ing and plural endings so a word and its plural or -ing form meet on one stem: "systems", "tours",
+ * "passengers", "services", "companies", "booking" and "bookings" all match their singular. The rule is the same
+ * for every word, so two forms of one word always meet; unrelated words ("operator", "operate") never do.
+ */
 export const stem = (t) => {
-  for (const suf of ['ings', 'ing', 'ers', 'es', 's']) {
+  for (const suf of ['ings', 'ing']) {
     if (t.endsWith(suf) && t.length - suf.length >= 4) {
       const r = t.slice(0, -suf.length)
-      return suf.startsWith('ing') && /([a-z])\1$/.test(r) && !/(ll|ss)$/.test(r) ? r.slice(0, -1) : r // shipping -> ship
+      return /([a-z])\1$/.test(r) && !/(ll|ss)$/.test(r) ? r.slice(0, -1) : r // shipping -> ship
     }
   }
+  if (t.length < 4) return t
+  if (t.endsWith('ies')) return `${t.slice(0, -3)}y`
+  if (/(?:ss|x|ch|sh|zz)es$/.test(t)) return t.slice(0, -2)
+  if (t.endsWith('s') && !/(?:ss|us)$/.test(t)) return t.slice(0, -1)
   return t
 }
-const canon = (cfg) => { const syn = cfg.relevance?.synonyms ?? {}; return (t) => { const s = stem(t); return syn[t] ?? syn[s] ?? s } }
+/**
+ * Canonical English term for matching. relevance.variants holds only true equivalents (one lemma, an
+ * abbreviation: "managing" and "management" are "manage", "shorex" is "excursion") and applies everywhere;
+ * relevance.productSynonyms holds concept-level equivalences, each scoped to one product and justified in
+ * the config, and applies only to that product's phrases. Nothing else is merged: "ship" is never "maritime".
+ */
+const canon = (cfg, product) => {
+  const syn = { ...(cfg.relevance?.variants ?? {}), ...(cfg.relevance?.productSynonyms?.[product] ?? {}) }
+  return (t) => { const s = stem(t); return syn[t] ?? syn[s] ?? s }
+}
+
+const norm = (s) => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+const NB_STOP = new Set('og eller av pa som er de det du din ditt dine vi var har fra om ved'.split(' '))
+/** Light Norwegian stemmer: -ene, -ane, -er, -en, -et, -a, -e ("operatørene", "bookinger", "turen" -> "operatør", "booking", "tur"). */
+export const stemNb = (t) => {
+  for (const suf of ['ene', 'ane', 'er', 'en', 'et', 'a', 'e']) if (t.endsWith(suf) && t.length - suf.length >= 3) return t.slice(0, -suf.length)
+  return t
+}
+/**
+ * Norwegian tokens, one per content word: {s: stem, join: stem + next stem (two words that form one compound),
+ * elide: the prefix of a hyphen-elided compound ("tur- og aktivitetsoperatører" gives "aktivitetsoperatør"
+ * elide "tur", so it also reads "turoperatør")}. "-system" is dropped like the English stop word, so
+ * "bookingsystem" is "booking".
+ */
+export function tokensNb(text) {
+  const t = norm(text)
+  const raw = [...t.matchAll(/([a-z0-9æøå]+)(-(?=\s))?/g)].map((m) => ({ w: m[1], hy: Boolean(m[2]), at: m.index, end: m.index + m[0].length }))
+  const out = []
+  let elide = null, end = 0
+  raw.forEach(({ w, at, end: to }, i) => {
+    if (NB_STOP.has(w) || STOP.has(w)) { if ((w === 'og' || w === 'eller') && raw[i - 1]?.hy) elide = stemNb(raw[i - 1].w); return }
+    out.push({ s: stemNb(w.length > 6 && w.endsWith('system') ? w.slice(0, -6) : w), elide, brk: breaks(t.slice(end, at)) })
+    elide = null
+    end = to
+  })
+  out.forEach((k, i) => { if (out[i + 1]) k.join = k.s + out[i + 1].s })
+  return out
+}
+/** English tokens {s: canonical stem, brk: punctuation or a word other than a preposition or article sits between this word and the previous content word}. */
+// Prepositions and articles join two words into one phrase ("excursions to cruise passengers"); anything else between them (and, or, punctuation, any other stop word) breaks it.
+const LINK = new Set('of to for in on with by at from the a an av pa til med i fra om ved en et'.split(' '))
+const breaks = (between) => /[^\s-]/.test(between.replace(/[a-zæøå]+/g, (w) => (LINK.has(w) ? ' ' : w)))
+const tokensEn = (text, cn) => {
+  const t = norm(text), out = []
+  let end = 0
+  for (const m of t.matchAll(/[a-z0-9æøå]+/g)) {
+    if (STOP.has(m[0])) continue
+    out.push({ s: cn(m[0]), brk: breaks(t.slice(end, m.index)) })
+    end = m.index + m[0].length
+  }
+  return out
+}
+/** Does phrase term T (already stemmed) match page token k? English: the same stem. Norwegian: also as the start or end of a longer compound (4+ letters), as two adjacent words, as an elided compound. */
+const matchEn = (T, k) => k.s === T
+const matchNb = (T, k) => k.s === T || k.join === T
+  || (T.length >= 4 && k.s.length > T.length && (k.s.startsWith(T) || k.s.endsWith(T)))
+  || Boolean(k.elide && T.startsWith(k.elide) && T.length - k.elide.length >= 4 && k.s.endsWith(T.slice(k.elide.length)))
+
+/**
+ * Share of the phrase's terms found together in ONE passage, within a window holding at most `gap` other content
+ * words (never spread over a long passage or over several passages). Unordered: the terms must touch, in any
+ * order, with only a space, a hyphen or a preposition between them ("manage maritime tasks" answers "maritime task management";
+ * "the port agent and ship master" never answers "ship agent"). `ordered`: the terms must come in the
+ * phrase's own order, with up to `gap` other words between them ("booking for our tour operators" answers
+ * "booking tour operators"); "the agent, the DMC and the ship" never answers "ship agent".
+ */
+export function phraseShare(need, passages, match, gap = 2, ordered = false) {
+  const n = need.length
+  const bits = (m) => { const out = []; for (let j = 0; m; j++, m >>= 1) if (m & 1) out.push(j); return out }
+  let best = 0
+  for (const toks of passages) {
+    const hits = toks.map((k) => need.reduce((m, T, j) => (match(T, k) ? m | (1 << j) : m), 0))
+    for (let l = 0; l < toks.length; l++) {
+      if (!hits[l]) continue
+      if (ordered) {
+        for (const j0 of bits(hits[l])) {
+          let last = j0, c = 1
+          if (c > best) best = c
+          for (let r = l + 1; r < toks.length && r - l < n + gap; r++) {
+            const next = bits(hits[r]).find((j) => j > last)
+            if (next === undefined) continue
+            last = next; c++
+            if (r - l + 1 - c <= gap && c > best) best = c
+          }
+        }
+      } else {
+        let seen = 0
+        for (let r = l; r < toks.length && r - l < n + gap; r++) {
+          if (r > l && toks[r].brk) break // unordered words must touch: no punctuation or stop word between them
+          seen |= hits[r]
+          const c = bits(seen).length
+          if (hits[r] && r - l + 1 - c <= gap && c > best) best = c
+        }
+      }
+      if (best === n) return 1
+    }
+  }
+  return best / n
+}
+
+/** The everyday test: terms adjacent in any order, or in the phrase's own order with at most `gap` words between them. */
+export const tightShare = (need, passages, match, gap = 2) => Math.max(phraseShare(need, passages, match, 0), phraseShare(need, passages, match, gap, true))
 
 /** Is an autocomplete phrase on target for this product? Seeds always are; others need an anchor, an intent word and no noise. */
 export function relevant(phrase, seed, product, cfg) {
@@ -137,8 +250,10 @@ export function mainText(html) {
   const stripped = inner
     .replace(/<(script|style|noscript|template|svg)\b[\s\S]*?<\/\1>/gi, ' ')
     .replace(/<(header|nav|footer|aside)\b[\s\S]*?<\/\1>/gi, ' ')
+    // Block-level tags end a passage (a newline); inline tags (span, strong, em) do not. Phrase matching works inside one passage.
+    .replace(/<\/?(?:h[1-6]|p|li|ul|ol|div|section|article|tr|td|th|br|button|a|figure|figcaption|blockquote|dt|dd|dl|label|details|summary|table|form|select|option)\b[^>]*>/gi, '\n')
     .replace(/<[^>]+>/g, ' ')
-  return decodeEntities(stripped).replace(/\s+/g, ' ').trim()
+  return decodeEntities(stripped).replace(/[ \t\f\r]+/g, ' ').replace(/ ?\n[ \n]*/g, '\n').trim()
 }
 
 /** Pulls what ranking depends on out of one HTML page. */
@@ -307,7 +422,10 @@ export function languageOf(phrase, hl, cfg) {
   if (/[æøå]/.test(p) || (cfg.relevance?.norwegian ?? []).some((t) => has(p, t))) return 'Norwegian'
   return 'English'
 }
-const LANGUAGE_PREFIX = { Norwegian: '/nb/' }
+/** Locale folder of a language: Norwegian pages live under /nb/, English ones are unprefixed. A phrase is judged only against pages in its own language. */
+const LANGUAGE_CODE = { English: 'en', Norwegian: 'nb', Swedish: 'sv', Danish: 'da', German: 'de' }
+const pathOf = (url) => new URL(url).pathname
+const localeOf = (url) => { const m = new URL(url).pathname.match(LOCALE); return m ? m[0].slice(1) : 'en' }
 
 export function analyse(data, cfg) {
   const t = cfg.thresholds
@@ -345,61 +463,80 @@ export function analyse(data, cfg) {
     }
   }
 
-  // Phrases buyers type, judged in three steps (best page wins, never the sum of pages; the phrase's own product pages first):
-  //  1. head fields (title, headings, description, URL slug) hold gapCoverage of its stems: answered, nothing to do;
-  //  2. else one page's MAIN text (inside <main>, never header, nav or footer: the shared chrome would make every
-  //     page cover everything) holds bodyCoverage of its stems: the page answers it but not where Google weighs
-  //     most, so a `wording` finding says to move the phrase into that page's title, H1 or description;
-  //  3. else no page answers it: a `gap`, a new page or guide.
-  // Stems and synonyms are compared in all steps. A phrase we already rank for on page two or better is skipped.
-  const cn = canon(cfg)
-  const live = data.pages.filter((p) => p.status === 200)
-  const corpus = live.map((p) => ({
-    url: p.url,
-    words: new Set(terms(`${p.title ?? ''} ${p.h1?.join(' ') ?? ''} ${p.h2?.join(' ') ?? ''} ${p.description ?? ''} ${basePath(p.url).replace(/[/-]+/g, ' ')}`).map(cn)),
-    body: terms(p.main ?? '').map(cn),
-  }))
+  // Phrases buyers type, judged in three steps, each against the pages of the phrase's OWN language only (English =
+  // unprefixed, Norwegian = /nb/) and only pages that may carry the answer (status 200, indexable, not a case study or
+  // legal page: relevance.skipPaths). Best page wins, never the sum of pages; the terms must sit together in one passage:
+  //  1. one head field (title, one heading, description or URL slug) holds at least gapCoverage of the phrase's terms
+  //     TOUCHING (any order) or in the phrase's order with at most phraseGap words between them: answered, nothing to do;
+  //  2. else one passage of one page's MAIN text (inside <main>, never header, nav or footer) holds ALL its terms
+  //     (bodyCoverage 1) the same way, or, on the phrase's own product pages only, in the phrase's order within one
+  //     sentence up to ownPageGap words apart: the page answers it but not where Google weighs most, so a `wording`
+  //     finding says to move the phrase into that page's title, H1 or description (own product pages first);
+  //  3. else no page answers it: a `gap`, a new page or guide, naming the closest page when it answers most words.
+  // Findings with the same target page and the same set of needs are one finding listing all their phrases.
+  // A phrase we already rank for on page two or better is skipped.
+  const skip = cfg.relevance?.skipPaths ?? []
+  const split = (text) => text.split(/[\n.!?;:·|•→]+/).map((x) => x.trim()).filter(Boolean)
+  const corpus = data.pages
+    .filter((p) => p.status === 200 && !p.noindex && !skip.some((x) => basePath(p.url).includes(x)))
+    .map((p) => ({
+      url: p.url, locale: localeOf(p.url), product: productOf(p.url, cfg.products), cache: new Map(),
+      head: [p.title, ...(p.h1 ?? []), ...(p.h2 ?? []), p.description, basePath(p.url).replace(/[/-]+/g, ' ')].filter(Boolean),
+      body: split(p.main ?? ''),
+    }))
+  const tokenised = (page, part, lang, product, cn) => {
+    const key = `${part}|${lang}|${product}`
+    if (!page.cache.has(key)) page.cache.set(key, page[part].map((x) => (lang === 'nb' ? tokensNb(x) : tokensEn(x, cn))))
+    return page.cache.get(key)
+  }
   const bodyNeed = t.bodyCoverage ?? t.gapCoverage
+  const gapWords = t.phraseGap ?? 2
+  const ownGap = t.ownPageGap ?? 8
   const ranked = new Set(data.rows.filter((r) => r.position != null && r.position <= 20).map((r) => r.query.toLowerCase()))
   const seen = new Set()
+  const wordings = new Map(), gaps = new Map()
   for (const s of data.suggestions) {
     if (seen.has(s.phrase) || ranked.has(s.phrase)) continue
     seen.add(s.phrase)
     if (!relevant(s.phrase, s.seed, s.product, cfg)) continue
-    const need = [...new Set(terms(s.phrase).map(cn))]
-    if (!need.length) continue
-    const share = (set) => need.filter((w) => set.has(w)).length / need.length
-    const best = corpus.reduce((acc, p) => Math.max(acc, share(p.words)), 0)
-    // Body: the terms must sit together (a window of about a paragraph), so a page that mentions "port" in one
-    // paragraph and "process" in another does not count as answering "port call process".
-    const win = need.length * 8 + 8, wanted = new Set(need)
-    const near = (tokens) => {
-      const inWin = new Map(); let have = 0, top = 0
-      for (let i = 0; i < tokens.length; i++) {
-        const add = tokens[i]
-        if (wanted.has(add)) { if (!inWin.get(add)) have++; inWin.set(add, (inWin.get(add) ?? 0) + 1) }
-        const out = tokens[i - win]
-        if (i >= win && wanted.has(out)) { inWin.set(out, inWin.get(out) - 1); if (!inWin.get(out)) have-- }
-        top = Math.max(top, have)
-        if (top === wanted.size) break
-      }
-      return top / need.length
-    }
-    if (best >= t.gapCoverage) continue
     const language = languageOf(s.phrase, s.hl, cfg)
-    const prefer = LANGUAGE_PREFIX[language]
-    const answering = corpus
-      .map((p) => ({ url: p.url, share: near(p.body), own: productOf(p.url, cfg.products) === s.product, home: basePath(p.url) === '/', local: prefer ? new URL(p.url).pathname.startsWith(prefer) : !LOCALE.test(new URL(p.url).pathname) }))
+    const code = LANGUAGE_CODE[language] ?? language.toLowerCase()
+    const nb = code === 'nb'
+    const cn = canon(cfg, s.product)
+    const need = [...new Set((nb ? tokensNb(s.phrase) : tokensEn(s.phrase, cn)).map((k) => k.s))]
+    if (!need.length) continue
+    const match = nb ? matchNb : matchEn
+    const pages = corpus.filter((p) => p.locale === code)
+    // Head fields and every page's text: the words are adjacent in any order, or in the phrase's order with at most `phraseGap` others between them. In the main text of the phrase's own product pages they may also come in the phrase's order within one sentence, up to `ownPageGap` apart (wording only, never "answered").
+    const share = (p, part) => tightShare(need, tokenised(p, part, code, s.product, cn), match, gapWords)
+    const shareOwn = (p, part) => (p.product === s.product ? Math.max(share(p, part), phraseShare(need, tokenised(p, part, code, s.product, cn), match, ownGap, true)) : share(p, part))
+    const scored = pages.map((p) => ({ p, head: share(p, 'head'), body: shareOwn(p, 'body') }))
+    const best = scored.reduce((a, x) => Math.max(a, x.head), 0)
+    if (best >= t.gapCoverage) continue
+    const answering = scored
+      .map((x) => ({ url: x.p.url, share: x.body, own: x.p.product === s.product, home: basePath(x.p.url) === '/' }))
       .filter((p) => p.share >= bodyNeed)
-      .sort((a, b) => Number(b.own) - Number(a.own) || b.share - a.share || Number(a.home) - Number(b.home) || Number(b.local) - Number(a.local) || a.url.length - b.url.length)[0]
-    const where = cfg.products[s.product]?.name ?? s.product
-    if (answering) {
-      add({ kind: 'wording', url: answering.url, product: s.product, query: s.phrase, seed: s.seed, language, coverage: r1(best), bodyCoverage: r1(answering.share), score: null,
-        action: `Put "${s.phrase}" (${language}) in the title, H1 or meta description of ${basePath(answering.url)}: its text already answers it, its headline fields do not.` })
-    } else {
-      add({ kind: 'gap', url: null, product: s.product, query: s.phrase, seed: s.seed, language, coverage: r1(best), score: null,
-        action: `Write a page or guide in ${language} that answers "${s.phrase}" (${language}) for ${where} buyers, linked from the product page.` })
-    }
+      .sort((a, b) => Number(b.own) - Number(a.own) || b.share - a.share || Number(a.home) - Number(b.home) || a.url.length - b.url.length)[0]
+    const near = scored
+      .map((x) => ({ url: x.p.url, share: Math.max(x.head, x.body), head: x.head, body: x.body, own: x.p.product === s.product, home: basePath(x.p.url) === '/' }))
+      .sort((a, b) => b.share - a.share || Number(b.own) - Number(a.own) || (b.head + b.body) - (a.head + a.body) || Number(a.home) - Number(b.home) || a.url.length - b.url.length)[0]
+    const needKey = [...need].sort().join(' ')
+    const bucket = answering ? wordings : gaps
+    const key = answering ? `${answering.url}|${needKey}` : `${s.product}|${code}|${needKey}`
+    const f = bucket.get(key) ?? { product: s.product, seed: s.seed, language, needs: need, queries: [], coverage: r1(best), url: answering?.url ?? null, bodyCoverage: answering ? r1(answering.share) : undefined, nearest: !answering && near?.share >= 0.6 ? { url: near.url, share: r1(near.share) } : null }
+    f.queries.push(s.phrase)
+    bucket.set(key, f)
+  }
+  const quoted = (f) => f.queries.map((q) => `"${q}"`).join(' and ')
+  for (const f of wordings.values()) {
+    const query = f.queries.reduce((a, b) => (b.length > a.length ? b : a))
+    add({ kind: 'wording', url: f.url, product: f.product, query, queries: f.queries, needs: f.needs, seed: f.seed, language: f.language, coverage: f.coverage, bodyCoverage: f.bodyCoverage, score: null,
+      action: `Put ${quoted(f)} (${f.language}) in the title, H1 or meta description of ${pathOf(f.url)}: its text already answers ${f.queries.length > 1 ? 'them' : 'it'}, its headline fields do not.` })
+  }
+  for (const f of gaps.values()) {
+    const query = f.queries.reduce((a, b) => (b.length > a.length ? b : a))
+    add({ kind: 'gap', url: null, product: f.product, query, queries: f.queries, needs: f.needs, seed: f.seed, language: f.language, coverage: f.coverage, nearest: f.nearest, score: null,
+      action: `Write a page or guide in ${f.language} that answers ${quoted(f)} (${f.language}) for ${cfg.products[f.product]?.name ?? f.product} buyers, linked from the product page.${f.nearest ? ` Closest page today: ${pathOf(f.nearest.url)}, which answers only ${Math.round(f.nearest.share * f.needs.length)} of its ${f.needs.length} words.` : ''}` })
   }
   for (const f of findings) if (f.kind === 'gap') f.product = f.product ?? 'other'
 
@@ -489,7 +626,7 @@ export function markdown(run) {
 // ---------------------------------------------------------------- CLI
 
 function parseArgs(argv) {
-  const o = { days: 28, json: false, write: false, selftest: false, record: false, crawl: true, autocomplete: true, queries: [] }
+  const o = { days: 28, json: false, write: false, selftest: false, record: false, crawl: true, autocomplete: true, queries: [], pages: [] }
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i]
     if (a === '--json') o.json = true
@@ -499,7 +636,8 @@ function parseArgs(argv) {
     else if (a === '--no-crawl') o.crawl = false
     else if (a === '--no-autocomplete') o.autocomplete = false
     else if (a === '--query') o.queries.push(argv[++i])
-    else if (['--end', '--url', '--kind', '--summary', '--pr', '--shipped'].includes(a)) o[a.slice(2)] = argv[++i]
+    else if (a === '--page') o.pages.push(argv[++i])
+    else if (['--end', '--url', '--kind', '--summary', '--pr', '--shipped', '--snapshot'].includes(a)) o[a.slice(2)] = argv[++i]
     else if (a === '--days') { o.days = Number(argv[++i]); if (!Number.isInteger(o.days) || o.days < 7 || o.days > 480) throw new RangeError('--days needs 7 to 480') }
     else throw new RangeError(`unknown argument: ${a}`)
   }
@@ -510,10 +648,29 @@ function parseArgs(argv) {
 
 const readJson = (p, fallback) => (existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : fallback)
 
+/** Saves live pages exactly as the engine reads them (plain GET, parsePage), for the regression fixture in selftest. */
+async function snapshot(file, paths) {
+  if (!paths.length) { console.error('seo-engine: --snapshot needs at least one --page /path/'); return 2 }
+  const site = readJson(join(ROOT, 'seo/config.json')).site
+  const pages = []
+  for (const path of paths) {
+    const url = `${site}${path}`
+    const res = await fetch(url, { headers: { 'user-agent': UA } })
+    if (res.status !== 200) { console.error(`seo-engine: ${url} answered ${res.status}`); return 1 }
+    const { title, description, noindex, h1, h2, main } = parsePage(await res.text())
+    pages.push({ url, status: 200, title, description, noindex, h1, h2, main })
+  }
+  mkdirSync(dirname(join(ROOT, file)), { recursive: true })
+  writeFileSync(join(ROOT, file), `${JSON.stringify({ schema: 'portlink.seo-pages/1', capturedAt: new Date().toISOString(), site, pages }, null, 1)}\n`)
+  console.log(`saved ${pages.length} pages to ${file}`)
+  return 0
+}
+
 async function main() {
   let o
   try { o = parseArgs(process.argv.slice(2)) } catch (e) { console.error(`seo-engine: ${e.message}`); return 2 }
   if (o.selftest) return selftest()
+  if (o.snapshot) return snapshot(o.snapshot, o.pages)
   const cfg = readJson(join(ROOT, 'seo/config.json'))
   const ledgerPath = join(ROOT, 'seo/ledger.json')
   const ledger = readJson(ledgerPath, { schema: 'portlink.seo-ledger/1', changes: [] })
@@ -638,7 +795,7 @@ async function selftest() {
     check('gap: CRM appears only in the shared header and footer, so it stays a gap (chrome is not page text)', kind('gap').some((f) => f.query === 'maritime crm software') && !wording.some((f) => f.query === 'maritime crm software'))
     check('language: a Norwegian phrase is labelled Norwegian in the finding and in the digest', kind('gap').some((f) => f.query === 'bookingsystem for turoperatører' && f.language === 'Norwegian' && f.action.includes('(Norwegian)')) && markdown(r).includes('(Norwegian)') && kind('gap').filter((f) => f.query === 'maritime crm software').every((f) => f.language === 'English'), JSON.stringify(kind('gap')))
     check('mainText drops header, nav, footer, aside, scripts; falls back to body without <main>', mainText('<body><nav>menu</nav><main><p>alpha</p><aside>side</aside><script>x()</script></main><footer>foot</footer></body>') === 'alpha' && mainText('<body><header>h</header><p>beta</p><footer>f</footer></body>') === 'beta')
-    check('stem: shipping meets ship, booking meets book', stem('shipping') === 'ship' && stem('booking') === 'book' && stem('ships') === 'ship')
+    check('stem: shipping meets ship, booking meets book, and a word meets its plural (passengers, services, companies)', stem('shipping') === 'ship' && stem('booking') === 'book' && stem('ships') === 'ship' && stem('passengers') === stem('passenger') && stem('services') === stem('service') && stem('companies') === stem('company') && stem('operators') === stem('operator') && stem('operator') !== stem('operate'))
     check('gap: a phrase the embark title covers is not a gap', !kind('gap').some((f) => f.query === 'tour operator booking system'), JSON.stringify(kind('gap')))
     const gaps = kind('gap').map((f) => f.query)
     check('gap relevance: off-target phrases (no anchor, consumer questions, jobs) never become article work', !['company travel booking system', 'is tour operator a travel agent', 'maritime crm salary', 'crm maritime ventures ltd'].some((q) => gaps.includes(q)) && relevant('online reservation software for tour operators', 'x', 'embark', cfg) && relevant('booking system båtturer', 'x', 'embark', cfg) && !relevant('support crm', 'x', 'platform', cfg), JSON.stringify(gaps))
@@ -656,6 +813,47 @@ async function selftest() {
     check('ledger: only the change old enough is judged, and it gained', r.judgements.length === 1 && r.judgements[0].id === 'due' && r.judgements[0].verdict === 'keep', JSON.stringify(r.judgements))
     check('verdict: loss and flat are told apart', verdict({ clicks: 10, position: 5, impressions: 100 }, { clicks: 6, position: 8, impressions: 100 }) === 'worse' && verdict({ clicks: 10, position: 5, impressions: 100 }, { clicks: 11, position: 5.5, impressions: 100 }) === 'flat')
     check('markdown digest renders every section that has findings', ['Close to page one', 'Seen but not clicked', 'Split between pages', 'Searches no page answers', 'Technical', 'Changes judged'].every((s) => markdown(r).includes(s)))
+
+    // ---- Regression guard from reality (docs/SEO-ENGINE.md): ten live pages as crawled on 09.12.2026 with --snapshot, real config.
+    const fx = JSON.parse(readFileSync(join(ROOT, 'seo/fixtures/live-pages-2026-12-09.json'), 'utf8'))
+    const real = JSON.parse(readFileSync(join(ROOT, 'seo/config.json'), 'utf8'))
+    const at = (u) => `https://portlink.app${u}`
+    const judge = (product, phrases, pages = fx.pages, c = real) => analyse({ rows: [], previousRows: [], pages, suggestions: [].concat(phrases).map((phrase) => ({ product, seed: phrase, phrase, hl: 'en' })) }, c).filter((f) => f.kind === 'gap' || f.kind === 'wording')
+    const outcome = (product, phrase, pages, c) => { const f = judge(product, phrase, pages, c)[0]; return f ? (f.kind === 'wording' ? `wording ${pathOf(f.url)}` : 'gap') : 'covered' }
+    const without = (...paths) => fx.pages.filter((p) => !paths.includes(pathOf(p.url)))
+    check('fixture: the ten pages named in the reviews, as crawled, all 200', fx.pages.length === 10 && ['/', '/wheelhouse/', '/platform/', '/portlink/coordination/', '/customers/vela-nordic/', '/embark/', '/embark/guides/sell-shore-excursions-to-cruise-passengers/', '/nb/', '/nb/embark/', '/nb/platform/'].every((u) => fx.pages.some((p) => p.url === at(u) && p.status === 200 && p.main.length > 1000)))
+    for (const [product, phrase] of [['wheelhouse', 'ship management software'], ['wheelhouse', 'vessel management system'], ['wheelhouse', 'maritime crm'], ['platform', 'port call process']]) {
+      check(`live deny: "${phrase}" is a gap (no page covers that market or word)`, outcome(product, phrase) === 'gap', outcome(product, phrase))
+    }
+    // "shipping" is the industry word, not "maritime": /wheelhouse/ says maritime and never ship or shipping, so the phrase stays a gap, like "ship management".
+    check('live: "shipping sales pipeline" is a gap, because /wheelhouse/ never says ship or shipping', outcome('wheelhouse', 'shipping sales pipeline') === 'gap', outcome('wheelhouse', 'shipping sales pipeline'))
+    // /wheelhouse/ says "Manage maritime tasks, timelines and commercial deals" in its description: project means task there (productSynonyms.wheelhouse).
+    check('live: "maritime project management software" is covered by the /wheelhouse/ description', outcome('wheelhouse', 'maritime project management software') === 'covered', outcome('wheelhouse', 'maritime project management software'))
+    check('live: the same phrase is a gap when "project" is not scoped to Wheelhouse (a global synonym would hide it)', outcome('platform', 'maritime project management software') === 'gap', outcome('platform', 'maritime project management software'))
+    check('live: Norwegian "bookingsystem for turoperatører" is a wording finding on /nb/embark/ (hyphen-elided "tur- og aktivitetsoperatører")', outcome('embark', 'bookingsystem for turoperatører') === 'wording /nb/embark/', outcome('embark', 'bookingsystem for turoperatører'))
+    check('live: without /nb/embark/ it moves to /nb/ ("Bookinger og avganger for turoperatører"), never to an English page', outcome('embark', 'bookingsystem for turoperatører', without('/nb/embark/')) === 'wording /nb/', outcome('embark', 'bookingsystem for turoperatører', without('/nb/embark/')))
+    check('live: an English phrase is never answered by Norwegian pages, a Norwegian one never by English pages', outcome('embark', 'direct bookings for tour operators', fx.pages.filter((p) => pathOf(p.url).startsWith('/nb/'))) === 'gap' && outcome('embark', 'direct bookings for tour operators') === 'covered' && judge('embark', 'booking system båtturer').every((f) => f.kind === 'gap' && (!f.nearest || f.nearest.url.includes('/nb/'))))
+    check('live: "quayside coordination" is worded in the /platform/ text, not its headline fields', outcome('platform', 'quayside coordination') === 'wording /platform/', outcome('platform', 'quayside coordination'))
+    const scattered = judge('platform', ['port call coordination', 'port call management software', 'cruise port call management', 'shore excursion management software'])
+    check('live deny: port, call and coordination scattered over a page never name "/" (or any page) as the answer', scattered.every((f) => f.kind === 'gap'), JSON.stringify(scattered.map((f) => [f.kind, f.url])))
+    check('live: a gap names the closest page and how many words it answers', scattered.every((f) => f.nearest && / answers only \d of its \d words\./.test(f.action)))
+    const greenland = (c) => outcome('platform', 'greenland shore excursions', fx.pages, c)
+    check('live: a case study never answers or receives wording (relevance.skipPaths); without the guard it would', !judge('platform', 'greenland shore excursions').some((f) => f.url?.includes('/customers/')) && greenland({ ...real, relevance: { ...real.relevance, skipPaths: [] } }) === 'wording /customers/vela-nordic/' && greenland(real) !== 'wording /customers/vela-nordic/', greenland(real))
+    const batch = ['port call coordination', 'port call management software', 'port call management system', 'quayside coordination', 'quayside coordination software', 'shore excursion management software', 'greenland shore excursions', 'cruise port call management', 'port call process', 'shorex operations software', 'port agent software', 'cruise line port agent communication']
+    const all = judge('platform', batch)
+    const keys = all.filter((f) => f.url).map((f) => `${f.url}|${[...f.needs].sort()}`)
+    check('live: no wording finding targets a case study, and no two findings share a target page and need set', !all.some((f) => f.url?.includes('/customers/')) && new Set(keys).size === keys.length && all.length > 0, JSON.stringify(all.map((f) => [f.kind, f.url, f.queries])))
+    check('live: phrases with the same needs on the same page are ONE finding listing all of them', all.filter((f) => f.kind === 'gap' && f.queries.includes('port call management software')).length === 1 && all.find((f) => f.queries.includes('port call management software')).queries.includes('port call management system') && all.find((f) => f.queries.includes('quayside coordination'))?.queries.includes('quayside coordination software'), JSON.stringify(all.map((f) => f.queries)))
+    const en = canon(real, 'embark'), wh = canon(real, 'wheelhouse')
+    check('synonyms: only true variants are global; concept-level ones are scoped to their product', en('management') === en('managing') && en('management') !== en('coordination') && en('ship') !== en('maritime') && en('vessel') !== en('maritime') && en('ship') !== en('vessel') && en('manage') !== en('coordinate') && en('reservation') === en('booking') && wh('reservation') !== wh('booking') && wh('project') === wh('task') && en('project') !== en('task') && !Object.keys(real.relevance).includes('synonyms'))
+    check('stemNb: -ene, -ane, -er, -en, -et, -a, -e; compounds and elision: "tur- og aktivitetsoperatører" reads "turoperatør"', stemNb('operatørene') === 'operatør' && stemNb('bookinger') === 'booking' && stemNb('turen') === 'tur' && stemNb('kaia') === 'kai' && stemNb('tur') === 'tur' && phraseShare(tokensNb('turoperatører').map((k) => k.s), [tokensNb('Direkte bookinger for tur- og aktivitetsoperatører')], matchNb, 2) === 1 && phraseShare(['battur'], [tokensNb('Båt tur')], matchNb, 2) === 1 && phraseShare(['operatør'], [tokensNb('aktivitetsoperatører')], matchNb, 2) === 1 && phraseShare(['turoperatør'], [tokensNb('Guider for operatører')], matchNb, 2) === 0)
+    const tok = (n) => Array.from({ length: n }, (_, i) => ({ s: `w${i}` }))
+    const W = (...w) => w.map((s) => ({ s }))
+    const pcc = ['port', 'call', 'coordinate']
+    const cnE = canon(real, 'wheelhouse'), toksE = (x) => [tokensEn(x, cnE)]
+    check('tokens: stop words and punctuation break adjacency ("port agent and ship master", "Port Agent (17.28) & Ship"), a plain space or hyphen does not', tightShare(['ship', 'agent'], toksE('The port agent and ship master review it'), matchEn) < 1 && tightShare(['ship', 'agent'], toksE('Signed by Port Agent (17.28) & Ship Master'), matchEn) < 1 && tightShare(['ship', 'agent'], toksE('Appoint a ship agent now'), matchEn) === 1 && tightShare(['maritime', 'task', 'manage'].map((w) => cnE(w)), toksE('Manage maritime tasks, timelines and commercial deals'), matchEn) === 1 && tightShare(['maritime', 'task', 'manage'].map((w) => cnE(w)), toksE('Maritime boards cards lanes tasks Manage'), matchEn) < 1)
+    check('phraseShare: adjacent in any order counts, scattered words in one passage do not, order matters once words sit apart', tightShare(pcc, [W('coordinate', 'port', 'call')], matchEn) === 1 && tightShare(pcc, [[...tok(2), ...W('port', 'call'), ...tok(3), ...W('coordinate')]], matchEn) < 1 && tightShare(pcc, [W('port', 'x', 'call', 'y', 'coordinate')], matchEn) === 1 && tightShare(pcc, [W('port', 'x', 'y', 'z', 'call', 'coordinate')], matchEn) < 1 && tightShare(['ship', 'agent'], [W('agent', 'dmc', 'ship')], matchEn) < 1 && tightShare(['ship', 'agent'], [W('ship', 'agent')], matchEn) === 1 && tightShare(['port', 'call'], [W('port'), W('call')], matchEn) === 0.5)
+    check('phraseShare: the wide own-page mode needs the phrase order ("port agent ... coordinate ... call" is not "port call coordination")', phraseShare(pcc, [W('port', 'agent', 'and', 'shore', 'coordinate', 'x', 'call')], matchEn, 8, true) < 1 && phraseShare(pcc, [W('port', 'a', 'b', 'c', 'call', 'd', 'e', 'coordinate')], matchEn, 8, true) === 1)
 
     const e = buildRun(await run('empty'), cfg, ledger)
     check('no Search Console rows is an empty run with a note, gaps still found', e.empty && typeof e.note === 'string' && e.findings.some((f) => f.kind === 'gap'), JSON.stringify(e).slice(0, 200))

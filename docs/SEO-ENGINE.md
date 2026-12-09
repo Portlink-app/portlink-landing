@@ -231,7 +231,7 @@ Desktop scheduled task `portlink-seo-loop`, cron `0 7 * * 1,4` (Monday and Thurs
 1. Works in a fresh worktree off `origin/main` under `_workspaces/portlink-landing/`, never in the
    main clone.
 2. Runs `node scripts/seo-engine.mjs --write` with the key from 1Password and reads the digest.
-3. Picks the top findings for one batch (at most 5 changes): scored findings first, then gaps the
+3. Follows `docs/SEO-CONTENT-PLAN.md` while it has open batches, then picks the top findings for one batch (at most 3 pieces): scored findings first, then gaps the
    site can answer truthfully. Nothing invented about the product; claims come from the product docs.
 4. Drafts the changes in Portlink's voice: titles, meta descriptions, H1s and landing-page wording,
    and new guide pages for gaps. Copy goes through the `humanize` pass and `check:copy-voice`; pages

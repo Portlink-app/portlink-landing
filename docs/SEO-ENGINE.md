@@ -7,7 +7,7 @@ property, service account, runbook) is in `docs/SEARCH-CONSOLE.md`.
 ## State, 09.12.2026
 
 - `scripts/seo-engine.mjs` runs against Google: service account `siteOwner`, 257 pages crawled,
-  74 autocomplete phrases read, 14 gaps and 34 technical findings (`seo/runs/2026-12-09.md`).
+  74 autocomplete phrases read, 6 gaps, 3 wording findings and 34 technical findings (`seo/runs/2026-12-09.md`).
 - Search Console has no rows yet (the property was created on 09.12.2026), so striking, click-rate
   and split-page findings start once data arrives, a few days later.
 - The loop runs as the desktop scheduled task `portlink-seo-loop`, Monday and Thursday kl. 07.00.
@@ -18,7 +18,7 @@ property, service account, runbook) is in `docs/SEARCH-CONSOLE.md`.
 |---|---|---|
 | Search Console `sc-domain:portlink.app` | `sites.list`, `sitemaps.list`, `searchAnalytics.query` | `webmasters.readonly` |
 | GA4 property `556318334` | `runReport` (sessions and key events per page) | `analytics.readonly` |
-| portlink.app | `GET /sitemap.xml` and every page in it (title, meta description, H1s, robots) | public |
+| portlink.app | `GET /sitemap.xml` and every page in it (title, meta description, headings, robots, main text) | public |
 | Google autocomplete | the seeds in `seo/config.json`, one call per seed | public |
 
 The token only carries read-only scopes, so Google refuses any write made with it. The self-test
@@ -42,6 +42,7 @@ property is not readable, 2 means no credential or a bad argument.
 | `striking` | a query ranking 8 to 20 with at least 20 impressions | strengthen the page that ranks: wording, a section, internal links |
 | `ctr` | click rate under half the usual rate for its position | rewrite title and meta description |
 | `cannibal` | one query split across pages, the second with at least 15 % of impressions | pick one page, point the others at it |
+| `wording` | an on-target phrase that one page's main text answers but its title, headings and description do not | put the phrase in that page's title, H1 or meta description (not a new page) |
 | `gap` | an on-target phrase buyers type that no page answers and we do not rank for | a new page or guide |
 | `technical` | missing, shared or overlong titles and descriptions, missing or repeated H1, noindex, non-200 | fix the page or drop it from the sitemap |
 
@@ -55,12 +56,31 @@ becomes a gap when it holds one of its product's `anchors`, one `relevance.inten
 endings ("tour" hits "tours", never "tourism"; "port" never "portal"); a trailing `*` matches any
 ending, for Norwegian compounds.
 
-**Coverage.** A phrase is answered when one page holds at least 70 % of its words in its title, H1,
-H2, meta description or URL slug, compared on stems and the `relevance.synonyms` map ("reservation"
-counts as "booking", "company" as "operator", "management" as "manage"). Body text is left out on purpose: the shared navigation
-and footer would make every page cover everything. On 09.12.2026 this cut 52 raw gaps to 14, none of
-them answered by an existing page. Tune the lists in the config, never in the script; the self-test
-checks both rules with real examples.
+**Coverage, in three steps.** Every on-target phrase is judged per page, never on the sum of pages, on
+stems and the `relevance.synonyms` map ("reservation" counts as "booking", "company" as "operator",
+"management" as "coordination", "project" as "task", "sale" as "deal", "ship" and "vessel" as "maritime").
+
+1. **Answered.** One page holds at least 70 % of the phrase's words in its title, H1, H2, meta
+   description or URL slug (`thresholds.gapCoverage`): nothing is reported.
+2. **`wording`.** Not answered by those fields, but one page's main text holds at least 70 %
+   (`thresholds.bodyCoverage`) of the words within about a paragraph of each other. The finding names that
+   page (the phrase's own product pages first, the home page last) and says to put the phrase in its title,
+   H1 or meta description. "Main text" is what sits inside `<main>` with header, nav, footer, aside, scripts
+   and styles cut out; the shared navigation and footer would otherwise make every page cover everything,
+   and words scattered over a long page do not make it answer a phrase.
+3. **`gap`.** Neither: a new page or guide.
+
+**Language.** Every `wording` and `gap` finding carries the phrase's language (`language`): the
+autocomplete language when it is not English, otherwise Norwegian when the phrase holds `æøå` or one of
+`relevance.norwegian`, else English. The digest prints it after the phrase, for example "(Norwegian)", and
+a Norwegian gap asks for Norwegian copy.
+
+On 09.12.2026 the first version cut 52 raw gaps to 14 by reading only title, headings, description and slug.
+Reading the main text as well moved the phrases an existing page already answers out of the gap list: 6
+gaps and 3 wording findings remain. The gaps are CRM vocabulary (no page says "CRM") and "port call
+process" (no page says it), plus two Norwegian phrases whose words the Norwegian Embark page does not use
+("turoperatører", "bookingsystem"). Tune the lists in the config, never in the script; the self-test checks
+every rule with examples modelled on live pages.
 
 ## The ledger: judging changes
 
@@ -88,7 +108,7 @@ Desktop scheduled task `portlink-seo-loop`, cron `0 7 * * 1,4` (Monday and Thurs
    site can answer truthfully. Nothing invented about the product; claims come from the product docs.
 4. Drafts the changes in Portlink's voice: titles, meta descriptions, H1s and landing-page wording,
    and new guide pages for gaps. Copy goes through the `humanize` pass and `check:copy-voice`; pages
-   use the design system only (CLAUDE.md rules #39 and #51), no page-local CSS. Every new locale
+   use the design system only (CLAUDE.md rules #39 and #51), no per-page CSS. Every new locale
    string goes through the i18n gate.
 5. Opens one pull request per batch as `portlink-app-factory` with the run digest and, per change,
    the finding it answers and the query it targets.

@@ -25,8 +25,11 @@
  *   striking   a query ranking 8 to 20 with impressions: one push can bring it to page one
  *   ctr        a query whose click rate is under half the usual rate for its position: rewrite title and meta
  *   cannibal   one query split across several pages: pick one page, point the others at it
+ *   wording    an on-target phrase that one page's main text answers but its title, headings and description
+ *              do not: put the phrase in that page's title, H1 or description (no new page)
  *   gap        an autocomplete phrase buyers type that no page answers and we do not rank for: an article
  *              (only on-target phrases: a product anchor plus an intent word and no noise word, see relevant())
+ *              wording and gap findings carry the phrase's language and the digest prints it
  *   technical  missing, duplicate or overlong titles and descriptions, missing or repeated H1, noindex, non-200
  * score = extra clicks over the period if the finding is fixed (striking: reaching position 3; ctr: reaching
  * the usual rate). Gaps have no volume source yet, so their score is null and they rank after scored items.
@@ -105,7 +108,12 @@ const has = (phrase, term) => {
 
 /** Strips common English endings so "systems", "operators", "tours" and "booking" meet their stems. */
 export const stem = (t) => {
-  for (const suf of ['ings', 'ing', 'ers', 'es', 's']) if (t.endsWith(suf) && t.length - suf.length >= 4) return t.slice(0, -suf.length)
+  for (const suf of ['ings', 'ing', 'ers', 'es', 's']) {
+    if (t.endsWith(suf) && t.length - suf.length >= 4) {
+      const r = t.slice(0, -suf.length)
+      return suf.startsWith('ing') && /([a-z])\1$/.test(r) && !/(ll|ss)$/.test(r) ? r.slice(0, -1) : r // shipping -> ship
+    }
+  }
   return t
 }
 const canon = (cfg) => { const syn = cfg.relevance?.synonyms ?? {}; return (t) => { const s = stem(t); return syn[t] ?? syn[s] ?? s } }
@@ -118,6 +126,19 @@ export function relevant(phrase, seed, product, cfg) {
   if ((rel.noise ?? []).some((t) => has(p, t))) return false
   const anchors = cfg.products[product]?.anchors ?? []
   return anchors.some((t) => has(p, t)) && (rel.intent ?? []).some((t) => has(p, t))
+}
+
+/**
+ * The page's own text: inside <main>, else inside <body>, else the whole document, with scripts, styles and the
+ * shared chrome (header, nav, footer, aside) cut out so the navigation never makes every page cover everything.
+ */
+export function mainText(html) {
+  const inner = html.match(/<main\b[^>]*>([\s\S]*)<\/main>/i)?.[1] ?? html.match(/<body\b[^>]*>([\s\S]*)<\/body>/i)?.[1] ?? html
+  const stripped = inner
+    .replace(/<(script|style|noscript|template|svg)\b[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<(header|nav|footer|aside)\b[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+  return decodeEntities(stripped).replace(/\s+/g, ' ').trim()
 }
 
 /** Pulls what ranking depends on out of one HTML page. */
@@ -133,6 +154,7 @@ export function parsePage(html) {
     h1: h1s,
     h2: [...html.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi)].map((m) => decodeEntities(m[1].replace(/<[^>]+>/g, '').trim())),
     words: (body.match(/[A-Za-zÀ-ÿ0-9]{2,}/g) ?? []).length,
+    main: mainText(html),
   }
 }
 function attr(html, tag, key, value, want) {
@@ -201,7 +223,7 @@ async function suggest(cfg, ep, fetchImpl, delayMs = 250) {
           list = JSON.parse(new TextDecoder(charset.trim()).decode(await res.arrayBuffer()))[1] ?? []
         }
       } catch { /* autocomplete is a hint, never a reason to fail the run */ }
-      for (const phrase of new Set([seed, ...list])) out.push({ product, seed, phrase: phrase.toLowerCase() })
+      for (const phrase of new Set([seed, ...list])) out.push({ product, seed, phrase: phrase.toLowerCase(), hl: cfg.autocomplete?.hl ?? 'en' })
       if (delayMs) await sleep(delayMs)
     }
   }
@@ -276,6 +298,17 @@ export function verdict(before, after) {
   return 'flat'
 }
 
+const LANGUAGE_NAMES = { en: 'English', nb: 'Norwegian', no: 'Norwegian', nn: 'Norwegian', sv: 'Swedish', da: 'Danish', de: 'German' }
+/** Language of a phrase: the autocomplete language when it is not English, else Norwegian when it holds a marker word or letter. */
+export function languageOf(phrase, hl, cfg) {
+  const code = (hl ?? 'en').toLowerCase().split('-')[0]
+  if (code !== 'en') return LANGUAGE_NAMES[code] ?? code
+  const p = phrase.toLowerCase()
+  if (/[æøå]/.test(p) || (cfg.relevance?.norwegian ?? []).some((t) => has(p, t))) return 'Norwegian'
+  return 'English'
+}
+const LANGUAGE_PREFIX = { Norwegian: '/nb/' }
+
 export function analyse(data, cfg) {
   const t = cfg.thresholds
   const findings = []
@@ -312,11 +345,21 @@ export function analyse(data, cfg) {
     }
   }
 
-  // Gaps: phrases buyers type that no page covers and we do not rank for on page two or better.
-  // A page covers a phrase through its title, headings, description and URL slug, compared on stems and synonyms.
-  // Body text is left out on purpose: the shared navigation and footer would make every page cover everything.
+  // Phrases buyers type, judged in three steps (best page wins, never the sum of pages; the phrase's own product pages first):
+  //  1. head fields (title, headings, description, URL slug) hold gapCoverage of its stems: answered, nothing to do;
+  //  2. else one page's MAIN text (inside <main>, never header, nav or footer: the shared chrome would make every
+  //     page cover everything) holds bodyCoverage of its stems: the page answers it but not where Google weighs
+  //     most, so a `wording` finding says to move the phrase into that page's title, H1 or description;
+  //  3. else no page answers it: a `gap`, a new page or guide.
+  // Stems and synonyms are compared in all steps. A phrase we already rank for on page two or better is skipped.
   const cn = canon(cfg)
-  const corpus = data.pages.filter((p) => p.status === 200).map((p) => ({ url: p.url, words: new Set(terms(`${p.title ?? ''} ${p.h1?.join(' ') ?? ''} ${p.h2?.join(' ') ?? ''} ${p.description ?? ''} ${basePath(p.url).replace(/[/-]+/g, ' ')}`).map(cn)) }))
+  const live = data.pages.filter((p) => p.status === 200)
+  const corpus = live.map((p) => ({
+    url: p.url,
+    words: new Set(terms(`${p.title ?? ''} ${p.h1?.join(' ') ?? ''} ${p.h2?.join(' ') ?? ''} ${p.description ?? ''} ${basePath(p.url).replace(/[/-]+/g, ' ')}`).map(cn)),
+    body: terms(p.main ?? '').map(cn),
+  }))
+  const bodyNeed = t.bodyCoverage ?? t.gapCoverage
   const ranked = new Set(data.rows.filter((r) => r.position != null && r.position <= 20).map((r) => r.query.toLowerCase()))
   const seen = new Set()
   for (const s of data.suggestions) {
@@ -325,10 +368,37 @@ export function analyse(data, cfg) {
     if (!relevant(s.phrase, s.seed, s.product, cfg)) continue
     const need = [...new Set(terms(s.phrase).map(cn))]
     if (!need.length) continue
-    const best = corpus.reduce((acc, p) => Math.max(acc, need.filter((w) => p.words.has(w)).length / need.length), 0)
-    if (best < t.gapCoverage) {
-      add({ kind: 'gap', url: null, product: s.product, query: s.phrase, seed: s.seed, coverage: r1(best), score: null,
-        action: `Write a page or guide that answers "${s.phrase}" for ${cfg.products[s.product]?.name ?? s.product} buyers, linked from the product page.` })
+    const share = (set) => need.filter((w) => set.has(w)).length / need.length
+    const best = corpus.reduce((acc, p) => Math.max(acc, share(p.words)), 0)
+    // Body: the terms must sit together (a window of about a paragraph), so a page that mentions "port" in one
+    // paragraph and "process" in another does not count as answering "port call process".
+    const win = need.length * 8 + 8, wanted = new Set(need)
+    const near = (tokens) => {
+      const inWin = new Map(); let have = 0, top = 0
+      for (let i = 0; i < tokens.length; i++) {
+        const add = tokens[i]
+        if (wanted.has(add)) { if (!inWin.get(add)) have++; inWin.set(add, (inWin.get(add) ?? 0) + 1) }
+        const out = tokens[i - win]
+        if (i >= win && wanted.has(out)) { inWin.set(out, inWin.get(out) - 1); if (!inWin.get(out)) have-- }
+        top = Math.max(top, have)
+        if (top === wanted.size) break
+      }
+      return top / need.length
+    }
+    if (best >= t.gapCoverage) continue
+    const language = languageOf(s.phrase, s.hl, cfg)
+    const prefer = LANGUAGE_PREFIX[language]
+    const answering = corpus
+      .map((p) => ({ url: p.url, share: near(p.body), own: productOf(p.url, cfg.products) === s.product, home: basePath(p.url) === '/', local: prefer ? new URL(p.url).pathname.startsWith(prefer) : !LOCALE.test(new URL(p.url).pathname) }))
+      .filter((p) => p.share >= bodyNeed)
+      .sort((a, b) => Number(b.own) - Number(a.own) || b.share - a.share || Number(a.home) - Number(b.home) || Number(b.local) - Number(a.local) || a.url.length - b.url.length)[0]
+    const where = cfg.products[s.product]?.name ?? s.product
+    if (answering) {
+      add({ kind: 'wording', url: answering.url, product: s.product, query: s.phrase, seed: s.seed, language, coverage: r1(best), bodyCoverage: r1(answering.share), score: null,
+        action: `Put "${s.phrase}" (${language}) in the title, H1 or meta description of ${basePath(answering.url)}: its text already answers it, its headline fields do not.` })
+    } else {
+      add({ kind: 'gap', url: null, product: s.product, query: s.phrase, seed: s.seed, language, coverage: r1(best), score: null,
+        action: `Write a page or guide in ${language} that answers "${s.phrase}" (${language}) for ${where} buyers, linked from the product page.` })
     }
   }
   for (const f of findings) if (f.kind === 'gap') f.product = f.product ?? 'other'
@@ -353,7 +423,7 @@ export function analyse(data, cfg) {
     if (urls.length > 1) add({ kind: 'technical', url: urls[0], issue: `title shared by ${urls.length} pages`, pages: urls.map(basePath), score: null, action: `Give each of ${urls.map(basePath).join(', ')} its own title (all read "${title}").` })
   }
 
-  const order = { striking: 0, ctr: 1, cannibal: 2, gap: 3, technical: 4 }
+  const order = { striking: 0, ctr: 1, cannibal: 2, wording: 3, gap: 4, technical: 5 }
   findings.sort((a, b) => (b.score ?? -1) - (a.score ?? -1) || order[a.kind] - order[b.kind])
   return findings
 }
@@ -404,7 +474,7 @@ export function markdown(run) {
     for (const j of run.judgements) out.push(`| ${j.summary ?? j.id} | ${j.url} | ${n(j.before?.clicks)} / ${j.after.clicks} | ${n(j.before?.position)} / ${n(j.after.position)} | ${j.verdict} |`)
     out.push('')
   }
-  const kinds = [['striking', 'Close to page one'], ['ctr', 'Seen but not clicked'], ['cannibal', 'Split between pages'], ['gap', 'Searches no page answers'], ['technical', 'Technical']]
+  const kinds = [['striking', 'Close to page one'], ['ctr', 'Seen but not clicked'], ['cannibal', 'Split between pages'], ['wording', 'Answered in the text, not in the title'], ['gap', 'Searches no page answers'], ['technical', 'Technical']]
   for (const [k, title] of kinds) {
     const list = run.findings.filter((f) => f.kind === k)
     if (!list.length) continue
@@ -496,7 +566,7 @@ async function selftest() {
   const SITE = cfg.gscSite
   const seen = []
   let mode = 'data'
-  const page = (title, desc, h1s, extra = '') => `<html><head><title>${title}</title>${desc ? `<meta name="description" content="${desc}">` : ''}${extra}</head><body>${h1s.map((h) => `<h1>${h}</h1>`).join('')}<p>words here</p></body></html>`
+  const page = (title, desc, h1s, extra = '', body = '<p>words here</p>') => `<html><head><title>${title}</title>${desc ? `<meta name="description" content="${desc}">` : ''}${extra}</head><body><header><nav>Platform Wheelhouse CRM pipeline Embark</nav></header><main>${h1s.map((h) => `<h1>${h}</h1>`).join('')}${body}</main><footer>CRM pipeline sales deals</footer></body></html>`
   const server = createServer(async (req, res) => {
     let raw = ''
     for await (const c of req) raw += c
@@ -511,13 +581,13 @@ async function selftest() {
       if (!ok || claims.scope !== SCOPES) return send(400, { error: 'invalid_grant' })
       return send(200, { access_token: 'tok' })
     }
-    if (path === '/suggest') { const q = u.searchParams.get('q'); return send(200, JSON.stringify([q, [`${q} norway`, ...(q.includes('crm') ? ['maritime crm software', 'maritime crm salary', 'crm maritime ventures ltd', 'maritime task management'] : ['company travel booking system', 'is tour operator a travel agent', 'overbooking tours', 'tour operator reservation systems', 'tour company booking software'])]])) }
+    if (path === '/suggest') { const q = u.searchParams.get('q'); return send(200, JSON.stringify([q, [`${q} norway`, ...(q.includes('crm') ? ['maritime crm software', 'maritime crm salary', 'crm maritime ventures ltd', 'maritime task management', 'maritime sales pipeline software'] : ['bookingsystem for turoperatører', 'company travel booking system', 'is tour operator a travel agent', 'overbooking tours', 'tour operator reservation systems', 'tour company booking software'])]])) }
     if (path === '/site/sitemap.xml') return send(200, `<urlset>${['/', '/embark/', '/zh-Hans/embark/', '/embark/guides/avoid-overbooking-boat-tours/', '/wheelhouse/', '/gone/'].map((p) => `<url><loc>https://portlink.app${p}</loc></url>`).join('')}</urlset>`, 'application/xml')
     if (path === '/site/') return send(200, page('Portlink', 'Portlink connects port calls, excursion operations and the work around them for cruise lines.', ['Maritime work, connected.']), 'text/html')
     if (path === '/site/embark/') return send(200, page('Embark · Tour operator booking system with quay check-in for small boat operators', null, ['Bookings meet the quay', 'Second']), 'text/html')
     if (path === '/site/embark/guides/avoid-overbooking-boat-tours/') return send(200, page('How to stop overbooking your boat trips', 'A guide for small boat operators on capacity, holds and waitlists so a sailing never sells more seats than it has.', ['Stop overbooking']), 'text/html')
     if (path === '/site/zh-Hans/embark/') return send(200, page('Embark', null, []), 'text/html')
-    if (path === '/site/wheelhouse/') return send(200, page('Portlink', 'Manage maritime tasks, timelines and commercial deals in one workspace, inside Portlink Platform.', ['Boards tied to the call']), 'text/html')
+    if (path === '/site/wheelhouse/') return send(200, page('Portlink', 'Manage maritime tasks, timelines and commercial deals in one workspace, inside Portlink Platform.', ['Boards tied to the call'], '', '<h2>Follow commercial work</h2><p>Keep every maritime sales pipeline and deal next to the port call.</p>'), 'text/html')
     if (path === '/site/gone/') return send(404, 'no', 'text/html')
     if (req.headers.authorization !== 'Bearer tok') return send(401, { error: { message: 'no bearer' } })
     if (path === '/gsc/sites') return send(200, { siteEntry: mode === 'hidden' ? [] : [{ siteUrl: SITE, permissionLevel: 'siteOwner' }] })
@@ -563,6 +633,12 @@ async function selftest() {
     check('ctr: position 1.3 at 1 % click rate is a rewrite', kind('ctr').some((f) => f.query === 'portlink' && f.url === 'https://portlink.app/'), JSON.stringify(kind('ctr')))
     check('cannibal: one query on two different pages is flagged', kind('cannibal').some((f) => f.query === 'shorex software' && f.pages.length === 2), JSON.stringify(kind('cannibal')))
     check('gap: "maritime crm software" has no page and is an article candidate', kind('gap').some((f) => f.query === 'maritime crm software' && f.product === 'wheelhouse'), JSON.stringify(kind('gap')))
+    const wording = kind('wording')
+    check('wording: a phrase only the page body answers names that page, not a new article', wording.some((f) => f.query === 'maritime sales pipeline software' && f.url === 'https://portlink.app/wheelhouse/' && f.language === 'English' && /title, H1 or meta description of \/wheelhouse\//.test(f.action)) && !kind('gap').some((f) => f.query === 'maritime sales pipeline software'), JSON.stringify(wording))
+    check('gap: CRM appears only in the shared header and footer, so it stays a gap (chrome is not page text)', kind('gap').some((f) => f.query === 'maritime crm software') && !wording.some((f) => f.query === 'maritime crm software'))
+    check('language: a Norwegian phrase is labelled Norwegian in the finding and in the digest', kind('gap').some((f) => f.query === 'bookingsystem for turoperatører' && f.language === 'Norwegian' && f.action.includes('(Norwegian)')) && markdown(r).includes('(Norwegian)') && kind('gap').filter((f) => f.query === 'maritime crm software').every((f) => f.language === 'English'), JSON.stringify(kind('gap')))
+    check('mainText drops header, nav, footer, aside, scripts; falls back to body without <main>', mainText('<body><nav>menu</nav><main><p>alpha</p><aside>side</aside><script>x()</script></main><footer>foot</footer></body>') === 'alpha' && mainText('<body><header>h</header><p>beta</p><footer>f</footer></body>') === 'beta')
+    check('stem: shipping meets ship, booking meets book', stem('shipping') === 'ship' && stem('booking') === 'book' && stem('ships') === 'ship')
     check('gap: a phrase the embark title covers is not a gap', !kind('gap').some((f) => f.query === 'tour operator booking system'), JSON.stringify(kind('gap')))
     const gaps = kind('gap').map((f) => f.query)
     check('gap relevance: off-target phrases (no anchor, consumer questions, jobs) never become article work', !['company travel booking system', 'is tour operator a travel agent', 'maritime crm salary', 'crm maritime ventures ltd'].some((q) => gaps.includes(q)) && relevant('online reservation software for tour operators', 'x', 'embark', cfg) && relevant('booking system båtturer', 'x', 'embark', cfg) && !relevant('support crm', 'x', 'platform', cfg), JSON.stringify(gaps))

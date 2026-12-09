@@ -91,7 +91,7 @@
     }
   },
   "relevance": {
-    "_doc": "A non-seed autocomplete phrase becomes a gap only if it holds one of its product's anchors AND one intent word, and no noise word. Terms match whole words with English plural and -ing endings (\"tour\" hits \"tours\", never \"tourism\"); a trailing * matches any ending, for Norwegian compounds. Coverage of a phrase by a page uses stems plus the synonyms below, over title, H1, H2, meta description and URL slug. Seeds always count.",
+    "_doc": "A non-seed autocomplete phrase becomes a gap only if it holds one of its product's anchors AND one intent word, and no noise word. Terms match whole words with English plural and -ing endings (\"tour\" hits \"tours\", never \"tourism\"); a trailing * matches any ending, for Norwegian compounds. Coverage of a phrase by a page uses stems plus the synonyms below: first over title, H1, H2, meta description and URL slug (answered), then over the page's main text within about a paragraph (a wording finding, not a gap). norwegian lists marker words that label a phrase Norwegian. Seeds always count.",
     "intent": [
       "system",
       "software",
@@ -133,18 +133,32 @@
       "free download",
       "organisation"
     ],
+    "norwegian": [
+      "bookingsystem",
+      "turoperat*",
+      "båt*",
+      "reiseliv*",
+      "avgang*",
+      "og",
+      "til",
+      "med"
+    ],
     "synonyms": {
       "reservation": "book",
       "bookingsystem": "book",
       "company": "operator",
       "marine": "maritime",
       "shorex": "excursion",
-      "vessel": "ship",
-      "management": "manage",
-      "managing": "manage",
-      "managed": "manage",
+      "vessel": "maritime",
+      "ship": "maritime",
+      "project": "task",
+      "sale": "deal",
+      "management": "coordination",
+      "managing": "coordination",
+      "managed": "coordination",
       "coordinate": "coordination",
-      "coordinating": "coordination"
+      "coordinating": "coordination",
+      "manage": "coordination"
     }
   },
   "thresholds": {
@@ -156,6 +170,7 @@
     "lowCtrFactor": 0.5,
     "cannibalShare": 0.15,
     "gapCoverage": 0.7,
+    "bodyCoverage": 0.7,
     "titleMax": 60,
     "descriptionMin": 70,
     "descriptionMax": 160,

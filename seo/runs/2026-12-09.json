@@ -1,6 +1,6 @@
 {
   "schema": "portlink.seo-run/1",
-  "generatedAt": "2026-12-09T14:25:48.838Z",
+  "generatedAt": "2026-12-09T17:03:52.594Z",
   "site": "sc-domain:portlink.app",
   "serviceAccount": "seo-agent@portlink-seo-agent.iam.gserviceaccount.com",
   "permissionLevel": "siteOwner",
@@ -61,7 +61,7 @@
       },
       "sessions": 0,
       "keyEvents": 0,
-      "findings": 7
+      "findings": 3
     },
     "platform": {
       "search": {
@@ -78,7 +78,7 @@
       },
       "sessions": 6,
       "keyEvents": 0,
-      "findings": 8
+      "findings": 7
     },
     "other": {
       "search": {
@@ -111,14 +111,51 @@
   "suggestionsRead": 74,
   "findings": [
     {
+      "product": "platform",
+      "kind": "wording",
+      "url": "https://portlink.app/",
+      "query": "port call management software",
+      "seed": "port call software",
+      "language": "English",
+      "coverage": 0.7,
+      "bodyCoverage": 1,
+      "score": null,
+      "action": "Put \"port call management software\" (English) in the title, H1 or meta description of /: its text already answers it, its headline fields do not."
+    },
+    {
+      "product": "platform",
+      "kind": "wording",
+      "url": "https://portlink.app/customers/vela-nordic/",
+      "query": "shore excursion management software",
+      "seed": "shore excursion management software",
+      "language": "English",
+      "coverage": 0.7,
+      "bodyCoverage": 1,
+      "score": null,
+      "action": "Put \"shore excursion management software\" (English) in the title, H1 or meta description of /customers/vela-nordic/: its text already answers it, its headline fields do not."
+    },
+    {
+      "product": "platform",
+      "kind": "wording",
+      "url": "https://portlink.app/",
+      "query": "port call coordination",
+      "seed": "port call coordination",
+      "language": "English",
+      "coverage": 0.7,
+      "bodyCoverage": 1,
+      "score": null,
+      "action": "Put \"port call coordination\" (English) in the title, H1 or meta description of /: its text already answers it, its headline fields do not."
+    },
+    {
       "product": "embark",
       "kind": "gap",
       "url": null,
       "query": "bookingsystem for turoperatører",
       "seed": "bookingsystem for turoperatører",
+      "language": "Norwegian",
       "coverage": 0.5,
       "score": null,
-      "action": "Write a page or guide that answers \"bookingsystem for turoperatører\" for Embark buyers, linked from the product page."
+      "action": "Write a page or guide in Norwegian that answers \"bookingsystem for turoperatører\" (Norwegian) for Embark buyers, linked from the product page."
     },
     {
       "product": "embark",
@@ -126,9 +163,10 @@
       "url": null,
       "query": "booking system båtturer",
       "seed": "booking system båtturer",
+      "language": "Norwegian",
       "coverage": 0.5,
       "score": null,
-      "action": "Write a page or guide that answers \"booking system båtturer\" for Embark buyers, linked from the product page."
+      "action": "Write a page or guide in Norwegian that answers \"booking system båtturer\" (Norwegian) for Embark buyers, linked from the product page."
     },
     {
       "product": "wheelhouse",
@@ -136,9 +174,10 @@
       "url": null,
       "query": "maritime crm",
       "seed": "maritime crm",
+      "language": "English",
       "coverage": 0.5,
       "score": null,
-      "action": "Write a page or guide that answers \"maritime crm\" for Wheelhouse buyers, linked from the product page."
+      "action": "Write a page or guide in English that answers \"maritime crm\" (English) for Wheelhouse buyers, linked from the product page."
     },
     {
       "product": "wheelhouse",
@@ -146,9 +185,10 @@
       "url": null,
       "query": "what is crm in shipping",
       "seed": "maritime crm",
-      "coverage": 0,
+      "language": "English",
+      "coverage": 0.5,
       "score": null,
-      "action": "Write a page or guide that answers \"what is crm in shipping\" for Wheelhouse buyers, linked from the product page."
+      "action": "Write a page or guide in English that answers \"what is crm in shipping\" (English) for Wheelhouse buyers, linked from the product page."
     },
     {
       "product": "wheelhouse",
@@ -156,59 +196,10 @@
       "url": null,
       "query": "ship agency crm",
       "seed": "ship agency crm",
+      "language": "English",
       "coverage": 0.7,
       "score": null,
-      "action": "Write a page or guide that answers \"ship agency crm\" for Wheelhouse buyers, linked from the product page."
-    },
-    {
-      "product": "wheelhouse",
-      "kind": "gap",
-      "url": null,
-      "query": "maritime project management software",
-      "seed": "maritime project management software",
-      "coverage": 0.7,
-      "score": null,
-      "action": "Write a page or guide that answers \"maritime project management software\" for Wheelhouse buyers, linked from the product page."
-    },
-    {
-      "product": "wheelhouse",
-      "kind": "gap",
-      "url": null,
-      "query": "marine project management software",
-      "seed": "maritime project management software",
-      "coverage": 0.7,
-      "score": null,
-      "action": "Write a page or guide that answers \"marine project management software\" for Wheelhouse buyers, linked from the product page."
-    },
-    {
-      "product": "wheelhouse",
-      "kind": "gap",
-      "url": null,
-      "query": "shipping sales pipeline",
-      "seed": "shipping sales pipeline",
-      "coverage": 0.3,
-      "score": null,
-      "action": "Write a page or guide that answers \"shipping sales pipeline\" for Wheelhouse buyers, linked from the product page."
-    },
-    {
-      "product": "wheelhouse",
-      "kind": "gap",
-      "url": null,
-      "query": "maritime project management",
-      "seed": "maritime task management",
-      "coverage": 0.7,
-      "score": null,
-      "action": "Write a page or guide that answers \"maritime project management\" for Wheelhouse buyers, linked from the product page."
-    },
-    {
-      "product": "platform",
-      "kind": "gap",
-      "url": null,
-      "query": "port call management software",
-      "seed": "port call software",
-      "coverage": 0.7,
-      "score": null,
-      "action": "Write a page or guide that answers \"port call management software\" for Portlink Platform buyers, linked from the product page."
+      "action": "Write a page or guide in English that answers \"ship agency crm\" (English) for Wheelhouse buyers, linked from the product page."
     },
     {
       "product": "platform",
@@ -216,39 +207,10 @@
       "url": null,
       "query": "port call process",
       "seed": "port call software",
+      "language": "English",
       "coverage": 0.7,
       "score": null,
-      "action": "Write a page or guide that answers \"port call process\" for Portlink Platform buyers, linked from the product page."
-    },
-    {
-      "product": "platform",
-      "kind": "gap",
-      "url": null,
-      "query": "shipping agent software platform",
-      "seed": "port agent software",
-      "coverage": 0.7,
-      "score": null,
-      "action": "Write a page or guide that answers \"shipping agent software platform\" for Portlink Platform buyers, linked from the product page."
-    },
-    {
-      "product": "platform",
-      "kind": "gap",
-      "url": null,
-      "query": "shore excursion management software",
-      "seed": "shore excursion management software",
-      "coverage": 0.7,
-      "score": null,
-      "action": "Write a page or guide that answers \"shore excursion management software\" for Portlink Platform buyers, linked from the product page."
-    },
-    {
-      "product": "platform",
-      "kind": "gap",
-      "url": null,
-      "query": "port call coordination",
-      "seed": "port call coordination",
-      "coverage": 0.7,
-      "score": null,
-      "action": "Write a page or guide that answers \"port call coordination\" for Portlink Platform buyers, linked from the product page."
+      "action": "Write a page or guide in English that answers \"port call process\" (English) for Portlink Platform buyers, linked from the product page."
     },
     {
       "product": "embark",

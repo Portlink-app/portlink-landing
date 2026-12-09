@@ -1,8 +1,9 @@
 # portlink.app article plan from the SEO engine
 
-Drafted 09.12.2026 from the engine's first real run (`seo/runs/2026-12-09.md`: 14 content gaps after
-the relevance and coverage filters, 34 technical findings). The loop in `docs/SEO-ENGINE.md` follows
-this plan; the engine's later runs update it.
+Drafted 09.12.2026 and rebuilt the same day on the fixed engine's real run (`seo/runs/2026-12-09.md` on
+`main`: 14 content gaps, 1 wording finding, 31 technical findings, 257 pages crawled). An earlier draft
+rested on a pre-fix run with a different gap list; none of its pieces carry over unchecked. The loop in
+`docs/SEO-ENGINE.md` follows this plan; the engine's later runs update it.
 
 ## What this rests on
 
@@ -26,41 +27,68 @@ this plan; the engine's later runs update it.
   (translated seeds, `hl` per language), so gaps in German or Spanish are found the same way as
   English ones.
 
-## The 14 gaps, grouped into one piece per search intent
+## 14 gaps and 1 wording finding, grouped into 11 pieces by search intent
 
-| # | Piece | Type | Gaps it answers | Product |
-|---|---|---|---|---|
-| 1 | The cruise port call, step by step: who does what before, during and after a call | pillar guide | port call process, port call management software | Platform |
-| 2 | Port call coordination page wording: title, H1 and description name "port call coordination" | wording | port call coordination | Platform |
-| 3 | Software for port and shipping agents: what the agent's side of a call needs | supporting guide (links to 1) | shipping agent software platform | Platform |
-| 4 | Running shore excursions from the cruise line's side | supporting guide (links to 1, and to Embark's guide for operators) | shore excursion management software | Platform |
-| 5 | CRM for ship agencies and maritime companies, and what CRM means in shipping | pillar guide | maritime crm, ship agency crm, what is crm in shipping | Wheelhouse |
-| 6 | A sales pipeline for shipping and port services | supporting guide (links to 5) | shipping sales pipeline | Wheelhouse |
-| 7 | Project and task management for maritime teams | supporting guide (links to 5) | maritime project management (software), marine project management software | Wheelhouse |
-| 8 | Norwegian Embark guide and page wording carry "bookingsystem for turoperatører" and "båtturer" (the existing booking-system guide, translated, plus the page title) | translation and wording | bookingsystem for turoperatører, booking system båtturer | Embark |
+Each closest page was read before deciding. A gap becomes a new guide only when no live page answers
+it. Where a live page already holds the content and only misses the words, the piece is a wording
+change on that page, never a second page on the same topic.
 
-Five new guides, two wording changes and one guide system for two more products, then every guide
-(the 8 existing Embark guides included) in all 25 languages.
+| # | Piece | Type | Gaps it answers | Product | Batch |
+|---|---|---|---|---|---|
+| 1 | How a cruise port call runs and is coordinated: who does what before, during and after a call | pillar guide | port call process; port call coordination | Platform | 1 |
+| 2 | `/platform/` title, H1 and description name "port call management software" and "cruise port call management" | wording | port call management software; cruise port call management | Platform | 1 |
+| 3 | Software for ship and shipping agents: what the agent's side of a call needs | supporting guide (links to 1) | ship agent software and shipping agent software platform (one gap, two phrases) | Platform | 3 |
+| 4 | Managing shore excursions from the cruise line and DMC side | supporting guide (links to 1, to Embark's DMC help page and to the shore excursion guide) | shore excursion management software | Platform | 3 |
+| 5 | CRM for ship agencies and maritime companies, and what CRM means in shipping | pillar guide | maritime crm; what is crm in shipping; ship agency crm | Wheelhouse | 2 |
+| 6 | A sales pipeline for shipping and port services | supporting guide (links to 5) | shipping sales pipeline | Wheelhouse | 2 |
+| 7 | What a booking system for tour guides needs: rosters, languages, private and group departures | new guide (links to the assign guides help page) | tour guide booking system | Embark | 3 |
+| 8 | `/embark/for/rib-boat-tours/` title and H1 say "RIB safari booking system" | wording | rib safari booking system | Embark | 1 |
+| 9 | `/embark/guides/sell-shore-excursions-to-cruise-passengers/` title, H1 and description say "cruise ship tour booking" (also cuts its 233 character description) | wording | cruise ship tour booking | Embark | 2 |
+| 10 | The existing RIB and boat tour booking system guide in Norwegian, title carrying "booking system båtturer" | translation through the Language Hub | booking system båtturer | Embark | 4 |
+| 11 | `/nb/embark/` title, H1 or description carry "bookingsystem for turoperatører" | wording (Norwegian strings through the Language Hub) | the wording finding, no gap | Embark | 4 |
 
-## Not all at once: three batches, a few days apart
+Counts: 14 gaps into 11 pieces; the wording finding is piece 11 and answers no gap, so 15 findings in
+all. Six new guides (1, 3, 4, 5, 6, 7), four wording changes (2, 8, 9, 11) and one translation (10).
+Plus one guide system for two more products, then every guide (the 8 existing Embark guides included) in
+all 25 languages.
+
+Why these are wording, not new pages:
+
+- **Pieces 2, 8, 9:** `/platform/` answers 2 of 3 and 3 of 4 words of the port call management
+  phrases; `/embark/for/` (whose RIB page is `/embark/for/rib-boat-tours/`, already about RIB safari
+  operators) answers 2 of 3 words of "rib safari booking system", and the live "What a RIB or boat tour
+  booking system needs" guide already covers the buyer's checklist; the shore excursion guide answers
+  2 of 4 words of "cruise ship tour booking" and is exactly the cruise passenger topic. A new page
+  on any of them would duplicate a live one.
+- **Piece 4 is still a guide:** the live page nearest it, `/embark/help/cruise/answer-dmc-requests-from-portlink/`,
+  is the operator answering a DMC's request in Embark. Managing shore excursions as the buyer is a
+  different reader and a different product, so it links to that page instead of repeating it.
+- **Piece 10 is not a new Norwegian page:** it is the live guide translated, so no second Norwegian
+  guide on the same topic exists.
+
+Dropped from the earlier draft: "maritime project management", which the current run no longer
+reports. It returns only if a later run finds it.
+
+## Not all at once: batches of at most 3 pieces, a few days apart
 
 Recommended over shipping everything together, because:
 
-- **Each piece needs real product facts and a founder's read.** Five long guides in one pull
-  request is a review nobody does well; two or three is.
+- **Each piece needs real product facts and a founder's read.** Six long guides in one pull request is
+  a review nobody does well; three is the loop's limit.
 - **Judging needs separable changes.** The ledger judges each change on a 28-day window. Pieces
   shipped days apart can be told apart in Search Console; a single drop cannot.
 - **Nothing is lost by the spacing.** The property has no ranking history yet, so there is no
   traffic to protect and no deadline.
 
-| Batch | Loop run | Pieces | Why first |
+| Batch | Loop run | Pieces | Why this order |
 |---|---|---|---|
-| 0 | Thu 10.12.2026 | guides through the Language Hub with per-locale indexing; the engine reads seeds and autocomplete per language | every later piece then ships in all languages at once |
-| 1 | Mon 14.12.2026 | guide system for Platform and Wheelhouse, piece 1 (pillar), 2 and 8, plus the 8 existing Embark guides translated | the main buyer, the cheapest wins, and guides that are already approved |
-| 2 | Thu 17.12.2026 | piece 5 (pillar) and 6 | Wheelhouse gets its hub before its supporting pages |
-| 3 | Mon 21.12.2026 | pieces 3, 4 and 7 | supporting guides, once both pillars exist to link to |
+| 0 | Thu 10.12.2026 | guides through the Language Hub with per-locale indexing; the engine reads seeds and autocomplete per language | every later piece then ships in all languages at once; not a content piece |
+| 1 | Mon 14.12.2026 | 1, 2 and 8, with the guide system generalised to Platform and Wheelhouse and the 8 existing Embark guides translated | the main buyer, the pillar the supporting guides link to, and the cheapest wording wins |
+| 2 | Thu 17.12.2026 | 5, 6 and 9 | Wheelhouse gets its hub with its supporting page, plus one wording win |
+| 3 | Mon 21.12.2026 | 3, 4 and 7 | supporting guides, once both pillars exist to link to |
+| 4 | Mon 28.12.2026 | 10 and 11 | Norwegian pieces, after the Hub's quality gate for Norwegian has run on the translated guides |
 
-After batch 3 the loop goes back to the engine's findings: striking-distance and click-rate fixes
+After batch 4 the loop goes back to the engine's findings: striking-distance and click-rate fixes
 once Search Console has data, and new gaps as they appear. At most 3 pieces per batch.
 
 ## How each batch ships

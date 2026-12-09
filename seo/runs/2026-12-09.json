@@ -1,6 +1,6 @@
 {
   "schema": "portlink.seo-run/1",
-  "generatedAt": "2026-12-09T17:26:08.334Z",
+  "generatedAt": "2026-12-09T17:28:25.045Z",
   "site": "sc-domain:portlink.app",
   "serviceAccount": "seo-agent@portlink-seo-agent.iam.gserviceaccount.com",
   "permissionLevel": "siteOwner",
@@ -146,11 +146,11 @@
       "language": "English",
       "coverage": 0.7,
       "nearest": {
-        "url": "https://portlink.app/embark/help/",
+        "url": "https://portlink.app/embark/help/selling-online/add-the-booking-widget-to-your-website/",
         "share": 0.7
       },
       "score": null,
-      "action": "Write a page or guide in English that answers \"tour guide booking system\" (English) for Embark buyers, linked from the product page. Closest page today: /embark/help/, which answers only 2 of its 3 words."
+      "action": "Write a page or guide in English that answers \"tour guide booking system\" (English) for Embark buyers, linked from the product page. Closest page today: /embark/help/selling-online/add-the-booking-widget-to-your-website/, which answers only 2 of its 3 words."
     },
     {
       "product": "embark",
@@ -169,11 +169,11 @@
       "language": "English",
       "coverage": 0.7,
       "nearest": {
-        "url": "https://portlink.app/embark/for/",
+        "url": "https://portlink.app/embark/guides/rib-and-boat-tour-booking-system/",
         "share": 0.7
       },
       "score": null,
-      "action": "Write a page or guide in English that answers \"rib safari booking system\" (English) for Embark buyers, linked from the product page. Closest page today: /embark/for/, which answers only 2 of its 3 words."
+      "action": "Write a page or guide in English that answers \"rib safari booking system\" (English) for Embark buyers, linked from the product page. Closest page today: /embark/guides/rib-and-boat-tour-booking-system/, which answers only 2 of its 3 words."
     },
     {
       "product": "embark",

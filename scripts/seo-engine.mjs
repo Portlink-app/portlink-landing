@@ -516,10 +516,10 @@ export function analyse(data, cfg) {
     const answering = scored
       .map((x) => ({ url: x.p.url, share: x.body, own: x.p.product === s.product, home: basePath(x.p.url) === '/' }))
       .filter((p) => p.share >= bodyNeed)
-      .sort((a, b) => Number(b.own) - Number(a.own) || b.share - a.share || Number(a.home) - Number(b.home) || a.url.length - b.url.length)[0]
+      .sort((a, b) => Number(b.own) - Number(a.own) || b.share - a.share || Number(a.home) - Number(b.home) || b.url.length - a.url.length)[0] // on a tie the deeper, more specific page beats its hub
     const near = scored
       .map((x) => ({ url: x.p.url, share: Math.max(x.head, x.body), head: x.head, body: x.body, own: x.p.product === s.product, home: basePath(x.p.url) === '/' }))
-      .sort((a, b) => b.share - a.share || Number(b.own) - Number(a.own) || (b.head + b.body) - (a.head + a.body) || Number(a.home) - Number(b.home) || a.url.length - b.url.length)[0]
+      .sort((a, b) => b.share - a.share || Number(b.own) - Number(a.own) || (b.head + b.body) - (a.head + a.body) || Number(a.home) - Number(b.home) || b.url.length - a.url.length)[0] // on a tie the deeper, more specific page beats its hub
     const needKey = [...need].sort().join(' ')
     const bucket = answering ? wordings : gaps
     const key = answering ? `${answering.url}|${needKey}` : `${s.product}|${code}|${needKey}`

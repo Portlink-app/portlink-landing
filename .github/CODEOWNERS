@@ -11,3 +11,9 @@
 /scripts/check-controls-live.mjs @Bakke-Co @Nautiqs
 /.claude/skills/design-system/ @Bakke-Co @Nautiqs
 /.github/workflows/ci.yml @Bakke-Co @Nautiqs
+
+# Source-first token receiver and its verification contract.
+/scripts/sync-portlink-tokens.mjs @Bakke-Co @Nautiqs
+/scripts/token-sync*.mjs @Bakke-Co @Nautiqs
+/.github/workflows/sync-portlink-tokens.yml @Bakke-Co @Nautiqs
+/docs/TOKEN_SYNC.md @Bakke-Co @Nautiqs

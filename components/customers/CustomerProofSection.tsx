@@ -54,12 +54,12 @@ export default function CustomerProofSection() {
               height={VELA_NORDIC.logos.white.height}
               className="cs-vela-logo cs-vela-logo--compact"
             />
-            <p className="cs-meta-line">
-              {VELA_NORDIC.partnerStatus} · {VELA_NORDIC.location}
-            </p>
           </div>
 
           <h2 id="customer-proof-title">{VELA_NORDIC.homeProof.heading}</h2>
+          <p className="cs-meta-line">
+            {VELA_NORDIC.partnerStatus} · {VELA_NORDIC.location}
+          </p>
 
           <blockquote className="cp-home-quote">
             &ldquo;{VELA_NORDIC.testimonial.pullQuote}&rdquo;

@@ -35,6 +35,7 @@ function fixture() {
   cpSync(join(WEB, "vendor/portlink-tokens"), join(source, "packages/portlink-tokens"), { recursive: true });
   mkdirSync(join(source, "scripts/lib"), { recursive: true });
   cpSync(join(SOURCE, "scripts/lib/sync-portlink-tokens.mjs"), join(source, "scripts/lib/sync-portlink-tokens.mjs"));
+  cpSync(join(SOURCE, "scripts/lib/publish-portlink-tokens.mjs"), join(source, "scripts/lib/publish-portlink-tokens.mjs"));
   const pkg = join(source, "packages/portlink-tokens");
   const version = JSON.parse(readFileSync(join(pkg, "package.json"), "utf8")).version;
   const digest = sha(readFileSync(join(pkg, "CHECKSUMS.txt")));
@@ -182,4 +183,33 @@ test("same release repairs stale committed CSS and passes real parity afterwards
   const r = f.run(); assert.equal(r.status, 0, r.stderr); assert.match(r.stdout, /\nchanged\n$/);
   assert.doesNotMatch(readFileSync(css, "utf8"), /--ds-canvas:\s*magenta;/);
   execFileSync(process.execPath, [join(f.web, "scripts/check-ds-version.mjs")], { cwd: f.web, stdio: "pipe" });
+});
+
+
+test("real receiver preserves an existing reviewed branch through shared publication", (t) => {
+  const f = fixture(); t.after(() => rmSync(f.root, { recursive: true, force: true }));
+  git(f.repo, "branch", "-M", "main"); git(f.repo, "config", "core.hooksPath", "/dev/null");
+  const remote = join(f.root, "remote.git"); git(f.root, "init", "--bare", "-q", remote);
+  git(f.repo, "remote", "add", "origin", remote); git(f.repo, "push", "origin", "main");
+  const branch = "chore/fixture-tokens", botName = "fixture-tokens-bot";
+  const action = (repo, mode) => {
+    const result = spawnSync(process.execPath, [join(repo, "scripts/sync-portlink-tokens.mjs"), f.source, mode], {
+      cwd: repo, encoding: "utf8", env: { ...process.env, BRANCH: branch, BOT_NAME: botName },
+    });
+    assert.equal(result.status, 0, result.stderr); return result.stdout;
+  };
+  assert.match(action(f.repo, "--prepare-branch"), /pending=false/);
+  const generator = join(f.web, "scripts/tokens-d14.mjs");
+  writeFileSync(generator, readFileSync(generator, "utf8").replace(/const PORTLINK_COMMIT = "[a-f0-9]+"/, 'const PORTLINK_COMMIT = "bbbbbbbbb"'));
+  execFileSync(process.execPath, [generator], { cwd: f.web, stdio: "pipe" });
+  git(f.repo, "add", "."); git(f.repo, "commit", "-qm", "generated token provenance");
+  action(f.repo, "--publish-branch");
+  write(join(f.repo, "reviewer-note"), "preserved review");
+  git(f.repo, "add", "reviewer-note"); git(f.repo, "-c", "user.name=Reviewer", "commit", "-qm", "review note"); git(f.repo, "push", "origin", branch);
+  const reviewed = git(f.repo, "rev-parse", "HEAD"), next = join(f.root, "next");
+  git(f.root, "clone", "-q", "-b", "main", remote, next); git(next, "config", "core.hooksPath", "/dev/null");
+  assert.match(action(next, "--prepare-branch"), /pending=true/);
+  assert.equal(readFileSync(join(next, "reviewer-note"), "utf8"), "preserved review");
+  action(next, "--publish-branch");
+  assert.equal(git(remote, "rev-parse", `refs/heads/${branch}`), reviewed);
 });

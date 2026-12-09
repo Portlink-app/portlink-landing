@@ -7,8 +7,8 @@ are pending. The installed release remains 3.1.0; this change does not invent a 
 ## Source map and contract
 
 The canonical source is `Portlink-app/portlink-platform`. One checkout supplies
-`packages/portlink-tokens/`, `src/design-system/package-releases.json` and
-`scripts/lib/sync-portlink-tokens.mjs`. Landing's thin `scripts/sync-portlink-tokens.mjs` adapter
+`packages/portlink-tokens/`, `src/design-system/package-releases.json` and the two shared helpers
+`scripts/lib/sync-portlink-tokens.mjs` and `scripts/lib/publish-portlink-tokens.mjs`. Landing's thin `scripts/sync-portlink-tokens.mjs` adapter
 names four local paths and invokes that shared transaction:
 
 | Path | Existing responsibility |
@@ -51,7 +51,7 @@ required by this repository's publication contract.
 
 Standard public CI runs `node --test scripts/token-sync-adapter.test.mjs`, which needs no private
 source. The receiver runs `PORTLINK_SYNC_SOURCE=<canonical-checkout> node --test scripts/token-sync.test.mjs`
-after its authenticated checkout. Those nine integration cases use Landing's actual generator,
+after its authenticated checkout. Those ten integration cases use Landing's actual generator,
 parity checker and reviewed verifier in disposable Git repositories; no network writes occur.
 Canonical engine unit tests run in Platform's existing unit population.
 
@@ -76,9 +76,9 @@ removes the receiver/adapter; the existing parity guard and generator remain.
 
 ## Current evidence and next gates
 
-- Nine integration cases pass: unchanged/new release, sparse checkout and complete staging,
+- Ten integration cases pass: unchanged/new release, sparse checkout and complete staging,
   stale pin repair, invalid release rejection, staged/unstaged work preservation, missing pin,
-  real generator rejection, real parity rejection with complete restoration, and stale CSS repair.
+  real generator rejection, real parity rejection with complete restoration, stale CSS repair, and real adapter branch publication with preserved reviewer history.
 - Three adapter/workflow contracts pass, including the actual PR-selection shell against open,
   absent, closed, merged and failed lookup cases. Only open head/base matches are edited; historical
   closed PRs cannot absorb later releases. `npm run ds:parity` passes for 3.1.0 with 247 authored files.
@@ -94,3 +94,18 @@ PR-creation policy; review/merge the receiver; enable Landing in central dispatc
 an exact-head green CI/verdict and consumer rendering when a newer release is taken. Studio/iOS
 remain separate consumer gaps. What is still unmapped: live permissions, actual GitHub runs and
 new-release rendered acceptance across Landing's routes.
+
+## Reviewed branch preservation (09.12.2026)
+
+Both receivers now prepare the stable branch before generating tokens, using the shared publication
+helper and the same adapter path configuration. Ordinary fetch/merge/push preserves existing commits;
+no force push is used. Conflicts and concurrent remote movement fail visibly. Unknown-authored
+commits touching owned targets stop the update. Bot names alone never authorize replacement:
+existing generator/parity differences must be literal-only pins against the merge-base before
+merging and fetched main afterwards, package bytes must verify
+against the canonical release registry using main's verifier, and CSS must pass its generator check.
+Unrelated reviewer edits remain. Conservative target conflicts go to the normal factory owner.
+Historical closed PR lookup still creates a fresh PR; a squash-merged branch without a tree diff
+creates none. Source-level tests cover these cases with local remotes, not live GitHub permissions.
+Chose history preservation over branch reset/force-with-lease because a lease can still discard
+previously fetched reviewed commits. Revisit-if the existing factory provides equivalent transport.

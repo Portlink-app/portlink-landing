@@ -17,11 +17,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
+      BOT_NAME: portlink-tokens-bot
       BRANCH: chore/portlink-tokens-sync
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 0
       - name: Require upstream read credential
         env:
           READ_TOKEN: ${{ secrets.PORTLINK_TOKENS_READ }}
@@ -42,6 +44,7 @@ jobs:
             /packages/portlink-tokens/
             /src/design-system/package-releases.json
             /scripts/lib/sync-portlink-tokens.mjs
+            /scripts/lib/publish-portlink-tokens.mjs
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -50,6 +53,12 @@ jobs:
         env:
           PORTLINK_SYNC_SOURCE: ${{ github.workspace }}/portlink
         run: node --test scripts/token-sync.test.mjs
+      - name: Prepare history-preserving sync branch
+        id: prepare
+        run: |
+          set -euo pipefail
+          node scripts/sync-portlink-tokens.mjs portlink --prepare-branch >> "$GITHUB_OUTPUT"
+
       - name: Copy and regenerate
         id: sync
         run: |
@@ -59,10 +68,10 @@ jobs:
           echo "result=$(echo "$out" | tail -1)" >> "$GITHUB_OUTPUT"
           echo "commit=$(echo "$out" | sed -n 's/^portlink-platform \([0-9a-f]*\).*/\1/p')" >> "$GITHUB_OUTPUT"
       - name: Verify token parity
-        if: steps.sync.outputs.result == 'changed'
+        if: steps.sync.outputs.result == 'changed' || steps.prepare.outputs.pending == 'true'
         run: npm run ds:parity
       - name: Open reviewed sync PR and trigger existing full CI
-        if: steps.sync.outputs.result == 'changed'
+        if: steps.sync.outputs.result == 'changed' || steps.prepare.outputs.pending == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           COMMIT: ${{ steps.sync.outputs.commit }}
@@ -70,13 +79,11 @@ jobs:
           set -euo pipefail
           # GITHUB_TOKEN-created PR runs can await approval. Explicit workflow_dispatch
           # invokes the existing CI on this branch, with the same checks and no bypass.
-          git config user.name "portlink-tokens-bot"
-          git config user.email "noreply@users.noreply.github.com"
-          git fetch origin "$BRANCH" || true
-          git checkout -B "$BRANCH"
           git add vendor/portlink-tokens scripts/tokens-d14.mjs scripts/check-ds-version.mjs vendor/tokens.d14.css
-          git commit -m "chore(tokens): sync canonical Portlink release $COMMIT"
-          git push --force-with-lease origin "$BRANCH"
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(tokens): sync canonical Portlink release $COMMIT"
+          fi
+          node scripts/sync-portlink-tokens.mjs portlink --publish-branch
           body="$RUNNER_TEMP/portlink-token-sync-pr.md"
           cat > "$body" <<EOF_BODY
           Canonical @portlink/tokens synchronized from portlink-platform main $COMMIT using the shared source-owned transaction. Package verification, release pin, D14 generation and consumer parity passed.

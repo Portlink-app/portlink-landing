@@ -9,13 +9,23 @@ if (!process.argv[2]) {
 } else {
   try {
     const upstream = resolve(process.argv[2]);
-    const { syncPortlinkTokens } = await import(pathToFileURL(resolve(upstream, "scripts/lib/sync-portlink-tokens.mjs")));
-    syncPortlinkTokens({ upstream, consumerRoot: fileURLToPath(new URL("..", import.meta.url)), paths: {
+    const config = { upstream, consumerRoot: fileURLToPath(new URL("..", import.meta.url)), paths: {
       vendor: "vendor/portlink-tokens",
       generator: "scripts/tokens-d14.mjs",
       parity: "scripts/check-ds-version.mjs",
       css: "vendor/tokens.d14.css",
-    } });
+    } };
+    const action = process.argv[3];
+    if (action === "--prepare-branch" || action === "--publish-branch") {
+      const { prepareTokenBranch, publishTokenBranch } = await import(pathToFileURL(resolve(upstream, "scripts/lib/publish-portlink-tokens.mjs")));
+      const publication = { ...config, branch: process.env.BRANCH, botName: process.env.BOT_NAME };
+      if (action === "--prepare-branch") console.log(`pending=${prepareTokenBranch(publication).pending}`);
+      else console.log(`published=${publishTokenBranch(publication)}`);
+    } else {
+      if (action) throw new Error(`unknown action: ${action}`);
+      const { syncPortlinkTokens } = await import(pathToFileURL(resolve(upstream, "scripts/lib/sync-portlink-tokens.mjs")));
+      syncPortlinkTokens(config);
+    }
   } catch (error) {
     console.error(`sync-portlink-tokens: ${error.message}`);
     process.exitCode = 1;

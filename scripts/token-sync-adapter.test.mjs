@@ -18,6 +18,11 @@ test("adapter loads the canonical checkout engine and passes only consumer paths
   assert.deepEqual(JSON.parse(result.stdout), { upstream: realpathSync(source), consumerRoot: realpathSync(consumer) + "/", paths: {
     vendor: "vendor/portlink-tokens", generator: "scripts/tokens-d14.mjs", parity: "scripts/check-ds-version.mjs", css: "vendor/tokens.d14.css",
   } });
+  writeFileSync(join(source, "scripts/lib/publish-portlink-tokens.mjs"), 'export function prepareTokenBranch(c){console.log(JSON.stringify(c));return {pending:true};} export function publishTokenBranch(){return "fixture-head";}\n');
+  const prepare = run("source", "--prepare-branch"); assert.equal(prepare.status, 0, prepare.stderr);
+  assert.match(prepare.stdout, /pending=true/);
+  assert.match(run("source", "--publish-branch").stdout, /published=fixture-head/);
+  assert.notEqual(run("source", "--unknown").status, 0);
   assert.equal(run().status, 2);
   rmSync(join(source, "scripts/lib/sync-portlink-tokens.mjs"));
   assert.notEqual(run("source").status, 0, "missing central engine cannot silently use a local fork");
@@ -28,6 +33,13 @@ test("receiver preserves hosted CI, exact sync artifacts and independent merge g
   const ci = readFileSync(join(ROOT, ".github/workflows/ci.yml"), "utf8");
   assert.match(workflow, /runs-on: ubuntu-latest/);
   assert.match(workflow, /types: \[portlink-tokens\]/);
+  assert.match(workflow, /fetch-depth: 0/);
+  assert.match(workflow, /--prepare-branch >> "\$GITHUB_OUTPUT"/);
+  assert.match(workflow, /--publish-branch/);
+  assert.ok(workflow.indexOf("Prepare history-preserving sync branch") < workflow.indexOf("Copy and regenerate"));
+  assert.match(workflow, /steps.prepare.outputs.pending == 'true'/);
+  assert.doesNotMatch(workflow, /git push|git checkout -B|gh pr merge|--force|--admin|--auto/);
+
   assert.match(workflow, /actions: write/);
   assert.match(workflow, /gh workflow run ci\.yml --ref "\$BRANCH"/);
   assert.match(ci, /workflow_dispatch:/);
@@ -36,7 +48,7 @@ test("receiver preserves hosted CI, exact sync artifacts and independent merge g
   assert.match(workflow, /run: node --test scripts\/token-sync\.test\.mjs/);
   assert.match(workflow, /PORTLINK_SYNC_SOURCE: \$\{\{ github.workspace \}\}\/portlink/);
   assert.match(workflow, /git add vendor\/portlink-tokens scripts\/tokens-d14\.mjs scripts\/check-ds-version\.mjs vendor\/tokens\.d14\.css/);
-  for (const input of ["/packages/portlink-tokens/", "/src/design-system/package-releases.json", "/scripts/lib/sync-portlink-tokens.mjs"]) assert.ok(workflow.includes(input));
+  for (const input of ["/packages/portlink-tokens/", "/src/design-system/package-releases.json", "/scripts/lib/sync-portlink-tokens.mjs", "/scripts/lib/publish-portlink-tokens.mjs"]) assert.ok(workflow.includes(input));
   assert.doesNotMatch(workflow, /gh pr merge|--admin|continue-on-error|schedule:|self-hosted/);
 });
 

@@ -39,3 +39,29 @@ test("receiver preserves hosted CI, exact sync artifacts and independent merge g
   for (const input of ["/packages/portlink-tokens/", "/src/design-system/package-releases.json", "/scripts/lib/sync-portlink-tokens.mjs"]) assert.ok(workflow.includes(input));
   assert.doesNotMatch(workflow, /gh pr merge|--admin|continue-on-error|schedule:|self-hosted/);
 });
+
+test("actual workflow shell creates a new PR after closure and fails on lookup errors", (t) => {
+  const temp = mkdtempSync(join(tmpdir(), "landing-pr-selection-")); t.after(() => rmSync(temp, { recursive: true, force: true }));
+  const source = readFileSync(join(ROOT, ".github/workflows/sync-portlink-tokens.yml"), "utf8");
+  const block = source.match(/# BEGIN open sync PR selection[^\n]*\n([\s\S]*?)\s+# END open sync PR selection/)?.[1];
+  assert.ok(block);
+  const gh = join(temp, "gh"), log = join(temp, "calls");
+  writeFileSync(gh, `#!/bin/sh
+printf '%s\\n' "$*" >> "$CALL_LOG"
+if [ "$1 $2" = 'pr list' ]; then
+  case "$*" in *'--state open --head chore/portlink-tokens-sync --base main'*) ;; *) exit 9;; esac
+  if [ "$CASE" = error ]; then exit 8; fi
+  if [ "$CASE" = open ]; then printf '42'; fi
+fi
+`, { mode: 0o755 });
+  for (const [state, action] of [["open", "pr edit 42"], ["none", "pr create"], ["closed", "pr create"], ["merged", "pr create"], ["error", null]]) {
+    writeFileSync(log, "");
+    const result = spawnSync("bash", ["-euo", "pipefail", "-c", block], { encoding: "utf8", env: {
+      PATH: `${temp}:${process.env.PATH}`, CALL_LOG: log, CASE: state, BRANCH: "chore/portlink-tokens-sync", COMMIT: "fixture", body: join(temp, "body"),
+    } });
+    const calls = readFileSync(log, "utf8");
+    if (action) { assert.equal(result.status, 0, result.stderr); assert.ok(calls.includes(action), calls); }
+    else { assert.notEqual(result.status, 0); assert.doesNotMatch(calls, /pr edit|pr create/); }
+    assert.doesNotMatch(calls, /pr view/);
+  }
+});

@@ -20,9 +20,11 @@ names four local paths and invokes that shared transaction:
 
 The engine refuses unregistered/corrupt releases, uncommitted upstream release artifacts, missing
 or ambiguous pin declarations, dirty/staged/ignored consumer targets, escaping paths and symlinks.
-It snapshots all four targets before replacement. Generator or parity failure restores every
+Every source package/registry file must also match a regular blob in the source HEAD, independent
+of ignored files, sparse checkout and index flags. It snapshots all four targets before replacement. Generator or parity failure restores every
 original target. Failed restoration retains originals in a named temporary backup. An unchanged
-release preserves original bytes, including provenance and multiline pin formatting. It never
+release preserves original bytes only when the original generated CSS is current, including
+provenance and multiline pin formatting. Stale committed CSS is repaired and reported changed. It never
 writes the Git index. Marketing-specific intentional variables remain governed by the existing
 parity guard; the receiver introduces no visual overrides.
 
@@ -49,7 +51,7 @@ required by this repository's publication contract.
 
 Standard public CI runs `node --test scripts/token-sync-adapter.test.mjs`, which needs no private
 source. The receiver runs `PORTLINK_SYNC_SOURCE=<canonical-checkout> node --test scripts/token-sync.test.mjs`
-after its authenticated checkout. Those eight integration cases use Landing's actual generator,
+after its authenticated checkout. Those nine integration cases use Landing's actual generator,
 parity checker and reviewed verifier in disposable Git repositories; no network writes occur.
 Canonical engine unit tests run in Platform's existing unit population.
 
@@ -63,8 +65,8 @@ shared behavior, rejected. Its reviewed atomic restoration method is extracted c
 Chose: one upstream sync engine and a thin Landing configuration. Over: another full copy/rollback
 script or a new package release just for tooling. Because: one method can correct every consumer
 without competing with the separately owned Swift3.2 release. Revisit-if a consumer needs a new
-artifact kind; add measured support centrally. Embark's existing PR432 remains unchanged until a
-separate reviewed follow-up migrates it to the same engine.
+artifact kind; add measured support centrally. Embark's existing PR432 now adopts this same engine directly after review found the same
+provenance gap in its old transaction. Both receivers depend on the central engine landing first.
 
 Impact: workflow, adapter, tests and documentation. The current release, authored product code,
 forms, routes, generated token values and build-info output are unchanged. Landmines are generated
@@ -74,10 +76,12 @@ removes the receiver/adapter; the existing parity guard and generator remain.
 
 ## Current evidence and next gates
 
-- Eight integration cases pass: unchanged/new release, sparse checkout and complete staging,
+- Nine integration cases pass: unchanged/new release, sparse checkout and complete staging,
   stale pin repair, invalid release rejection, staged/unstaged work preservation, missing pin,
-  real generator rejection and real parity rejection with complete restoration.
-- Two adapter/workflow contracts pass. `npm run ds:parity` passes for 3.1.0 with 247 authored files.
+  real generator rejection, real parity rejection with complete restoration, and stale CSS repair.
+- Three adapter/workflow contracts pass, including the actual PR-selection shell against open,
+  absent, closed, merged and failed lookup cases. Only open head/base matches are edited; historical
+  closed PRs cannot absorb later releases. `npm run ds:parity` passes for 3.1.0 with 247 authored files.
 - Actual local sync against the canonical checkout verified 55 package files and returned
   `unchanged`; no changes remained in the four sync targets.
 - Full `npm run verify` passed, including production build, existing postbuild gates and

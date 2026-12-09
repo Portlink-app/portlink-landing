@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { execFileSync, spawnSync } from "node:child_process";
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -18,7 +18,7 @@ const write = (file, value) => { mkdirSync(dirname(file), { recursive: true }); 
 const commit = (cwd) => { git(cwd, "add", "."); git(cwd, "-c", "user.name=Token sync test", "-c", "user.email=test@example.invalid", "-c", "core.hooksPath=/dev/null", "commit", "-qm", "fixture"); };
 
 function fixture() {
-  const root = mkdtempSync(join(tmpdir(), "landing-token-sync-"));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), "landing-token-sync-")));
   const repo = join(root, "landing");
   const web = repo;
   const source = join(root, "platform");
@@ -171,4 +171,15 @@ test("a real consumer parity rejection after generation restores every original 
   assert.match(result.stdout, /tokens-d14: wrote/);
   assert.match(result.stderr, /downstream --ds-.* definitions/);
   assert.equal(f.status(), "", "parity rejection must restore vendor, both pins, and original CSS");
+});
+
+test("same release repairs stale committed CSS and passes real parity afterwards", (t) => {
+  const f = fixture(); t.after(() => rmSync(f.root, { recursive: true, force: true }));
+  const css = join(f.web, "vendor/tokens.d14.css");
+  writeFileSync(css, readFileSync(css, "utf8").replace(/--ds-canvas:[^;]+;/, "--ds-canvas: magenta;")); commit(f.repo);
+  const before = spawnSync(process.execPath, [join(f.web, "scripts/check-ds-version.mjs")], { cwd: f.web, encoding: "utf8" });
+  assert.notEqual(before.status, 0);
+  const r = f.run(); assert.equal(r.status, 0, r.stderr); assert.match(r.stdout, /\nchanged\n$/);
+  assert.doesNotMatch(readFileSync(css, "utf8"), /--ds-canvas:\s*magenta;/);
+  execFileSync(process.execPath, [join(f.web, "scripts/check-ds-version.mjs")], { cwd: f.web, stdio: "pipe" });
 });

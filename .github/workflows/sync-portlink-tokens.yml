@@ -83,9 +83,12 @@ jobs:
 
           Full site CI is explicitly dispatched on this branch. Merge requires the current head's green CI, founder review and independent portlink/verdict acceptance. This workflow does not merge or claim rendered acceptance.
           EOF_BODY
-          if gh pr view "$BRANCH" --json number >/dev/null 2>&1; then
-            gh pr edit "$BRANCH" --title "chore(tokens): sync canonical Portlink release $COMMIT" --body-file "$body"
+          # BEGIN open sync PR selection (tested with the actual shell block)
+          open_pr="$(gh pr list --state open --head "$BRANCH" --base main --json number --jq '.[0].number // empty')"
+          if [ -n "$open_pr" ]; then
+            gh pr edit "$open_pr" --title "chore(tokens): sync canonical Portlink release $COMMIT" --body-file "$body"
           else
             gh pr create --base main --head "$BRANCH" --title "chore(tokens): sync canonical Portlink release $COMMIT" --body-file "$body"
           fi
+          # END open sync PR selection
           gh workflow run ci.yml --ref "$BRANCH"

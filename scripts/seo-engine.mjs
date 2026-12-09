@@ -914,7 +914,7 @@ async function selftest() {
     check('live: "cruise ship tour booking" points to the cruise excursion guide, not /embark/help/ (an index that repeats the guide\'s headline)', cruise?.kind === 'gap' && cruise.nearest?.url === at('/embark/guides/sell-shore-excursions-to-cruise-passengers/') && judge('embark', 'ghost tour booking software')[0].nearest === null, JSON.stringify(cruise?.nearest))
     // Adversarial set: realistic buyer phrases, each read against the page text (docs/SEO-ENGINE.md, "Adversarial set").
     const adversarial = [
-      ['embark', 'fishing charter booking software', 'covered'], ['embark', 'sailing charter booking system', 'covered'], ['embark', 'kayak booking software', 'covered'], ['embark', 'canoe tour booking software', 'covered'],
+      ['embark', 'fishing charter booking software', 'covered'], ['embark', 'sailing charter booking system', 'covered'], ['embark', 'kayak booking software', 'covered'], ['embark', 'canoe tour booking software', 'covered'], ['embark', 'wine tour booking software', 'covered'],
       ['embark', 'husky safari booking software', 'covered'], ['embark', 'whale watching booking system', 'covered'], ['embark', 'brewery tour booking software', 'covered'], ['embark', 'bus tour booking software', 'covered'],
       ['embark', 'walking tour booking software', 'covered'], ['embark', 'northern lights tour booking software', 'covered'], ['embark', 'dog sledding tour booking system', 'covered'], ['embark', 'rib boat tour booking software', 'covered'],
       ['embark', 'online booking system for tour operators', 'covered'], ['embark', 'reduce tour no shows software', 'covered'], ['embark', 'gift cards for tour operators software', 'covered'],

@@ -132,7 +132,7 @@ finding on `/nb/embark/`, and moves to `/nb/` (never an English page) if `/nb/em
 booking software" and "... system" are covered by that vertical's own page for snowmobile, zipline, ski
 touring, bike, rafting, food and kayak, and by no other vertical; "kayak tour booking software" never
 targets `/embark/for/fishing-charters/`; no wording finding ever targets `/customers/`; no two findings share
-a target page and word set. An adversarial set of 40 buyer phrases (Embark, Platform, Wheelhouse,
+a target page and word set. An adversarial set of 41 buyer phrases (Embark, Platform, Wheelhouse,
 Norwegian), each read against the live text, pins its expected outcome. Refresh the fixture with
 `node scripts/seo-engine.mjs --snapshot seo/fixtures/live-pages-<date>.json --page / --page /wheelhouse/ ...`
 (one `--page` per sitemap URL without a foreign locale prefix) and re-decide the expectations from the new text.

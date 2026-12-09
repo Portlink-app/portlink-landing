@@ -51,3 +51,6 @@ deno.lock
 # Host preview logs and restart helpers (launchd 4340, nohup 4462). Not site source: a server
 # writing here mid-run would change the source fingerprint website-verify binds.
 /.serve-preview-logs/
+
+# Generated at build time by scripts/write-build-info.mjs from COMMIT_REF / git rev-parse HEAD.
+/public/build-info.json

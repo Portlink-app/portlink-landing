@@ -35,14 +35,20 @@
  *              wording and gap findings carry the phrase's language and the digest prints it; phrases with the
  *              same needs on the same page are one finding listing all of them
  *   technical  missing, duplicate or overlong titles and descriptions, missing or repeated H1, noindex, non-200
+ *   locale     a translated copy of a doc the site will not serve or index (hub state, stale English hash, missing
+ *              file), one finding per doc listing its locales; read from the vendored Language Hub manifest, no network
+ * Autocomplete is read per market (seo/config.json `markets`: locale, hl, gl): each locale's seeds are expanded with that
+ * market's autocomplete, judged by that locale's anchors and answered only by pages under /<locale>/ (Norwegian with its
+ * stemmer, the other locales without one, so their coverage is read conservatively).
  * score = extra clicks over the period if the finding is fixed (striking: reaching position 3; ctr: reaching
  * the usual rate). Gaps have no volume source yet, so their score is null and they rank after scored items.
  *
  * JUDGING. The loop runs every 3 to 4 days, but a change is judged only on a 28-day window after it shipped,
  * against the 28 days before (Search Console trails real time by about 3 days; rankings move over weeks).
  */
-import { generateKeyPairSync, createVerify } from 'node:crypto'
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
+import { generateKeyPairSync, createVerify, createHash } from 'node:crypto'
+import { readFileSync, writeFileSync, mkdirSync, existsSync, mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { createServer } from 'node:http'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -104,8 +110,14 @@ export const terms = (s) => (s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/
 const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 // Whole-word match with English plural and -ing endings ("tour" hits "tours", never "tourism"; "port" never
 // "portal"); a trailing * matches any ending, for Norwegian compounds ("båt*" hits "båtturer").
-const has = (phrase, term) => {
+// `uni` (non-English markets) treats every Unicode letter and digit as a word character, so "bokning" is not
+// found inside "överbokning".
+const has = (phrase, term, uni = false) => {
   const t = term.toLowerCase()
+  if (uni) {
+    const body = t.endsWith('*') ? esc(t.slice(0, -1)) : `${esc(t)}(?:s|es|ing)?(?![\\p{L}\\p{N}])`
+    return new RegExp(`(?:^|[^\\p{L}\\p{N}])${body}`, 'u').test(phrase)
+  }
   const body = t.endsWith('*') ? esc(t.slice(0, -1)) : `${esc(t)}(?:s|es|ing)?(?![a-z0-9æøå])`
   return new RegExp(`(?:^|[^a-z0-9æøå])${body}`).test(phrase)
 }
@@ -243,11 +255,52 @@ export function phraseShare(need, passages, match, gap = 2, ordered = false) {
 /** The everyday test: terms adjacent in any order, or in the phrase's own order with at most `gap` words between them. */
 export const tightShare = (need, passages, match, gap = 2) => Math.max(phraseShare(need, passages, match, 0), phraseShare(need, passages, match, gap, true))
 
+/**
+ * Tokens of a locale without a stemmer (every site locale except en and nb): diacritic-folded Unicode words, the
+ * locale's filler words (relevance.stopByLocale) dropped and transparent between two words, each word cut to six
+ * letters so plain inflections ("buchung", "buchungen") meet. Matching is the exact cut word (matchEn), with no
+ * compound splitting, so it can only under-match: an unknown language yields more gaps, never a false cover.
+ */
+export function tokensLoc(text, locale, cfg) {
+  const stop = new Set((cfg.relevance?.stopByLocale?.[locale] ?? []).map(norm))
+  const t = norm(text), out = []
+  let end = 0
+  for (const m of t.matchAll(/[\p{L}\p{N}]+/gu)) {
+    if (m[0].length < 2 || stop.has(m[0])) continue
+    const between = t.slice(end, m.index).replace(/[\p{L}\p{N}]+/gu, (w) => (stop.has(w) ? ' ' : w))
+    out.push({ s: m[0].slice(0, 6), brk: /[^\s-]/.test(between) })
+    end = m.index + m[0].length
+  }
+  return out
+}
+
+/** The markets to read autocomplete for: config `markets`, else the one English market from `autocomplete`. */
+export function marketsOf(cfg) {
+  return cfg.markets?.length ? cfg.markets : [{ locale: 'en', hl: cfg.autocomplete?.hl ?? 'en', gl: cfg.autocomplete?.gl ?? '' }]
+}
+
+/** Seeds for one product in one market: English = the product's seeds; others = seedsByLocale plus the hub's chosen keywords, minus any seed the English market already asks. */
+export function seedsFor(cfg, product, locale, hubKeywords = {}) {
+  const p = cfg.products[product]
+  if (locale === 'en') return p.seeds
+  const had = new Set(p.seeds.map((x) => x.toLowerCase()))
+  return [...new Set([...(p.seedsByLocale?.[locale] ?? []), ...(hubKeywords[locale]?.[product] ?? [])].map((x) => x.toLowerCase()))].filter((x) => !had.has(x))
+}
+
 /** Is an autocomplete phrase on target for this product? Seeds always are; others need an anchor, an intent word and no noise. */
-export function relevant(phrase, seed, product, cfg) {
+export function relevant(phrase, seed, product, cfg, locale = 'en') {
   const p = phrase.toLowerCase()
   if (p === seed.toLowerCase()) return true
   const rel = cfg.relevance ?? {}
+  if (locale !== 'en') {
+    // Another market: its own anchors only; the English intent and noise words (loan words such as "software", "app")
+    // plus the locale's own.
+    const noise = [...(rel.noise ?? []), ...(rel.noiseByLocale?.[locale] ?? [])]
+    if (noise.some((t) => has(p, t, true))) return false
+    const anchors = cfg.products[product]?.anchorsByLocale?.[locale] ?? []
+    const intent = [...(rel.intent ?? []), ...(rel.intentByLocale?.[locale] ?? [])]
+    return anchors.some((t) => has(p, t, true)) && intent.some((t) => has(p, t, true))
+  }
   if ((rel.noise ?? []).some((t) => has(p, t))) return false
   const anchors = cfg.products[product]?.anchors ?? []
   return anchors.some((t) => has(p, t)) && (rel.intent ?? []).some((t) => has(p, t))
@@ -335,29 +388,75 @@ async function crawl(cfg, ep, fetchImpl) {
   return pages
 }
 
-async function suggest(cfg, ep, fetchImpl, delayMs = 250) {
+// Calls = sum over markets and products of that market's seeds (one request each, 250 ms apart).
+async function suggest(cfg, ep, fetchImpl, delayMs = 250, hubKeywords = {}) {
   const out = []
-  for (const [product, p] of Object.entries(cfg.products)) {
-    for (const seed of p.seeds) {
-      const u = new URL(ep.suggestUrl)
-      u.search = new URLSearchParams({ client: 'firefox', q: seed, hl: cfg.autocomplete?.hl ?? 'en', gl: cfg.autocomplete?.gl ?? '' })
-      let list = []
-      try {
-        const res = await fetchImpl(u, { headers: { 'user-agent': UA } })
-        if (res.ok) {
-          // client=firefox answers in the charset its header names (ISO-8859-1 for some locales), not always UTF-8.
-          const charset = (res.headers.get('content-type') ?? '').match(/charset=([^;]+)/i)?.[1] ?? 'utf-8'
-          list = JSON.parse(new TextDecoder(charset.trim()).decode(await res.arrayBuffer()))[1] ?? []
-        }
-      } catch { /* autocomplete is a hint, never a reason to fail the run */ }
-      for (const phrase of new Set([seed, ...list])) out.push({ product, seed, phrase: phrase.toLowerCase(), hl: cfg.autocomplete?.hl ?? 'en' })
-      if (delayMs) await sleep(delayMs)
+  for (const market of marketsOf(cfg)) {
+    const hl = market.hl ?? 'en'
+    for (const product of Object.keys(cfg.products)) {
+      for (const seed of seedsFor(cfg, product, market.locale, hubKeywords)) {
+        const u = new URL(ep.suggestUrl)
+        u.search = new URLSearchParams({ client: 'firefox', q: seed, hl, gl: market.gl ?? '' })
+        let list = []
+        try {
+          const res = await fetchImpl(u, { headers: { 'user-agent': UA } })
+          if (res.ok) {
+            // client=firefox answers in the charset its header names (ISO-8859-1 for some locales), not always UTF-8.
+            const charset = (res.headers.get('content-type') ?? '').match(/charset=([^;]+)/i)?.[1] ?? 'utf-8'
+            list = JSON.parse(new TextDecoder(charset.trim()).decode(await res.arrayBuffer()))[1] ?? []
+          }
+        } catch { /* autocomplete is a hint, never a reason to fail the run */ }
+        for (const phrase of new Set([seed, ...list])) out.push({ product, seed, phrase: phrase.toLowerCase(), hl, locale: market.locale })
+        if (delayMs) await sleep(delayMs)
+      }
     }
   }
   return out
 }
 
-export async function gather(key, cfg, { days = 28, end, now, endpoints = GOOGLE, fetchImpl = fetch, crawlSite = true, autocomplete = true, ledger = null } = {}) {
+// ---------------------------------------------------------------- Language Hub bundle (files only, no network)
+
+const sha256 = (file) => createHash('sha256').update(readFileSync(file)).digest('hex')
+
+/**
+ * Reads vendor/portlink-l10n/content/manifest.json and checks each doc the way lib/i18n/content-locales.ts does:
+ * English hash against content/<doc>.mdx, translated file present. Returns null when there is no manifest.
+ * Shape: { docs: [{ doc, stale, locales: [{ locale, state, indexable, reason, keyword, fileExists }] }] }
+ */
+export function readTranslations(root = ROOT) {
+  const vendor = join(root, 'vendor', 'portlink-l10n', 'content')
+  const file = join(vendor, 'manifest.json')
+  if (!existsSync(file)) return null
+  const m = JSON.parse(readFileSync(file, 'utf8'))
+  const docs = Object.entries(m.docs ?? {}).map(([doc, d]) => {
+    const en = join(root, 'content', `${doc}.mdx`)
+    return {
+      doc,
+      stale: !existsSync(en) || sha256(en) !== d.enSourceHash,
+      locales: Object.entries(d.locales ?? {}).map(([locale, e]) => ({
+        locale, state: e.state, indexable: !!e.indexable, reason: e.reason ?? '', keyword: e.keyword ?? null,
+        fileExists: existsSync(join(vendor, locale, `${doc}.mdx`)),
+      })),
+    }
+  })
+  return { docs }
+}
+
+/** The hub-chosen keyword of each doc copy, as extra seeds: { locale: { product: [keyword] } }. */
+export function hubKeywordsOf(translations, cfg) {
+  const out = {}
+  for (const d of translations?.docs ?? []) {
+    const product = productOf(`/${d.doc}/`, cfg.products)
+    if (!cfg.products[product]) continue
+    for (const l of d.locales) {
+      if (!l.keyword) continue
+      ;((out[l.locale] ??= {})[product] ??= []).push(l.keyword)
+    }
+  }
+  return out
+}
+
+export async function gather(key, cfg, { days = 28, end, now, endpoints = GOOGLE, fetchImpl = fetch, crawlSite = true, autocomplete = true, ledger = null, root = ROOT } = {}) {
   const ep = { ...GOOGLE, ...endpoints }
   const w = windows({ days, end, now })
   const token = await accessToken(key, ep, SCOPES)
@@ -375,6 +474,7 @@ export async function gather(key, cfg, { days = 28, end, now, endpoints = GOOGLE
       path: x.dimensionValues[0].value, sessions: Number(x.metricValues[0].value), engaged: Number(x.metricValues[1].value), keyEvents: Number(x.metricValues[2].value),
     }))),
   ])
+  const translations = readTranslations(root)
   // Ledger: changes old enough to judge get their after-window read now; the baseline was stored when recorded.
   const judged = []
   const today = day(iso(now ?? new Date()))
@@ -392,7 +492,8 @@ export async function gather(key, cfg, { days = 28, end, now, endpoints = GOOGLE
     sitemaps: sitemaps.map((s) => ({ path: s.path, errors: Number(s.errors ?? 0), warnings: Number(s.warnings ?? 0), submitted: Number(s.contents?.[0]?.submitted ?? 0), indexed: Number(s.contents?.[0]?.indexed ?? 0) })),
     ga4,
     pages: crawlSite ? await crawl(cfg, ep, fetchImpl) : [],
-    suggestions: autocomplete ? await suggest(cfg, ep, fetchImpl, ep.suggestDelayMs ?? 250) : [],
+    suggestions: autocomplete ? await suggest(cfg, ep, fetchImpl, ep.suggestDelayMs ?? 250, hubKeywordsOf(translations, cfg)) : [],
+    translations,
     judged,
   }
 }
@@ -425,7 +526,7 @@ export function verdict(before, after) {
   return 'flat'
 }
 
-const LANGUAGE_NAMES = { en: 'English', nb: 'Norwegian', no: 'Norwegian', nn: 'Norwegian', sv: 'Swedish', da: 'Danish', de: 'German' }
+const LANGUAGE_NAMES = { en: 'English', nb: 'Norwegian', no: 'Norwegian', nn: 'Norwegian', sv: 'Swedish', da: 'Danish', fi: 'Finnish', de: 'German', fr: 'French', es: 'Spanish', it: 'Italian', pt: 'Portuguese', nl: 'Dutch', pl: 'Polish' }
 /** Language of a phrase: the autocomplete language when it is not English, else Norwegian when it holds a marker word or letter. */
 export function languageOf(phrase, hl, cfg) {
   const code = (hl ?? 'en').toLowerCase().split('-')[0]
@@ -435,7 +536,7 @@ export function languageOf(phrase, hl, cfg) {
   return 'English'
 }
 /** Locale folder of a language: Norwegian pages live under /nb/, English ones are unprefixed. A phrase is judged only against pages in its own language. */
-const LANGUAGE_CODE = { English: 'en', Norwegian: 'nb', Swedish: 'sv', Danish: 'da', German: 'de' }
+const LANGUAGE_CODE = { English: 'en', Norwegian: 'nb', Swedish: 'sv', Danish: 'da', Finnish: 'fi', German: 'de', French: 'fr', Spanish: 'es', Italian: 'it', Portuguese: 'pt', Dutch: 'nl', Polish: 'pl' }
 const pathOf = (url) => new URL(url).pathname
 const localeOf = (url) => { const m = new URL(url).pathname.match(LOCALE); return m ? m[0].slice(1) : 'en' }
 
@@ -516,7 +617,7 @@ export function analyse(data, cfg) {
   }
   const tokenised = (page, part, lang, product, cn) => {
     const key = `${part}|${lang}|${product}`
-    if (!page.cache.has(key)) page.cache.set(key, page[part].map((x) => (lang === 'nb' ? tokensNb(x) : tokensEn(x, cn))))
+    if (!page.cache.has(key)) page.cache.set(key, page[part].map((x) => (lang === 'nb' ? tokensNb(x) : lang === 'en' ? tokensEn(x, cn) : tokensLoc(x, lang, cfg))))
     return page.cache.get(key)
   }
   const bodyNeed = t.bodyCoverage ?? t.gapCoverage
@@ -526,14 +627,16 @@ export function analyse(data, cfg) {
   const seen = new Set()
   const wordings = new Map(), gaps = new Map()
   for (const s of data.suggestions) {
-    if (seen.has(s.phrase) || ranked.has(s.phrase)) continue
-    seen.add(s.phrase)
-    if (!relevant(s.phrase, s.seed, s.product, cfg)) continue
+    if (ranked.has(s.phrase)) continue
+    // A market's phrase is judged by that market's anchors (relevant); its language then picks the pages and the tokeniser.
+    if (!relevant(s.phrase, s.seed, s.product, cfg, s.locale ?? 'en')) continue
     const language = languageOf(s.phrase, s.hl, cfg)
     const code = LANGUAGE_CODE[language] ?? language.toLowerCase()
+    if (seen.has(`${code}\t${s.phrase}`)) continue
+    seen.add(`${code}\t${s.phrase}`)
     const nb = code === 'nb'
     const cn = canon(cfg, s.product)
-    const need = [...new Set((nb ? tokensNb(s.phrase) : tokensEn(s.phrase, cn)).map((k) => k.s))]
+    const need = [...new Set((nb ? tokensNb(s.phrase) : code === 'en' ? tokensEn(s.phrase, cn) : tokensLoc(s.phrase, code, cfg)).map((k) => k.s))]
     if (!need.length) continue
     const match = nb ? matchNb : matchEn
     const pages = corpus.filter((p) => p.locale === code)
@@ -544,7 +647,7 @@ export function analyse(data, cfg) {
       ? Math.max(share(p, part), phraseShare(need, tokenised(p, part, code, s.product, cn), match, ownGap, true))
       : phraseShare(need, tokenised(p, part, code, s.product, cn), match, gapWords, true))
     // A vertical landing page (config relevance.verticals, e.g. /embark/for/<vertical>/) answers every phrase of its product whose distinctive words are all in its URL slug, title or H1 (together, touching): the generic words (tour, booking, operator) are the product's own category, not the vertical, so "zipline tour booking" is answered by /embark/for/zipline-adventure-parks/ and "tour guide" (distinctive: guide) never is.
-    const vertical = nb ? null : cfg.relevance?.verticals?.[s.product]
+    const vertical = code === 'en' ? cfg.relevance?.verticals?.[s.product] : null
     const distinct = vertical ? need.filter((T) => !vertical.generic.some((g) => cn(g) === T)) : []
     const verticalAnswers = (p) => distinct.length > 0 && basePath(p.url).startsWith(vertical.pathPrefix)
       && p.identity.some((x) => tightShare(distinct, [tokensEn(x, cn)], match, gapWords) === 1)
@@ -611,7 +714,35 @@ export function analyse(data, cfg) {
     if (urls.length > 1) add({ kind: 'technical', url: urls[0], issue: `title shared by ${urls.length} pages`, pages: urls.map(basePath), score: null, action: `Give each of ${urls.map(basePath).join(', ')} its own title (all read "${title}").` })
   }
 
-  const order = { striking: 0, ctr: 1, cannibal: 2, wording: 3, gap: 4, technical: 5 }
+  // Translated copies the site will not serve or index, one finding per doc (mirrors lib/i18n/content-locales.ts).
+  const order0 = marketsOf(cfg).map((m) => m.locale)
+  const rank = (l) => (order0.includes(l) ? order0.indexOf(l) : 99)
+  for (const d of data.translations?.docs ?? []) {
+    const have = new Set(d.locales.map((l) => l.locale))
+    const rows = [...d.locales, ...order0.filter((l) => l !== 'en' && !have.has(l)).map((locale) => ({ locale, missing: true }))]
+    const bad = []
+    for (const l of rows) {
+      let cause, reason
+      if (l.missing) { cause = 'missing'; reason = 'not translated yet' }
+      else if (d.stale) { cause = 'stale'; reason = 'English changed after translation' }
+      else if (!l.indexable) { cause = /tier B|native|human/i.test(l.reason) ? 'review' : 'draft'; reason = l.reason }
+      else if (!l.fileExists) { cause = 'missing'; reason = 'translated file missing from the bundle' }
+      else continue
+      bad.push({ locale: l.locale, state: l.missing ? 'missing' : cause === 'stale' ? 'stale' : l.state, reason, cause })
+    }
+    if (!bad.length) continue
+    bad.sort((a, b) => rank(a.locale) - rank(b.locale) || a.locale.localeCompare(b.locale))
+    const fix = []
+    if (bad.some((b) => b.cause === 'stale')) fix.push('re-sync the hub so the changed English is retranslated and re-verified')
+    if (bad.some((b) => b.cause === 'draft')) fix.push('retranslate and pass the hub judge')
+    if (bad.some((b) => b.cause === 'review')) fix.push('get the native review the hub asks for (tier B)')
+    if (bad.some((b) => b.cause === 'missing')) fix.push('translate the missing copy in the hub, then re-sync')
+    const path = `/${d.doc}/`
+    add({ kind: 'locale', url: path, doc: d.doc, locales: bad.map(({ locale, state, reason }) => ({ locale, state, reason })), score: null,
+      action: `${path}: ${bad.length} of ${rows.length} translated copies not indexable (${bad.map((b) => `${b.locale} ${b.state}: ${b.reason}`).join('; ')}). To unblock: ${fix.join('; ')}.` })
+  }
+
+  const order = { striking: 0, ctr: 1, cannibal: 2, wording: 3, gap: 4, technical: 5, locale: 6 }
   findings.sort((a, b) => (b.score ?? -1) - (a.score ?? -1) || order[a.kind] - order[b.kind])
   return findings
 }
@@ -662,13 +793,14 @@ export function markdown(run) {
     for (const j of run.judgements) out.push(`| ${j.summary ?? j.id} | ${j.url} | ${n(j.before?.clicks)} / ${j.after.clicks} | ${n(j.before?.position)} / ${n(j.after.position)} | ${j.verdict} |`)
     out.push('')
   }
-  const kinds = [['striking', 'Close to page one'], ['ctr', 'Seen but not clicked'], ['cannibal', 'Split between pages'], ['wording', 'Answered in the text, not in the title'], ['gap', 'Searches no page answers'], ['technical', 'Technical']]
+  const kinds = [['striking', 'Close to page one'], ['ctr', 'Seen but not clicked'], ['cannibal', 'Split between pages'], ['wording', 'Answered in the text, not in the title'], ['gap', 'Searches no page answers'], ['technical', 'Technical'], ['locale', 'Translations not indexable']]
   for (const [k, title] of kinds) {
     const list = run.findings.filter((f) => f.kind === k)
     if (!list.length) continue
     out.push(`## ${title} (${list.length})`, '')
-    for (const f of list.slice(0, k === 'gap' ? 40 : 25)) out.push(`- **${f.product}**${f.score != null ? ` · +${f.score} clicks` : ''}: ${f.action}`)
-    if (list.length > (k === 'gap' ? 40 : 25)) out.push(`- and ${list.length - (k === 'gap' ? 40 : 25)} more in the JSON`)
+    const cap = k === 'gap' ? 40 : k === 'locale' ? 60 : 25
+    for (const f of list.slice(0, cap)) out.push(`- **${f.product}**${f.score != null ? ` · +${f.score} clicks` : ''}: ${f.action}`)
+    if (list.length > cap) out.push(`- and ${list.length - cap} more in the JSON`)
     out.push('')
   }
   return out.join('\n')
@@ -771,8 +903,28 @@ async function selftest() {
   cfg.products.embark.seeds = ['tour operator booking system']
   cfg.products.wheelhouse.seeds = ['maritime crm']
   cfg.products.platform.seeds = []
+  // Two markets keep the call count small: English as before, plus German with one seed of its own.
+  cfg.markets = cfg.markets.filter((m) => ['en', 'de'].includes(m.locale))
+  cfg.products.embark.seedsByLocale = { de: ['buchungssystem für touranbieter'] }
+  // A stand-in Language Hub bundle on disk (never the real vendor/ folder), read the way the site reads it.
+  const root = mkdtempSync(join(tmpdir(), 'seo-engine-selftest-'))
+  const write = (rel, text) => { const f = join(root, rel); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, text) }
+  const enHash = (text) => createHash('sha256').update(text).digest('hex')
+  const docs = {}
+  const addDoc = (name, hash, locales) => { docs[`embark/${name}`] = { enSourceHash: hash, locales } }
+  const entry = (state, indexable, reason, keyword = null) => ({ state, indexable, reason, keyword, judgeScore: null })
+  for (const n of ['guides/a', 'guides/b', 'guides/c', 'guides/d', 'help/e', 'help/f']) write(`content/embark/${n}.mdx`, `English ${n}`)
+  addDoc('guides/a', enHash('English guides/a'), { de: entry('ai-verified', true, 'ok', 'überbuchung vermeiden'), nb: entry('ai-draft', false, 'state ai-draft, tier A indexes at ai-verified', 'unngå overbooking') })
+  addDoc('guides/b', enHash('English guides/b changed later'), { de: entry('ai-verified', true, 'ok') })
+  addDoc('guides/c', enHash('English guides/c'), { de: entry('ai-verified', true, 'ok') })
+  addDoc('guides/d', enHash('English guides/d'), { de: entry('ai-verified', true, 'ok') })
+  addDoc('help/e', enHash('English help/e'), { de: entry('ai-verified', false, 'tier B needs a native review') })
+  addDoc('help/f', enHash('English help/f'), { nb: entry('ai-verified', true, 'ok') })
+  write('vendor/portlink-l10n/content/manifest.json', JSON.stringify({ schemaVersion: 1, product: 'portlink-landing', docs }))
+  for (const [loc, n] of [['de', 'guides/a'], ['de', 'guides/b'], ['de', 'guides/c'], ['de', 'help/e'], ['nb', 'help/f']]) write(`vendor/portlink-l10n/content/${loc}/embark/${n}.mdx`, 'translated')
   const SITE = cfg.gscSite
   const seen = []
+  const suggestCalls = []
   let mode = 'data'
   const page = (title, desc, h1s, extra = '', body = '<p>words here</p>') => `<html><head><title>${title}</title>${desc ? `<meta name="description" content="${desc}">` : ''}${extra}</head><body><header><nav>Platform Wheelhouse CRM pipeline Embark</nav></header><main>${h1s.map((h) => `<h1>${h}</h1>`).join('')}${body}</main><footer>CRM pipeline sales deals</footer></body></html>`
   const server = createServer(async (req, res) => {
@@ -789,11 +941,17 @@ async function selftest() {
       if (!ok || claims.scope !== SCOPES) return send(400, { error: 'invalid_grant' })
       return send(200, { access_token: 'tok' })
     }
+    if (path === '/suggest') {
+      const q = u.searchParams.get('q')
+      suggestCalls.push({ q, hl: u.searchParams.get('hl'), gl: u.searchParams.get('gl') })
+      if (u.searchParams.get('hl') === 'de') return send(200, JSON.stringify([q, ['buchungssystem touranbieter', 'überbuchung vermeiden touren app', 'touranbieter jobs']]))
+    }
     if (path === '/suggest') { const q = u.searchParams.get('q'); return send(200, JSON.stringify([q, [`${q} norway`, ...(q.includes('crm') ? ['maritime crm software', 'maritime crm salary', 'crm maritime ventures ltd', 'maritime task management', 'maritime sales pipeline software'] : ['bookingsystem for turoperatører', 'company travel booking system', 'is tour operator a travel agent', 'overbooking tours', 'tour operator reservation systems', 'tour company booking software'])]])) }
-    if (path === '/site/sitemap.xml') return send(200, `<urlset>${['/', '/embark/', '/zh-Hans/embark/', '/embark/guides/avoid-overbooking-boat-tours/', '/wheelhouse/', '/gone/'].map((p) => `<url><loc>https://portlink.app${p}</loc></url>`).join('')}</urlset>`, 'application/xml')
+    if (path === '/site/sitemap.xml') return send(200, `<urlset>${['/', '/embark/', '/zh-Hans/embark/', '/de/embark/', '/embark/guides/avoid-overbooking-boat-tours/', '/wheelhouse/', '/gone/'].map((p) => `<url><loc>https://portlink.app${p}</loc></url>`).join('')}</urlset>`, 'application/xml')
     if (path === '/site/') return send(200, page('Portlink', 'Portlink connects port calls, excursion operations and the work around them for cruise lines.', ['Maritime work, connected.']), 'text/html')
     if (path === '/site/embark/') return send(200, page('Embark · Tour operator booking system with quay check-in for small boat operators', null, ['Bookings meet the quay', 'Second']), 'text/html')
     if (path === '/site/embark/guides/avoid-overbooking-boat-tours/') return send(200, page('How to stop overbooking your boat trips', 'A guide for small boat operators on capacity, holds and waitlists so a sailing never sells more seats than it has.', ['Stop overbooking']), 'text/html')
+    if (path === '/site/de/embark/') return send(200, page('Embark: Buchungssystem für Touranbieter', 'Buchungen am Anleger prüfen.', ['Buchungen am Anleger']), 'text/html')
     if (path === '/site/zh-Hans/embark/') return send(200, page('Embark', null, []), 'text/html')
     if (path === '/site/wheelhouse/') return send(200, page('Portlink', 'Manage maritime tasks, timelines and commercial deals in one workspace, inside Portlink Platform.', ['Boards tied to the call'], '', '<h2>Follow commercial work</h2><p>Keep every maritime sales pipeline and deal next to the port call.</p>'), 'text/html')
     if (path === '/site/gone/') return send(404, 'no', 'text/html')
@@ -823,7 +981,7 @@ async function selftest() {
     { id: 'due', url: '/embark/', summary: 'due change', shippedAt: '2026-10-20', baseline: { clicks: 10, impressions: 500, ctr: 0.02, position: 9 }, result: null },
     { id: 'young', url: '/wheelhouse/', summary: 'young change', shippedAt: '2026-12-01', baseline: { clicks: 1, impressions: 10, ctr: 0.1, position: 20 }, result: null },
   ] }
-  const run = (m) => { mode = m; return gather(key, cfg, { end: '2026-12-04', now: new Date('2026-12-07T12:00:00Z'), endpoints, ledger }) }
+  const run = (m) => { mode = m; return gather(key, cfg, { end: '2026-12-04', now: new Date('2026-12-07T12:00:00Z'), endpoints, ledger, root }) }
 
   const checks = []
   const check = (name, ok, got = '') => checks.push({ name, ok, got })
@@ -834,6 +992,7 @@ async function selftest() {
     check('expected CTR falls with position', expectedCtr(1) > expectedCtr(3) && expectedCtr(3) > expectedCtr(10) && expectedCtr(15) < expectedCtr(10) && expectedCtr(15) > 0)
 
     const data = await run('data')
+    const ownCalls = suggestCalls.splice(0)
     const r = buildRun(data, cfg, ledger, new Date('2026-12-07T12:00:00Z'))
     const kind = (k) => r.findings.filter((f) => f.kind === k)
     check('striking: position 11 with 400 impressions is found and scored', kind('striking').some((f) => f.query === 'port call software' && f.score > 30 && f.product === 'platform'), JSON.stringify(kind('striking')))
@@ -845,6 +1004,36 @@ async function selftest() {
     check('wording: a phrase only the page body answers names that page, not a new article', wording.some((f) => f.query === 'maritime sales pipeline software' && f.url === 'https://portlink.app/wheelhouse/' && f.language === 'English' && /title, H1 or meta description of \/wheelhouse\//.test(f.action)) && !kind('gap').some((f) => f.query === 'maritime sales pipeline software'), JSON.stringify(wording))
     check('gap: CRM appears only in the shared header and footer, so it stays a gap (chrome is not page text)', kind('gap').some((f) => f.query === 'maritime crm software') && !wording.some((f) => f.query === 'maritime crm software'))
     check('language: a Norwegian phrase is labelled Norwegian in the finding and in the digest', kind('gap').some((f) => f.query === 'bookingsystem for turoperatører' && f.language === 'Norwegian' && f.action.includes('(Norwegian)')) && markdown(r).includes('(Norwegian)') && kind('gap').filter((f) => f.query === 'maritime crm software').every((f) => f.language === 'English'), JSON.stringify(kind('gap')))
+
+    // Per-market autocomplete: one request per seed per market, each with that market's hl and gl.
+    const enCalls = ownCalls.filter((c) => c.hl === 'en')
+    const deCalls = ownCalls.filter((c) => c.hl === 'de')
+    check('markets: English seeds go out with hl=en gl=no, German ones with hl=de gl=de, nothing else', ownCalls.length === 4 && enCalls.length === 2 && enCalls.every((c) => c.gl === 'no') && deCalls.length === 2 && deCalls.every((c) => c.gl === 'de'), JSON.stringify(ownCalls))
+    check('markets: the hub keyword of a doc is a seed for its locale only (nb keyword is not requested, de keyword is)', deCalls.some((c) => c.q === 'überbuchung vermeiden') && deCalls.some((c) => c.q === 'buchungssystem für touranbieter') && !ownCalls.some((c) => c.q === 'unngå overbooking'), JSON.stringify(ownCalls))
+    check('markets: a non-English seed the English market already asks is not asked twice', JSON.stringify(seedsFor({ products: { embark: { seeds: ['bookingsystem for turoperatører'], seedsByLocale: { nb: ['Bookingsystem for turoperatører', 'unngå overbooking'] } } } }, 'embark', 'nb')) === '["unngå overbooking"]')
+    const deGaps = kind('gap').filter((f) => f.language === 'German').flatMap((f) => f.queries)
+    check('markets: a localized phrase no /de/ page answers is a gap labelled German, with an action naming German', deGaps.includes('überbuchung vermeiden touren app') && deGaps.includes('überbuchung vermeiden') && kind('gap').find((f) => f.queries.includes('überbuchung vermeiden touren app')).action.includes('in German'), JSON.stringify(deGaps))
+    check('markets: a localized phrase a /de/ page covers is not a gap (the English pages alone would not cover it)', !deGaps.includes('buchungssystem touranbieter') && !deGaps.includes('buchungssystem für touranbieter'), JSON.stringify(deGaps))
+    check('markets: a localized noise word drops the phrase, English findings keep their language', !deGaps.includes('touranbieter jobs') && kind('gap').some((f) => f.language === 'English') && kind('gap').every((f) => f.language))
+    const onlyEnPages = { ...data, pages: data.pages.filter((p) => !p.url.includes('/de/')) }
+    check('markets: without the /de/ page the same phrase is a gap, so coverage really reads /de/', analyse(onlyEnPages, cfg).some((f) => f.kind === 'gap' && f.language === 'German' && f.queries.includes('buchungssystem touranbieter')))
+    check('markets: German whole-word anchors do not fire inside longer words', !relevant('hochzeitstouren app', 'x', 'embark', cfg, 'de') && relevant('touren app', 'x', 'embark', cfg, 'de') && !relevant('touren app', 'x', 'embark', cfg, 'sv'))
+    // A language with no stemmer is read conservatively: an English page never covers it, and nothing is stemmed beyond the six-letter cut.
+    const enPage = { url: 'https://portlink.app/embark/', status: 200, title: 'Embark: booking system for tour operators', h1: ['Booking system'], h2: [], description: 'Booking system for tour operators', main: 'Booking system for tour operators on the quay.' }
+    const svSuggest = (phrase) => ({ product: 'embark', seed: 'x', phrase, hl: 'sv', locale: 'sv' })
+    check('markets: no stemmer for Swedish: an English page never covers a Swedish phrase, and the 6-letter cut treats "bokningar" like "bokning"', analyse({ rows: [], previousRows: [], pages: [enPage], suggestions: [svSuggest('bokningssystem turer')] }, cfg).some((f) => f.kind === 'gap' && f.language === 'Swedish')
+      && !analyse({ rows: [], previousRows: [], pages: [{ ...enPage, url: 'https://portlink.app/sv/embark/', title: 'Embark: bokningar för turer', description: 'Bokningar för turer' }], suggestions: [svSuggest('bokningssystem turer')] }, cfg).some((f) => f.kind === 'gap'))
+    check('markets: tokensLoc folds diacritics, drops locale filler words and cuts words to six letters', JSON.stringify(tokensLoc('Überbuchung für Touranbieter', 'de', cfg).map((k) => k.s)) === '["uberbu","touran"]')
+
+    // Translations not indexable: one finding per doc, from the manifest only.
+    const loc = Object.fromEntries(kind('locale').map((f) => [f.doc, f]))
+    check('locale: a not-indexable copy is reported with its state and reason, the indexable one beside it is not', loc['embark/guides/a']?.locales.length === 1 && loc['embark/guides/a'].locales[0].locale === 'nb' && loc['embark/guides/a'].locales[0].state === 'ai-draft' && loc['embark/guides/a'].action.includes('retranslate'), JSON.stringify(loc['embark/guides/a']))
+    check('locale: English changed after translation is reported as stale even for an indexable copy', loc['embark/guides/b']?.locales.some((l) => l.locale === 'de' && l.state === 'stale') && loc['embark/guides/b'].action.includes('re-sync the hub'), JSON.stringify(loc['embark/guides/b']))
+    check('locale: a fully indexable doc is not reported', !loc['embark/guides/c'], Object.keys(loc).join(', '))
+    check('locale: indexable but the translated file is missing, and tier B waiting for review, are both reported', loc['embark/guides/d']?.locales[0].reason.includes('missing from the bundle') && loc['embark/help/e']?.action.includes('native review'), JSON.stringify([loc['embark/guides/d'], loc['embark/help/e']]))
+    check('locale: a market locale absent from a doc is reported as not translated yet', loc['embark/help/f']?.locales.some((l) => l.locale === 'de' && l.state === 'missing'), JSON.stringify(loc['embark/help/f']))
+    check('locale: findings carry no score and come after technical; digest and JSON include them', kind('locale').every((f) => f.score === null) && r.findings.findIndex((f) => f.kind === 'locale') > r.findings.map((f) => f.kind).lastIndexOf('technical') && markdown(r).includes('Translations not indexable (5)') && JSON.parse(JSON.stringify(r)).findings.some((f) => f.kind === 'locale'))
+    check('locale: no manifest means no locale findings and no failure', !analyse({ ...data, translations: readTranslations(join(root, 'nowhere')) }, cfg).some((f) => f.kind === 'locale'))
     check('mainText drops header, nav, footer, aside, scripts; falls back to body without <main>', mainText('<body><nav>menu</nav><main><p>alpha</p><aside>side</aside><script>x()</script></main><footer>foot</footer></body>') === 'alpha' && mainText('<body><header>h</header><p>beta</p><footer>f</footer></body>') === 'beta')
     check('stem: shipping meets ship, booking meets book, and a word meets its plural (passengers, services, companies)', stem('shipping') === 'ship' && stem('booking') === 'book' && stem('ships') === 'ship' && stem('passengers') === stem('passenger') && stem('services') === stem('service') && stem('companies') === stem('company') && stem('operators') === stem('operator') && stem('operator') !== stem('operate'))
     check('gap: a phrase the embark title covers is not a gap', !kind('gap').some((f) => f.query === 'tour operator booking system'), JSON.stringify(kind('gap')))
@@ -984,6 +1173,7 @@ async function selftest() {
     check('read-only scopes only', SCOPES.split(' ').every((s) => s.endsWith('.readonly')))
   } finally {
     server.close()
+    rmSync(root, { recursive: true, force: true })
   }
   for (const c of checks) console.log(`${c.ok ? 'ok  ' : 'FAIL'}  ${c.name}${c.ok ? '' : `\n      got: ${c.got}`}`)
   const failed = checks.filter((c) => !c.ok).length

@@ -1,0 +1,148 @@
+---
+title: Boekingssysteem voor boottochten en RIB: wat telt
+description: Een checklist voor RIB-, fjordcruise-, kajak- en bootoperators die een boekingssysteem voor boottochten kiezen, geschreven vanaf de kade en niet vanaf de verkooppagina: plaatsen per romp, gedeelde boten, bemanning, weer, check-in, cruisedagen, lokale betaalmethoden, talen, directe boekingen en boekhouding.
+keyword: boat tour booking system
+status: approved
+updated: 2026-11-30
+related: [/embark/guides/avoid-overbooking-boat-tours/, /embark/guides/weather-cancellation-policy-for-boat-tours/]
+locale: nl
+translationState: ai-verified
+sourceHash: 5c6285a2a0406b74503e8092deeaf8bc752c9a1219830dbb3042e8140e1d3384
+localKeyword: boekingssysteem voor boottochten
+---
+
+De meeste boekingssystemen voor tours zijn ontworpen rond een stadswandeling of een museumkaartje: een tijdslot, een prijs en een aantal tickets. Een boot is anders. Hij heeft een vast aantal plaatsen op een certificaat, wordt gedeeld tussen tochten, kan niet vertrekken zonder schipper, en het weer kan om zeven uur 's ochtends de hele dag schrappen. Een systeem dat daar niets van weet, laat de gaten aan jou over, om te vullen met spreadsheets en telefoontjes.
+
+Dit is een checklist om mee te nemen naar een demo. Hij is geschreven vanuit de operatie, niet vanuit functies: bij elk punt staat waarom het op de kade telt en wat je de leverancier moet laten zien.
+
+<Takeaway title="In het kort">
+- Controleer eerst het maximum aantal plaatsen per romp, het blokkeren van conflicten bij gedeelde boten en waarschuwingen in het schipperrooster, en kijk pas daarna naar cosmetische functies.
+- Test check-in op de telefoon, het afbreken van tochten wegens weer in één stap en de omgang met de all aboard-tijd van cruiseschepen aan de hand van echte situaties.
+- Controleer lokale betaalmethoden (Stripe-kaartbetalingen plus Vipps MobilePay), het insluiten op je eigen website en een nette export naar de boekhouding.
+</Takeaway>
+
+## 1. Capaciteit die van de boot komt
+
+Een vertrek mag nooit meer plaatsen kunnen verkopen dan de boot die het vaart wettelijk mag vervoeren.
+
+Vraag om te zien:
+
+- Waar je het aantal plaatsen op een boot instelt, en of een vertrek zijn plaatsen daarvan overneemt.
+- Wat er gebeurt als je op een vertrek met al 16 gasten een boot met 24 plaatsen vervangt door een met 12. Het juiste antwoord is dat het systeem je tegenhoudt, of je precies vertelt wie er niet meer bij past.
+- Dat een boeking uit elk kanaal, ook telefonische boekingen die je personeel invoert, van dezelfde live telling afgaat.
+
+Onze gids over [overboeking voorkomen op een boot met een vast aantal plaatsen](/embark/guides/avoid-overbooking-boat-tours/) gaat in op waarom dit misgaat.
+
+## 2. Boten als gedeelde middelen voor meerdere tours
+
+Vaart dezelfde RIB de rondvaart in de ochtend en de safari in de middag, dan moet het systeem weten dat het dezelfde boot is.
+
+Vraag om te zien:
+
+- Wat er gebeurt als je een boot op twee vertrekken zet die in tijd overlappen.
+- Of privécharters, onderhoud en andere klussen een boot op dezelfde manier kunnen blokkeren als een openbaar vertrek.
+- Of vertrekken een eindtijd hebben, zodat overlappingen überhaupt gecontroleerd kunnen worden.
+
+## 3. Schipper, gids en bemanning op elk vertrek
+
+Een tocht zonder gecertificeerde schipper vertrekt niet. Je moet dagen vooruit kunnen zien op welke vertrekken niemand is ingedeeld.
+
+Vraag om te zien:
+
+- Hoe je instelt wat elke tour nodig heeft (bijvoorbeeld één schipper en één gids).
+- Hoe het systeem je waarschuwt voor een vertrek zonder voldoende bemanning, of voor bemanningsleden die die dag vrij hebben.
+- Wat de schipper voor de tocht krijgt: een gastenlijst, allergieën, notities van kantoor.
+
+<Surface name="dispatch" caption="Vloot- en gidsenrooster in Embark: boten, maximum aantal plaatsen en vertrekken op elkaar afgestemd, zonder één overlappende inzet van een romp." />
+
+## 4. Tochten afbreken wegens weer, met bericht aan elke gast
+
+Op een slechte dag annuleer je al voor het ontbijt meerdere vertrekken. Dat moeten een paar klikken zijn, niet een uur e-mailen.
+
+Vraag om te zien:
+
+- Een vertrek annuleren: betaalt het systeem betalende gasten terug en mailt het ze allemaal in één stap, in hun eigen taal?
+- Een boeking verplaatsen naar een andere dag tegen dezelfde prijs.
+- Of er een weersverwachting in het systeem zit, en of een gids op de kade kan vastleggen dat een tocht is afgebroken.
+
+Onze [gids over annuleringsvoorwaarden bij slecht weer](/embark/guides/weather-cancellation-policy-for-boat-tours/) behandelt de kant van het beleid.
+
+## 5. Check-in op een telefoon, op de kade
+
+Je bemanning checkt gasten in op een telefoon in de wind, misschien met handschoenen aan. Een desktopscherm dat op een telefoon is geperst, volstaat niet.
+
+Vraag om te zien, op een echte telefoon:
+
+- De gastenlijst voor het vertrek van vandaag, met ingecheckt, nog niet aangekomen en no-show.
+- Een QR-ticket scannen uit de bevestiging van de gast.
+- Een gast die aan de kade binnenloopt toevoegen en de betaling afhandelen.
+- Wat er gebeurt bij een zwak signaal. Veel kades hebben slecht bereik: vraag de leverancier zonder omwegen of check-in offline werkt, en test het.
+
+## 6. Cruisedagen
+
+Krijgt je haven cruiseschepen, dan vragen die dagen om een eigen aanpak: vertrekken afgestemd op aankomst en all aboard, plaatsen vastgehouden voor de cruisemaatschappij of een agent ter plaatse, en een duidelijke waarschuwing als een tour te laat terug gepland is.
+
+Vraag om te zien hoe een havenaanloop wordt ingesteld en hoe vastgehouden plaatsen worden vrijgegeven. Onze gids over [walexcursies verkopen aan cruisepassagiers](/embark/guides/sell-shore-excursions-to-cruise-passengers/) legt uit waarom dit telt.
+
+## 7. Betaalmethoden die gasten in jouw land echt gebruiken
+
+Kaartbetaling bij het boeken is de basis. In de Noordse landen is dat alleen niet genoeg: in Noorwegen verwachten veel gasten met Vipps te betalen, en in Denemarken en Finland met MobilePay.
+
+Vraag:
+
+- Welke betaalmethoden de gast bij het afrekenen ziet, en naar wie het geld gaat. Je wilt dat het op je eigen rekening wordt uitbetaald, niet dat de leverancier het int en later doorbetaalt.
+- Hoe terugbetalingen per methode werken, ook gedeeltelijke terugbetalingen.
+- Hoe aanbetalingen werken voor groepen en charters die ver vooruit boeken.
+- Wat de leverancier per boeking of per betaling rekent, bovenop de kosten van de betaalprovider zelf.
+
+## 8. Talen
+
+Je gasten zijn vaak buitenlandse toeristen. De boekingspagina, de bevestiging en de annuleringsmail moeten ze in hun eigen taal bereiken, en ook je eigen tourbeschrijvingen moeten vertaald kunnen worden.
+
+Vraag in welke talen het boekingsproces en de e-mails aan gasten beschikbaar zijn, en hoe je je eigen vertalingen toevoegt.
+
+## 9. Direct boeken op je eigen website
+
+Over elke boeking op je eigen site betaal je geen commissie aan een tussenpartij. Het systeem moet dat makkelijk maken.
+
+Vraag:
+
+- Hoe het boekingsproces werkt op je bestaande website (WordPress, Wix, Squarespace of je eigen site), en of de gast op je site blijft.
+- Of het eruitziet als jouw merk.
+- Of het goed werkt op een telefoon, waar de meeste gasten boeken.
+
+## 10. Verkoopkanalen van derden, als je die gebruikt
+
+Online reisbureaus brengen gasten die je anders niet bereikt. Verkoop je via hen, dan moet de beschikbaarheid in realtime twee kanten op stromen, anders overboek je. Vraag welke kanalen vandaag gekoppeld zijn en welke gepland staan. Gepland is niet hetzelfde als live.
+
+## 11. Facturatie en boekhouding
+
+Groepen, scholen, bedrijven en partners willen facturen. Je boekhouder wil kloppende cijfers.
+
+Vraag:
+
+- Of het systeem een groep of partner kan factureren, inclusief aanbetalingen en creditnota's.
+- Met welke boekhoudsystemen het koppelt, en wat er wordt overgezet: facturen, betalingen, klanten.
+- Wat je kunt exporteren, en in welk formaat, als je boekhouder om het jaaroverzicht vraagt.
+
+## 12. Dingen die je makkelijk vergeet
+
+- **Van wie zijn de klantgegevens,** en kun je ze exporteren als je vertrekt?
+- **Rollen:** kan een seizoensgids gasten inchecken zonder je omzet te zien?
+- **Support in het seizoen:** wie neemt op een zaterdag in juli op?
+
+## Hoe Embark het aanpakt
+
+Embark is het boekings- en operationele systeem dat we bij Portlink bouwen voor tour- en bootoperators. Zo scoort het op de checklist, inclusief de punten waar het nog tekortschiet.
+
+1. **Plaatsen vanuit de boot.** Elk vertrek heeft één plaatsentelling waar elke boeking van afgaat. Zet je een boot uit **Materieel** op een vertrek, dan zakt het aantal plaatsen van het vertrek naar dat van de boot; Embark weigert als er al meer gasten geboekt zijn dan de boot kan meenemen.
+2. **Gedeelde boten.** Dezelfde boot kan niet op twee geplande vertrekken staan waarvan de tijden overlappen: Embark weigert dat. Twee tours kunnen nog niet de plaatsen van één boot op dezelfde tocht delen. Zie [Gidsen, crew en materieel toewijzen](/embark/help/departures/assign-guides-and-equipment/).
+3. **Crew.** Je stelt in wat elke tour nodig heeft, deelt per vertrek mensen in, en Embark markeert een gids die niet beschikbaar is. Ingedeelde gidsen krijgen 12 uur voor vertrek de passagierslijst als pdf per e-mail.
+4. **Weer.** Een weersverwachting van Yr (met.no) staat op het dashboard en in On Tour, met windwaarschuwingen bij vertrekken. **Vertrek annuleren** betaalt betaalde boekingen terug en mailt elke gast; **Verplaatsen** zet een boeking over naar een ander vertrek. Zie [Een tour afbreken wegens het weer](/embark/help/departures/call-off-a-tour-for-weather/).
+5. **Check-in op een telefoon.** **On Tour** is gemaakt voor de telefoon: gastenlijst, check-in, no-shows, gasten die binnenlopen en **Ticket scannen** voor de QR-code in de bevestiging van de gast. Het heeft een netwerkverbinding nodig; offline werkt het niet. Zie [Gasten inchecken met QR-tickets](/embark/help/on-tour/check-in-guests-with-qr-tickets/).
+6. **Cruisedagen.** **Havenaanlopen** koppelen vertrekken aan een schip, houden plaatsen vast voor de cruisemaatschappij en geven die voor de start vrij, en markeren tours die te laat terug zijn voor all aboard. DMC's kunnen aanvragen sturen via Portlink: zie [Aanvragen voor walexcursies van DMC's beantwoorden](/embark/help/cruise/answer-dmc-requests-from-portlink/).
+7. **Betalingen.** Kaartbetalingen via je eigen Stripe-account ([Kaartbetalingen accepteren met Stripe](/embark/help/payments/accept-card-payments-with-stripe/)), en Vipps en MobilePay via je eigen Vipps MobilePay-overeenkomst in Noorwegen, Denemarken en Finland ([Vipps MobilePay accepteren](/embark/help/payments/accept-vipps-mobilepay/)). Embark rekent kosten op elke kaartbetaling, afhankelijk van je abonnement.
+8. **Talen.** De boekingswidget en de e-mails aan gasten zijn beschikbaar in twaalf talen.
+9. **Direct boeken.** De [boekingswidget](/embark/help/selling-online/add-the-booking-widget-to-your-website/) zet je met één regel code op je eigen site, ook in [WordPress, Wix en Squarespace](/embark/help/selling-online/embed-on-wordpress-wix-squarespace/). Geen commissie aan tussenpartijen op deze boekingen.
+10. **Verkoopkanalen van derden.** Niet live. Onder **Kanalen** staan GetYourGuide, Viator en Google Things to do als **Binnenkort**. Ben je vandaag afhankelijk van zo'n kanaal, houd daar dan rekening mee.
+11. **Facturatie en boekhouding.** Facturen, aanbetalingen en creditnota's vanuit Embark, met koppelingen naar Fiken, Tripletex en e-conomic, en een export naar Excel of CSV voor je boekhouder. Zie [Groepen factureren en exporteren naar de boekhouding](/embark/help/invoicing/invoice-groups-and-export-to-accounting/).

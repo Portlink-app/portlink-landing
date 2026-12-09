@@ -9,6 +9,7 @@ import {
   resolveEditorialPhoto,
 } from '@/lib/editorial-media'
 import {
+  docForLocale,
   formatDate,
   guideDocs,
   HELP_CATEGORIES,
@@ -18,10 +19,15 @@ import {
   type Doc,
   type DocKind,
 } from '@/lib/embark-docs'
+import { getActiveLocale, getServerTranslator } from '@/lib/i18n/request-locale'
+import { localizeHref } from '@/lib/i18n/routing'
+import { categoryText } from './DocArticle'
 import DocSearch, { type DocSearchItem } from './DocSearch'
 import './docs.css'
 
-function GuideCards({ guides, showKind = false }: { guides: Doc[]; showKind?: boolean }) {
+type T = ReturnType<typeof getServerTranslator>
+
+function GuideCards({ guides, showKind = false, t, locale }: { guides: Doc[]; showKind?: boolean; t: T; locale: string }) {
   return (
     <ul className="doc-guide-grid">
       {guides.map((g) => {
@@ -29,7 +35,7 @@ function GuideCards({ guides, showKind = false }: { guides: Doc[]; showKind?: bo
         const minutes = readingMinutes(g.body)
         return (
           <li key={g.href}>
-            <Link href={g.href} className="doc-guide-card">
+            <Link href={localizeHref(g.href, locale as Parameters<typeof localizeHref>[1])} className="doc-guide-card" lang={g.lang !== locale ? g.lang : undefined}>
               <EditorialImage
                 photo={photo}
                 aspect={3 / 2}
@@ -41,9 +47,9 @@ function GuideCards({ guides, showKind = false }: { guides: Doc[]; showKind?: bo
                 <h3>{g.title}</h3>
                 <p>{g.description}</p>
                 <span className="doc-guide-meta">
-                  {g.status === 'draft' ? 'Draft · ' : ''}
-                  {showKind ? 'Guide · ' : ''}
-                  {minutes} min read · Updated {formatDate(g.updated)}
+                  {g.status === 'draft' ? `${t('docsDraft')} · ` : ''}
+                  {showKind ? `${t('docsGuideKind')} · ` : ''}
+                  {t('docsMinRead', { minutes })} · {t('docsUpdated')} {formatDate(g.updated, locale)}
                 </span>
               </div>
             </Link>
@@ -55,17 +61,24 @@ function GuideCards({ guides, showKind = false }: { guides: Doc[]; showKind?: bo
 }
 
 export default function DocIndex({ kind }: { kind: DocKind }) {
-  const help = helpDocs()
-  const guides = guideDocs()
-  const categoryLabels = new Map(HELP_CATEGORIES.map((c) => [c.id, c.label]))
-  const searchItems: DocSearchItem[] = loadAll().map((d) => ({
-    href: d.href,
-    title: d.title,
-    description: d.description,
-    kind: d.kind,
-    categoryLabel: d.kind === 'help' ? categoryLabels.get(d.category ?? '') ?? 'Help' : 'Guide',
-    keyword: d.keyword,
-  }))
+  const locale = getActiveLocale()
+  const t = getServerTranslator('embark', locale)
+  const L = (href: string) => localizeHref(href, locale)
+  const help = helpDocs().map((d) => docForLocale(d, locale))
+  const guides = guideDocs().map((d) => docForLocale(d, locale))
+  const categories = HELP_CATEGORIES.map((c) => ({ ...c, ...categoryText(t, c.id) }))
+  const categoryLabels = new Map(categories.map((c) => [c.id, c.label]))
+  const searchItems: DocSearchItem[] = loadAll().map((raw) => {
+    const d = docForLocale(raw, locale)
+    return {
+      href: L(d.href),
+      title: d.title,
+      description: d.description,
+      kind: d.kind,
+      categoryLabel: d.kind === 'help' ? categoryLabels.get(d.category ?? '') ?? t('docsHelp') : t('docsGuideKind'),
+      keyword: d.keyword,
+    }
+  })
 
   const isHelp = kind === 'help'
   const heroSpec = DOC_INDEX_HERO[kind]
@@ -76,23 +89,21 @@ export default function DocIndex({ kind }: { kind: DocKind }) {
       <section className="u-chapter u-chapter--first" aria-labelledby="doc-index-title">
         <div className="unified-wrap u-grid doc-index-hero">
           <div className="doc-index-head">
-            <nav className="doc-crumbs" aria-label="Breadcrumb">
+            <nav className="doc-crumbs" aria-label={t('docsBreadcrumb')}>
               <ol>
-                <li><Link href="/embark/">Embark</Link></li>
-                <li aria-current="page">{isHelp ? 'Help' : 'Guides'}</li>
+                <li><Link href={L('/embark/')}>Embark</Link></li>
+                <li aria-current="page">{isHelp ? t('docsHelp') : t('docsGuides')}</li>
               </ol>
             </nav>
             <h1 id="doc-index-title">
-              {isHelp ? 'How to run your tours in Embark' : 'Running a small tour or boat business'}
+              {isHelp ? t('docsIndexHelpTitle') : t('docsIndexGuidesTitle')}
             </h1>
             <p className="lead">
-              {isHelp
-                ? 'Step-by-step help for setting up tours, selling them on your own website, taking payment and running the day on the quay. Every page follows the menus and buttons as they appear in Embark.'
-                : 'Practical guides on selling to cruise passengers, cutting no-shows, keeping boats within seat limits and taking direct bookings.'}
+              {isHelp ? t('docsIndexHelpLead') : t('docsIndexGuidesLead')}
             </p>
-            <nav className="doc-switcher" aria-label="Embark documentation">
-              <Link href="/embark/help/" aria-current={isHelp ? 'page' : undefined}>Help center</Link>
-              <Link href="/embark/guides/" aria-current={!isHelp ? 'page' : undefined}>Operator guides</Link>
+            <nav className="doc-switcher" aria-label={t('docsDocumentation')}>
+              <Link href={L('/embark/help/')} aria-current={isHelp ? 'page' : undefined}>{t('docsHelpCenter')}</Link>
+              <Link href={L('/embark/guides/')} aria-current={!isHelp ? 'page' : undefined}>{t('docsOperatorGuides')}</Link>
             </nav>
             <DocSearch items={searchItems} />
           </div>
@@ -119,14 +130,14 @@ export default function DocIndex({ kind }: { kind: DocKind }) {
         <>
           <section className="u-chapter" aria-labelledby="doc-dir-title">
             <div className="unified-wrap">
-              <h2 id="doc-dir-title">Browse by topic</h2>
-              <nav className="doc-jump" aria-label="Help categories">
-                {HELP_CATEGORIES.map((c) => (
+              <h2 id="doc-dir-title">{t('docsBrowseByTopic')}</h2>
+              <nav className="doc-jump" aria-label={t('docsHelpCategories')}>
+                {categories.map((c) => (
                   <a key={c.id} href={`#${c.id}`}>{c.label}</a>
                 ))}
               </nav>
               <div className="doc-cat-grid">
-                {HELP_CATEGORIES.map((c) => {
+                {categories.map((c) => {
                   const items = help.filter((d) => d.category === c.id)
                   const catPhoto = resolveEditorialPhoto(getHelpCategoryMedia(c.id).photo)
                   return (
@@ -142,16 +153,16 @@ export default function DocIndex({ kind }: { kind: DocKind }) {
                         <div className="doc-cat-head">
                           <h3 id={`${c.id}-heading`}>{c.label}</h3>
                           <span className="doc-cat-count">
-                            {items.length} {items.length === 1 ? 'article' : 'articles'}
+                            {t('docsArticles', { count: items.length })}
                           </span>
                         </div>
                         <p className="doc-cat-blurb">{c.blurb}</p>
                         <ul className="doc-card-links">
                           {items.map((d) => (
                             <li key={d.href}>
-                              <Link href={d.href}>
+                              <Link href={L(d.href)} lang={d.lang !== locale ? d.lang : undefined}>
                                 <span>{d.title}</span>
-                                {d.status === 'draft' ? <span className="doc-tag">Draft</span> : null}
+                                {d.status === 'draft' ? <span className="doc-tag">{t('docsDraft')}</span> : null}
                               </Link>
                             </li>
                           ))}
@@ -167,18 +178,18 @@ export default function DocIndex({ kind }: { kind: DocKind }) {
           <section className="u-chapter" data-tone="surface" aria-labelledby="guides-heading">
             <div className="unified-wrap">
               <div className="doc-band-head">
-                <h2 id="guides-heading">Guides for tour operators</h2>
-                <Link href="/embark/guides/" className="interactive-link">All operator guides</Link>
+                <h2 id="guides-heading">{t('docsGuidesForOperators')}</h2>
+                <Link href={L('/embark/guides/')} className="interactive-link">{t('docsAllOperatorGuides')}</Link>
               </div>
-              <GuideCards guides={guides} showKind />
+              <GuideCards guides={guides} showKind t={t} locale={locale} />
             </div>
           </section>
         </>
       ) : (
         <section className="u-chapter" aria-labelledby="all-guides-title">
           <div className="unified-wrap">
-            <h2 id="all-guides-title">Operator guides</h2>
-            <GuideCards guides={guides} />
+            <h2 id="all-guides-title">{t('docsOperatorGuides')}</h2>
+            <GuideCards guides={guides} t={t} locale={locale} />
           </div>
         </section>
       )}
@@ -186,11 +197,11 @@ export default function DocIndex({ kind }: { kind: DocKind }) {
       <section className="u-chapter" data-tone={isHelp ? undefined : 'surface'} aria-labelledby="doc-index-cta">
         <div className="unified-wrap u-grid">
           <div className="doc-cta-inner u-span-8">
-            <h2 id="doc-index-cta">See Embark on your own departures.</h2>
-            <p>Walk through your tours, booking widget and payout setup with Portlink&apos;s team.</p>
+            <h2 id="doc-index-cta">{t('docsCtaTitle')}</h2>
+            <p>{t('docsCtaBody')}</p>
             <div className="doc-cta-actions">
-              <Link href="/contact/?product=embark" className="commit-action">Book a walkthrough</Link>
-              <Link href="/embark/" className="interactive-link">Explore Embark</Link>
+              <Link href={L('/contact/?product=embark')} className="commit-action">{t('docsCtaBook')}</Link>
+              <Link href={L('/embark/')} className="interactive-link">{t('docsCtaExplore')}</Link>
             </div>
           </div>
         </div>

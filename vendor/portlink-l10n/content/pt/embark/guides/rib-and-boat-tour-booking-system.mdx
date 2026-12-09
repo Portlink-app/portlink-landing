@@ -1,0 +1,148 @@
+---
+title: Sistema de reservas para passeios de barco e RIB
+description: Lista de verificação para escolher um sistema de reservas para passeios de barco, semirrígidos, cruzeiros nos fiordes e caiaque, escrita a partir do cais e não da página de vendas: lugares por casco, barcos partilhados, tripulação, meteorologia, check-in, dias de cruzeiros, pagamentos locais, línguas, reservas diretas e contabilidade.
+keyword: boat tour booking system
+status: approved
+updated: 2026-11-30
+related: [/embark/guides/avoid-overbooking-boat-tours/, /embark/guides/weather-cancellation-policy-for-boat-tours/]
+locale: pt
+translationState: ai-verified
+sourceHash: 5c6285a2a0406b74503e8092deeaf8bc752c9a1219830dbb3042e8140e1d3384
+localKeyword: sistema de reservas para passeios de barco
+---
+
+A maioria dos sistemas de reservas para passeios foi pensada para uma visita a pé ou um bilhete de museu: um horário, um preço e um número de bilhetes. Um barco é diferente. Tem um número fixo de lugares num certificado, é partilhado entre saídas, não pode largar sem skipper e o tempo pode cancelar o dia inteiro às sete da manhã. Um sistema que não sabe nada disto deixa-lhe as lacunas para preencher com folhas de cálculo e telefonemas.
+
+Esta é uma lista de verificação para levar para uma demonstração. Foi escrita a partir das operações, não das funcionalidades: cada ponto diz porque é importante no cais e o que pedir ao fornecedor para lhe mostrar.
+
+<Takeaway title="Em resumo">
+- Verifique os limites de lugares ligados ao casco, o bloqueio de conflitos em barcos partilhados e os alertas na escala de skippers antes de olhar para funcionalidades cosméticas.
+- Teste com cenários reais o check-in no telemóvel, as interrupções por mau tempo num só passo e a gestão da hora de regresso a bordo nos dias de cruzeiros.
+- Confirme os métodos de pagamento locais (cartão via Stripe e Vipps MobilePay), a integração direta no seu site e uma exportação limpa para a contabilidade.
+</Takeaway>
+
+## 1. Capacidade de lugares que vem do barco
+
+Uma partida nunca deve conseguir vender mais lugares do que o barco que a faz pode legalmente transportar.
+
+Peça para ver:
+
+- Onde define o número de lugares de um barco e se a partida vai buscar os lugares a esse valor.
+- O que acontece quando troca um barco de 24 lugares por um de 12 numa partida que já tem 16 visitantes. A resposta certa é que o sistema o impede, ou lhe diz exatamente quem deixa de caber.
+- Que uma reserva de qualquer canal, incluindo as reservas telefónicas introduzidas pela sua equipa, sai da mesma contagem em tempo real.
+
+O nosso guia sobre [como evitar overbooking num barco com lugares fixos](/embark/guides/avoid-overbooking-boat-tours/) explica porque é que isto corre mal.
+
+## 2. Barcos como recursos partilhados entre passeios
+
+Se o mesmo semirrígido faz o passeio turístico da manhã e o safari da tarde, o sistema tem de saber que é o mesmo barco.
+
+Peça para ver:
+
+- O que acontece quando atribui um barco a duas partidas que se sobrepõem no tempo.
+- Se os fretamentos privados, a manutenção e outros trabalhos podem bloquear um barco da mesma forma que uma partida pública.
+- Se as partidas têm hora de fim, para que seja sequer possível verificar sobreposições.
+
+## 3. Skipper, guia e tripulação em cada partida
+
+Uma saída sem skipper certificado não sai. Precisa de ver, com dias de antecedência, que partidas não têm ninguém atribuído.
+
+Peça para ver:
+
+- Como define o que cada passeio precisa (por exemplo, um skipper e um guia).
+- Como o sistema o avisa de uma partida sem tripulação, ou de tripulantes que estão de férias nesse dia.
+- O que o skipper recebe antes da saída: lista de visitantes, alergias, notas do escritório.
+
+<Surface name="dispatch" caption="Frota e escala de guias no Embark: embarcações, limites de lugares e partidas alinhados, sem nenhuma atribuição de casco sobreposta." />
+
+## 4. Interrupções por mau tempo que chegam a todos os visitantes
+
+Num dia mau vai cancelar várias partidas antes do pequeno-almoço. Isso deve levar alguns cliques, não uma hora de emails.
+
+Peça para ver:
+
+- Cancelar uma partida: reembolsa os visitantes que pagaram e envia email a todos num só passo, na língua de cada um?
+- Mudar uma reserva para outro dia ao mesmo preço.
+- Se há uma previsão meteorológica no sistema e se um guia no cais pode registar que uma saída foi interrompida.
+
+O nosso [guia sobre política de cancelamento por mau tempo](/embark/guides/weather-cancellation-policy-for-boat-tours/) trata do lado da política.
+
+## 5. Check-in no telemóvel, no cais
+
+A sua tripulação vai fazer o check-in dos visitantes num telemóvel ao vento, possivelmente de luvas. Um ecrã de computador espremido num telemóvel não chega.
+
+Peça para ver, num telemóvel a sério:
+
+- A lista de visitantes da partida de hoje, com quem fez check-in, quem ainda não chegou e quem não compareceu.
+- A leitura de um bilhete QR a partir da confirmação do visitante.
+- Acrescentar um visitante que aparece no cais e cobrar-lhe o pagamento.
+- O que acontece com sinal fraco. Muitos cais têm má cobertura: pergunte diretamente ao fornecedor se o check-in funciona offline e teste-o.
+
+## 6. Dias de navios de cruzeiro
+
+Se o seu porto recebe escalas de cruzeiros, esses dias precisam de um tratamento próprio: partidas com horários pensados à volta da chegada e da hora de regresso a bordo, lugares reservados para a companhia de cruzeiros ou para um agente local, e um aviso claro quando um passeio está planeado para regressar tarde demais.
+
+Peça para ver como se configura uma escala de navio e como são libertados os lugares reservados. O nosso guia sobre [como vender excursões em terra a passageiros de cruzeiros](/embark/guides/sell-shore-excursions-to-cruise-passengers/) explica porque é que isto importa.
+
+## 7. Os pagamentos que os visitantes do seu país realmente usam
+
+O pagamento com cartão na reserva é o mínimo. Nos países nórdicos não chega por si só: na Noruega muitos visitantes esperam pagar com Vipps, e na Dinamarca e na Finlândia com MobilePay.
+
+Pergunte:
+
+- Que métodos de pagamento o visitante vê no pagamento e para quem vai o dinheiro. Quer que seja transferido para a sua própria conta, não recebido pelo fornecedor e pago mais tarde.
+- Como funcionam os reembolsos em cada método, incluindo reembolsos parciais.
+- Como funcionam os sinais para grupos e fretamentos reservados com muita antecedência.
+- Qual é a taxa do fornecedor por reserva ou por pagamento, além da taxa do próprio fornecedor de pagamentos.
+
+## 8. Línguas
+
+Os seus visitantes são muitas vezes turistas estrangeiros. A página de reserva, a confirmação e o email de cancelamento devem chegar-lhes na língua deles, e as suas próprias descrições dos passeios também devem poder ser traduzidas.
+
+Pergunte em que línguas estão disponíveis o processo de reserva e os emails para os visitantes, e como acrescenta as suas próprias traduções.
+
+## 9. Reserva direta no seu próprio site
+
+Cada reserva feita no seu próprio site é uma reserva sobre a qual não paga comissão a uma agência. O sistema deve tornar isso fácil.
+
+Pergunte:
+
+- Como funciona o processo de reserva no site que já tem (WordPress, Wix, Squarespace ou o seu próprio) e se o visitante fica no seu site.
+- Se tem o aspeto da sua marca.
+- Se funciona bem num telemóvel, onde a maioria dos visitantes reserva.
+
+## 10. Canais de agências, se os usar
+
+As agências de viagens online trazem visitantes que de outra forma não alcançaria. Se vende através delas, a disponibilidade tem de circular nos dois sentidos em tempo real, ou vai ter overbooking. Pergunte que canais estão ligados hoje e quais estão planeados. Planeado não é o mesmo que ativo.
+
+## 11. Faturação e contabilidade
+
+Grupos, escolas, empresas e parceiros querem faturas. O seu contabilista quer números limpos.
+
+Pergunte:
+
+- Se o sistema consegue faturar um grupo ou um parceiro, incluindo sinais e notas de crédito.
+- A que sistemas de contabilidade se liga e o que passa de um lado para o outro: faturas, pagamentos, clientes.
+- O que consegue exportar, e em que formato, quando o seu contabilista pedir o ano.
+
+## 12. Coisas fáceis de esquecer
+
+- **Quem é dono dos dados dos clientes,** e consegue exportá-los se sair?
+- **Funções:** um guia sazonal consegue fazer o check-in dos visitantes sem ver a sua faturação?
+- **Suporte na época alta:** quem responde num sábado de julho?
+
+## Como o Embark resolve isto
+
+O Embark é o sistema de reservas e operações que desenvolvemos na Portlink para operadores de passeios e de barcos. Eis como responde a esta lista, incluindo onde ainda não responde.
+
+1. **Lugares a partir do barco.** Cada partida tem uma única contagem de lugares de onde sai cada reserva. Atribua um barco de **Equipamento** a uma partida e os lugares da partida descem para os do barco; o Embark recusa se já houver mais visitantes reservados do que o barco comporta.
+2. **Barcos partilhados.** O mesmo barco não pode estar em duas partidas agendadas com horários sobrepostos: o Embark recusa. Dois passeios ainda não podem partilhar os lugares de um barco na mesma saída. Veja [Atribuir guias, tripulação e equipamento](/embark/help/departures/assign-guides-and-equipment/).
+3. **Tripulação.** Define o que cada passeio precisa, atribui pessoas por partida e o Embark assinala um guia que não está disponível. Os guias atribuídos recebem a lista de passageiros em PDF por email 12 horas antes da partida.
+4. **Meteorologia.** Uma previsão do Yr (met.no) aparece no painel e no On Tour, com avisos de vento nas partidas. **Cancelar partida** reembolsa as reservas pagas e envia email a todos os visitantes; **Mover** passa uma reserva para outra partida. Veja [Interromper um passeio por causa do tempo](/embark/help/departures/call-off-a-tour-for-weather/).
+5. **Check-in no telemóvel.** O **On Tour** foi feito para o telemóvel: lista de visitantes, check-in, não comparecimentos, visitantes de última hora e **Ler um bilhete** para o código QR da confirmação do visitante. Precisa de ligação à rede; não funciona offline. Veja [Fazer o check-in dos visitantes com bilhetes QR](/embark/help/on-tour/check-in-guests-with-qr-tickets/).
+6. **Dias de cruzeiros.** As **Escalas de navios** ligam partidas a um navio, reservam lugares para a companhia de cruzeiros e libertam-nos antes do início, e assinalam os passeios que regressam tarde demais para a hora de regresso a bordo. As DMC podem enviar pedidos através da Portlink: veja [Responder a pedidos de excursões em terra das DMC](/embark/help/cruise/answer-dmc-requests-from-portlink/).
+7. **Pagamentos.** Pagamentos com cartão através da sua própria conta Stripe ([Aceitar pagamentos com cartão via Stripe](/embark/help/payments/accept-card-payments-with-stripe/)), e Vipps e MobilePay através do seu próprio contrato Vipps MobilePay na Noruega, Dinamarca e Finlândia ([Aceitar Vipps MobilePay](/embark/help/payments/accept-vipps-mobilepay/)). O Embark cobra uma taxa por cada pagamento com cartão, definida pelo seu plano.
+8. **Línguas.** O widget de reservas e os emails para os visitantes estão disponíveis em doze línguas.
+9. **Reserva direta.** O [widget de reservas](/embark/help/selling-online/add-the-booking-widget-to-your-website/) entra no seu próprio site com uma linha de código, incluindo [WordPress, Wix e Squarespace](/embark/help/selling-online/embed-on-wordpress-wix-squarespace/). Sem comissão de agência nestas reservas.
+10. **Canais de agências.** Ainda não estão ativos. Em **Canais**, o GetYourGuide, o Viator e o Google Things to do aparecem como **Em breve**. Se hoje depende de um canal de agência, tenha isso em conta.
+11. **Faturação e contabilidade.** Faturas, sinais e notas de crédito a partir do Embark, com ligações a Fiken, Tripletex e e-conomic, e exportação para Excel ou CSV para o seu contabilista. Veja [Faturar grupos e exportar para a contabilidade](/embark/help/invoicing/invoice-groups-and-export-to-accounting/).

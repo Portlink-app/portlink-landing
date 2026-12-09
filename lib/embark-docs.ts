@@ -18,6 +18,7 @@
  */
 import fs from 'node:fs'
 import path from 'node:path'
+import { translatedArticleSource } from '@/lib/i18n/content-locales'
 
 export type DocKind = 'help' | 'guides'
 export type DocStatus = 'draft' | 'approved'
@@ -40,7 +41,11 @@ export type DocMeta = {
   related: string[]
 }
 
-export type Doc = DocMeta & { body: string }
+export type Doc = DocMeta & {
+  body: string
+  /** BCP-47 tag of the body: 'en', or the locale of a hub-verified translation. */
+  lang: string
+}
 
 /** Help categories in the order the help center lists them. */
 export const HELP_CATEGORIES: { id: string; label: string; blurb: string }[] = [
@@ -81,8 +86,11 @@ function str(data: Record<string, string | string[]>, key: string, file: string)
 
 function readDoc(file: string, kind: DocKind, category?: string): Doc {
   const rel = path.relative(process.cwd(), file)
-  const { data, body } = parseFrontmatter(fs.readFileSync(file, 'utf8'), rel)
-  const slug = path.basename(file, '.mdx')
+  return docFromSource(fs.readFileSync(file, 'utf8'), rel, kind, path.basename(file, '.mdx'), category)
+}
+
+function docFromSource(source: string, rel: string, kind: DocKind, slug: string, category?: string, lang = 'en'): Doc {
+  const { data, body } = parseFrontmatter(source, rel)
   const status = str(data, 'status', rel)
   if (status !== 'draft' && status !== 'approved') throw new Error(`${rel}: status must be draft or approved`)
   const updated = str(data, 'updated', rel)
@@ -95,11 +103,12 @@ function readDoc(file: string, kind: DocKind, category?: string): Doc {
     href: kind === 'help' ? `/embark/help/${category}/${slug}/` : `/embark/guides/${slug}/`,
     title: str(data, 'title', rel),
     description: str(data, 'description', rel),
-    keyword: str(data, 'keyword', rel),
+    keyword: typeof data.localKeyword === 'string' && data.localKeyword ? data.localKeyword : str(data, 'keyword', rel),
     status,
     updated,
     related: Array.isArray(related) ? related : [related],
     body,
+    lang,
   }
 }
 
@@ -142,6 +151,28 @@ export const helpDocs = () => loadAll().filter((d) => d.kind === 'help')
 export const guideDocs = () => loadAll().filter((d) => d.kind === 'guides')
 export const findDoc = (href: string) => loadAll().find((d) => d.href === normalise(href))
 
+/**
+ * The article in `locale`: the hub-verified translation when the Language Hub marks that copy
+ * indexable (lib/i18n/content-locales.ts), else null and the caller renders English with noindex.
+ * Links into /embark/help/ and /embark/guides/ stay in the reader's locale.
+ */
+export function findLocalizedDoc(href: string, locale: string): Doc | null {
+  const english = findDoc(href)
+  if (!english) return null
+  const source = translatedArticleSource(english.href, locale)
+  if (!source) return null
+  const rel = `vendor/portlink-l10n/content/${locale}${english.href.replace(/\/$/, '')}.mdx`
+  const doc = docFromSource(source, rel, english.kind, english.slug, english.category, locale)
+  return {
+    ...doc,
+    // Approval and dates belong to the English page; a translation never publishes a draft.
+    status: english.status,
+    updated: english.updated,
+    related: english.related,
+    body: doc.body.replace(/\]\((\/embark\/(?:help|guides)\/[^)\s]*)\)/g, `](/${locale}$1)`),
+  }
+}
+
 /** Robots for one page: indexable only once Kris has approved it. */
 export const docRobots = (status: DocStatus) =>
   status === 'approved' ? { index: true, follow: true } : { index: false, follow: false }
@@ -149,8 +180,14 @@ export const docRobots = (status: DocStatus) =>
 /** An index page is indexable once at least one of its pages is approved. */
 export const indexRobots = (docs: Doc[]) => docRobots(docs.some((d) => d.status === 'approved') ? 'approved' : 'draft')
 
-export function formatDate(iso: string): string {
-  return new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+export function formatDate(iso: string, locale = 'en'): string {
+  const tag = locale === 'en' ? 'en-GB' : locale.replace(/-X[AB]$/, '')
+  return new Date(`${iso}T12:00:00Z`).toLocaleDateString(tag, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+}
+
+/** A doc as shown to a reader in `locale`: the verified translation when there is one, else English. */
+export function docForLocale(doc: Doc, locale: string): Doc {
+  return locale === 'en' ? doc : findLocalizedDoc(doc.href, locale) ?? doc
 }
 
 export interface DocHeading {

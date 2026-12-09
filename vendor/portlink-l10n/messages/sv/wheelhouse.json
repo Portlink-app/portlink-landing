@@ -1,6 +1,6 @@
 {
   "heroTitle": "Tavlor kopplade till anlöpet.",
-  "heroDesc": "Hantera maritima uppgifter, tidslinjer och affärer i en arbetsyta, i Portlink Platform eller fristående.",
+  "heroDesc": "Hantera maritima uppgifter, tidslinjer och affärer i en arbetsyta, inuti Portlink Platform eller fristående.",
   "heroExplore": "Se alla vyer",
   "step1Title": "En tavla, många vyer.",
   "step1Body": "Tavla, pipeline, översikt, kalender, tidslinje, tabell och att göra över samma arbete.",
@@ -20,7 +20,7 @@
   "todayPt4Body": "Begränsa en tavla till de som ska se den. Alla ändringar i behörighet loggas.",
   "automationTitle": "Kopplat arbete, illustrerat.",
   "automationLead": "Flytta avgången i det här exemplet och se hur länkade uppgifter flyttar med. Det visar idén, inte en lanserad automatisering.",
-  "contextHeading": "Från terminalkontoret till hamnen.",
+  "contextHeading": "Mellan terminalkontor och kaj.",
   "contextLead": "Håll operativa uppföljningar synliga från skrivbordet hela vägen ut till kajplatsen.",
   "contextItem1Role": "Maritim driftkoordinator",
   "contextItem1Caption": "Ordna kajtilldelning, förnyad lotsning och agentuppföljning på en tavla länkad till aktuella anlöp.",
@@ -42,7 +42,7 @@
   "pipelineLead": "Leads, offerter och bekräftade uppdrag rör sig genom en pipeline, bredvid de operativa uppgifter de leder till.",
   "iphoneTitle": "Wheelhouse i mobilen.",
   "iphoneStatus": "På färdplanen: iPhone-app.",
-  "iphoneBody": "En egen app för dagligt arbete, aviseringar och offlineutkast. Idag körs Wheelhouse i mobilens webbläsare, som på bilden.",
+  "iphoneBody": "En egen app för dagligt arbete, aviseringar och offline-utkast. Idag körs Wheelhouse i mobilens webbläsare, som på bilden.",
   "walkthroughHeading": "Se Wheelhouse i ert sammanhang.",
   "walkthroughDesc": "Gå igenom de uppgifter och underlag som ditt team arbetar med."
 }

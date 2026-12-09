@@ -26,6 +26,7 @@
  *   ctr        a query whose click rate is under half the usual rate for its position: rewrite title and meta
  *   cannibal   one query split across several pages: pick one page, point the others at it
  *   gap        an autocomplete phrase buyers type that no page answers and we do not rank for: an article
+ *              (only on-target phrases: a product anchor plus an intent word and no noise word, see relevant())
  *   technical  missing, duplicate or overlong titles and descriptions, missing or repeated H1, noindex, non-200
  * score = extra clicks over the period if the finding is fixed (striking: reaching position 3; ctr: reaching
  * the usual rate). Gaps have no volume source yet, so their score is null and they rank after scored items.
@@ -94,6 +95,19 @@ const STOP = new Set('a an and the for of to in on with by at from is are how wh
 export const terms = (s) => (s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').match(/[a-z0-9æøå]+/g) ?? []).filter((t) => !STOP.has(t))
 
 /** Pulls what ranking depends on out of one HTML page. */
+// A word-start match, so "system" also hits "systems" and "båt" hits "båtturer", but "port" never hits "support".
+const has = (phrase, term) => new RegExp(`(^|[^a-z0-9æøå])${term.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`).test(phrase)
+
+/** Is an autocomplete phrase on target for this product? Seeds always are; others need an anchor, an intent word and no noise. */
+export function relevant(phrase, seed, product, cfg) {
+  const p = phrase.toLowerCase()
+  if (p === seed.toLowerCase()) return true
+  const rel = cfg.relevance ?? {}
+  if ((rel.noise ?? []).some((t) => has(p, t))) return false
+  const anchors = cfg.products[product]?.anchors ?? []
+  return anchors.some((t) => has(p, t)) && (rel.intent ?? []).some((t) => has(p, t))
+}
+
 export function parsePage(html) {
   const text = (re) => { const m = html.match(re); return m ? decodeEntities(m[1].replace(/<[^>]+>/g, '').trim()) : null }
   const h1s = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)].map((m) => decodeEntities(m[1].replace(/<[^>]+>/g, '').trim()))
@@ -289,6 +303,7 @@ export function analyse(data, cfg) {
   for (const s of data.suggestions) {
     if (seen.has(s.phrase) || ranked.has(s.phrase)) continue
     seen.add(s.phrase)
+    if (!relevant(s.phrase, s.seed, s.product, cfg)) continue
     const need = terms(s.phrase)
     if (!need.length) continue
     const best = corpus.reduce((acc, p) => Math.max(acc, need.filter((w) => p.words.has(w)).length / need.length), 0)
@@ -477,7 +492,7 @@ async function selftest() {
       if (!ok || claims.scope !== SCOPES) return send(400, { error: 'invalid_grant' })
       return send(200, { access_token: 'tok' })
     }
-    if (path === '/suggest') { const q = u.searchParams.get('q'); return send(200, JSON.stringify([q, [`${q} norway`, ...(q.includes('crm') ? ['maritime crm software'] : [])]])) }
+    if (path === '/suggest') { const q = u.searchParams.get('q'); return send(200, JSON.stringify([q, [`${q} norway`, ...(q.includes('crm') ? ['maritime crm software', 'maritime crm salary', 'what is crm in shipping'] : ['company travel booking system', 'is tour operator a travel agent'])]])) }
     if (path === '/site/sitemap.xml') return send(200, `<urlset>${['/', '/embark/', '/zh-Hans/embark/', '/wheelhouse/', '/gone/'].map((p) => `<url><loc>https://portlink.app${p}</loc></url>`).join('')}</urlset>`, 'application/xml')
     if (path === '/site/') return send(200, page('Portlink', 'Portlink connects port calls, excursion operations and the work around them for cruise lines.', ['Maritime work, connected.']), 'text/html')
     if (path === '/site/embark/') return send(200, page('Embark · Tour operator booking system with quay check-in for small boat operators', null, ['Bookings meet the quay', 'Second']), 'text/html')
@@ -529,6 +544,8 @@ async function selftest() {
     check('cannibal: one query on two different pages is flagged', kind('cannibal').some((f) => f.query === 'shorex software' && f.pages.length === 2), JSON.stringify(kind('cannibal')))
     check('gap: "maritime crm software" has no page and is an article candidate', kind('gap').some((f) => f.query === 'maritime crm software' && f.product === 'wheelhouse'), JSON.stringify(kind('gap')))
     check('gap: a phrase the embark title covers is not a gap', !kind('gap').some((f) => f.query === 'tour operator booking system'), JSON.stringify(kind('gap')))
+    const gaps = kind('gap').map((f) => f.query)
+    check('gap relevance: off-target phrases (no anchor, consumer questions, jobs) never become article work', !['company travel booking system', 'is tour operator a travel agent', 'maritime crm salary', 'what is crm in shipping'].some((q) => gaps.includes(q)) && relevant('online reservation software for tour operators', 'x', 'embark', cfg) && relevant('booking system båtturer', 'x', 'embark', cfg) && !relevant('support crm', 'x', 'platform', cfg), JSON.stringify(gaps))
     const tech = kind('technical').map((f) => f.issue).join(' | ')
     check('technical: overlong title, missing description and two H1s on /embark/', /title \d+ characters/.test(tech) && tech.includes('no meta description') && tech.includes('2 H1s'), tech)
     check('technical: shared title and a 404 in the sitemap', tech.includes('title shared by 2 pages') && tech.includes('answers 404'), tech)

@@ -1,6 +1,6 @@
 {
   "schema": "portlink.seo-run/1",
-  "generatedAt": "2026-12-09T14:07:26.807Z",
+  "generatedAt": "2026-12-09T14:14:42.885Z",
   "site": "sc-domain:portlink.app",
   "serviceAccount": "seo-agent@portlink-seo-agent.iam.gserviceaccount.com",
   "permissionLevel": "siteOwner",
@@ -44,7 +44,7 @@
       },
       "sessions": 0,
       "keyEvents": 0,
-      "findings": 50
+      "findings": 34
     },
     "wheelhouse": {
       "search": {
@@ -61,7 +61,7 @@
       },
       "sessions": 0,
       "keyEvents": 0,
-      "findings": 20
+      "findings": 7
     },
     "platform": {
       "search": {
@@ -78,7 +78,7 @@
       },
       "sessions": 6,
       "keyEvents": 0,
-      "findings": 12
+      "findings": 10
     },
     "other": {
       "search": {
@@ -124,51 +124,11 @@
       "product": "embark",
       "kind": "gap",
       "url": null,
-      "query": "travel agents booking system",
-      "seed": "tour operator booking system",
-      "coverage": 0.3,
-      "score": null,
-      "action": "Write a page or guide that answers \"travel agents booking system\" for Embark buyers, linked from the product page."
-    },
-    {
-      "product": "embark",
-      "kind": "gap",
-      "url": null,
       "query": "tour company booking software",
       "seed": "tour operator booking system",
       "coverage": 0.7,
       "score": null,
       "action": "Write a page or guide that answers \"tour company booking software\" for Embark buyers, linked from the product page."
-    },
-    {
-      "product": "embark",
-      "kind": "gap",
-      "url": null,
-      "query": "company travel booking system",
-      "seed": "tour operator booking system",
-      "coverage": 0.3,
-      "score": null,
-      "action": "Write a page or guide that answers \"company travel booking system\" for Embark buyers, linked from the product page."
-    },
-    {
-      "product": "embark",
-      "kind": "gap",
-      "url": null,
-      "query": "is tour operator a travel agent",
-      "seed": "tour operator booking system",
-      "coverage": 0.5,
-      "score": null,
-      "action": "Write a page or guide that answers \"is tour operator a travel agent\" for Embark buyers, linked from the product page."
-    },
-    {
-      "product": "embark",
-      "kind": "gap",
-      "url": null,
-      "query": "what is the difference between a tour operator and a travel agency",
-      "seed": "tour operator booking system",
-      "coverage": 0.3,
-      "score": null,
-      "action": "Write a page or guide that answers \"what is the difference between a tour operator and a travel agency\" for Embark buyers, linked from the product page."
     },
     {
       "product": "embark",
@@ -194,131 +154,11 @@
       "product": "embark",
       "kind": "gap",
       "url": null,
-      "query": "how to become a tour operator in india",
-      "seed": "online booking for tour operators",
-      "coverage": 0.5,
-      "score": null,
-      "action": "Write a page or guide that answers \"how to become a tour operator in india\" for Embark buyers, linked from the product page."
-    },
-    {
-      "product": "embark",
-      "kind": "gap",
-      "url": null,
-      "query": "cruise ship trip booking",
-      "seed": "cruise passenger excursion booking",
-      "coverage": 0.5,
-      "score": null,
-      "action": "Write a page or guide that answers \"cruise ship trip booking\" for Embark buyers, linked from the product page."
-    },
-    {
-      "product": "embark",
-      "kind": "gap",
-      "url": null,
-      "query": "how much are excursions on cruises",
-      "seed": "cruise passenger excursion booking",
-      "coverage": 0.3,
-      "score": null,
-      "action": "Write a page or guide that answers \"how much are excursions on cruises\" for Embark buyers, linked from the product page."
-    },
-    {
-      "product": "embark",
-      "kind": "gap",
-      "url": null,
-      "query": "key west excursions for cruise ship passengers",
-      "seed": "cruise passenger excursion booking",
-      "coverage": 0.7,
-      "score": null,
-      "action": "Write a page or guide that answers \"key west excursions for cruise ship passengers\" for Embark buyers, linked from the product page."
-    },
-    {
-      "product": "embark",
-      "kind": "gap",
-      "url": null,
-      "query": "when to book excursions for a cruise",
-      "seed": "cruise passenger excursion booking",
-      "coverage": 0.5,
-      "score": null,
-      "action": "Write a page or guide that answers \"when to book excursions for a cruise\" for Embark buyers, linked from the product page."
-    },
-    {
-      "product": "embark",
-      "kind": "gap",
-      "url": null,
-      "query": "can you book your own excursions on a cruise",
-      "seed": "cruise passenger excursion booking",
-      "coverage": 0.5,
-      "score": null,
-      "action": "Write a page or guide that answers \"can you book your own excursions on a cruise\" for Embark buyers, linked from the product page."
-    },
-    {
-      "product": "embark",
-      "kind": "gap",
-      "url": null,
       "query": "overbooking tours",
       "seed": "overbooking tours",
       "coverage": 0.5,
       "score": null,
       "action": "Write a page or guide that answers \"overbooking tours\" for Embark buyers, linked from the product page."
-    },
-    {
-      "product": "embark",
-      "kind": "gap",
-      "url": null,
-      "query": "overbooking exim tours",
-      "seed": "overbooking tours",
-      "coverage": 0.3,
-      "score": null,
-      "action": "Write a page or guide that answers \"overbooking exim tours\" for Embark buyers, linked from the product page."
-    },
-    {
-      "product": "embark",
-      "kind": "gap",
-      "url": null,
-      "query": "how does overbooking happen",
-      "seed": "overbooking tours",
-      "coverage": 0.3,
-      "score": null,
-      "action": "Write a page or guide that answers \"how does overbooking happen\" for Embark buyers, linked from the product page."
-    },
-    {
-      "product": "embark",
-      "kind": "gap",
-      "url": null,
-      "query": "how does overbooking a flight work",
-      "seed": "overbooking tours",
-      "coverage": 0.3,
-      "score": null,
-      "action": "Write a page or guide that answers \"how does overbooking a flight work\" for Embark buyers, linked from the product page."
-    },
-    {
-      "product": "embark",
-      "kind": "gap",
-      "url": null,
-      "query": "can you buy a travel gift card",
-      "seed": "gift cards for tour operators",
-      "coverage": 0.3,
-      "score": null,
-      "action": "Write a page or guide that answers \"can you buy a travel gift card\" for Embark buyers, linked from the product page."
-    },
-    {
-      "product": "embark",
-      "kind": "gap",
-      "url": null,
-      "query": "is it ok to give gift cards for christmas",
-      "seed": "gift cards for tour operators",
-      "coverage": 0.5,
-      "score": null,
-      "action": "Write a page or guide that answers \"is it ok to give gift cards for christmas\" for Embark buyers, linked from the product page."
-    },
-    {
-      "product": "embark",
-      "kind": "gap",
-      "url": null,
-      "query": "ways to give gift cards for christmas",
-      "seed": "gift cards for tour operators",
-      "coverage": 0.6,
-      "score": null,
-      "action": "Write a page or guide that answers \"ways to give gift cards for christmas\" for Embark buyers, linked from the product page."
     },
     {
       "product": "embark",
@@ -349,66 +189,6 @@
       "coverage": 0.5,
       "score": null,
       "action": "Write a page or guide that answers \"maritime crm\" for Wheelhouse buyers, linked from the product page."
-    },
-    {
-      "product": "wheelhouse",
-      "kind": "gap",
-      "url": null,
-      "query": "crm maritime ventures ltd",
-      "seed": "maritime crm",
-      "coverage": 0.3,
-      "score": null,
-      "action": "Write a page or guide that answers \"crm maritime ventures ltd\" for Wheelhouse buyers, linked from the product page."
-    },
-    {
-      "product": "wheelhouse",
-      "kind": "gap",
-      "url": null,
-      "query": "what is crm in shipping",
-      "seed": "maritime crm",
-      "coverage": 0,
-      "score": null,
-      "action": "Write a page or guide that answers \"what is crm in shipping\" for Wheelhouse buyers, linked from the product page."
-    },
-    {
-      "product": "wheelhouse",
-      "kind": "gap",
-      "url": null,
-      "query": "maritime customer service",
-      "seed": "maritime crm",
-      "coverage": 0.3,
-      "score": null,
-      "action": "Write a page or guide that answers \"maritime customer service\" for Wheelhouse buyers, linked from the product page."
-    },
-    {
-      "product": "wheelhouse",
-      "kind": "gap",
-      "url": null,
-      "query": "crm meaning in shipping",
-      "seed": "maritime crm",
-      "coverage": 0,
-      "score": null,
-      "action": "Write a page or guide that answers \"crm meaning in shipping\" for Wheelhouse buyers, linked from the product page."
-    },
-    {
-      "product": "wheelhouse",
-      "kind": "gap",
-      "url": null,
-      "query": "maritime opening hours",
-      "seed": "maritime crm",
-      "coverage": 0.7,
-      "score": null,
-      "action": "Write a page or guide that answers \"maritime opening hours\" for Wheelhouse buyers, linked from the product page."
-    },
-    {
-      "product": "wheelhouse",
-      "kind": "gap",
-      "url": null,
-      "query": "what is maritime management",
-      "seed": "maritime crm",
-      "coverage": 0.5,
-      "score": null,
-      "action": "Write a page or guide that answers \"what is maritime management\" for Wheelhouse buyers, linked from the product page."
     },
     {
       "product": "wheelhouse",
@@ -471,76 +251,6 @@
       "action": "Write a page or guide that answers \"maritime project management\" for Wheelhouse buyers, linked from the product page."
     },
     {
-      "product": "wheelhouse",
-      "kind": "gap",
-      "url": null,
-      "query": "marine project management course",
-      "seed": "maritime task management",
-      "coverage": 0.3,
-      "score": null,
-      "action": "Write a page or guide that answers \"marine project management course\" for Wheelhouse buyers, linked from the product page."
-    },
-    {
-      "product": "wheelhouse",
-      "kind": "gap",
-      "url": null,
-      "query": "marine project management jobs",
-      "seed": "maritime task management",
-      "coverage": 0.3,
-      "score": null,
-      "action": "Write a page or guide that answers \"marine project management jobs\" for Wheelhouse buyers, linked from the product page."
-    },
-    {
-      "product": "wheelhouse",
-      "kind": "gap",
-      "url": null,
-      "query": "maritime management job scope",
-      "seed": "maritime task management",
-      "coverage": 0.3,
-      "score": null,
-      "action": "Write a page or guide that answers \"maritime management job scope\" for Wheelhouse buyers, linked from the product page."
-    },
-    {
-      "product": "wheelhouse",
-      "kind": "gap",
-      "url": null,
-      "query": "maritime management job",
-      "seed": "maritime task management",
-      "coverage": 0.3,
-      "score": null,
-      "action": "Write a page or guide that answers \"maritime management job\" for Wheelhouse buyers, linked from the product page."
-    },
-    {
-      "product": "wheelhouse",
-      "kind": "gap",
-      "url": null,
-      "query": "what is marine management",
-      "seed": "maritime task management",
-      "coverage": 0.5,
-      "score": null,
-      "action": "Write a page or guide that answers \"what is marine management\" for Wheelhouse buyers, linked from the product page."
-    },
-    {
-      "product": "wheelhouse",
-      "kind": "gap",
-      "url": null,
-      "query": "what is the marine management organisation",
-      "seed": "maritime task management",
-      "coverage": 0.3,
-      "score": null,
-      "action": "Write a page or guide that answers \"what is the marine management organisation\" for Wheelhouse buyers, linked from the product page."
-    },
-    {
-      "product": "wheelhouse",
-      "kind": "gap",
-      "url": null,
-      "query": "maritime management salary",
-      "seed": "maritime task management",
-      "coverage": 0.3,
-      "score": null,
-      "action": "Write a page or guide that answers \"maritime management salary\" for Wheelhouse buyers, linked from the product page."
-    },
-    {
       "product": "platform",
       "kind": "gap",
       "url": null,
@@ -559,26 +269,6 @@
       "coverage": 0.7,
       "score": null,
       "action": "Write a page or guide that answers \"port call process\" for Portlink Platform buyers, linked from the product page."
-    },
-    {
-      "product": "platform",
-      "kind": "gap",
-      "url": null,
-      "query": "port call meaning",
-      "seed": "port call software",
-      "coverage": 0.7,
-      "score": null,
-      "action": "Write a page or guide that answers \"port call meaning\" for Portlink Platform buyers, linked from the product page."
-    },
-    {
-      "product": "platform",
-      "kind": "gap",
-      "url": null,
-      "query": "port call number",
-      "seed": "port call software",
-      "coverage": 0.7,
-      "score": null,
-      "action": "Write a page or guide that answers \"port call number\" for Portlink Platform buyers, linked from the product page."
     },
     {
       "product": "platform",

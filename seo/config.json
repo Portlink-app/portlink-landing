@@ -4,11 +4,16 @@
   "site": "https://portlink.app",
   "gscSite": "sc-domain:portlink.app",
   "ga4Property": "556318334",
-  "autocomplete": { "hl": "en", "gl": "no" },
+  "autocomplete": {
+    "hl": "en",
+    "gl": "no"
+  },
   "products": {
     "embark": {
       "name": "Embark",
-      "paths": ["/embark/"],
+      "paths": [
+        "/embark/"
+      ],
       "seeds": [
         "tour operator booking system",
         "booking system for boat tours",
@@ -22,22 +27,50 @@
         "gift cards for tour operators",
         "bookingsystem for turoperatører",
         "booking system båtturer"
+      ],
+      "anchors": [
+        "tour",
+        "boat",
+        "rib",
+        "safari",
+        "excursion",
+        "quay",
+        "vipps",
+        "no-show",
+        "overbooking",
+        "turoperatør",
+        "båt"
       ]
     },
     "wheelhouse": {
       "name": "Wheelhouse",
-      "paths": ["/wheelhouse/"],
+      "paths": [
+        "/wheelhouse/"
+      ],
       "seeds": [
         "maritime crm",
         "ship agency crm",
         "maritime project management software",
         "shipping sales pipeline",
         "maritime task management"
+      ],
+      "anchors": [
+        "maritime",
+        "marine",
+        "ship",
+        "shipping",
+        "vessel",
+        "agency"
       ]
     },
     "platform": {
       "name": "Portlink Platform",
-      "paths": ["/platform/", "/portlink/", "/customers/", "/"],
+      "paths": [
+        "/platform/",
+        "/portlink/",
+        "/customers/",
+        "/"
+      ],
       "seeds": [
         "port call software",
         "port agent software",
@@ -46,12 +79,69 @@
         "port call coordination",
         "shorex operations software",
         "cruise line port agent communication"
+      ],
+      "anchors": [
+        "port",
+        "shorex",
+        "shore excursion",
+        "ship agent",
+        "shipping agent",
+        "cruise line"
       ]
     }
   },
+  "relevance": {
+    "_doc": "A non-seed autocomplete phrase becomes a gap only if it holds one of its product's anchors AND one intent word, and no noise word. Seeds always count. Keeps consumer and off-market phrases (travel gift cards, jobs, salaries) out of the article queue.",
+    "intent": [
+      "system",
+      "software",
+      "app",
+      "platform",
+      "tool",
+      "crm",
+      "booking",
+      "reservation",
+      "management",
+      "pipeline",
+      "check-in",
+      "coordination",
+      "process",
+      "scheduling",
+      "bookingsystem"
+    ],
+    "noise": [
+      "job",
+      "jobs",
+      "salary",
+      "course",
+      "courses",
+      "degree",
+      "meaning",
+      "what is",
+      "is it",
+      "how much",
+      "how to become",
+      "how does",
+      "when to",
+      "can you",
+      "ways to",
+      "difference between",
+      "near me",
+      "ltd",
+      "opening hours",
+      "christmas",
+      "flight",
+      "india",
+      "free download",
+      "organisation"
+    ]
+  },
   "thresholds": {
     "minImpressions": 20,
-    "strikingDistance": [8, 20],
+    "strikingDistance": [
+      8,
+      20
+    ],
     "lowCtrFactor": 0.5,
     "cannibalShare": 0.15,
     "gapCoverage": 0.7,

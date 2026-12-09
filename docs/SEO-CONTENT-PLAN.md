@@ -13,9 +13,18 @@ this plan; the engine's later runs update it.
   each in `content/embark/guides/`, `status: draft` renders `noindex` until a founder approves).
   Platform and Wheelhouse have no guides yet. They get the same system, generalised to
   `content/<product>/guides/` and `/<product>/guides/<slug>/`, never a second engine.
-- **Kris's 30.11.2026 decisions for guides stay:** English only, and drafts are approved by a founder
-  before they are indexed. So the Norwegian phrases are answered by wording on the existing
-  Norwegian Embark page, not by Norwegian articles.
+- **Every guide in every language the site serves (David, 09.12.2026).** Buyers search in many
+  languages. The site already serves 25 locales through the Language Hub, and guide pages already
+  render under each locale, but in English and `noindex`. This replaces the English-only part of
+  Kris's 30.11.2026 decision; his other decision, that a founder approves drafts before they are
+  indexed, stays.
+- **One translation method:** guides are translated through the Language Hub (`portlink-l10n`), the
+  same pipeline as the rest of the site, never by hand per page. A locale's copy of a guide is
+  indexed, with hreflang to every other language, only once its translation passes the Hub's checks;
+  until then it keeps rendering `noindex`.
+- **The engine searches in every language too.** Seeds and Google autocomplete are read per locale
+  (translated seeds, `hl` per language), so gaps in German or Spanish are found the same way as
+  English ones.
 
 ## The 14 gaps, grouped into one piece per search intent
 
@@ -28,10 +37,10 @@ this plan; the engine's later runs update it.
 | 5 | CRM for ship agencies and maritime companies, and what CRM means in shipping | pillar guide | maritime crm, ship agency crm, what is crm in shipping | Wheelhouse |
 | 6 | A sales pipeline for shipping and port services | supporting guide (links to 5) | shipping sales pipeline | Wheelhouse |
 | 7 | Project and task management for maritime teams | supporting guide (links to 5) | maritime project management (software), marine project management software | Wheelhouse |
-| 8 | Norwegian Embark page wording: title and description carry "bookingsystem for turoperatører" and "båtturer" | wording | bookingsystem for turoperatører, booking system båtturer | Embark |
+| 8 | Norwegian Embark guide and page wording carry "bookingsystem for turoperatører" and "båtturer" (the existing booking-system guide, translated, plus the page title) | translation and wording | bookingsystem for turoperatører, booking system båtturer | Embark |
 
-Five new guides, two wording changes and one new guide system for two products. Nothing new for
-Embark's English guides: the run found no English Embark gap the existing guides do not answer.
+Five new guides, two wording changes and one guide system for two more products, then every guide
+(the 8 existing Embark guides included) in all 25 languages.
 
 ## Not all at once: three batches, a few days apart
 
@@ -46,9 +55,10 @@ Recommended over shipping everything together, because:
 
 | Batch | Loop run | Pieces | Why first |
 |---|---|---|---|
-| 1 | Thu 10.12.2026 | guide system for Platform and Wheelhouse, piece 1 (pillar), 2 and 8 (wording) | the main buyer (cruise lines and agents), plus the two cheapest wins |
-| 2 | Mon 14.12.2026 | piece 5 (pillar) and 6 | Wheelhouse gets its hub before its supporting pages |
-| 3 | Thu 17.12.2026 | pieces 3, 4 and 7 | supporting guides, once both pillars exist to link to |
+| 0 | Thu 10.12.2026 | guides through the Language Hub with per-locale indexing; the engine reads seeds and autocomplete per language | every later piece then ships in all languages at once |
+| 1 | Mon 14.12.2026 | guide system for Platform and Wheelhouse, piece 1 (pillar), 2 and 8, plus the 8 existing Embark guides translated | the main buyer, the cheapest wins, and guides that are already approved |
+| 2 | Thu 17.12.2026 | piece 5 (pillar) and 6 | Wheelhouse gets its hub before its supporting pages |
+| 3 | Mon 21.12.2026 | pieces 3, 4 and 7 | supporting guides, once both pillars exist to link to |
 
 After batch 3 the loop goes back to the engine's findings: striking-distance and click-rate fixes
 once Search Console has data, and new gaps as they appear. At most 3 pieces per batch.

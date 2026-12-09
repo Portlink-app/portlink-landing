@@ -163,10 +163,12 @@ export default function DocArticle({ doc }: { doc: Doc }) {
       <section className="u-chapter u-chapter--first" aria-labelledby="doc-title">
         <div className="unified-wrap doc-layout">
           <aside className="doc-sidebar" aria-label={doc.kind === 'help' ? t('docsHelpTopics') : t('docsOperatorGuides')}>
-            <details className="doc-sidebar-mobile">
-              <summary>{doc.kind === 'help' ? t('docsBrowseHelpTopics') : t('docsBrowseOperatorGuides')}</summary>
-              <SidebarNav doc={doc} t={t} locale={locale} />
-            </details>
+            <nav className="doc-sidebar-mobile-nav" aria-label={doc.kind === 'help' ? t('docsHelpDirectory') : t('docsGuidesDirectory')}>
+              <details className="doc-sidebar-mobile">
+                <summary>{doc.kind === 'help' ? t('docsBrowseHelpTopics') : t('docsBrowseOperatorGuides')}</summary>
+                <SidebarNav doc={doc} t={t} locale={locale} />
+              </details>
+            </nav>
             <nav className="doc-sidebar-desktop" aria-label={doc.kind === 'help' ? t('docsHelpDirectory') : t('docsGuidesDirectory')}>
               <SidebarNav doc={doc} t={t} locale={locale} />
             </nav>

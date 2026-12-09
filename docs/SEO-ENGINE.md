@@ -7,7 +7,7 @@ property, service account, runbook) is in `docs/SEARCH-CONSOLE.md`.
 ## State, 09.12.2026
 
 - `scripts/seo-engine.mjs` runs against Google: service account `siteOwner`, 257 pages crawled,
-  74 autocomplete phrases read, 21 gaps and 34 technical findings (`seo/runs/2026-12-09.md`).
+  74 autocomplete phrases read, 15 gaps and 34 technical findings (`seo/runs/2026-12-09.md`).
 - Search Console has no rows yet (the property was created on 09.12.2026), so striking, click-rate
   and split-page findings start once data arrives, a few days later.
 - The loop runs as the desktop scheduled task `portlink-seo-loop`, Monday and Thursday kl. 07.00.
@@ -51,8 +51,16 @@ so they score `null` and rank after scored findings.
 **Gap relevance.** Autocomplete returns consumer and off-market phrases next to the useful ones
 ("company travel booking system", "maritime management salary"). A phrase other than a seed only
 becomes a gap when it holds one of its product's `anchors`, one `relevance.intent` word, and no
-`relevance.noise` word (all in `seo/config.json`). On 09.12.2026 this cut 52 gaps to 21, every one
-on target. Tune the lists in the config, never in the script; the self-test checks the rule.
+`relevance.noise` word (all in `seo/config.json`). Terms match whole words with plural and -ing
+endings ("tour" hits "tours", never "tourism"; "port" never "portal"); a trailing `*` matches any
+ending, for Norwegian compounds.
+
+**Coverage.** A phrase is answered when one page holds at least 70 % of its words in its title, H1,
+H2, meta description or URL slug, compared on stems and the `relevance.synonyms` map ("reservation"
+counts as "booking", "company" as "operator"). Body text is left out on purpose: the shared navigation
+and footer would make every page cover everything. On 09.12.2026 this cut 52 raw gaps to 15, none of
+them answered by an existing page. Tune the lists in the config, never in the script; the self-test
+checks both rules with real examples.
 
 ## The ledger: judging changes
 
@@ -66,7 +74,8 @@ op run --env-file=.env.op -- node scripts/seo-engine.mjs --record --url /embark/
 **Judge only on 28-day windows.** A change is judged once 28 days of data after it shipped exist
 (Search Console trails about 3 days), against the 28 days before. A run in between leaves it alone.
 Verdicts: `keep` (more clicks or a better position), `worse` (clicks or position fell clearly; revert
-or rework), `flat` (no clear move). `--write` stores the verdict on the change.
+or rework), `flat` (no clear move). A click change under 3 never counts, so one click on a zero
+baseline is `flat`. `--write` stores the verdict on the change.
 
 ## The loop
 

@@ -94,9 +94,21 @@ export function productOf(url, products) {
 const STOP = new Set('a an and the for of to in on with by at from is are how what best app apps software system systems tool tools online free i my your our vs or og for til med en et å'.split(' '))
 export const terms = (s) => (s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').match(/[a-z0-9æøå]+/g) ?? []).filter((t) => !STOP.has(t))
 
-/** Pulls what ranking depends on out of one HTML page. */
-// A word-start match, so "system" also hits "systems" and "båt" hits "båtturer", but "port" never hits "support".
-const has = (phrase, term) => new RegExp(`(^|[^a-z0-9æøå])${term.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`).test(phrase)
+const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+// Whole-word match with English plural and -ing endings ("tour" hits "tours", never "tourism"; "port" never
+// "portal"); a trailing * matches any ending, for Norwegian compounds ("båt*" hits "båtturer").
+const has = (phrase, term) => {
+  const t = term.toLowerCase()
+  const body = t.endsWith('*') ? esc(t.slice(0, -1)) : `${esc(t)}(?:s|es|ing)?(?![a-z0-9æøå])`
+  return new RegExp(`(?:^|[^a-z0-9æøå])${body}`).test(phrase)
+}
+
+/** Strips common English endings so "systems", "operators", "tours" and "booking" meet their stems. */
+export const stem = (t) => {
+  for (const suf of ['ings', 'ing', 'ers', 'es', 's']) if (t.endsWith(suf) && t.length - suf.length >= 4) return t.slice(0, -suf.length)
+  return t
+}
+const canon = (cfg) => { const syn = cfg.relevance?.synonyms ?? {}; return (t) => { const s = stem(t); return syn[t] ?? syn[s] ?? s } }
 
 /** Is an autocomplete phrase on target for this product? Seeds always are; others need an anchor, an intent word and no noise. */
 export function relevant(phrase, seed, product, cfg) {
@@ -108,6 +120,7 @@ export function relevant(phrase, seed, product, cfg) {
   return anchors.some((t) => has(p, t)) && (rel.intent ?? []).some((t) => has(p, t))
 }
 
+/** Pulls what ranking depends on out of one HTML page. */
 export function parsePage(html) {
   const text = (re) => { const m = html.match(re); return m ? decodeEntities(m[1].replace(/<[^>]+>/g, '').trim()) : null }
   const h1s = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)].map((m) => decodeEntities(m[1].replace(/<[^>]+>/g, '').trim()))
@@ -118,6 +131,7 @@ export function parsePage(html) {
     canonical: attr(html, 'link', 'rel', 'canonical', 'href'),
     noindex: /noindex/i.test(attr(html, 'meta', 'name', 'robots', 'content') ?? ''),
     h1: h1s,
+    h2: [...html.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi)].map((m) => decodeEntities(m[1].replace(/<[^>]+>/g, '').trim())),
     words: (body.match(/[A-Za-zÀ-ÿ0-9]{2,}/g) ?? []).length,
   }
 }
@@ -253,7 +267,9 @@ export async function baseline(key, cfg, { url, shippedAt, endpoints = GOOGLE })
 
 /** keep: clear gain. worse: clear loss. flat: neither. Clicks lead; position breaks a tie on low traffic. */
 export function verdict(before, after) {
-  const dc = before.clicks ? (after.clicks - before.clicks) / before.clicks : (after.clicks > 0 ? 1 : 0)
+  // A relative move counts only with at least 3 clicks behind it, so one click on a zero baseline is not a win.
+  const gain = after.clicks - before.clicks
+  const dc = Math.abs(gain) < 3 ? 0 : before.clicks ? gain / before.clicks : Math.sign(gain)
   const dp = before.position && after.position ? before.position - after.position : 0
   if (dc >= 0.2 || (dp >= 2 && after.impressions >= before.impressions * 0.7)) return 'keep'
   if (dc <= -0.2 || dp <= -2) return 'worse'
@@ -297,14 +313,17 @@ export function analyse(data, cfg) {
   }
 
   // Gaps: phrases buyers type that no page covers and we do not rank for on page two or better.
-  const corpus = data.pages.filter((p) => p.status === 200).map((p) => ({ url: p.url, words: new Set(terms(`${p.title ?? ''} ${p.h1?.join(' ') ?? ''} ${p.description ?? ''}`)) }))
+  // A page covers a phrase through its title, headings, description and URL slug, compared on stems and synonyms.
+  // Body text is left out on purpose: the shared navigation and footer would make every page cover everything.
+  const cn = canon(cfg)
+  const corpus = data.pages.filter((p) => p.status === 200).map((p) => ({ url: p.url, words: new Set(terms(`${p.title ?? ''} ${p.h1?.join(' ') ?? ''} ${p.h2?.join(' ') ?? ''} ${p.description ?? ''} ${basePath(p.url).replace(/[/-]+/g, ' ')}`).map(cn)) }))
   const ranked = new Set(data.rows.filter((r) => r.position != null && r.position <= 20).map((r) => r.query.toLowerCase()))
   const seen = new Set()
   for (const s of data.suggestions) {
     if (seen.has(s.phrase) || ranked.has(s.phrase)) continue
     seen.add(s.phrase)
     if (!relevant(s.phrase, s.seed, s.product, cfg)) continue
-    const need = terms(s.phrase)
+    const need = [...new Set(terms(s.phrase).map(cn))]
     if (!need.length) continue
     const best = corpus.reduce((acc, p) => Math.max(acc, need.filter((w) => p.words.has(w)).length / need.length), 0)
     if (best < t.gapCoverage) {
@@ -492,10 +511,11 @@ async function selftest() {
       if (!ok || claims.scope !== SCOPES) return send(400, { error: 'invalid_grant' })
       return send(200, { access_token: 'tok' })
     }
-    if (path === '/suggest') { const q = u.searchParams.get('q'); return send(200, JSON.stringify([q, [`${q} norway`, ...(q.includes('crm') ? ['maritime crm software', 'maritime crm salary', 'what is crm in shipping'] : ['company travel booking system', 'is tour operator a travel agent'])]])) }
-    if (path === '/site/sitemap.xml') return send(200, `<urlset>${['/', '/embark/', '/zh-Hans/embark/', '/wheelhouse/', '/gone/'].map((p) => `<url><loc>https://portlink.app${p}</loc></url>`).join('')}</urlset>`, 'application/xml')
+    if (path === '/suggest') { const q = u.searchParams.get('q'); return send(200, JSON.stringify([q, [`${q} norway`, ...(q.includes('crm') ? ['maritime crm software', 'maritime crm salary', 'crm maritime ventures ltd'] : ['company travel booking system', 'is tour operator a travel agent', 'overbooking tours', 'tour operator reservation systems', 'tour company booking software'])]])) }
+    if (path === '/site/sitemap.xml') return send(200, `<urlset>${['/', '/embark/', '/zh-Hans/embark/', '/embark/guides/avoid-overbooking-boat-tours/', '/wheelhouse/', '/gone/'].map((p) => `<url><loc>https://portlink.app${p}</loc></url>`).join('')}</urlset>`, 'application/xml')
     if (path === '/site/') return send(200, page('Portlink', 'Portlink connects port calls, excursion operations and the work around them for cruise lines.', ['Maritime work, connected.']), 'text/html')
     if (path === '/site/embark/') return send(200, page('Embark · Tour operator booking system with quay check-in for small boat operators', null, ['Bookings meet the quay', 'Second']), 'text/html')
+    if (path === '/site/embark/guides/avoid-overbooking-boat-tours/') return send(200, page('How to stop overbooking your boat trips', 'A guide for small boat operators on capacity, holds and waitlists so a sailing never sells more seats than it has.', ['Stop overbooking']), 'text/html')
     if (path === '/site/zh-Hans/embark/') return send(200, page('Embark', null, []), 'text/html')
     if (path === '/site/wheelhouse/') return send(200, page('Portlink', 'Manage maritime tasks, timelines and commercial deals in one workspace, inside Portlink Platform.', ['Boards tied to the call']), 'text/html')
     if (path === '/site/gone/') return send(404, 'no', 'text/html')
@@ -545,7 +565,12 @@ async function selftest() {
     check('gap: "maritime crm software" has no page and is an article candidate', kind('gap').some((f) => f.query === 'maritime crm software' && f.product === 'wheelhouse'), JSON.stringify(kind('gap')))
     check('gap: a phrase the embark title covers is not a gap', !kind('gap').some((f) => f.query === 'tour operator booking system'), JSON.stringify(kind('gap')))
     const gaps = kind('gap').map((f) => f.query)
-    check('gap relevance: off-target phrases (no anchor, consumer questions, jobs) never become article work', !['company travel booking system', 'is tour operator a travel agent', 'maritime crm salary', 'what is crm in shipping'].some((q) => gaps.includes(q)) && relevant('online reservation software for tour operators', 'x', 'embark', cfg) && relevant('booking system båtturer', 'x', 'embark', cfg) && !relevant('support crm', 'x', 'platform', cfg), JSON.stringify(gaps))
+    check('gap relevance: off-target phrases (no anchor, consumer questions, jobs) never become article work', !['company travel booking system', 'is tour operator a travel agent', 'maritime crm salary', 'crm maritime ventures ltd'].some((q) => gaps.includes(q)) && relevant('online reservation software for tour operators', 'x', 'embark', cfg) && relevant('booking system båtturer', 'x', 'embark', cfg) && !relevant('support crm', 'x', 'platform', cfg), JSON.stringify(gaps))
+    const rel = (q, prod) => relevant(q, 'x', prod, cfg)
+    check('anchors match whole words, not inside other words', !rel('portal software for shipping', 'platform') && !rel('ribbon booking app', 'embark') && !rel('tourism management system', 'embark') && !rel('what is marine management', 'wheelhouse') && rel('maritime project management', 'wheelhouse') && rel('tours booking software', 'embark'))
+    check('on-target questions and wider phrasings survive the filter', rel('what is the best booking system for tour operators', 'embark') && rel('how does a rib safari booking system work', 'embark') && rel('cruise excursion software', 'platform'))
+    check('a page that answers a phrase in its URL, headings or a synonym is not a gap', !gaps.includes('overbooking tours') && !gaps.includes('tour operator reservation systems') && !gaps.includes('tour company booking software'), JSON.stringify(gaps))
+    check('verdict: one click on a zero baseline is flat, not a win', verdict({ clicks: 0, position: 30, impressions: 20 }, { clicks: 1, position: 29.5, impressions: 22 }) === 'flat')
     const tech = kind('technical').map((f) => f.issue).join(' | ')
     check('technical: overlong title, missing description and two H1s on /embark/', /title \d+ characters/.test(tech) && tech.includes('no meta description') && tech.includes('2 H1s'), tech)
     check('technical: shared title and a 404 in the sitemap', tech.includes('title shared by 2 pages') && tech.includes('answers 404'), tech)

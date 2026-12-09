@@ -38,8 +38,8 @@
         "vipps",
         "no-show",
         "overbooking",
-        "turoperatør",
-        "båt"
+        "turoperatør*",
+        "båt*"
       ]
     },
     "wheelhouse": {
@@ -83,7 +83,7 @@
       "anchors": [
         "port",
         "shorex",
-        "shore excursion",
+        "excursion",
         "ship agent",
         "shipping agent",
         "cruise line"
@@ -91,7 +91,7 @@
     }
   },
   "relevance": {
-    "_doc": "A non-seed autocomplete phrase becomes a gap only if it holds one of its product's anchors AND one intent word, and no noise word. Seeds always count. Keeps consumer and off-market phrases (travel gift cards, jobs, salaries) out of the article queue.",
+    "_doc": "A non-seed autocomplete phrase becomes a gap only if it holds one of its product's anchors AND one intent word, and no noise word. Terms match whole words with English plural and -ing endings (\"tour\" hits \"tours\", never \"tourism\"); a trailing * matches any ending, for Norwegian compounds. Coverage of a phrase by a page uses stems plus the synonyms below, over title, H1, H2, meta description and URL slug. Seeds always count.",
     "intent": [
       "system",
       "software",
@@ -101,13 +101,18 @@
       "crm",
       "booking",
       "reservation",
-      "management",
       "pipeline",
       "check-in",
       "coordination",
       "process",
       "scheduling",
-      "bookingsystem"
+      "bookingsystem",
+      "management software",
+      "management system",
+      "project management",
+      "task management",
+      "call management",
+      "excursion management"
     ],
     "noise": [
       "job",
@@ -117,14 +122,8 @@
       "courses",
       "degree",
       "meaning",
-      "what is",
-      "is it",
       "how much",
       "how to become",
-      "how does",
-      "when to",
-      "can you",
-      "ways to",
       "difference between",
       "near me",
       "ltd",
@@ -134,7 +133,15 @@
       "india",
       "free download",
       "organisation"
-    ]
+    ],
+    "synonyms": {
+      "reservation": "book",
+      "bookingsystem": "book",
+      "company": "operator",
+      "marine": "maritime",
+      "shorex": "excursion",
+      "vessel": "ship"
+    }
   },
   "thresholds": {
     "minImpressions": 20,

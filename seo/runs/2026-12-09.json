@@ -1,6 +1,6 @@
 {
   "schema": "portlink.seo-run/1",
-  "generatedAt": "2026-12-09T14:14:42.885Z",
+  "generatedAt": "2026-12-09T14:22:33.191Z",
   "site": "sc-domain:portlink.app",
   "serviceAccount": "seo-agent@portlink-seo-agent.iam.gserviceaccount.com",
   "permissionLevel": "siteOwner",
@@ -44,7 +44,7 @@
       },
       "sessions": 0,
       "keyEvents": 0,
-      "findings": 34
+      "findings": 29
     },
     "wheelhouse": {
       "search": {
@@ -61,7 +61,7 @@
       },
       "sessions": 0,
       "keyEvents": 0,
-      "findings": 7
+      "findings": 8
     },
     "platform": {
       "search": {
@@ -78,7 +78,7 @@
       },
       "sessions": 6,
       "keyEvents": 0,
-      "findings": 10
+      "findings": 8
     },
     "other": {
       "search": {
@@ -114,56 +114,6 @@
       "product": "embark",
       "kind": "gap",
       "url": null,
-      "query": "tour operator reservation systems",
-      "seed": "tour operator booking system",
-      "coverage": 0.7,
-      "score": null,
-      "action": "Write a page or guide that answers \"tour operator reservation systems\" for Embark buyers, linked from the product page."
-    },
-    {
-      "product": "embark",
-      "kind": "gap",
-      "url": null,
-      "query": "tour company booking software",
-      "seed": "tour operator booking system",
-      "coverage": 0.7,
-      "score": null,
-      "action": "Write a page or guide that answers \"tour company booking software\" for Embark buyers, linked from the product page."
-    },
-    {
-      "product": "embark",
-      "kind": "gap",
-      "url": null,
-      "query": "rib safari booking system",
-      "seed": "rib safari booking system",
-      "coverage": 0.7,
-      "score": null,
-      "action": "Write a page or guide that answers \"rib safari booking system\" for Embark buyers, linked from the product page."
-    },
-    {
-      "product": "embark",
-      "kind": "gap",
-      "url": null,
-      "query": "online reservation software for tour operators",
-      "seed": "online booking for tour operators",
-      "coverage": 0.7,
-      "score": null,
-      "action": "Write a page or guide that answers \"online reservation software for tour operators\" for Embark buyers, linked from the product page."
-    },
-    {
-      "product": "embark",
-      "kind": "gap",
-      "url": null,
-      "query": "overbooking tours",
-      "seed": "overbooking tours",
-      "coverage": 0.5,
-      "score": null,
-      "action": "Write a page or guide that answers \"overbooking tours\" for Embark buyers, linked from the product page."
-    },
-    {
-      "product": "embark",
-      "kind": "gap",
-      "url": null,
       "query": "bookingsystem for turoperatører",
       "seed": "bookingsystem for turoperatører",
       "coverage": 0.5,
@@ -194,9 +144,19 @@
       "product": "wheelhouse",
       "kind": "gap",
       "url": null,
+      "query": "what is crm in shipping",
+      "seed": "maritime crm",
+      "coverage": 0,
+      "score": null,
+      "action": "Write a page or guide that answers \"what is crm in shipping\" for Wheelhouse buyers, linked from the product page."
+    },
+    {
+      "product": "wheelhouse",
+      "kind": "gap",
+      "url": null,
       "query": "ship agency crm",
       "seed": "ship agency crm",
-      "coverage": 0.3,
+      "coverage": 0.7,
       "score": null,
       "action": "Write a page or guide that answers \"ship agency crm\" for Wheelhouse buyers, linked from the product page."
     },
@@ -236,7 +196,7 @@
       "url": null,
       "query": "maritime task management",
       "seed": "maritime task management",
-      "coverage": 0.3,
+      "coverage": 0.7,
       "score": null,
       "action": "Write a page or guide that answers \"maritime task management\" for Wheelhouse buyers, linked from the product page."
     },
@@ -274,16 +234,6 @@
       "product": "platform",
       "kind": "gap",
       "url": null,
-      "query": "ship agent software",
-      "seed": "port agent software",
-      "coverage": 0.5,
-      "score": null,
-      "action": "Write a page or guide that answers \"ship agent software\" for Portlink Platform buyers, linked from the product page."
-    },
-    {
-      "product": "platform",
-      "kind": "gap",
-      "url": null,
       "query": "shipping agent software platform",
       "seed": "port agent software",
       "coverage": 0.7,
@@ -309,16 +259,6 @@
       "coverage": 0.7,
       "score": null,
       "action": "Write a page or guide that answers \"port call coordination\" for Portlink Platform buyers, linked from the product page."
-    },
-    {
-      "product": "platform",
-      "kind": "gap",
-      "url": null,
-      "query": "shorex operations software",
-      "seed": "shorex operations software",
-      "coverage": 0.5,
-      "score": null,
-      "action": "Write a page or guide that answers \"shorex operations software\" for Portlink Platform buyers, linked from the product page."
     },
     {
       "product": "embark",

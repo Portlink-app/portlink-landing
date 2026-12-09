@@ -18,8 +18,9 @@ export const LOCALIZED_CONTENT_PREFIXES = [
   '/embark/guides/',
 ] as const
 
-/** Non-English vertical/docs pages stay noindex, follow until explicitly added here. */
-export const INDEXED_CONTENT_LOCALES: ReadonlySet<string> = new Set([DEFAULT_LOCALE])
+// Which non-English content pages are indexed is decided per article and per locale by the
+// Language Hub's quality gate: lib/i18n/content-locales.ts (server-only). Everything else under
+// LOCALIZED_CONTENT_PREFIXES stays noindex, follow on non-English.
 
 export const UNLOCALIZED_PREFIXES = [
   '/api',

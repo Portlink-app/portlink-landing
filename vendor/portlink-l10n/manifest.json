@@ -12,6 +12,7 @@
     "platform",
     "wheelhouse"
   ],
+  "content": "content/manifest.json",
   "locales": [
     "en",
     "nb",

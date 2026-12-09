@@ -22,6 +22,12 @@ const nextConfig: NextConfig = {
   // at request time it was false, and /seatrade/report/ answered nofollow on production (30.11.2026).
   // Held by scripts/check-sitemap.mjs.
   env: { CONTEXT: process.env.CONTEXT ?? '' },
+  // Hub-verified article translations are read from disk at request time (lib/i18n/content-locales.ts,
+  // on-demand ISR); ship them with every route that renders an article, an index or the sitemap.
+  outputFileTracingIncludes: {
+    '/**/embark/**': ['./vendor/portlink-l10n/content/**/*', './content/embark/**/*'],
+    '/sitemap.xml': ['./vendor/portlink-l10n/content/**/*', './content/embark/**/*'],
+  },
   images: {
     // Only the acquisition phone crops use optimisation. Keep candidates within their native width.
     localPatterns: [

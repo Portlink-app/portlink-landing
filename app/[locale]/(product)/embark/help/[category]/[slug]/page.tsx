@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import DocArticle from '@/components/embark-docs/DocArticle'
-import { findDoc, firstShotSrc } from '@/lib/embark-docs'
+import { findDoc, findLocalizedDoc, firstShotSrc } from '@/lib/embark-docs'
 import { ogDefaults, twitterDefaults } from '@/lib/metadata'
 import { robotsForLocalized } from '@/lib/routes'
 import { buildContentAlternates, ogLocaleFor } from '@/lib/i18n/alternates'
@@ -21,7 +21,7 @@ type Params = { params: Promise<{ locale: string; category: string; slug: string
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale, category, slug } = await params
   if (!isRenderableLocale(locale) || locale === DEFAULT_LOCALE) return {}
-  const doc = findDoc(`/embark/help/${category}/${slug}/`)
+  const doc = findLocalizedDoc(`/embark/help/${category}/${slug}/`, locale) ?? findDoc(`/embark/help/${category}/${slug}/`)
   if (!doc) return {}
   const shot = firstShotSrc(doc.body)
   const images = shot ? [{ url: shot, alt: doc.title }] : ogDefaults.images
@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 export default async function LocalizedHelpArticlePage({ params }: Params) {
   const { locale, category, slug } = await params
   if (!isRenderableLocale(locale) || locale === DEFAULT_LOCALE) notFound()
-  const doc = findDoc(`/embark/help/${category}/${slug}/`)
+  const doc = findLocalizedDoc(`/embark/help/${category}/${slug}/`, locale) ?? findDoc(`/embark/help/${category}/${slug}/`)
   if (!doc) notFound()
   setActiveLocale(locale)
   return <DocArticle doc={doc} />

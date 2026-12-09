@@ -13,6 +13,8 @@ const { topics } = await import('../components/acquisition/journey-content.ts')
 const { guideDocs, helpDocs } = await import('../lib/embark-docs.ts')
 const { PUBLISHED_VERTICALS, verticalHref } = await import('../lib/embark-verticals/registry.ts')
 const { siteUrl } = await import('../lib/site.ts')
+const { indexableArticleLocales } = await import('../lib/i18n/content-locales.ts')
+const localizedArticles = docs => docs.filter(d => d.status === 'approved').flatMap(d => indexableArticleLocales(d.href).map(l => `/${l}${d.href}`))
 const sitemap = (await import('../app/sitemap.ts')).default
 const robots = (await import('../app/robots.ts')).default
 const nextConfig = (await import('../next.config.ts')).default
@@ -32,9 +34,12 @@ const DYNAMIC = {
   'app/[locale]/privacy': NON_DEFAULT_LOCALES.map(l => `/${l}/privacy/`),
   'app/[locale]/team': NON_DEFAULT_LOCALES.map(l => `/${l}/team/`),
   'app/[locale]/help': NON_DEFAULT_LOCALES.map(l => `/${l}/help/`),
+  // Article copies the Language Hub verified (lib/i18n/content-locales.ts); every other locale copy is on-demand noindex.
+  'app/[locale]/(product)/embark/guides/[slug]': localizedArticles(guideDocs()),
+  'app/[locale]/(product)/embark/help/[category]/[slug]': localizedArticles(helpDocs()),
 }
 
-// On-demand ISR localized content routes stay noindex, follow on non-English until INDEXED_CONTENT_LOCALES enables them.
+// On-demand ISR localized content routes stay noindex, follow on non-English unless the Language Hub verified that article copy.
 const ON_DEMAND_LOCALIZED = new Set([
   'app/[locale]/customers/vela-nordic',
   'app/[locale]/(product)/embark/for',

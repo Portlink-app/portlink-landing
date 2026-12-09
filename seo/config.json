@@ -48,7 +48,227 @@
         "sightseeing",
         "whale",
         "sledding"
-      ]
+      ],
+      "seedsByLocale": {
+        "nb": [
+          "bookingsystem for turoperatører",
+          "bookingsystem for båtturer",
+          "nettbooking for opplevelser",
+          "unngå overbooking på turer",
+          "gavekort for turoperatører"
+        ],
+        "sv": [
+          "bokningssystem för turoperatörer",
+          "bokningssystem för båtturer",
+          "onlinebokning för upplevelser",
+          "undvika överbokning på turer",
+          "presentkort för båtturer"
+        ],
+        "da": [
+          "bookingsystem til turoperatører",
+          "bookingsystem til sejlture",
+          "onlinebooking til oplevelser",
+          "undgå overbooking på ture",
+          "gavekort til turoperatører"
+        ],
+        "fi": [
+          "varausjärjestelmä retkille",
+          "varausjärjestelmä venematkoille",
+          "verkkovaraus retkijärjestäjälle",
+          "ylivarausten estäminen retkillä",
+          "lahjakortti retkille"
+        ],
+        "de": [
+          "buchungssystem für touranbieter",
+          "buchungssystem für bootstouren",
+          "online buchung für ausflüge",
+          "überbuchung vermeiden touren",
+          "gutscheine für touranbieter"
+        ],
+        "fr": [
+          "logiciel de réservation sorties en bateau",
+          "système de réservation pour excursions",
+          "réservation en ligne opérateur de tours",
+          "éviter la surréservation excursions",
+          "cartes cadeaux pour excursions"
+        ],
+        "es": [
+          "sistema de reservas para excursiones en barco",
+          "software de reservas para operadores turísticos",
+          "reservas online para excursiones",
+          "evitar el overbooking en excursiones",
+          "tarjetas regalo para excursiones"
+        ],
+        "it": [
+          "software prenotazioni escursioni in barca",
+          "sistema di prenotazione per tour operator",
+          "prenotazioni online per escursioni",
+          "evitare l'overbooking nelle escursioni",
+          "buoni regalo per escursioni"
+        ],
+        "pt": [
+          "sistema de reservas para passeios de barco",
+          "software de reservas para operadores turísticos",
+          "reservas online para passeios",
+          "evitar overbooking em passeios",
+          "vale-presente para passeios"
+        ],
+        "nl": [
+          "boekingssysteem voor rondvaarten",
+          "boekingssysteem voor touroperators",
+          "online boeken voor excursies",
+          "overboeking voorkomen bij rondvaarten",
+          "cadeaubonnen voor rondvaarten"
+        ],
+        "pl": [
+          "system rezerwacji wycieczek łodzią",
+          "system rezerwacji dla organizatorów wycieczek",
+          "rezerwacje online na wycieczki",
+          "jak uniknąć overbookingu na wycieczkach",
+          "karty podarunkowe na wycieczki"
+        ]
+      },
+      "anchorsByLocale": {
+        "nb": [
+          "turoperatør*",
+          "tur",
+          "turer",
+          "båt*",
+          "rib",
+          "safari",
+          "utflukt*",
+          "kai",
+          "vipps",
+          "no-show",
+          "overbooking"
+        ],
+        "sv": [
+          "turoperatör*",
+          "tur",
+          "turer",
+          "båt*",
+          "rib",
+          "safari",
+          "utflykt*",
+          "kaj",
+          "no-show",
+          "överbokning*",
+          "overbooking"
+        ],
+        "da": [
+          "turoperatør*",
+          "tur",
+          "ture",
+          "båd*",
+          "sejlture",
+          "rib",
+          "safari",
+          "udflugt*",
+          "kaj",
+          "mobilepay",
+          "no-show",
+          "overbooking"
+        ],
+        "fi": [
+          "retki*",
+          "retkijärjestäj*",
+          "vene*",
+          "rib",
+          "safari",
+          "laituri*",
+          "mobilepay",
+          "ylivaraus*",
+          "risteily*",
+          "no-show"
+        ],
+        "de": [
+          "touranbieter*",
+          "tour",
+          "touren",
+          "boot*",
+          "rib",
+          "safari",
+          "ausflug*",
+          "ausflüge",
+          "anleger",
+          "no-show",
+          "überbuchung*",
+          "reiseveranstalter*"
+        ],
+        "fr": [
+          "excursion*",
+          "bateau*",
+          "sortie*",
+          "rib",
+          "safari",
+          "quai",
+          "no-show",
+          "surréservation*",
+          "surbooking",
+          "opérateur*",
+          "croisière*"
+        ],
+        "es": [
+          "excursi*",
+          "barco*",
+          "rib",
+          "safari",
+          "muelle",
+          "no-show",
+          "overbooking",
+          "sobreventa",
+          "operador*",
+          "tour",
+          "tours"
+        ],
+        "it": [
+          "escursion*",
+          "barca",
+          "barche",
+          "gommone",
+          "rib",
+          "safari",
+          "molo",
+          "no-show",
+          "overbooking",
+          "tour operator",
+          "tour"
+        ],
+        "pt": [
+          "passeio*",
+          "barco*",
+          "rib",
+          "safari",
+          "cais",
+          "no-show",
+          "overbooking",
+          "operador*",
+          "excurs*"
+        ],
+        "nl": [
+          "rondvaart*",
+          "boot*",
+          "rib",
+          "safari",
+          "excursie*",
+          "kade",
+          "no-show",
+          "overboeking*",
+          "touroperator*",
+          "vaartocht*"
+        ],
+        "pl": [
+          "wycieczk*",
+          "rejs*",
+          "łód*",
+          "rib",
+          "safari",
+          "nabrzeż*",
+          "no-show",
+          "overbooking",
+          "organizator*"
+        ]
+      }
     },
     "wheelhouse": {
       "name": "Wheelhouse",
@@ -99,7 +319,7 @@
     }
   },
   "relevance": {
-    "_doc": "A non-seed autocomplete phrase becomes a gap only if it holds one of its product's anchors AND one intent word, and no noise word. Terms match whole words with English plural and -ing endings (\"tour\" hits \"tours\", never \"tourism\"); a trailing * matches any ending, for Norwegian compounds. Coverage is judged per page, in the phrase's own language only (English = unprefixed pages, Norwegian = /nb/ with a light Norwegian stemmer and compound matching), and the phrase's terms must sit together in ONE passage (at most thresholds.phraseGap other words inside the window): first in a title, a heading, the meta description or the URL slug (answered), then in the page's main text (a wording finding, not a gap). Pages under skipPaths, noindex pages and non-200 pages never count. variants are true equivalents only (one lemma or an abbreviation) and apply to every phrase; productSynonyms are concept-level equivalences, each scoped to one product and justified in _why, and apply only to that product's phrases. Nothing broader is merged: ship, vessel and management never fold into maritime or coordination, because ship management is a different market. norwegian lists marker words that label a phrase Norwegian. Seeds always count. verticals names a family of landing pages and the product's generic words: such a page answers every phrase of its product whose other words all sit in its URL slug, title or H1. Generic intent words (software, system, app, tool, platform, solution) are transparent in the engine, not configured here.",
+    "_doc": "A non-seed autocomplete phrase becomes a gap only if it holds one of its product's anchors AND one intent word, and no noise word. Terms match whole words with English plural and -ing endings (\"tour\" hits \"tours\", never \"tourism\"); a trailing * matches any ending, for Norwegian compounds. Coverage is judged per page, in the phrase's own language only (English = unprefixed pages, Norwegian = /nb/ with a light Norwegian stemmer and compound matching), and the phrase's terms must sit together in ONE passage (at most thresholds.phraseGap other words inside the window): first in a title, a heading, the meta description or the URL slug (answered), then in the page's main text (a wording finding, not a gap). Pages under skipPaths, noindex pages and non-200 pages never count. variants are true equivalents only (one lemma or an abbreviation) and apply to every phrase; productSynonyms are concept-level equivalences, each scoped to one product and justified in _why, and apply only to that product's phrases. Nothing broader is merged: ship, vessel and management never fold into maritime or coordination, because ship management is a different market. norwegian lists marker words that label a phrase Norwegian. Seeds always count. verticals names a family of landing pages and the product's generic words: such a page answers every phrase of its product whose other words all sit in its URL slug, title or H1. Generic intent words (software, system, app, tool, platform, solution) are transparent in the engine, not configured here. Per market (`markets`): a phrase from a non-English market is judged by the product's `anchorsByLocale[locale]` (the English anchors never apply), the English intent and noise words plus `intentByLocale` and `noiseByLocale`, with whole-word matching on Unicode letters. It is covered only by pages under /<locale>/, never by English pages: Norwegian with the Norwegian stemmer, every other locale with no stemmer (diacritic-folded words cut to six letters, `stopByLocale` filler words dropped, exact match, no compound splitting), which can only under-match and so reports more gaps, never fewer.",
     "intent": [
       "system",
       "software",
@@ -195,6 +415,354 @@
           "book"
         ]
       }
+    },
+    "intentByLocale": {
+      "nb": [
+        "bookingsystem",
+        "programvare",
+        "plattform",
+        "verktøy",
+        "reservasjon",
+        "innsjekking",
+        "nettbooking"
+      ],
+      "sv": [
+        "bokningssystem",
+        "bokning",
+        "programvara",
+        "plattform",
+        "verktyg",
+        "reservation",
+        "incheckning",
+        "onlinebokning"
+      ],
+      "da": [
+        "bookingsystem",
+        "værktøj",
+        "reservation",
+        "onlinebooking",
+        "platform"
+      ],
+      "fi": [
+        "varausjärjestelmä",
+        "varaus*",
+        "järjestelmä",
+        "ohjelmisto",
+        "sovellus",
+        "alusta",
+        "työkalu"
+      ],
+      "de": [
+        "buchungssystem",
+        "buchung*",
+        "system",
+        "software",
+        "plattform",
+        "reservierung*",
+        "programm"
+      ],
+      "fr": [
+        "système",
+        "logiciel",
+        "application",
+        "plateforme",
+        "outil",
+        "réservation*",
+        "billetterie"
+      ],
+      "es": [
+        "sistema",
+        "software",
+        "aplicación",
+        "plataforma",
+        "herramienta",
+        "reserva*",
+        "programa"
+      ],
+      "it": [
+        "sistema",
+        "software",
+        "piattaforma",
+        "strumento",
+        "prenotazion*",
+        "gestionale",
+        "programma"
+      ],
+      "pt": [
+        "sistema",
+        "software",
+        "aplicativo",
+        "plataforma",
+        "ferramenta",
+        "reserva*",
+        "agendamento"
+      ],
+      "nl": [
+        "boekingssysteem",
+        "boeking*",
+        "systeem",
+        "software",
+        "platform",
+        "reservering*",
+        "programma"
+      ],
+      "pl": [
+        "system",
+        "oprogramowanie",
+        "aplikacja",
+        "platforma",
+        "narzędzie",
+        "rezerwacj*",
+        "program"
+      ]
+    },
+    "noiseByLocale": {
+      "nb": [
+        "jobb",
+        "lønn",
+        "kurs",
+        "utdanning",
+        "gratis"
+      ],
+      "sv": [
+        "jobb",
+        "lön",
+        "kurs",
+        "utbildning",
+        "gratis"
+      ],
+      "da": [
+        "job",
+        "løn",
+        "kursus",
+        "uddannelse",
+        "gratis"
+      ],
+      "fi": [
+        "työpaikka",
+        "työpaikat",
+        "palkka",
+        "kurssi",
+        "koulutus",
+        "ilmainen"
+      ],
+      "de": [
+        "jobs",
+        "stellenangebote",
+        "gehalt",
+        "kurs",
+        "ausbildung",
+        "kostenlos",
+        "gratis"
+      ],
+      "fr": [
+        "emploi",
+        "salaire",
+        "cours",
+        "formation",
+        "gratuit",
+        "offre d'emploi"
+      ],
+      "es": [
+        "empleo",
+        "salario",
+        "curso",
+        "cursos",
+        "formación",
+        "gratis",
+        "gratuito"
+      ],
+      "it": [
+        "lavoro",
+        "stipendio",
+        "corso",
+        "corsi",
+        "formazione",
+        "gratis",
+        "gratuito"
+      ],
+      "pt": [
+        "emprego",
+        "salário",
+        "curso",
+        "cursos",
+        "formação",
+        "grátis",
+        "gratuito"
+      ],
+      "nl": [
+        "vacature",
+        "vacatures",
+        "salaris",
+        "cursus",
+        "opleiding",
+        "gratis"
+      ],
+      "pl": [
+        "praca",
+        "wynagrodzenie",
+        "kurs",
+        "szkolenie",
+        "darmowy",
+        "za darmo"
+      ]
+    },
+    "stopByLocale": {
+      "nb": [
+        "for",
+        "til",
+        "med",
+        "og",
+        "en",
+        "et",
+        "på",
+        "av",
+        "som",
+        "hvordan",
+        "pa"
+      ],
+      "sv": [
+        "för",
+        "till",
+        "med",
+        "och",
+        "en",
+        "ett",
+        "på",
+        "av",
+        "som",
+        "hur"
+      ],
+      "da": [
+        "for",
+        "til",
+        "med",
+        "og",
+        "en",
+        "et",
+        "på",
+        "af",
+        "som",
+        "hvordan"
+      ],
+      "fi": [
+        "ja",
+        "ilman",
+        "varten",
+        "kuinka",
+        "miten"
+      ],
+      "de": [
+        "für",
+        "fur",
+        "und",
+        "mit",
+        "der",
+        "die",
+        "das",
+        "den",
+        "ein",
+        "eine",
+        "von",
+        "im",
+        "zu",
+        "wie"
+      ],
+      "fr": [
+        "de",
+        "du",
+        "des",
+        "la",
+        "le",
+        "les",
+        "un",
+        "une",
+        "pour",
+        "en",
+        "et",
+        "sur",
+        "au",
+        "aux",
+        "d",
+        "l"
+      ],
+      "es": [
+        "de",
+        "del",
+        "la",
+        "el",
+        "los",
+        "las",
+        "un",
+        "una",
+        "para",
+        "en",
+        "y",
+        "con",
+        "por",
+        "como"
+      ],
+      "it": [
+        "di",
+        "del",
+        "la",
+        "il",
+        "lo",
+        "le",
+        "gli",
+        "un",
+        "una",
+        "per",
+        "in",
+        "e",
+        "con",
+        "nelle",
+        "nei",
+        "l"
+      ],
+      "pt": [
+        "de",
+        "do",
+        "da",
+        "dos",
+        "das",
+        "o",
+        "a",
+        "os",
+        "as",
+        "um",
+        "uma",
+        "para",
+        "em",
+        "e",
+        "com",
+        "como"
+      ],
+      "nl": [
+        "voor",
+        "van",
+        "de",
+        "het",
+        "een",
+        "en",
+        "met",
+        "bij",
+        "te",
+        "hoe"
+      ],
+      "pl": [
+        "i",
+        "w",
+        "na",
+        "z",
+        "do",
+        "dla",
+        "jak",
+        "na",
+        "nad",
+        "po",
+        "o"
+      ]
     }
   },
   "thresholds": {
@@ -213,5 +781,67 @@
     "judgeAfterDays": 28,
     "phraseGap": 2,
     "ownPageGap": 8
-  }
+  },
+  "markets": [
+    {
+      "locale": "en",
+      "hl": "en",
+      "gl": "no"
+    },
+    {
+      "locale": "nb",
+      "hl": "nb",
+      "gl": "no"
+    },
+    {
+      "locale": "sv",
+      "hl": "sv",
+      "gl": "se"
+    },
+    {
+      "locale": "da",
+      "hl": "da",
+      "gl": "dk"
+    },
+    {
+      "locale": "fi",
+      "hl": "fi",
+      "gl": "fi"
+    },
+    {
+      "locale": "de",
+      "hl": "de",
+      "gl": "de"
+    },
+    {
+      "locale": "fr",
+      "hl": "fr",
+      "gl": "fr"
+    },
+    {
+      "locale": "es",
+      "hl": "es",
+      "gl": "es"
+    },
+    {
+      "locale": "it",
+      "hl": "it",
+      "gl": "it"
+    },
+    {
+      "locale": "pt",
+      "hl": "pt",
+      "gl": "pt"
+    },
+    {
+      "locale": "nl",
+      "hl": "nl",
+      "gl": "nl"
+    },
+    {
+      "locale": "pl",
+      "hl": "pl",
+      "gl": "pl"
+    }
+  ]
 }

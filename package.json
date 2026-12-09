@@ -54,7 +54,8 @@
     "check:sign-in-doors": "tsx scripts/check-sign-in-doors.mjs",
     "check:routes": "tsx scripts/check-route-coverage.mjs",
     "check:copy-voice": "node scripts/check-copy-voice.mjs --selftest && node scripts/check-copy-voice.mjs",
-    "check:funnel-e2e": "node scripts/check-funnel-e2e.mjs"
+    "check:funnel-e2e": "node scripts/check-funnel-e2e.mjs",
+    "l10n:sync": "node \"${L10N_HUB:-../portlink-l10n}/bin/l10n.mjs\" sync --product portlink-landing --out vendor/portlink-l10n && node vendor/portlink-l10n/verify.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

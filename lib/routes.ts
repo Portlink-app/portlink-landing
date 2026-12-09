@@ -18,11 +18,8 @@ import {
   isPseudoLocale,
   NON_DEFAULT_LOCALES,
 } from '@/lib/i18n/locales'
-import {
-  ensureTrailingSlash,
-  INDEXED_CONTENT_LOCALES,
-  isCoreLocalizedRoute,
-} from '@/lib/i18n/routing'
+import { articleLocaleStatus, indexableArticleLocales } from '@/lib/i18n/content-locales'
+import { ensureTrailingSlash, isCoreLocalizedRoute } from '@/lib/i18n/routing'
 
 type Frequency = NonNullable<MetadataRoute.Sitemap[number]['changeFrequency']>
 
@@ -47,6 +44,21 @@ const hidden = (path: string, follow: boolean, status: 200 | 404 = 200): SiteRou
 const docs = loadAll()
 const approvedHelp = docs.some((d) => d.kind === 'help' && d.status === 'approved')
 const approvedGuides = docs.some((d) => d.kind === 'guides' && d.status === 'approved')
+
+/** Translated articles the Language Hub has verified (lib/i18n/content-locales.ts); approved English pages only. */
+const LOCALIZED_ARTICLE_ROUTES: readonly SiteRoute[] = docs
+  .filter((d) => d.status === 'approved')
+  .flatMap((d) =>
+    indexableArticleLocales(d.href).map((locale) => ({
+      path: `/${locale}${d.href}`,
+      index: true,
+      follow: true,
+      status: 200 as const,
+      changeFrequency: 'monthly' as Frequency,
+      priority: 0.5,
+      lastModified: d.updated,
+    })),
+  )
 
 const CORE_ROUTES_META: readonly { basePath: string; changeFrequency: Frequency; priority: number }[] = [
   { basePath: '/', changeFrequency: 'weekly', priority: 1 },
@@ -78,6 +90,7 @@ export const SITE_ROUTES: readonly SiteRoute[] = [
   ...PUBLISHED_VERTICALS.map((v) => page(verticalHref(v.slug), 'monthly', 0.8)),
   { path: '/embark/help/', index: approvedHelp, follow: approvedHelp, status: 200, changeFrequency: 'weekly', priority: 0.7 },
   { path: '/embark/guides/', index: approvedGuides, follow: approvedGuides, status: 200, changeFrequency: 'weekly', priority: 0.7 },
+  ...LOCALIZED_ARTICLE_ROUTES,
   ...docs.map((d) => ({
     path: d.href,
     index: d.status === 'approved',
@@ -132,7 +145,8 @@ export function robotsFor(path: string): { index: boolean; follow: boolean } {
  * - Previews and pseudo-locales (`en-XA`, `ar-XB`) are always `noindex, nofollow`.
  * - Core localized routes (`CORE_LOCALIZED_ROUTES`) are `index, follow` on production.
  * - On-demand ISR localized content routes (`/embark/for`, `/embark/help`, `/embark/guides`)
- *   stay `noindex, follow` on non-English until `INDEXED_CONTENT_LOCALES` enables them.
+ *   stay `noindex, follow` on non-English, except an article copy the Language Hub has verified
+ *   for that locale (`articleLocaleStatus`), which follows its registry entry.
  */
 export function robotsForLocalized(locale: string, basePath: string): { index: boolean; follow: boolean } {
   if (!isProduction) return { index: false, follow: false }
@@ -143,8 +157,9 @@ export function robotsForLocalized(locale: string, basePath: string): { index: b
     const localizedPath = cleanBase === '/' ? `/${locale}/` : `/${locale}${cleanBase}`
     return robotsFor(localizedPath)
   }
-  if (INDEXED_CONTENT_LOCALES.has(locale)) {
-    return robotsFor(cleanBase)
+  if (articleLocaleStatus(cleanBase, locale).indexable) {
+    const localizedPath = `/${locale}${cleanBase}`
+    if (SITE_ROUTES.some((r) => r.path === localizedPath)) return robotsFor(localizedPath)
   }
   return { index: false, follow: true }
 }

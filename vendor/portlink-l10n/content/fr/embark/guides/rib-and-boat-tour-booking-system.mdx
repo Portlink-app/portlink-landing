@@ -1,0 +1,148 @@
+---
+title: Logiciel de réservation pour excursions en bateau et semi-rigide : ce qu'il doit faire
+description: Une liste de contrôle pour les opérateurs de semi-rigides, de croisières dans les fjords, de kayak et d'excursions en bateau qui choisissent un logiciel de réservation, écrite depuis le quai plutôt que depuis la page commerciale : places par coque, bateaux partagés, équipage, météo, enregistrement, jours d'escale, paiements locaux, langues, réservations directes et comptabilité.
+keyword: boat tour booking system
+status: approved
+updated: 2026-11-30
+related: [/embark/guides/avoid-overbooking-boat-tours/, /embark/guides/weather-cancellation-policy-for-boat-tours/]
+locale: fr
+translationState: ai-verified
+sourceHash: 5c6285a2a0406b74503e8092deeaf8bc752c9a1219830dbb3042e8140e1d3384
+localKeyword: logiciel de réservation pour excursions en bateau
+---
+
+La plupart des systèmes de réservation pour excursions ont été conçus pour une visite à pied ou un billet de musée : un créneau, un prix et un nombre de billets. Un bateau, c'est autre chose. Il a un nombre fixe de places inscrit sur un certificat, il est partagé entre plusieurs sorties, il ne peut pas partir sans skipper, et la météo peut annuler toute la journée à sept heures du matin. Un système qui ignore tout cela vous laisse combler les trous avec des tableurs et des coups de téléphone.
+
+Voici une liste de contrôle à emporter en démonstration. Elle part de l'exploitation, pas des fonctionnalités : chaque point explique pourquoi il compte sur le quai, et ce qu'il faut demander à l'éditeur de vous montrer.
+
+<Takeaway title="En bref">
+- Vérifiez les limites de places liées à la coque, le blocage des conflits sur un bateau partagé et les alertes sur le planning des skippers avant de regarder les fonctionnalités cosmétiques.
+- Testez sur des cas réels l'enregistrement sur mobile, l'interruption météo en une seule étape et la gestion de l'heure limite de retour à bord des croisiéristes.
+- Vérifiez les moyens de paiement locaux (carte via Stripe plus Vipps MobilePay), l'intégration directe sur votre site et un export comptable propre.
+</Takeaway>
+
+## 1. Une capacité qui vient du bateau
+
+Un départ ne devrait jamais pouvoir vendre plus de places que le bateau qui l'assure n'est autorisé à transporter.
+
+Demandez à voir :
+
+- Où vous fixez le nombre de places d'un bateau, et si un départ reprend ce nombre.
+- Ce qui se passe quand vous remplacez un bateau de 24 places par un bateau de 12 sur un départ qui compte déjà 16 participants. La bonne réponse : le système vous en empêche, ou vous indique exactement qui n'a plus de place.
+- Que chaque réservation, quel que soit le canal, y compris les réservations téléphoniques saisies par votre équipe, est décomptée du même compteur en temps réel.
+
+Notre guide pour [éviter le surbooking sur un bateau aux places limitées](/embark/guides/avoid-overbooking-boat-tours/) explique pourquoi cela dérape.
+
+## 2. Des bateaux partagés entre plusieurs excursions
+
+Si le même semi-rigide assure la balade du matin et le safari de l'après-midi, le système doit savoir que c'est le même bateau.
+
+Demandez à voir :
+
+- Ce qui se passe quand vous affectez un bateau à deux départs qui se chevauchent.
+- Si les privatisations, l'entretien et les autres tâches peuvent bloquer un bateau comme le fait un départ public.
+- Si les départs ont une heure de fin, sans quoi les chevauchements ne peuvent même pas être vérifiés.
+
+## 3. Skipper, guide et équipage sur chaque départ
+
+Une sortie sans skipper qualifié ne part pas. Vous devez voir, plusieurs jours à l'avance, quels départs n'ont personne d'affecté.
+
+Demandez à voir :
+
+- Comment vous définissez les besoins de chaque excursion (par exemple un skipper et un guide).
+- Comment le système vous alerte d'un départ auquel il manque de l'équipage, ou d'un membre d'équipage en congé ce jour-là.
+- Ce que reçoit le skipper avant la sortie : la liste des participants, les allergies, les notes du bureau.
+
+<Surface name="dispatch" caption="Flotte et planning des guides dans Embark : bateaux, plafonds de places et départs alignés, sans aucune coque affectée deux fois en même temps." />
+
+## 4. Des interruptions météo qui atteignent chaque participant
+
+Un jour de mauvais temps, vous annulerez plusieurs départs avant le petit-déjeuner. Cela devrait prendre quelques clics, pas une heure d'e-mails.
+
+Demandez à voir :
+
+- Annuler un départ : rembourse-t-il les participants qui ont payé et les prévient-il tous par e-mail en une seule étape, dans leur langue ?
+- Déplacer une réservation à un autre jour au même prix.
+- S'il y a des prévisions météo dans le système, et si un guide sur le quai peut enregistrer qu'une sortie a été interrompue.
+
+Notre [guide de la politique d'annulation météo](/embark/guides/weather-cancellation-policy-for-boat-tours/) traite du volet règles et conditions.
+
+## 5. L'enregistrement sur téléphone, sur le quai
+
+Votre équipage enregistrera les participants sur un téléphone, dans le vent, peut-être avec des gants. Un écran d'ordinateur rétréci sur un téléphone ne suffit pas.
+
+Demandez à voir, sur un vrai téléphone :
+
+- La liste des participants du départ du jour, avec présents, pas encore arrivés et absents.
+- Le scan d'un billet QR depuis la confirmation du participant.
+- L'ajout d'un participant venu au guichet et l'encaissement de son paiement.
+- Ce qui se passe avec un signal faible. Beaucoup de quais sont mal couverts : demandez clairement à l'éditeur si l'enregistrement fonctionne hors ligne, et testez-le.
+
+## 6. Les jours d'escale de paquebot
+
+Si votre port accueille des escales de croisière, ces journées demandent une gestion à part : des départs calés sur l'arrivée et l'heure limite de retour à bord, des places bloquées pour la compagnie de croisière ou un agent réceptif, et une alerte claire quand une excursion est prévue pour revenir trop tard.
+
+Demandez à voir comment on crée une escale et comment les places bloquées sont libérées. Notre guide pour [vendre des excursions aux croisiéristes](/embark/guides/sell-shore-excursions-to-cruise-passengers/) explique pourquoi c'est important.
+
+## 7. Les moyens de paiement réellement utilisés dans votre pays
+
+Le paiement par carte à la réservation est le minimum. Dans les pays nordiques, il ne suffit pas : en Norvège, beaucoup de clients s'attendent à payer avec Vipps, et au Danemark et en Finlande avec MobilePay.
+
+Demandez :
+
+- Quels moyens de paiement le client voit au moment de payer, et à qui va l'argent. Vous voulez qu'il soit versé sur votre propre compte, pas encaissé par l'éditeur puis reversé plus tard.
+- Comment fonctionnent les remboursements pour chaque moyen de paiement, y compris les remboursements partiels.
+- Comment fonctionnent les acomptes pour les groupes et les privatisations réservés longtemps à l'avance.
+- Quels sont les frais de l'éditeur par réservation ou par paiement, en plus des frais du prestataire de paiement.
+
+## 8. Les langues
+
+Vos participants sont souvent des touristes étrangers. La page de réservation, la confirmation et l'e-mail d'annulation doivent leur parvenir dans leur langue, et vos propres descriptions d'excursions doivent pouvoir être traduites elles aussi.
+
+Demandez dans quelles langues sont disponibles le parcours de réservation et les e-mails aux participants, et comment ajouter vos propres traductions.
+
+## 9. La réservation directe sur votre propre site
+
+Chaque réservation prise sur votre propre site est une réservation sur laquelle vous ne payez pas de commission d'agence. Le système doit vous faciliter la tâche.
+
+Demandez :
+
+- Comment le parcours de réservation s'intègre à votre site actuel (WordPress, Wix, Squarespace ou le vôtre), et si le client reste sur votre site.
+- S'il reprend l'identité visuelle de votre marque.
+- S'il fonctionne bien sur téléphone, là où réservent la plupart des clients.
+
+## 10. Les canaux d'agences, si vous les utilisez
+
+Les agences de voyages en ligne amènent des participants que vous n'atteindriez pas autrement. Si vous vendez par leur intermédiaire, les disponibilités doivent circuler dans les deux sens en temps réel, sinon vous ferez du surbooking. Demandez quels canaux sont connectés aujourd'hui, et lesquels sont prévus. Prévu ne veut pas dire actif.
+
+## 11. Facturation et comptabilité
+
+Les groupes, écoles, entreprises et partenaires veulent des factures. Votre expert-comptable veut des chiffres propres.
+
+Demandez :
+
+- Si le système peut facturer un groupe ou un partenaire, y compris les acomptes et les avoirs.
+- À quels logiciels comptables il se connecte, et ce qui est transmis : factures, paiements, clients.
+- Ce que vous pouvez exporter, et dans quel format, quand votre expert-comptable vous demande l'année.
+
+## 12. Ce qu'on oublie facilement
+
+- **À qui appartiennent les données clients,** et pouvez-vous les exporter si vous partez ?
+- **Les rôles :** un guide saisonnier peut-il enregistrer les participants sans voir votre chiffre d'affaires ?
+- **Le support en saison :** qui répond un samedi de juillet ?
+
+## Comment Embark s'en charge
+
+Embark est le système de réservation et de gestion que nous développons chez Portlink pour les opérateurs d'excursions et de bateaux. Voici comment il répond à cette liste, y compris là où il ne le fait pas encore.
+
+1. **Des places qui viennent du bateau.** Chaque départ a un seul compteur de places dont chaque réservation est décomptée. Affectez à un départ un bateau de la section **Équipement** et le nombre de places du départ descend à celui du bateau ; Embark refuse si plus de participants sont déjà réservés que le bateau ne peut en accueillir.
+2. **Bateaux partagés.** Un même bateau ne peut pas être affecté à deux départs programmés dont les horaires se chevauchent : Embark le refuse. Deux excursions ne peuvent pas encore partager les places d'un même bateau sur une même sortie. Voir [Affecter guides, équipage et équipement](/embark/help/departures/assign-guides-and-equipment/).
+3. **Équipage.** Vous définissez les besoins de chaque excursion, affectez des personnes à chaque départ, et Embark signale un guide indisponible. Les guides affectés reçoivent la liste des participants en PDF par e-mail 12 heures avant le départ.
+4. **Météo.** Des prévisions de Yr (met.no) s'affichent sur le tableau de bord et dans On Tour, avec des alertes de vent sur les départs. **Annuler le départ** rembourse les réservations payées et prévient chaque participant par e-mail ; **Déplacer** transfère une réservation vers un autre départ. Voir [Interrompre une excursion pour cause de météo](/embark/help/departures/call-off-a-tour-for-weather/).
+5. **Enregistrement sur téléphone.** **On Tour** est conçu pour le téléphone : liste des participants, enregistrement, absences, clients venus sur place et **Scanner un billet** pour le QR code de la confirmation du participant. Il nécessite une connexion réseau ; il ne fonctionne pas hors ligne. Voir [Enregistrer les participants avec des billets QR](/embark/help/on-tour/check-in-guests-with-qr-tickets/).
+6. **Jours d'escale.** **Escales** relie des départs à un navire, bloque des places pour la compagnie de croisière et les libère avant le début, et signale les excursions qui reviennent trop tard pour l'heure limite de retour à bord. Les DMC peuvent envoyer des demandes via Portlink : voir [Répondre aux demandes d'excursions des DMC](/embark/help/cruise/answer-dmc-requests-from-portlink/).
+7. **Paiements.** Paiements par carte via votre propre compte Stripe ([Accepter les paiements par carte avec Stripe](/embark/help/payments/accept-card-payments-with-stripe/)), et Vipps et MobilePay via votre propre contrat Vipps MobilePay en Norvège, au Danemark et en Finlande ([Accepter Vipps MobilePay](/embark/help/payments/accept-vipps-mobilepay/)). Embark prélève des frais sur chaque paiement par carte, selon votre forfait.
+8. **Langues.** Le module de réservation et les e-mails aux participants sont disponibles en douze langues.
+9. **Réservation directe.** Le [module de réservation](/embark/help/selling-online/add-the-booking-widget-to-your-website/) s'installe sur votre propre site avec une seule ligne de code, y compris sur [WordPress, Wix et Squarespace](/embark/help/selling-online/embed-on-wordpress-wix-squarespace/). Aucune commission d'agence sur ces réservations.
+10. **Canaux d'agences.** Pas encore actifs. Dans **Canaux**, GetYourGuide, Viator et Google Things to do figurent avec la mention **Bientôt**. Si vous dépendez aujourd'hui d'un canal d'agence, gardez-le en tête.
+11. **Facturation et comptabilité.** Factures, acomptes et avoirs depuis Embark, avec des connexions à Fiken, Tripletex et e-conomic, et un export vers Excel ou CSV pour votre expert-comptable. Voir [Facturer des groupes et exporter vers la comptabilité](/embark/help/invoicing/invoice-groups-and-export-to-accounting/).

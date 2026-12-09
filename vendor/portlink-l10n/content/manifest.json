@@ -1,0 +1,727 @@
+{
+  "schemaVersion": 1,
+  "product": "portlink-landing",
+  "policy": "quality/policy.json",
+  "docs": {
+    "embark/guides/avoid-overbooking-boat-tours": {
+      "enSourceHash": "309e7b8832310e0dffe4f50b196700e4fef2a92c4c6f2748b7c125caaae42081",
+      "locales": {
+        "nb": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "unngå overbooking",
+          "judgeScore": 0.65
+        },
+        "sv": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "undvika överbokning",
+          "judgeScore": 0.39
+        },
+        "da": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "undgå overbooking",
+          "judgeScore": 0.2
+        },
+        "fi": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "ylivarausten estäminen",
+          "judgeScore": 0.39
+        },
+        "de": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "Überbuchung vermeiden",
+          "judgeScore": 0.52
+        },
+        "fr": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "éviter le surbooking",
+          "judgeScore": 0.33
+        },
+        "es": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "evitar overbooking en excursiones",
+          "judgeScore": 0.07
+        },
+        "it": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "evitare l'overbooking",
+          "judgeScore": 0.26
+        },
+        "pt": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "evitar overbooking em passeios de barco",
+          "judgeScore": 0.33
+        },
+        "nl": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "overboeking voorkomen",
+          "judgeScore": 0.26
+        },
+        "pl": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "jak uniknąć overbookingu",
+          "judgeScore": 0.26
+        }
+      }
+    },
+    "embark/guides/direct-bookings-without-ota-commission": {
+      "enSourceHash": "fc79a1cbafa4397f6f1dcbb3f4b23fc3f3f1ae1fe4ad96299bfd9aabaee2f36f",
+      "locales": {
+        "nb": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "direkte booking",
+          "judgeScore": 0.25
+        },
+        "sv": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "direktbokningar utan provision",
+          "judgeScore": 0.25
+        },
+        "da": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "booking uden kommission",
+          "judgeScore": 0.19
+        },
+        "fi": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "suoravaraukset ilman provisiota",
+          "judgeScore": 0.19
+        },
+        "de": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "Direktbuchungen ohne OTA-Provision",
+          "judgeScore": 0.31
+        },
+        "fr": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "réservations directes sans commission OTA",
+          "judgeScore": 0.19
+        },
+        "es": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "reservas directas sin comisiones",
+          "judgeScore": 0.19
+        },
+        "it": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "prenotazioni dirette senza commissioni",
+          "judgeScore": 0.19
+        },
+        "pt": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "reservas diretas sem comissão",
+          "judgeScore": 0.19
+        },
+        "nl": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "directe boekingen zonder OTA-commissie",
+          "judgeScore": 0.25
+        },
+        "pl": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "rezerwacje bez prowizji",
+          "judgeScore": 0.19
+        }
+      }
+    },
+    "embark/guides/fareharbor-and-bokun-alternatives": {
+      "enSourceHash": "6742cfe0c069e2a807b83ec66a1ed14bcce36223b8c17334e3922ed05719eea5",
+      "locales": {
+        "nb": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "alternativ til FareHarbor",
+          "judgeScore": 0.43
+        },
+        "sv": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "alternativ till FareHarbor",
+          "judgeScore": 0.14
+        },
+        "da": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "alternativ til FareHarbor",
+          "judgeScore": 0.36
+        },
+        "fi": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "FareHarbor-vaihtoehdot",
+          "judgeScore": 0.57
+        },
+        "de": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "FareHarbor Alternative",
+          "judgeScore": 0.5
+        },
+        "fr": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "alternative à FareHarbor",
+          "judgeScore": 0.14
+        },
+        "es": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "alternativas a FareHarbor",
+          "judgeScore": 0.14
+        },
+        "it": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "alternativa a FareHarbor",
+          "judgeScore": 0.22
+        },
+        "pt": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "alternativa ao FareHarbor",
+          "judgeScore": 0.14
+        },
+        "nl": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "FareHarbor alternatief",
+          "judgeScore": 0.5
+        },
+        "pl": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "alternatywa dla FareHarbor",
+          "judgeScore": 0.22
+        }
+      }
+    },
+    "embark/guides/reduce-no-shows-on-tours": {
+      "enSourceHash": "cbf2ee267d7ecff40efcc1ed3c808c73a43615191c25a62107678ac65b3170af",
+      "locales": {
+        "nb": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "redusere no-shows",
+          "judgeScore": 0.46
+        },
+        "sv": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "minska no-shows",
+          "judgeScore": 0.23
+        },
+        "da": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "undgå no-shows",
+          "judgeScore": 0.29
+        },
+        "fi": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "saapumatta jäävien asiakkaiden vähentäminen",
+          "judgeScore": 0.4
+        },
+        "de": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "No-Shows vermeiden",
+          "judgeScore": 0.23
+        },
+        "fr": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "réduire les no-shows",
+          "judgeScore": 0.29
+        },
+        "es": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "cómo reducir los no-shows en excursiones",
+          "judgeScore": 0.17
+        },
+        "it": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "ridurre i no-show",
+          "judgeScore": 0.17
+        },
+        "pt": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "reduzir no-shows em passeios",
+          "judgeScore": 0.29
+        },
+        "nl": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "no-shows verminderen",
+          "judgeScore": 0.11
+        },
+        "pl": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "jak ograniczyć no-show",
+          "judgeScore": 0.23
+        }
+      }
+    },
+    "embark/guides/rib-and-boat-tour-booking-system": {
+      "enSourceHash": "5c6285a2a0406b74503e8092deeaf8bc752c9a1219830dbb3042e8140e1d3384",
+      "locales": {
+        "nb": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "bookingsystem for båtturer",
+          "judgeScore": 0.31
+        },
+        "sv": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "bokningssystem för båtturer",
+          "judgeScore": 0.25
+        },
+        "da": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "bookingsystem til bådture",
+          "judgeScore": 0.19
+        },
+        "fi": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "veneretkien varausjärjestelmä",
+          "judgeScore": 0.43
+        },
+        "de": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "Buchungssystem für Bootstouren",
+          "judgeScore": 0.19
+        },
+        "fr": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "logiciel de réservation pour excursions en bateau",
+          "judgeScore": 0.06
+        },
+        "es": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "software de reservas para excursiones en barco",
+          "judgeScore": 0.19
+        },
+        "it": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "software prenotazioni escursioni in barca",
+          "judgeScore": 0.25
+        },
+        "pt": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "sistema de reservas para passeios de barco",
+          "judgeScore": 0.43
+        },
+        "nl": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "boekingssysteem voor boottochten",
+          "judgeScore": 0.12
+        },
+        "pl": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "system rezerwacji rejsów",
+          "judgeScore": 0.43
+        }
+      }
+    },
+    "embark/guides/sell-gift-cards-for-tours": {
+      "enSourceHash": "2b5e7c9772e680ef7fef6d5fcfc79f9fdf0f46c8babdd92ec8e0f42719f4fb5e",
+      "locales": {
+        "nb": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "selge gavekort",
+          "judgeScore": 0.18
+        },
+        "sv": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "sälja presentkort",
+          "judgeScore": 0.18
+        },
+        "da": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "sælge gavekort",
+          "judgeScore": 0.24
+        },
+        "fi": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "lahjakorttien myynti",
+          "judgeScore": 0.48
+        },
+        "de": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "Gutscheine verkaufen",
+          "judgeScore": 0.24
+        },
+        "fr": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "vendre des bons cadeaux",
+          "judgeScore": 0.12
+        },
+        "es": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "cómo vender tarjetas regalo para excursiones",
+          "judgeScore": 0.06
+        },
+        "it": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "vendere buoni regalo",
+          "judgeScore": 0.06
+        },
+        "pt": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "vender cartões-presente para passeios",
+          "judgeScore": 0.18
+        },
+        "nl": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "cadeaubonnen verkopen",
+          "judgeScore": 0.18
+        },
+        "pl": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "vouchery podarunkowe na wycieczki",
+          "judgeScore": 0.18
+        }
+      }
+    },
+    "embark/guides/sell-shore-excursions-to-cruise-passengers": {
+      "enSourceHash": "b4a36b134aa0c2a49ec37e19c7c7c40c08441393278c39a1daf26784ad1cbe7a",
+      "locales": {
+        "nb": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "utflukter for cruisepassasjerer",
+          "judgeScore": 0.34
+        },
+        "sv": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "sälja utflykter till kryssningspassagerare",
+          "judgeScore": 0.68
+        },
+        "da": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "landudflugter til krydstogtpassagerer",
+          "judgeScore": 0.6
+        },
+        "fi": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "retket risteilymatkustajille",
+          "judgeScore": 0.26
+        },
+        "de": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "Landausflüge für Kreuzfahrtgäste",
+          "judgeScore": 0.17
+        },
+        "fr": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "vendre des excursions aux croisiéristes",
+          "judgeScore": 0.34
+        },
+        "es": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "vender excursiones a cruceristas",
+          "judgeScore": 0.17
+        },
+        "it": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "vendere escursioni ai crocieristi",
+          "judgeScore": 0.26
+        },
+        "pt": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "excursões em terra a passageiros de cruzeiros",
+          "judgeScore": 0.17
+        },
+        "nl": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "walexcursies verkopen aan cruisepassagiers",
+          "judgeScore": 0.09
+        },
+        "pl": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "wycieczki fakultatywne dla pasażerów wycieczkowców",
+          "judgeScore": 0.26
+        }
+      }
+    },
+    "embark/guides/weather-cancellation-policy-for-boat-tours": {
+      "enSourceHash": "f115fa9c152bfe39e815463a82985fe6080e7a485d512ebda6dbdd8eb28eb5ea",
+      "locales": {
+        "nb": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "avlysning på grunn av vær",
+          "judgeScore": 0.17
+        },
+        "sv": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "inställd tur på grund av väder",
+          "judgeScore": 0.17
+        },
+        "da": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "aflysning på grund af vejr",
+          "judgeScore": 0.06
+        },
+        "fi": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "sääperuutusehdot veneretkille",
+          "judgeScore": 0.63
+        },
+        "de": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "Stornobedingungen bei schlechtem Wetter",
+          "judgeScore": 0.4
+        },
+        "fr": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "conditions d'annulation météo",
+          "judgeScore": 0.06
+        },
+        "es": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "política de cancelación por mal tiempo",
+          "judgeScore": 0.12
+        },
+        "it": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "cancellazione per maltempo escursioni in barca",
+          "judgeScore": 0.17
+        },
+        "pt": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "política de cancelamento por mau tempo",
+          "judgeScore": 0.17
+        },
+        "nl": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "annuleringsvoorwaarden slecht weer",
+          "judgeScore": 0.46
+        },
+        "pl": {
+          "state": "ai-verified",
+          "indexable": true,
+          "reason": "indexable at ai-verified",
+          "keyword": "odwołanie rejsu z powodu pogody",
+          "judgeScore": 0.12
+        }
+      }
+    },
+    "embark/help/bookings/cancel-and-refund-a-booking": {
+      "enSourceHash": "729d9f5dc29a3c085fae75411d6ac1852d5a9d7f62905dd23fb7d71ef2e5bd79",
+      "locales": {}
+    },
+    "embark/help/bookings/let-guests-cancel-or-move": {
+      "enSourceHash": "4f3c57356df6dd84cd9ef93ab957137b7e788b3804c271d3b31e36d2b8e07d1f",
+      "locales": {}
+    },
+    "embark/help/cruise/answer-dmc-requests-from-portlink": {
+      "enSourceHash": "ec94f0746f61f889ed44aaf43b08d74f2780cb4efec78d7e56ba457c70f9905b",
+      "locales": {}
+    },
+    "embark/help/departures/assign-guides-and-equipment": {
+      "enSourceHash": "61a6cd44cec6c142120938d6d402bbeb7a4d18362d80afdc90e348aed44063c9",
+      "locales": {}
+    },
+    "embark/help/departures/call-off-a-tour-for-weather": {
+      "enSourceHash": "25d4d9784378461ec7cee0a4f7ef6d439a77d69dcfb5940d099a6817df8b9296",
+      "locales": {}
+    },
+    "embark/help/departures/generate-departures-for-a-season": {
+      "enSourceHash": "8aa7efc56e76a5bda8095222756ee2acd26ea255422d7c6187d2799e3aff4f68",
+      "locales": {}
+    },
+    "embark/help/getting-started/create-your-first-tour": {
+      "enSourceHash": "3aec6336899de75b14b72e306374a3efcc44f3a8de2cb6a50acf8ba42428a863",
+      "locales": {}
+    },
+    "embark/help/getting-started/set-up-your-workspace": {
+      "enSourceHash": "b9d81fd97d229e407f523ef96a0ee90b86bc11feb8e426aa76c2f9b10071fdc7",
+      "locales": {}
+    },
+    "embark/help/invoicing/invoice-groups-and-export-to-accounting": {
+      "enSourceHash": "e39d70f39dfe6c89c087657a919a304d5ad475c2fdfdf39ee6a36d8856d7f0c4",
+      "locales": {}
+    },
+    "embark/help/on-tour/check-in-guests-with-qr-tickets": {
+      "enSourceHash": "5e626625364c28e7b4ae69cf427a5acb5b56671e9491a7201e78aae7103a0d4c",
+      "locales": {}
+    },
+    "embark/help/payments/accept-card-payments-with-stripe": {
+      "enSourceHash": "733809cbf547e232a89d3cd92af953fa3d046ace139e5805aee8e812cb6a10ec",
+      "locales": {}
+    },
+    "embark/help/payments/accept-vipps-mobilepay": {
+      "enSourceHash": "7dc75aa8efd043063621463ca006bd90cf8a6a295cd2f8445c12eeeda75827cf",
+      "locales": {}
+    },
+    "embark/help/selling-online/add-the-booking-widget-to-your-website": {
+      "enSourceHash": "af954469e1243d1cfcd704457c9e28865d306e7f0cfa215f4e28f0432cd05ba0",
+      "locales": {}
+    },
+    "embark/help/selling-online/create-discount-codes": {
+      "enSourceHash": "f59e5e022ea45b4644ee653658c53b85ae79aef92a633e29b5d31f6bfe7107b3",
+      "locales": {}
+    },
+    "embark/help/selling-online/embed-on-wordpress-wix-squarespace": {
+      "enSourceHash": "e80f90493b1b0594fa3d05a70843b870955055f0b26e28e195514534eb024993",
+      "locales": {}
+    },
+    "embark/help/selling-online/sell-gift-cards": {
+      "enSourceHash": "e392723662e958ec0674cf0e5a553ee568bb4282108bedc49ce5223c468fb317",
+      "locales": {}
+    }
+  }
+}

@@ -1,0 +1,148 @@
+---
+title: Det skal et bookingsystem til RIB- og bådture kunne
+description: En købstjekliste for operatører af RIB-ture, fjordture, kajakture og bådture, der skal vælge et bookingsystem til bådture, skrevet fra kajen og ikke fra salgssiden: pladser pr. skrog, delte både, besætning, vejr, indtjekning, krydstogtdage, lokale betalinger, sprog, direkte bookinger og regnskab.
+keyword: boat tour booking system
+status: approved
+updated: 2026-11-30
+related: [/embark/guides/avoid-overbooking-boat-tours/, /embark/guides/weather-cancellation-policy-for-boat-tours/]
+locale: da
+translationState: ai-verified
+sourceHash: 5c6285a2a0406b74503e8092deeaf8bc752c9a1219830dbb3042e8140e1d3384
+localKeyword: bookingsystem til bådture
+---
+
+De fleste bookingsystemer til ture er bygget op om en byvandring eller en museumsbillet: et tidsrum, en pris og et antal billetter. En båd er anderledes. Den har et fast antal pladser på et certifikat, den deles mellem flere ture, den kan ikke sejle uden en skipper, og vejret kan aflyse hele dagen klokken syv om morgenen. Et system, der ikke ved noget af det, overlader hullerne til dig, så du må fylde dem ud med regneark og telefonopkald.
+
+Dette er en tjekliste, du kan tage med til en demo. Den er skrevet ud fra driften, ikke ud fra funktionerne: hvert punkt fortæller, hvorfor det betyder noget på kajen, og hvad du skal bede leverandøren om at vise dig.
+
+<Takeaway title="Kort fortalt">
+- Tjek pladsgrænser knyttet til skroget, blokering af konflikter på delte både og advarsler om skippervagter, før du kigger på kosmetiske funktioner.
+- Test indtjekning på mobilen, afbrydelse på grund af vejr i ét trin og håndtering af alle om bord ved krydstogtanløb med rigtige scenarier.
+- Kontrollér lokale betalingsmetoder (kort via Stripe plus Vipps MobilePay), indlejring direkte på hjemmesiden og en ren eksport til regnskabet.
+</Takeaway>
+
+## 1. Pladskapacitet, der kommer fra båden
+
+En afgang må aldrig kunne sælge flere pladser, end båden, som sejler afgangen, lovligt kan tage med.
+
+Bed om at se:
+
+- Hvor du angiver antallet af pladser på en båd, og om en afgang henter sine pladser derfra.
+- Hvad der sker, når du bytter en båd med 24 pladser ud med en med 12 pladser på en afgang, som allerede har 16 gæster. Det rigtige svar er, at systemet stopper dig eller fortæller dig præcis, hvem der ikke længere kan komme med.
+- At en booking fra hver kanal, også telefonbookinger, som dine medarbejdere indtaster, trækkes fra den samme live optælling.
+
+Vores guide om, [hvordan du undgår overbooking af en båd med faste pladser](/embark/guides/avoid-overbooking-boat-tours/), går i dybden med, hvorfor det går galt.
+
+## 2. Både som delte ressourcer på tværs af ture
+
+Hvis den samme RIB sejler sightseeingturen om morgenen og safarien om eftermiddagen, skal systemet vide, at det er den samme båd.
+
+Bed om at se:
+
+- Hvad der sker, når du sætter en båd på to afgange, som overlapper tidsmæssigt.
+- Om private chartre, vedligehold og andre opgaver kan blokere en båd på samme måde som en offentlig afgang.
+- Om afgange har et sluttidspunkt, så overlap overhovedet kan tjekkes.
+
+## 3. Skipper, guide og besætning på hver afgang
+
+En tur uden en certificeret skipper sejler ikke. Du skal kunne se, flere dage i forvejen, hvilke afgange der ikke har nogen tilknyttet.
+
+Bed om at se:
+
+- Hvordan du angiver, hvad hver tur kræver (for eksempel én skipper og én guide).
+- Hvordan systemet advarer dig om en afgang, der mangler besætning, eller om besætningsmedlemmer, der har ferie den dag.
+- Hvad skipperen får før turen: en gæsteliste, allergier og noter fra kontoret.
+
+<Surface name="dispatch" caption="Flåde- og guideplan i Embark: både, pladsgrænser og afgange planlagt uden nogen overlappende brug af det samme skrog." />
+
+## 4. Afbrydelse på grund af vejr, der når ud til hver gæst
+
+På en dårlig dag aflyser du flere afgange inden morgenmaden. Det skal kunne klares med få klik, ikke en times e-mails.
+
+Bed om at se:
+
+- Aflysning af en afgang: refunderer systemet gæster, der har betalt, og sender det en e-mail til dem alle i ét trin, på deres eget sprog?
+- Flytning af en booking til en anden dag til samme pris.
+- Om der er en vejrudsigt i systemet, og om en guide på kajen kan registrere, at en tur blev afbrudt.
+
+Vores [guide til en vejrpolitik for aflysning](/embark/guides/weather-cancellation-policy-for-boat-tours/) dækker selve politikken.
+
+## 5. Indtjekning på en telefon, på kajen
+
+Din besætning tjekker gæster ind på mobilen i blæsevejr, måske med handsker på. Det rækker ikke, hvis systemet bare er en computerskærm, som er klemt ned på telefonen.
+
+Bed om at se på en rigtig telefon:
+
+- Gæstelisten for dagens afgang, med tjekket ind, ikke ankommet endnu og udeblevet.
+- Scanning af en QR-billet fra gæstens bekræftelse.
+- Tilføjelse af en walk-in-gæst og betaling fra gæsten.
+- Hvad der sker ved dårligt signal. Mange kajer har dårlig dækning: spørg leverandøren ligeud, om indtjekning virker offline, og test det.
+
+## 6. Krydstogtdage
+
+Hvis din havn får krydstogtanløb, kræver de dage deres egen håndtering: afgange tilpasset ankomst og alle om bord, pladser holdt til rederiet eller en handling agent, og en tydelig advarsel, når en tur er planlagt til at komme for sent tilbage.
+
+Bed om at se, hvordan et skibsanløb sættes op, og hvordan holdte pladser frigives. Vores guide om at [sælge landudflugter til krydstogtpassagerer](/embark/guides/sell-shore-excursions-to-cruise-passengers/) forklarer, hvorfor det er vigtigt.
+
+## 7. Betalingsmetoder, som gæsterne i dit land faktisk bruger
+
+Kortbetaling ved booking er udgangspunktet. I Norden er det ikke nok i sig selv: i Norge forventer mange gæster at kunne betale med Vipps, og i Danmark og Finland med MobilePay.
+
+Spørg:
+
+- Hvilke betalingsmetoder gæsten ser ved betalingen, og hvem pengene går til. Du vil have dem udbetalt til din egen konto, ikke opkrævet af leverandøren og sendt videre senere.
+- Hvordan refusioner fungerer for hver metode, også delvise refusioner.
+- Hvordan depositum fungerer for grupper og chartre, der bookes langt i forvejen.
+- Hvad leverandørens gebyr er pr. booking eller pr. betaling, oven i betalingsudbyderens eget gebyr.
+
+## 8. Sprog
+
+Dine gæster er ofte udenlandske turister. Bookingsiden, bekræftelsen og aflysningsmailen skal nå dem på deres eget sprog, og dine egne turbeskrivelser skal også kunne oversættes.
+
+Spørg, hvilke sprog bookingforløbet og gæstemails findes på, og hvordan du tilføjer dine egne oversættelser.
+
+## 9. Direkte booking på din egen hjemmeside
+
+Hver booking, der tages på din egen side, er en, du ikke betaler kommission til et bureau for. Systemet skal gøre det nemt.
+
+Spørg:
+
+- Hvordan bookingforløbet fungerer på din nuværende hjemmeside (WordPress, Wix, Squarespace eller din egen), og om gæsten bliver på din side.
+- Om det ligner dit brand.
+- Om det fungerer godt på en telefon, hvor de fleste gæster booker.
+
+## 10. Bureaukanaler, hvis du bruger dem
+
+Online rejsebureauer bringer gæster, du ellers ikke ville nå. Hvis du sælger via dem, skal tilgængeligheden flyde begge veje i realtid, ellers kommer du til at overbooke. Spørg, hvilke kanaler der er forbundet i dag, og hvilke der er planlagt. Planlagt er ikke det samme som live.
+
+## 11. Fakturering og regnskab
+
+Grupper, skoler, virksomheder og partnere vil have fakturaer. Din revisor vil have rene tal.
+
+Spørg:
+
+- Om systemet kan fakturere en gruppe eller en partner, også depositum og kreditnotaer.
+- Hvilke regnskabssystemer det kan forbindes til, og hvad der overføres: fakturaer, betalinger, kunder.
+- Hvad du kan eksportere, og i hvilket format, når din revisor beder om årets tal.
+
+## 12. Ting, der er nemme at glemme
+
+- **Hvem ejer kundedataene,** og kan du eksportere dem, hvis du skifter?
+- **Roller:** kan en sæsonguide tjekke gæster ind uden at se din omsætning?
+- **Support i sæsonen:** hvem svarer en lørdag i juli?
+
+## Sådan klarer Embark det
+
+Embark er det booking- og driftssystem, vi bygger hos Portlink til tur- og bådoperatører. Her kan du se, hvordan det klarer tjeklisten, også hvor det ikke kan endnu.
+
+1. **Pladser fra båden.** Hver afgang har én pladsoptælling, som alle bookinger trækkes fra. Sætter du en båd fra **Udstyr** på en afgang, falder afgangens pladser til bådens; Embark afviser, hvis der allerede er booket flere gæster, end båden kan rumme.
+2. **Delte både.** Den samme båd kan ikke være på to planlagte afgange, hvis tider overlapper: Embark afviser det. To ture kan endnu ikke dele pladserne på én båd på den samme tur. Se [Tildel guider, crew og udstyr](/embark/help/departures/assign-guides-and-equipment/).
+3. **Besætning.** Du angiver, hvad hver tur kræver, tildeler folk pr. afgang, og Embark markerer en guide, der ikke er ledig. Tildelte guider får passagerlisten som PDF på e-mail 12 timer før afgang.
+4. **Vejr.** En vejrudsigt fra Yr (met.no) vises på oversigten og i On Tour, med vindvarsler på afgangene. **Aflys afgang** refunderer betalte bookinger og sender en e-mail til hver gæst; **Flyt** flytter en booking til en anden afgang. Se [Afbryd en tur på grund af vejret](/embark/help/departures/call-off-a-tour-for-weather/).
+5. **Indtjekning på en telefon.** **On Tour** er bygget til telefonen: gæsteliste, indtjekning, udeblevne, walk-ins og **Scan en billet** for QR-koden i gæstens bekræftelse. Det kræver netforbindelse og virker ikke offline. Se [Tjek gæster ind med QR-billetter](/embark/help/on-tour/check-in-guests-with-qr-tickets/).
+6. **Krydstogtdage.** **Anløb** knytter afgange sammen med et skib, holder pladser for rederiet og frigiver dem før start, og markerer ture, som ikke når tilbage inden alle om bord. DMC'er kan sende forespørgsler via Portlink: se [Svar på DMC-forespørgsler om udflugter](/embark/help/cruise/answer-dmc-requests-from-portlink/).
+7. **Betalinger.** Kortbetalinger via din egen Stripe-konto ([Tag imod kortbetalinger med Stripe](/embark/help/payments/accept-card-payments-with-stripe/)) og Vipps og MobilePay via din egen Vipps MobilePay-aftale i Norge, Danmark og Finland ([Tag imod Vipps MobilePay](/embark/help/payments/accept-vipps-mobilepay/)). Embark tager et gebyr på hver kortbetaling, som afhænger af dit abonnement.
+8. **Sprog.** Bookingwidgetten og gæstemails findes på tolv sprog.
+9. **Direkte booking.** [Bookingwidgetten](/embark/help/selling-online/add-the-booking-widget-to-your-website/) sættes ind på din egen side med én linje kode, også på [WordPress, Wix og Squarespace](/embark/help/selling-online/embed-on-wordpress-wix-squarespace/). Ingen bureaukommission på de bookinger.
+10. **Bureaukanaler.** Ikke live. Under **Kanaler** står GetYourGuide, Viator og Google Things to do som **Kommer**. Hvis du er afhængig af en bureaukanal i dag, så husk det.
+11. **Fakturering og regnskab.** Fakturaer, depositum og kreditnotaer fra Embark, med forbindelser til Fiken, Tripletex og e-conomic, og eksport til Excel eller CSV til din revisor. Se [Fakturér grupper og eksportér til regnskab](/embark/help/invoicing/invoice-groups-and-export-to-accounting/).

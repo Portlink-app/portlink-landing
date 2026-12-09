@@ -7,6 +7,7 @@ import {
   resolveEditorialPhoto,
 } from '@/lib/editorial-media'
 import {
+  docForLocale,
   extractHeadings,
   findDoc,
   firstShotSrc,
@@ -18,16 +19,26 @@ import {
   type Doc,
 } from '@/lib/embark-docs'
 import { ogImage } from '@/lib/metadata'
+import { getActiveLocale, getServerTranslator } from '@/lib/i18n/request-locale'
+import { localizeHref } from '@/lib/i18n/routing'
 import { siteUrl } from '@/lib/site'
 import DocBody from './DocBody'
 import DocToc from './DocToc'
 import './docs.css'
 
 type Crumb = { label: string; href?: string }
+type T = ReturnType<typeof getServerTranslator>
 
-function SidebarNav({ doc }: { doc: Doc }) {
-  const help = helpDocs()
-  const guides = guideDocs()
+/** Help category label and blurb in the reader's language (messages: embark.docsCat*). */
+export function categoryText(t: T, id: string): { label: string; blurb: string } {
+  const key = id.replace(/(^|-)([a-z])/g, (_, __, c: string) => c.toUpperCase())
+  return { label: t(`docsCat${key}Label`), blurb: t(`docsCat${key}Blurb`) }
+}
+
+function SidebarNav({ doc, t, locale }: { doc: Doc; t: T; locale: ReturnType<typeof getActiveLocale> }) {
+  const help = helpDocs().map((d) => docForLocale(d, locale))
+  const guides = guideDocs().map((d) => docForLocale(d, locale))
+  const L = (href: string) => localizeHref(href, locale)
 
   if (doc.kind === 'help') {
     return (
@@ -36,13 +47,13 @@ function SidebarNav({ doc }: { doc: Doc }) {
           const items = help.filter((d) => d.category === c.id)
           return (
             <div key={c.id}>
-              <Link href={`/embark/help/#${c.id}`} className="doc-nav-group-title">
-                {c.label}
+              <Link href={L(`/embark/help/#${c.id}`)} className="doc-nav-group-title">
+                {categoryText(t, c.id).label}
               </Link>
               <ul className="doc-nav-list">
                 {items.map((item) => (
                   <li key={item.href}>
-                    <Link href={item.href} aria-current={item.href === doc.href ? 'page' : undefined}>
+                    <Link href={L(item.href)} aria-current={item.href === doc.href ? 'page' : undefined}>
                       {item.title}
                     </Link>
                   </li>
@@ -52,7 +63,7 @@ function SidebarNav({ doc }: { doc: Doc }) {
           )
         })}
         <div className="doc-nav-switch">
-          <Link href="/embark/guides/" className="interactive-link">Operator guides</Link>
+          <Link href={L('/embark/guides/')} className="interactive-link">{t('docsOperatorGuides')}</Link>
         </div>
       </div>
     )
@@ -61,11 +72,11 @@ function SidebarNav({ doc }: { doc: Doc }) {
   return (
     <div className="doc-nav-groups">
       <div>
-        <Link href="/embark/guides/" className="doc-nav-group-title">Operator guides</Link>
+        <Link href={L('/embark/guides/')} className="doc-nav-group-title">{t('docsOperatorGuides')}</Link>
         <ul className="doc-nav-list">
           {guides.map((item) => (
             <li key={item.href}>
-              <Link href={item.href} aria-current={item.href === doc.href ? 'page' : undefined}>
+              <Link href={L(item.href)} aria-current={item.href === doc.href ? 'page' : undefined}>
                 {item.title}
               </Link>
             </li>
@@ -73,7 +84,7 @@ function SidebarNav({ doc }: { doc: Doc }) {
         </ul>
       </div>
       <div className="doc-nav-switch">
-        <Link href="/embark/help/" className="interactive-link">Embark help center</Link>
+        <Link href={L('/embark/help/')} className="interactive-link">{t('docsEmbarkHelpCenter')}</Link>
       </div>
     </div>
   )
@@ -81,21 +92,31 @@ function SidebarNav({ doc }: { doc: Doc }) {
 
 /** One help page or guide inside the unified shell: 12-col editorial layout, sidebar, TOC, and JSON-LD. */
 export default function DocArticle({ doc }: { doc: Doc }) {
-  const category = HELP_CATEGORIES.find((c) => c.id === doc.category)
+  const locale = getActiveLocale()
+  const t = getServerTranslator('embark', locale)
+  const L = (href: string) => localizeHref(href, locale)
+  const found = HELP_CATEGORIES.find((c) => c.id === doc.category)
+  const category = found ? { ...found, ...categoryText(t, found.id) } : undefined
   const crumbs: Crumb[] =
     doc.kind === 'help'
       ? [
-          { label: 'Embark', href: '/embark/' },
-          { label: 'Help', href: '/embark/help/' },
-          { label: category?.label ?? '', href: `/embark/help/#${doc.category}` },
+          { label: 'Embark', href: L('/embark/') },
+          { label: t('docsHelp'), href: L('/embark/help/') },
+          { label: category?.label ?? '', href: L(`/embark/help/#${doc.category}`) },
           { label: doc.title },
         ]
       : [
-          { label: 'Embark', href: '/embark/' },
-          { label: 'Guides', href: '/embark/guides/' },
+          { label: 'Embark', href: L('/embark/') },
+          { label: t('docsGuides'), href: L('/embark/guides/') },
           { label: doc.title },
         ]
-  const related = doc.related.map((r) => findDoc(r)).filter((d): d is Doc => Boolean(d))
+  const pageHref = L(doc.href)
+  /** A /<locale>/ page without a verified translation shows English (and is noindex, follow). */
+  const englishFallback = locale !== 'en' && doc.lang === 'en'
+  const related = doc.related
+    .map((r) => findDoc(r))
+    .filter((d): d is Doc => Boolean(d))
+    .map((d) => docForLocale(d, locale))
   const headings = extractHeadings(doc.body)
   const minutes = readingMinutes(doc.body)
   const guideHeroPhoto = doc.kind === 'guides' ? resolveEditorialPhoto(getGuideMedia(doc.slug).photo) : null
@@ -113,8 +134,8 @@ export default function DocArticle({ doc }: { doc: Doc }) {
       description: doc.description,
       image: articleImage,
       dateModified: doc.updated,
-      inLanguage: 'en',
-      mainEntityOfPage: `${siteUrl}${doc.href}`,
+      inLanguage: doc.lang,
+      mainEntityOfPage: `${siteUrl}${pageHref}`,
       author: { '@type': 'Organization', name: 'Portlink AS', url: siteUrl },
       publisher: { '@type': 'Organization', name: 'Portlink AS', url: siteUrl },
       about: { '@type': 'SoftwareApplication', name: 'Embark by Portlink', applicationCategory: 'BusinessApplication' },
@@ -126,7 +147,7 @@ export default function DocArticle({ doc }: { doc: Doc }) {
         '@type': 'ListItem',
         position: i + 1,
         name: c.label,
-        item: `${siteUrl}${c.href ?? doc.href}`,
+        item: `${siteUrl}${c.href ?? pageHref}`,
       })),
     },
   ]
@@ -136,18 +157,18 @@ export default function DocArticle({ doc }: { doc: Doc }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <section className="u-chapter u-chapter--first" aria-labelledby="doc-title">
         <div className="unified-wrap doc-layout">
-          <aside className="doc-sidebar" aria-label={doc.kind === 'help' ? 'Help topics' : 'Operator guides'}>
+          <aside className="doc-sidebar" aria-label={doc.kind === 'help' ? t('docsHelpTopics') : t('docsOperatorGuides')}>
             <details className="doc-sidebar-mobile">
-              <summary>{doc.kind === 'help' ? 'Browse help topics' : 'Browse operator guides'}</summary>
-              <SidebarNav doc={doc} />
+              <summary>{doc.kind === 'help' ? t('docsBrowseHelpTopics') : t('docsBrowseOperatorGuides')}</summary>
+              <SidebarNav doc={doc} t={t} locale={locale} />
             </details>
-            <nav className="doc-sidebar-desktop" aria-label={doc.kind === 'help' ? 'Help directory' : 'Guides directory'}>
-              <SidebarNav doc={doc} />
+            <nav className="doc-sidebar-desktop" aria-label={doc.kind === 'help' ? t('docsHelpDirectory') : t('docsGuidesDirectory')}>
+              <SidebarNav doc={doc} t={t} locale={locale} />
             </nav>
           </aside>
 
-          <article className="doc-main">
-            <nav className="doc-crumbs" aria-label="Breadcrumb">
+          <article className="doc-main" lang={doc.lang !== locale ? doc.lang : undefined}>
+            <nav className="doc-crumbs" aria-label={t('docsBreadcrumb')}>
               <ol>
                 {crumbs.map((c, i) => (
                   <li key={`${c.label}-${i}`} aria-current={c.href ? undefined : 'page'}>
@@ -158,17 +179,21 @@ export default function DocArticle({ doc }: { doc: Doc }) {
             </nav>
 
             {doc.status === 'draft' ? (
-              <p className="doc-draft">Draft page: hidden from search engines until approved.</p>
+              <p className="doc-draft">{t('docsDraftBanner')}</p>
+            ) : null}
+
+            {englishFallback ? (
+              <p className="doc-draft" lang={locale}>{t('docsEnglishFallback')}</p>
             ) : null}
 
             <header className="doc-article-head">
               <h1 id="doc-title">{doc.title}</h1>
               <p className="lead">{doc.description}</p>
               <p className="doc-meta">
-                <span>{minutes} min read</span>
+                <span>{t('docsMinRead', { minutes })}</span>
                 <span aria-hidden="true">·</span>
                 <span>
-                  Updated <time dateTime={doc.updated}>{formatDate(doc.updated)}</time>
+                  {t('docsUpdated')} <time dateTime={doc.updated}>{formatDate(doc.updated, doc.lang)}</time>
                 </span>
               </p>
             </header>
@@ -187,7 +212,7 @@ export default function DocArticle({ doc }: { doc: Doc }) {
             ) : null}
 
             {helpCategoryPhoto && category ? (
-              <aside className="doc-help-context" aria-label="At a glance">
+              <aside className="doc-help-context" aria-label={t('docsAtAGlance')}>
                 <EditorialImage
                   photo={helpCategoryPhoto}
                   aspect={3 / 2}
@@ -198,7 +223,7 @@ export default function DocArticle({ doc }: { doc: Doc }) {
                 />
                 <div className="doc-help-context-body">
                   <p className="doc-help-context-label">
-                    {category.label} · {headings.length} {headings.length === 1 ? 'section' : 'sections'}
+                    {category.label} · {t('docsSections', { count: headings.length })}
                   </p>
                   <p className="doc-help-context-blurb">{category.blurb}</p>
                 </div>
@@ -211,11 +236,11 @@ export default function DocArticle({ doc }: { doc: Doc }) {
 
             {related.length > 0 ? (
               <section className="doc-related" aria-labelledby="related-heading">
-                <h2 id="related-heading">Related</h2>
+                <h2 id="related-heading">{t('docsRelated')}</h2>
                 <ul className="doc-related-list">
                   {related.map((r) => (
                     <li key={r.href}>
-                      <Link href={r.href}>
+                      <Link href={L(r.href)}>
                         <span className="doc-related-title">{r.title}</span>
                         <span className="doc-related-desc">{r.description}</span>
                       </Link>
@@ -233,11 +258,11 @@ export default function DocArticle({ doc }: { doc: Doc }) {
       <section className="u-chapter" data-tone="surface" aria-labelledby="doc-article-cta">
         <div className="unified-wrap doc-layout">
           <div className="doc-cta-inner">
-            <h2 id="doc-article-cta">See Embark on your own departures.</h2>
-            <p>Walk through your tours, booking widget and payout setup with Portlink&apos;s team.</p>
+            <h2 id="doc-article-cta">{t('docsCtaTitle')}</h2>
+            <p>{t('docsCtaBody')}</p>
             <div className="doc-cta-actions">
-              <Link href="/contact/?product=embark" className="commit-action">Book a walkthrough</Link>
-              <Link href="/embark/" className="interactive-link">Explore Embark</Link>
+              <Link href={L('/contact/?product=embark')} className="commit-action">{t('docsCtaBook')}</Link>
+              <Link href={L('/embark/')} className="interactive-link">{t('docsCtaExplore')}</Link>
             </div>
           </div>
         </div>

@@ -4,6 +4,7 @@ import DocArticle from '@/components/embark-docs/DocArticle'
 import { findDoc, firstShotSrc, guideDocs } from '@/lib/embark-docs'
 import { ogDefaults, twitterDefaults } from '@/lib/metadata'
 import { robotsFor } from '@/lib/routes'
+import { buildContentAlternates } from '@/lib/i18n/alternates'
 
 export const dynamicParams = false
 
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return {
     title: `${doc.title} · Embark`,
     description: doc.description,
-    alternates: { canonical: doc.href },
+    alternates: buildContentAlternates(doc.href, 'en'),
     robots: robotsFor(doc.href),
     openGraph: { ...ogDefaults, title: doc.title, description: doc.description, type: 'article', url: doc.href, images },
     twitter: { ...twitterDefaults, title: doc.title, description: doc.description, images: shot ? [shot] : twitterDefaults.images },

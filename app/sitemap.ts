@@ -1,6 +1,10 @@
 import type { MetadataRoute } from 'next'
 import { siteUrl } from '@/lib/site'
 import { SITE_ROUTES } from '@/lib/routes'
+import { contentLanguages } from '@/lib/i18n/alternates'
+import { stripLocalePrefix } from '@/lib/i18n/routing'
+
+const ARTICLE_RE = /^\/embark\/(?:help|guides)\/.+\/$/
 
 /**
  * The sitemap: exactly the routes `lib/routes.ts` marks indexable on production, nothing else
@@ -13,12 +17,20 @@ import { SITE_ROUTES } from '@/lib/routes'
  * `lastModified` is omitted rather than stamped with the build time. A build is not a content
  * change, and a sitemap that claims every page changed on every deploy teaches a crawler to stop
  * believing the field.
+ *
+ * Every article with a verified translation lists its hreflang set (English, each indexable
+ * locale, x-default), the same set its pages declare in <head>.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  return SITE_ROUTES.filter(r => r.index).map(r => ({
-    url: `${siteUrl}${r.path}`,
-    ...(r.lastModified ? { lastModified: r.lastModified } : {}),
-    changeFrequency: r.changeFrequency,
-    priority: r.priority,
-  }))
+  return SITE_ROUTES.filter(r => r.index).map(r => {
+    const { basePath } = stripLocalePrefix(r.path)
+    const languages = ARTICLE_RE.test(basePath) ? contentLanguages(basePath) : null
+    return {
+      url: `${siteUrl}${r.path}`,
+      ...(r.lastModified ? { lastModified: r.lastModified } : {}),
+      changeFrequency: r.changeFrequency,
+      priority: r.priority,
+      ...(languages && Object.keys(languages).length > 2 ? { alternates: { languages } } : {}),
+    }
+  })
 }

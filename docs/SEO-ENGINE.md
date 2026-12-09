@@ -90,10 +90,22 @@ punctuation still break a phrase.
   `/embark/for/ski-touring/`, "canoe tour booking software" by `/embark/for/kayak-tours/` (title "Sea Kayaking
   & Canoe Tours"); "tour guide booking system" and "rib safari booking system" have a word no vertical
   names and stay gaps.
-- **Teasers are not text.** A main-text passage of 25 or more characters that is part of another page's
-  title, heading or description is a link card for that page and never counts as this page's text
-  (every vertical page shows the RIB booking guide's description as a card, which must not make
-  `/embark/for/fishing-charters/` "answer" kayak tour booking).
+- **Cards, teasers and tickers are not text.** A main-text passage never counts as a page's text when it is
+  (a) 25 or more characters and equals part of ANOTHER page's title, heading or description; (b) starts with
+  another page's title (whole, or the part before " · " or " | ") or H1 of 12 or more characters (a related-article
+  card prints title, then description); (c) contains another page's meta description of 25 or more characters
+  (cut from the text before it is split, whitespace and case ignored, so a description with its own full stops goes
+  whole); or (d) is a ticker or marquee: 5 or more words of which more than half start with a capital letter
+  ("Port calls Voyage planning PDA to FDA Departures Quay check-in Direct bookings Boards Pipeline" on `/`). On the
+  home page, which summarises every product in lists ("Shared port-call records, voyage planning, PDA to FDA
+  review"), a comma also ends a passage. A page's own title, headings and description are never cut from its own
+  text. (Every vertical page shows the RIB booking guide's description as a card, which must not make
+  `/embark/for/fishing-charters/` "answer" kayak tour booking.)
+- **Link words and lists.** Prepositions, articles, possessives (your, our, my) and the intent words (software,
+  system, app, tool) join two words ("the booking widget to your website" holds booking, widget, website
+  touching). A list of single-word names ("FareHarbor, Bokun, Rezdy and Checkfront") reads in any order: a
+  comma, "and", "or", "vs" or "&" between two items of one word each does not break; items of two or more words
+  never join ("the port agent and ship master" still never answers "ship agent").
 - **Synonyms.** `relevance.variants` merges only true equivalents, everywhere: forms of one word ("managing",
   "management" are "manage"; "coordination" is "coordinate") and the trade abbreviation "shorex" = "excursion".
   Plurals and -ing forms meet through the stemmer. `relevance.productSynonyms` holds concept-level
@@ -104,8 +116,14 @@ punctuation still break a phrase.
 1. **Answered.** One head field of one page holds at least 70 % of the phrase's words
    (`thresholds.gapCoverage`) together as above: nothing is reported.
 2. **`wording`.** Not answered by a head field, but one passage of one page's main text holds all of
-   them (`thresholds.bodyCoverage` is 1). The finding names that page (the phrase's own product pages
-   first, then the page holding most words, the home page after other pages) and says to put the phrase in its title, H1 or meta description. "Main text"
+   them (`thresholds.bodyCoverage` is 1). The finding names ONE page, chosen in this order: (1) the share of
+   the phrase's words held together by one head field (title, heading, description, slug; a vertical page
+   counts as 1 for its own vertical) first, highest wins; then (2) a page of the phrase's own product; then
+   (3) the share of words in the main text; then (4) the home page last; then (5) specificity: the deeper URL
+   beats its hub. Then the dedicated-page rule: if one head field of another page holds EVERY word of the
+   phrase, even apart ("Create your first tour and its prices" for "prices tour"), that page takes the finding
+   over (own product first, home last, then more main text, then the deeper URL). It never turns a gap into a
+   wording finding. The finding says to put the phrase in the title, H1 or meta description. "Main text"
    is what sits inside `<main>` with header, nav, footer, aside, scripts and styles cut out. Findings with
    the same page and the same set of words are one finding that lists every phrase.
 3. **`gap`.** Neither: a new page or guide. Gaps with the same product, language and words are one
@@ -123,7 +141,7 @@ for example "(Norwegian)", and a Norwegian gap asks for Norwegian copy.
 **Regression guard.** `seo/fixtures/live-pages-2026-12-09.json` holds every unprefixed and `/nb/` page of
 the live sitemap as crawled on 09.12.2026 with `--snapshot`: 73 pages, all 200, among them the 20 vertical
 pages under `/embark/for/`. Other locales are not stored (the engine judges a phrase only against its own
-language). The self-test judges phrases against it with the real config (76 checks in all):
+language). The self-test judges phrases against it with the real config (86 checks in all):
 "ship management software", "vessel management system", "maritime crm" and "port call process" are gaps;
 "maritime project management software" is covered by the `/wheelhouse/` description ("Manage maritime tasks
 ..."), and a gap if "project" were not scoped to Wheelhouse; "bookingsystem for turoperatører" is a wording
@@ -133,14 +151,14 @@ booking software" and "... system" are covered by that vertical's own page for s
 touring, bike, rafting, food and kayak, and by no other vertical; "kayak tour booking software" never
 targets `/embark/for/fishing-charters/`; no wording finding ever targets `/customers/`; no two findings share
 a target page and word set. An adversarial set of 41 buyer phrases (Embark, Platform, Wheelhouse,
-Norwegian), each read against the live text, pins its expected outcome. Refresh the fixture with
+Norwegian), each read against the live text, pins its expected outcome. Sixth-review pins: "qr ticket check-in software" targets the QR check-in help page, "discount code booking system" the discount codes help page, "bokun fareharbor software" is covered by the FareHarbor and Bokun guide, "website widget booking system" names the widget guide, "port call planning software" is never a wording finding on `/`; a title sweep (93 phrases built from the titles of every Embark help, guide, capacity, Platform, Wheelhouse and Portlink page) has no wording finding off its own page; synthetic cards, tickers, lists and head-fit ranking are pinned. Refresh the fixture with
 `node scripts/seo-engine.mjs --snapshot seo/fixtures/live-pages-<date>.json --page / --page /wheelhouse/ ...`
 (one `--page` per sitemap URL without a foreign locale prefix) and re-decide the expectations from the new text.
 
 History. On 09.12.2026 the first version cut 52 raw gaps to 14 by reading only title, headings,
 description and slug. Reading the main text, then judging language, passage and scoped synonyms (this
 version) leaves 14 gaps and 1 wording finding in the same run (31 technical findings; 257 pages crawled, 74
-phrases read); the fifth review's fixes (intent words transparent, vertical pages, teasers, closest page)
+phrases read); the fifth and sixth reviews' fixes (intent words transparent, vertical pages, cards and tickers, headline-fit targets, closest page)
 change no count in that run, only the closest-page pointers, because the live autocomplete never offered the
 vertical phrases; the self-test pins them. The gaps are CRM vocabulary (no page says
 "CRM"), "port call" with management, process or coordination (no page says them next to "port call"), "ship

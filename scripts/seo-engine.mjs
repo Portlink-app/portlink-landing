@@ -171,18 +171,25 @@ export function tokensNb(text) {
 // Prepositions, articles and the generic intent words (TRANSPARENT) join two words into one phrase ("excursions to cruise passengers", "booking software for tours"); anything else between them (and, or, punctuation, any other stop word) breaks it.
 // Generic intent words (software, system, app, tool, platform, solution) say what the thing is, not what it is about: on a page they are transparent, so "Booking software for snowmobile tours" holds the words booking, snowmobile, tour touching, exactly as "snowmobile tour booking" does. Same rule in English and Norwegian.
 const TRANSPARENT = 'software system systems app apps tool tools platform platforms solution solutions'.split(' ')
-const LINK = new Set('of to for in on with by at from the a an av pa til med i fra om ved en et'.split(' ').concat(TRANSPARENT))
+// Possessives (your, our, my) join like articles: "the booking widget to your website" holds booking, widget and website touching.
+const LINK = new Set('of to for in on with by at from the a an your our my av pa til med i fra om ved en et'.split(' ').concat(TRANSPARENT))
 // A lone letter is a modifier, not a word of its own ("e-bike", "b2b" stays): transparent like the intent words.
 const LETTER = /^[a-zæøå]$/
 const breaks = (between) => /[^\s-]/.test(between.replace(/[a-zæøå]+/g, (w) => (LINK.has(w) || w.length === 1 ? ' ' : w)))
+// A list of single-word names ("FareHarbor, Bokun, Rezdy and Checkfront", "Boards, Timeline and Calendar") is one run in any order: a comma, "and", "or", "vs" or "&" between two items that are each ONE word (no neighbour word touching them) does not break. Items of two or more words never join ("the port agent and ship master" still never answers "ship agent").
+const LIST_SEP = /^[\s,&]*(?:(?:and|or|vs)[\s,&]*)?$/
 export const tokensEn = (text, cn) => {
   const t = norm(text), out = []
   let end = 0
   for (const m of t.matchAll(/[a-z0-9æøå]+/g)) {
     if (STOP.has(m[0]) || LETTER.test(m[0])) continue
-    out.push({ s: cn(m[0]), brk: breaks(t.slice(end, m.index)) })
+    const between = t.slice(end, m.index)
+    out.push({ s: cn(m[0]), brk: breaks(between), list: out.length > 0 && LIST_SEP.test(between) && /[,&]|\b(?:and|or|vs)\b/.test(between) })
     end = m.index + m[0].length
   }
+  const solo = (i) => (i === 0 || out[i].brk) && (i === out.length - 1 || out[i + 1].brk)
+  const joins = out.map((k, i) => k.brk && k.list && solo(i - 1) && solo(i))
+  out.forEach((k, i) => { if (joins[i]) k.brk = false; delete k.list })
   return out
 }
 /** Does phrase term T (already stemmed) match page token k? English: the same stem. Norwegian: also as the start or end of a longer compound (4+ letters), as two adjacent words, as an elided compound. */
@@ -487,13 +494,26 @@ export function analyse(data, cfg) {
     .map((p) => ({
       url: p.url, locale: localeOf(p.url), product: productOf(p.url, cfg.products), cache: new Map(),
       head: [p.title, ...(p.h1 ?? []), ...(p.h2 ?? []), p.description, basePath(p.url).replace(/[/-]+/g, ' ')].filter(Boolean),
-      body: split(p.main ?? ''),
+      raw: p.main ?? '', body: [],
       identity: [p.title, ...(p.h1 ?? []), basePath(p.url).replace(/[/-]+/g, ' ')].filter(Boolean), // what a page says it is: title, H1, slug
     }))
-  // A passage that is part of ANOTHER page's title, heading or description is a teaser or link card for that page, not what this page says ("RIB, fjord cruise, kayak and boat tour operators choosing a booking system" is the guide's description, shown as a card on every vertical page): it never counts as this page's main text.
+  // Teasers and tickers are not evidence for wording. A passage of the main text is dropped when it is (a) a link or related-article card for ANOTHER page: it equals part of that page's title, heading or description, starts with that page's title or H1 (a card prints title then description), or contains that page's meta description (cut from the text before it is split into passages, so a description with its own full stops goes whole); or (b) a ticker or marquee: 5 or more words of which more than half start with a capital letter ("Port calls Voyage planning PDA to FDA Departures Quay check-in Direct bookings Boards Pipeline" on /), a run of labels with no sentence. A page's own title, headings and description are never cut from its own text. (c) On the home page, the hub that summarises every product in lists ("Shared port-call records, voyage planning, PDA to FDA review"), a comma ends a passage, so list items never combine into one phrase.
+  const squash = (x) => x.toLowerCase().replace(/\s+/g, ' ').trim()
+  const ticker = (x) => { const w = x.split(/\s+/).filter(Boolean); return w.length >= 5 && w.filter((y) => /^\p{Lu}/u.test(y)).length * 2 > w.length }
   const heads = corpus.flatMap((p) => p.head.map((h) => ({ owner: p.url, h })))
   const headText = heads.map((o) => o.h).join('\n')
-  for (const p of corpus) p.body = p.body.filter((x) => x.length < 25 || !headText.includes(x) || !heads.some((o) => o.owner !== p.url && o.h.includes(x)))
+  const cards = corpus.map((p) => ({ owner: p.url, // what a card for this page prints first: its title (whole, and before " · " or " | ") and H1s
+    starts: [...new Set([p.identity[0], p.identity[0]?.split(/\s[·|]\s/)[0], ...(p.identity.slice(1).filter((x) => x !== basePath(p.url).replace(/[/-]+/g, ' ')))].filter(Boolean).map(squash).filter((x) => x.length >= 12))],
+    description: (data.pages.find((x) => x.url === p.url)?.description ?? '').trim() }))
+  for (const p of corpus) {
+    let text = p.raw
+    for (const c of cards) {
+      if (c.owner === p.url || c.description.length < 25) continue
+      text = text.replace(new RegExp(c.description.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+'), 'gi'), '\n')
+    }
+    p.body = (basePath(p.url) === '/' ? split(text).flatMap((x) => x.split(/\s*,\s*/)) : split(text)).filter((x) => !(x.length >= 25 && headText.includes(x) && heads.some((o) => o.owner !== p.url && o.h.includes(x))))
+      .filter((x) => { const n = squash(x); return !cards.some((c) => c.owner !== p.url && c.starts.some((st) => n.startsWith(st))) && !ticker(x) })
+  }
   const tokenised = (page, part, lang, product, cn) => {
     const key = `${part}|${lang}|${product}`
     if (!page.cache.has(key)) page.cache.set(key, page[part].map((x) => (lang === 'nb' ? tokensNb(x) : tokensEn(x, cn))))
@@ -531,12 +551,18 @@ export function analyse(data, cfg) {
     const scored = pages.map((p) => ({ p, head: vertical && verticalAnswers(p) ? 1 : share(p, 'head'), body: shareOwn(p, 'body') }))
     const best = scored.reduce((a, x) => Math.max(a, x.head), 0)
     if (best >= t.gapCoverage) continue
-    const answering = scored
-      .map((x) => ({ url: x.p.url, share: x.body, own: x.p.product === s.product, home: basePath(x.p.url) === '/' }))
+    let answering = scored
+      .map((x) => ({ url: x.p.url, share: x.body, head: x.head, own: x.p.product === s.product, home: basePath(x.p.url) === '/' }))
       .filter((p) => p.share >= bodyNeed)
-      .sort((a, b) => Number(b.own) - Number(a.own) || b.share - a.share || Number(a.home) - Number(b.home) || b.url.length - a.url.length)[0] // on a tie the deeper, more specific page beats its hub
+      .sort((a, b) => b.head - a.head || Number(b.own) - Number(a.own) || b.share - a.share || Number(a.home) - Number(b.home) || b.url.length - a.url.length)[0] // headline fit first: the page whose title, headings, description or slug already hold most of the phrase; on a full tie the deeper, more specific page beats its hub
     // Closest page: among pages answering at least half the words (and two of them) anywhere and at least one word found on fewer than 60 % of the pages, the one whose HEAD fields (title, headings, description, slug) hold most; on a tie a page of the phrase's own product, not the home page, then the one whose headline fields hold the phrase's RARE words (a word on few pages, "cruise", outweighs one on every page, "tour"; words only in the text count half), then the one whose main text holds most, then the deeper page over its hub.
     const has1 = (p, T, part) => phraseShare([T], tokenised(p, part, code, s.product, cn), match, 0) === 1
+    // The dedicated page: when one head field of a page (its title, a heading or its description) holds EVERY word of the phrase, even apart ("Create your first tour and its prices" for "prices tour"), that page is what the wording belongs on, and it takes the finding over from a page that only has a passage with the words (own product pages first, the home page last, then the deeper page). Never turns a gap into a wording finding: a page must first answer in its text somewhere.
+    if (answering) {
+      const ded = scored.filter((x) => x.p.url !== answering.url && tokenised(x.p, 'head', code, s.product, cn).some((toks) => need.every((T) => toks.some((k) => match(T, k)))))
+        .sort((a, b) => Number(b.p.product === s.product) - Number(a.p.product === s.product) || Number(basePath(a.p.url) === '/') - Number(basePath(b.p.url) === '/') || b.body - a.body || b.p.url.length - a.p.url.length)[0]
+      if (ded) answering = { url: ded.p.url, share: ded.body, head: ded.head, own: ded.p.product === s.product, home: basePath(ded.p.url) === '/' }
+    }
     const df = new Map(need.map((T) => [T, pages.filter((p) => has1(p, T, 'head') || has1(p, T, 'body')).length]))
     const rare = (p) => need.reduce((sum, T) => sum + Math.log((pages.length + 1) / (df.get(T) + 1)) * (has1(p, T, 'head') ? 1 : has1(p, T, 'body') ? 0.5 : 0), 0)
     const near = scored
@@ -921,12 +947,36 @@ async function selftest() {
       ['embark', 'ghost tour booking software', 'gap'], ['embark', 'waitlist booking system for tours', 'gap'], ['embark', 'tour operator crm', 'gap'], ['embark', 'tour booking app for guides', 'gap'], ['embark', 'kayak rental booking system', 'gap'],
       ['embark', 'bookingsystem for turoperatører', 'wording /nb/embark/'], ['embark', 'bookingsystem for båtturer', 'gap'], ['embark', 'bookingsystem for rib safari', 'gap'],
       ['platform', 'port agent software', 'covered'], ['platform', 'port agent system', 'covered'], ['platform', 'ship agent software', 'gap'], ['platform', 'port call management software', 'gap'], ['platform', 'cruise port call management', 'gap'],
-      ['platform', 'shore excursion management software', 'gap'], ['platform', 'port call checklist software', 'wording /portlink/coordination/'], ['platform', 'rfp software for shore excursions', 'gap'], ['platform', 'dmc proposal software for cruise lines', 'gap'],
+      ['platform', 'shore excursion management software', 'gap'], ['platform', 'port call checklist software', 'wording /platform/'], ['platform', 'rfp software for shore excursions', 'gap'], ['platform', 'dmc proposal software for cruise lines', 'gap'],
       ['wheelhouse', 'maritime task management app', 'covered'], ['wheelhouse', 'maritime project management tool', 'covered'], ['wheelhouse', 'maritime pipeline software', 'covered'], ['wheelhouse', 'maritime crm tool', 'gap'],
       ['wheelhouse', 'maritime sales pipeline software', 'gap'], ['wheelhouse', 'ship agent crm software', 'gap'], ['wheelhouse', 'shipping agency crm', 'gap'], ['wheelhouse', 'vessel project management software', 'gap'],
     ]
     const wrong = adversarial.filter(([product, phrase, want]) => outcome(product, phrase) !== want).map(([, phrase, want]) => `${phrase}: want ${want}`)
     check(`adversarial: ${adversarial.length} realistic buyer phrases across Embark, Platform, Wheelhouse and Norwegian, each judged as read against the live text`, wrong.length === 0, wrong.join('; '))
+
+    // Sixth review: wording targets rank by headline fit; cards and tickers are not evidence.
+    const dedicated = (product, phrase, path) => { const f = judge(product, phrase)[0]; return !f || (f.kind === 'wording' && f.url === at(path)) }
+    check('live: "qr ticket check-in software" targets (or is covered by) the QR check-in guide, never the DMC-requests guide', dedicated('embark', 'qr ticket check-in software', '/embark/help/on-tour/check-in-guests-with-qr-tickets/') && judge('embark', 'qr ticket check-in software')[0]?.url !== at('/embark/help/cruise/answer-dmc-requests-from-portlink/'), outcome('embark', 'qr ticket check-in software'))
+    check('live: "discount code booking system" targets (or is covered by) the discount codes help page, never the OTA guide', dedicated('embark', 'discount code booking system', '/embark/help/selling-online/create-discount-codes/') && !judge('embark', 'discount code booking system')[0]?.url?.includes('/guides/'), outcome('embark', 'discount code booking system'))
+    check('live: "bokun fareharbor software" is covered by the FareHarbor and Bokun guide (a list of single-word names reads in any order)', outcome('embark', 'bokun fareharbor software') === 'covered' && outcome('embark', 'bokun fareharbor software', without('/embark/guides/fareharbor-and-bokun-alternatives/')) !== 'covered', outcome('embark', 'bokun fareharbor software'))
+    check('live: "port call planning software" is never a wording finding on / (the home ticker and its summary list are not evidence)', !judge('platform', 'port call planning software').some((f) => f.kind === 'wording' && pathOf(f.url) === '/') && !judge('embark', 'port call planning software').some((f) => f.kind === 'wording' && pathOf(f.url) === '/'), outcome('platform', 'port call planning software'))
+    check('live: "website widget booking system" names the widget guide ("booking widget to your website": possessives join like articles)', dedicated('embark', 'website widget booking system', '/embark/help/selling-online/add-the-booking-widget-to-your-website/'), outcome('embark', 'website widget booking system'))
+    // Title-derived sweep: phrases built from the titles of every Embark help, guide, capacity and product page (last three words + "software", last two + "system", last two reversed + "tool"): a wording finding, if any, names a page whose own title or description holds the phrase's words.
+    const sweepPages = fx.pages.filter((p) => /^\/(embark\/(help|guides|capacity)|platform|wheelhouse|portlink)\//.test(pathOf(p.url)) && p.title)
+    const stopW = new Set('a an the for of to in on with by at from your you and or how what when why is are it its into as'.split(' '))
+    const sweep = sweepPages.flatMap((p) => { const w = p.title.split(/\s[·|]\s/)[0].toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter((x) => x && !stopW.has(x)); const pr = productOf(p.url, real.products); return w.length < 2 ? [] : [[pr, `${w.slice(-3).join(' ')} software`, p.url], [pr, `${w.slice(-2).join(' ')} system`, p.url], [pr, `${w.slice(-2).reverse().join(' ')} tool`, p.url]] })
+    const swept = sweep.map(([pr, ph, from]) => ({ ph, from, f: judge(pr, ph)[0] })).filter((x) => x.f?.kind === 'wording')
+    const stray = swept.filter((x) => x.f.url !== x.from && !fx.pages.find((p) => p.url === x.f.url && [p.title, p.description, ...p.h1, ...p.h2].some((h) => x.f.needs.filter((n) => h.toLowerCase().includes(n.slice(0, 4))).length >= 2)))
+    check(`title sweep: ${sweep.length} phrases from page titles, every wording finding (${swept.length}) names the page they came from or a page whose headline fields hold two of their words`, sweep.length >= 80 && stray.length === 0, stray.map((x) => `${x.ph} -> ${pathOf(x.f.url)}`).join('; '))
+    // Cards and tickers, synthetic: a card for another page (its title then its description) and a marquee line are not text of the page they sit on.
+    const card = { ...pg('/embark/guide/', 'Zebra quartz tracking for walrus', 'Zebra quartz tracking.'), description: 'Ferret help and otter patrol on the coast.' }
+    const host = (main) => judge('embark', 'walrus ferret', [card, pg('/embark/host/', 'Welcome', main)])[0]
+    const isHost = (f) => f?.kind === 'wording' && f.url === at('/embark/host/')
+    check('cards: a passage that holds another page\'s title and description, or starts with its title, is not evidence; the same words in the page\'s own sentence are', !isHost(host('Zebra quartz tracking for walrus Ferret help and otter patrol on the coast.')) && !isHost(host('Related: Zebra quartz tracking for walrus ferret rings')) && !isHost(host('Our walrus ferret help and otter patrol on the coast.')) && isHost(host('We study walrus ferret rings.')), JSON.stringify(host('Zebra quartz tracking for walrus Ferret help and otter patrol on the coast.')))
+    check('tickers: a run of capitalised labels is not evidence, a sentence with proper nouns is', !isHost(host('Walrus Ferret Otter Coast Patrol Boards Pipeline')) && isHost(host('Embark and Portlink help the walrus ferret otter coast patrol')), JSON.stringify(host('Walrus Ferret Otter Coast Patrol Boards Pipeline')))
+    const rank = (pages) => judge('embark', 'zebra quartz walrus', pages)[0]
+    check('wording target: headline fit first, before own product, body share and home last', rank([pg('/embark/text/', 'Welcome', 'zebra quartz walrus herds'), pg('/embark/head/', 'Zebra quartz herds', 'Zebra quartz walrus.'), pg('/embark/x/', 'Welcome', 'zebra quartz walrus herds again')])?.url === at('/embark/head/'), JSON.stringify(rank([pg('/embark/text/', 'Welcome', 'zebra quartz walrus herds'), pg('/embark/head/', 'Zebra quartz herds', 'Zebra quartz walrus.')])))
+    check('lists: single-word names join in any order ("FareHarbor, Bokun and Rezdy"), multi-word items never ("port agent and ship master")', tightShare(['bokun', 'fareharbor'], toksIn('How FareHarbor, Bokun, Rezdy charge'), matchEn) === 1 && tightShare(['ship', 'agent'], toksIn('the port agent and ship master'), matchEn) < 1 && tightShare(['ship', 'agent'], toksIn('Port agent, ship master'), matchEn) < 1)
 
     const allowed = new Set(['POST /token', 'GET /gsc/sites', `GET /gsc/sites/${SITE}/sitemaps`, `POST /gsc/sites/${SITE}/searchAnalytics/query`, 'POST /ga4/properties/556318334:runReport', 'GET /suggest'])
     const strays = [...new Set(seen)].filter((s) => !allowed.has(s) && !s.startsWith('GET /site/'))

@@ -32,7 +32,7 @@
           "indexable": true,
           "reason": "indexable at ai-verified",
           "keyword": "ylivarausten estäminen",
-          "judgeScore": 0.46
+          "judgeScore": 0.39
         },
         "de": {
           "state": "ai-verified",
@@ -81,7 +81,7 @@
           "indexable": true,
           "reason": "indexable at ai-verified",
           "keyword": "jak uniknąć overbookingu",
-          "judgeScore": 0.33
+          "judgeScore": 0.26
         }
       }
     },
@@ -114,7 +114,7 @@
           "indexable": true,
           "reason": "indexable at ai-verified",
           "keyword": "suoravaraukset ilman provisiota",
-          "judgeScore": 0.19
+          "judgeScore": 0.12
         },
         "de": {
           "state": "ai-verified",
@@ -128,7 +128,7 @@
           "indexable": true,
           "reason": "indexable at ai-verified",
           "keyword": "réservations directes sans commission OTA",
-          "judgeScore": 0.25
+          "judgeScore": 0.19
         },
         "es": {
           "state": "ai-verified",
@@ -175,21 +175,21 @@
           "indexable": true,
           "reason": "indexable at ai-verified",
           "keyword": "alternativ til FareHarbor",
-          "judgeScore": 0.43
+          "judgeScore": 0.65
         },
         "sv": {
           "state": "ai-verified",
           "indexable": true,
           "reason": "indexable at ai-verified",
           "keyword": "alternativ till FareHarbor",
-          "judgeScore": 0.14
+          "judgeScore": 1.51
         },
         "da": {
           "state": "ai-verified",
           "indexable": true,
           "reason": "indexable at ai-verified",
           "keyword": "alternativ til FareHarbor",
-          "judgeScore": 0.36
+          "judgeScore": 1.08
         },
         "fi": {
           "state": "ai-verified",
@@ -203,21 +203,21 @@
           "indexable": true,
           "reason": "indexable at ai-verified",
           "keyword": "FareHarbor Alternative",
-          "judgeScore": 0.29
+          "judgeScore": 0.22
         },
         "fr": {
           "state": "ai-verified",
           "indexable": true,
           "reason": "indexable at ai-verified",
           "keyword": "alternative à FareHarbor",
-          "judgeScore": 0.22
+          "judgeScore": 0.14
         },
         "es": {
           "state": "ai-verified",
           "indexable": true,
           "reason": "indexable at ai-verified",
           "keyword": "alternativas a FareHarbor",
-          "judgeScore": 0.22
+          "judgeScore": 0.14
         },
         "it": {
           "state": "ai-verified",
@@ -238,7 +238,7 @@
           "indexable": true,
           "reason": "indexable at ai-verified",
           "keyword": "FareHarbor alternatief",
-          "judgeScore": 0.5
+          "judgeScore": 0.43
         },
         "pl": {
           "state": "ai-verified",
@@ -292,7 +292,7 @@
           "indexable": true,
           "reason": "indexable at ai-verified",
           "keyword": "réduire les no-shows",
-          "judgeScore": 0.34
+          "judgeScore": 0.29
         },
         "es": {
           "state": "ai-verified",
@@ -360,21 +360,21 @@
           "indexable": true,
           "reason": "indexable at ai-verified",
           "keyword": "veneretkien varausjärjestelmä",
-          "judgeScore": 0.43
+          "judgeScore": 0.37
         },
         "de": {
           "state": "ai-verified",
           "indexable": true,
           "reason": "indexable at ai-verified",
           "keyword": "Buchungssystem für Bootstouren",
-          "judgeScore": 0.12
+          "judgeScore": 1.11
         },
         "fr": {
           "state": "ai-verified",
           "indexable": true,
           "reason": "indexable at ai-verified",
           "keyword": "logiciel de réservation pour excursions en bateau",
-          "judgeScore": 0.12
+          "judgeScore": 0.93
         },
         "es": {
           "state": "ai-verified",
@@ -409,7 +409,7 @@
           "indexable": true,
           "reason": "indexable at ai-verified",
           "keyword": "system rezerwacji rejsów",
-          "judgeScore": 0.43
+          "judgeScore": 0.37
         }
       }
     },
@@ -449,7 +449,7 @@
           "indexable": true,
           "reason": "indexable at ai-verified",
           "keyword": "Gutscheine verkaufen",
-          "judgeScore": 0.3
+          "judgeScore": 0.24
         },
         "fr": {
           "state": "ai-verified",
@@ -491,7 +491,7 @@
           "indexable": true,
           "reason": "indexable at ai-verified",
           "keyword": "vouchery podarunkowe na wycieczki",
-          "judgeScore": 0.18
+          "judgeScore": 0.12
         }
       }
     },
@@ -559,7 +559,7 @@
           "indexable": true,
           "reason": "indexable at ai-verified",
           "keyword": "excursões em terra a passageiros de cruzeiros",
-          "judgeScore": 0.26
+          "judgeScore": 0.17
         },
         "nl": {
           "state": "ai-verified",
@@ -573,7 +573,7 @@
           "indexable": true,
           "reason": "indexable at ai-verified",
           "keyword": "wycieczki fakultatywne dla pasażerów wycieczkowców",
-          "judgeScore": 0.34
+          "judgeScore": 0.26
         }
       }
     },
@@ -592,7 +592,7 @@
           "indexable": true,
           "reason": "indexable at ai-verified",
           "keyword": "inställd tur på grund av väder",
-          "judgeScore": 0.23
+          "judgeScore": 0.17
         },
         "da": {
           "state": "ai-verified",

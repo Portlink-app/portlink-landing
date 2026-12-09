@@ -4,25 +4,72 @@ Entry doc for who owns Portlink's Google search and analytics setup, how an agen
 to set it up. Consent and the GA tag itself are in `docs/CONSENT.md`; our own lead tracking is in
 `docs/VISITOR-INTELLIGENCE.md` and has nothing to do with Google.
 
-## State, measured 07.12.2026
+## State, measured 09.12.2026
 
-**Nothing on the Google side exists yet.** This page and `scripts/seo-report.mjs` were written from
-a cloud session that had no Google login and no 1Password, so the setup below is a runbook that has
-not been run. Whoever runs it replaces this section with what they measured.
+**Search Console is set up and the report runs against Google.** Runbook steps 1 to 4 and 8 were run
+on the Mac Studio on 09.12.2026. Steps 5 to 7 (GA4) are open: they start with David adding the
+Portlink Google account to GA account "Portlink AS".
 
-| Thing | State 07.12.2026 | How it was read |
+| Thing | State 09.12.2026 | How it was read |
 |---|---|---|
-| `google-site-verification` TXT on `portlink.app` | **absent** (the only TXT is the Domeneshop SPF record) | DNS over HTTPS against `dns.google` and `cloudflare-dns.com` |
-| `https://portlink.app/sitemap.xml`, `robots.txt` | live, 200 | fetched |
-| Google Cloud project `portlink-seo-agent` | **not created** | no Google credential in the session, so not looked up either |
-| Search Console property `sc-domain:portlink.app` | **not created** | follows from the missing TXT record |
-| GA4 `G-41922W5K8H` (GA account "Portlink AS") | live behind consent, owned by David's personal Google login only | `lib/analytics.ts`, `docs/CONSENT.md` |
-| `scripts/seo-report.mjs` | written; self-test 10 of 10 against a local stand-in; **never run against Google** | `npm run check:seo-report` |
+| Portlink Google account | **`adminportlink@gmail.com`** (1Password item "Google - Portlink"). There is no Google account on `admin@portlink.app`: a sign-in with that hint came back as the Gmail account | `gcloud auth login` result |
+| Google Cloud project `portlink-seo-agent` | created by that account; `searchconsole`, `siteverification`, `analyticsdata`, `analyticsadmin` enabled | `gcloud services list --enabled` |
+| Service account `seo-agent@portlink-seo-agent.iam.gserviceaccount.com` | created, one JSON key, stored in vault Portlink (item `76da22k24z7ml3k4ynp2pp75re`, field `password`), no copy on disk | readback of `client_email` and `project_id` through `secret get` |
+| `google-site-verification` TXT on `portlink.app` | present on the apex of the Cloudflare zone `portlink.app` (record `8784d54cc56399dee18eb7a7d8240ec6`); nothing else changed | DNS over HTTPS against `dns.google` |
+| Site Verification owners of `dns://portlink.app` | the service account and `adminportlink@gmail.com`. David's and Kris's own logins are not added yet (asked 09.12.2026) | response of `webResource` `PUT` |
+| Search Console property `sc-domain:portlink.app` | created; the service account is `siteOwner` | `sites.list`, below |
+| Sitemap `https://portlink.app/sitemap.xml` | submitted and downloaded, 257 URLs, 0 errors, 0 warnings, 0 indexed so far | report, below |
+| GA4 `G-41922W5K8H` (GA account "Portlink AS") | unchanged: owned by David's personal Google login only. `adminportlink@gmail.com` has no Analytics access (Analytics shows it the "create account" page) | analytics.google.com as that account |
+| `scripts/seo-report.mjs` | ran against Google unchanged, exit 0 | below |
+
+**The first real run, 09.12.2026 kl. 13.40** (`op run --env-file=.env.op -- node scripts/seo-report.mjs --json`).
+The property was created minutes earlier, so the report is empty, as expected for the first days:
+Search Console has no rows yet. It is "no data yet", not a failed call.
+
+`sites.list` entry for the service account:
+
+```json
+{ "siteUrl": "sc-domain:portlink.app", "permissionLevel": "siteOwner" }
+```
+
+Sitemap status:
+
+```json
+{
+  "path": "https://portlink.app/sitemap.xml",
+  "lastSubmitted": "2026-12-09T12:40:00.241Z",
+  "lastDownloaded": "2026-12-09T12:40:01.774Z",
+  "isPending": false,
+  "errors": 0,
+  "warnings": 0,
+  "contents": [{ "type": "web", "submitted": 257, "indexed": 0 }]
+}
+```
+
+Query report, period 30.11.2026 to 06.12.2026 against 23.11.2026 to 29.11.2026:
+
+```json
+{
+  "totals": { "clicks": 0, "impressions": 0, "ctr": 0, "position": null },
+  "previousTotals": { "clicks": 0, "impressions": 0, "ctr": 0, "position": null },
+  "queries": [],
+  "pages": [],
+  "empty": true,
+  "note": "Search Console returned no rows for this period. The property is readable, so this is \"no data yet\", not a failed call."
+}
+```
+
+**Chose** `adminportlink@gmail.com` as the owning Google account. **Over** creating a new Google
+account on `admin@portlink.app`. **Because** it is the Google login the Portlink vault already holds
+and David signed in with it; it is separate from every Bakke account. **Revisit if** the founders
+want Google ownership on a `portlink.app` address: create that account, add it as owner of the
+project and the property, then remove the Gmail one.
 
 ## Who owns what (the target)
 
-- **Google account:** `admin@portlink.app`, a Google account on a non-Google mailbox (mail is on
-  Domeneshop, there is no Google Workspace). Password in 1Password vault Portlink.
+- **Google account:** `adminportlink@gmail.com` (1Password vault Portlink, item "Google - Portlink").
+  Mail for `portlink.app` is on Domeneshop and there is no Google Workspace, so no Google account
+  exists on `admin@portlink.app`.
 - **Google Cloud project:** `portlink-seo-agent`, created by that account. **Never reuse
   `bakke-seo-agent`**: that project belongs to Bakke & Co, and the hard separation in `CLAUDE.md`
   applies to Google the same way it applies to Netlify and GitHub.
@@ -30,9 +77,9 @@ not been run. Whoever runs it replaces this section with what they measured.
   Portlink and is referenced from `.env.op` as `GOOGLE_SEO_SA_KEY`. It is the identity agents use.
 - **Search Console:** the Domain property `sc-domain:portlink.app`, verified by a DNS TXT record, so
   it covers every protocol and subdomain (`platform.portlink.app` included). Owners: the service
-  account (it performs the verification), `admin@portlink.app`, and the Google logins David and Kris
+  account (it performs the verification), `adminportlink@gmail.com`, and the Google logins David and Kris
   name for themselves.
-- **GA4:** GA account "Portlink AS" stays where it is. `admin@portlink.app` becomes Administrator, the
+- **GA4:** GA account "Portlink AS" stays where it is. `adminportlink@gmail.com` becomes Administrator, the
   service account becomes Viewer, and the property is linked to the Search Console property.
 
 ## The weekly report (the agent feed)
@@ -65,14 +112,16 @@ node scripts/seo-report.mjs --days 28 --limit 50 --end 2026-12-04
 | `sitemaps[]` | `path`, `lastSubmitted`, `lastDownloaded`, `isPending`, `errors`, `warnings`, `contents[]` with `submitted` and `indexed` |
 | `empty`, `note` | `true` and an explanation when Search Console returned no rows |
 
-## Setup runbook (not run yet)
+## Setup runbook (steps 1 to 4 and 8 run 09.12.2026; 5 to 7 open)
 
 Run on the Mac Studio, where 1Password is signed in. Endpoints and field names below were read from
 Google's public discovery documents on 07.12.2026 (`searchconsole` v1, `siteVerification` v1,
-`analyticsadmin` v1alpha); the calls themselves have not been made. Three steps need a person in a
+`analyticsadmin` v1alpha). The calls in steps 2 to 4 were made on 09.12.2026 and worked as written.
+`gcloud` was installed for it (`brew install --cask gcloud-cli`) and run with its own
+`CLOUDSDK_CONFIG`, so no other Google login on the machine was touched. Three steps need a person in a
 browser and are marked **browser**.
 
-1. **Sign in (browser).** `gcloud auth login admin@portlink.app`, and accept the Google Cloud terms
+1. **Sign in (browser).** `gcloud auth login adminportlink@gmail.com`, and accept the Google Cloud terms
    at console.cloud.google.com the first time.
 2. **Project, APIs, service account.**
    ```bash
@@ -98,19 +147,19 @@ browser and are marked **browser**.
    - `POST https://www.googleapis.com/siteVerification/v1/webResource?verificationMethod=DNS_TXT`
      with the same `site` object. The service account is now the verified owner of `dns://portlink.app`.
    - Add the human owners: `PUT .../webResource/dns%3A%2F%2Fportlink.app` with `owners` listing the
-     service account, `admin@portlink.app` and the logins David and Kris name.
+     service account, `adminportlink@gmail.com` and the logins David and Kris name.
 4. **Search Console property and sitemap.** As the service account, with scope
    `https://www.googleapis.com/auth/webmasters` (the write scope, used here and nowhere else):
    `PUT https://www.googleapis.com/webmasters/v3/sites/sc-domain%3Aportlink.app`, then
    `PUT .../sites/sc-domain%3Aportlink.app/sitemaps/https%3A%2F%2Fportlink.app%2Fsitemap.xml`.
 5. **GA4 access (browser, David).** In Google Analytics, Admin, Account access management for
-   "Portlink AS": add `admin@portlink.app` as Administrator. Only David's login can do this today.
-6. **GA4 service account.** Signed in as `admin@portlink.app` with scope
+   "Portlink AS": add `adminportlink@gmail.com` as Administrator. Only David's login can do this today.
+6. **GA4 service account.** Signed in as `adminportlink@gmail.com` with scope
    `https://www.googleapis.com/auth/analytics.manage.users`:
    `POST https://analyticsadmin.googleapis.com/v1alpha/accounts/<id>/accessBindings` with
    `{"user":"seo-agent@portlink-seo-agent.iam.gserviceaccount.com","roles":["predefinedRoles/viewer"]}`.
 7. **Link GA4 to Search Console (browser).** GA Admin, Product links, Search Console links, as
-   `admin@portlink.app` (it must be a verified owner in Search Console and Editor or above in GA,
+   `adminportlink@gmail.com` (it must be a verified owner in Search Console and Editor or above in GA,
    which steps 3 and 5 give it). The Analytics Admin API has links for Google Ads, BigQuery, AdSense,
    Firebase, DV360 and SA360 and **none for Search Console** (166 methods read, 07.12.2026), so this
    one cannot be scripted.
@@ -120,9 +169,10 @@ browser and are marked **browser**.
 
 ## What is inferred, not measured
 
-- That a consumer Google account can create a project and a service account key without an
-  organisation policy in the way. If key creation is refused, do not work around it: report it.
-- That `DNS_TXT` is the method name the API accepts for a domain (Google's reference says so; the
-  discovery text says only "DNS").
-- That a query with no dimensions returns one total row. The self-test assumes it; the first real
-  run confirms or corrects it.
+- That a query with no dimensions returns one total row. The self-test assumes it; the first run
+  returned no rows at all, so this is confirmed or corrected by the first run that has data.
+- That the GA4 steps (5 to 7) work as written: none of them has been run.
+
+Confirmed on 09.12.2026, no longer inferred: a consumer Google account can create the project and
+a service account key with no organisation policy in the way, and `DNS_TXT` is the method name the
+Site Verification API accepts for a domain.

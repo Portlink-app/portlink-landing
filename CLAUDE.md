@@ -23,6 +23,7 @@ design system is copied in rather than fetched at runtime. Funnel entry doc:
 | Resend | account **Portlink**, domain `portlink.app` verified (eu-west-1), sender `pilot@portlink.app`, audiences *General* + *Seatrade Med 2026* (`462446b9-df54-4ce1-ace1-8cf07e3b4d7b`) | `GET https://api.resend.com/domains` with the key below |
 | Netlify Blobs | store `seatrade-leads` on the site above, site-wide (shared by drafts and production) | `node scripts/seatrade-delete-lead.mjs --list` |
 | Visitor intelligence | own first-party lead tracking: `/api/intel/*`, `/leads/`, Blobs store `visitor-intel`, hourly scheduled function `intel-cron`; Netlify manages `INTEL_SECRET` | `docs/VISITOR-INTELLIGENCE.md`; `npm run check:consent-gate` |
+| Google (Search Console, GA4) | Google account **`adminportlink@gmail.com`** · Cloud project **`portlink-seo-agent`** (never `bakke-seo-agent`) · service account `seo-agent@portlink-seo-agent.iam.gserviceaccount.com`, owner of Search Console property **`sc-domain:portlink.app`** (DNS TXT on the Cloudflare zone `portlink.app`) · GA4 `G-41922W5K8H` in GA account "Portlink AS" (service account not added yet). Read-only use | `op run --env-file=.env.op -- node scripts/seo-report.mjs`; `docs/SEARCH-CONSOLE.md` |
 | Supabase / Stripe / SMS | **none** | none configured |
 
 **Deploy trigger, stated plainly:** Netlify auto-deploys `main` from `Portlink-app/portlink-landing`
@@ -57,6 +58,7 @@ For an agent-initiated change nobody asked for, open the PR and leave merge appr
 | Netlify API token (Portlink) | `op://cypqkqoeuibf4f6aud47v3qooa/a7h7xyjwjlfmzsc4oaf6gmuoym/credential` |
 | Resend API key (Portlink) | `op://cypqkqoeuibf4f6aud47v3qooa/lhylbglnfx7vy7yenlxn2tfehm/credential` |
 | INTEL_SECRET (visitor intelligence) | `op://cypqkqoeuibf4f6aud47v3qooa/3jup4j5ayriz63j6ocfwqyczo4/password` |
+| Google service account key `seo-agent` (JSON, `GOOGLE_SEO_SA_KEY`) | `op://cypqkqoeuibf4f6aud47v3qooa/76da22k24z7ml3k4ynp2pp75re/password` |
 
 Mint short-lived GitHub App installation tokens with
 `~/Projects/bakke/agent-system/bin/github-app token <ref>`. Read API tokens only through the secret

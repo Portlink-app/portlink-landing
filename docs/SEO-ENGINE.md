@@ -57,8 +57,12 @@ endings ("tour" hits "tours", never "tourism"; "port" never "portal"); a trailin
 ending, for Norwegian compounds.
 
 **Coverage, in three steps.** Every on-target phrase is judged per page, never on the sum of pages, in
-its own language only, on the phrase's content words (stop words such as "software", "system" and
-"platform" do not count) after stemming. The same three tests run for English and Norwegian.
+its own language only, on the phrase's content words after stemming. The same three tests run for English and Norwegian.
+Generic intent words ("software", "system", "app", "tool", "platform", "solution", plural forms too) and
+lone letters ("e" in "e-bike") are transparent, on the phrase and on the page: they are dropped without
+breaking adjacency, so the headline "Booking software for snowmobile tours." holds booking, snowmobile
+and tour touching, exactly as "snowmobile tour booking" does. Every other stop word, "and", "or" and
+punctuation still break a phrase.
 
 - **Language.** English phrases are judged only against unprefixed pages, Norwegian ones only against
   `/nb/` pages (other languages against their own folder; only English and Norwegian are stemmed). A
@@ -76,7 +80,20 @@ its own language only, on the phrase's content words (stop words such as "softwa
   answers "maritime task management"; "the port agent and ship master" never answers "ship agent"), or sit in the
   phrase's own order with at most `thresholds.phraseGap` (2) other words between them. On the phrase's own
   product pages, wording evidence may also be the phrase's order inside one sentence up to
-  `thresholds.ownPageGap` (8) words apart.
+  `thresholds.ownPageGap` (8) words apart. In the main text of another product's page the phrase's own
+  order is required ("Manage vessel capacity" on an Embark page never answers Wheelhouse's "vessel
+  management system").
+- **Vertical pages.** `relevance.verticals` names a family of landing pages (Embark: `/embark/for/`) and
+  the product's generic words (tour, booking, reservation, operator, company). A vertical page answers every
+  phrase of its product whose other words all sit together in its URL slug, title or H1: "zipline tour
+  booking software" is answered by `/embark/for/zipline-adventure-parks/`, "ski touring booking software" by
+  `/embark/for/ski-touring/`, "canoe tour booking software" by `/embark/for/kayak-tours/` (title "Sea Kayaking
+  & Canoe Tours"); "tour guide booking system" and "rib safari booking system" have a word no vertical
+  names and stay gaps.
+- **Teasers are not text.** A main-text passage of 25 or more characters that is part of another page's
+  title, heading or description is a link card for that page and never counts as this page's text
+  (every vertical page shows the RIB booking guide's description as a card, which must not make
+  `/embark/for/fishing-charters/` "answer" kayak tour booking).
 - **Synonyms.** `relevance.variants` merges only true equivalents, everywhere: forms of one word ("managing",
   "management" are "manage"; "coordination" is "coordinate") and the trade abbreviation "shorex" = "excursion".
   Plurals and -ing forms meet through the stemmer. `relevance.productSynonyms` holds concept-level
@@ -92,28 +109,40 @@ its own language only, on the phrase's content words (stop words such as "softwa
    is what sits inside `<main>` with header, nav, footer, aside, scripts and styles cut out. Findings with
    the same page and the same set of words are one finding that lists every phrase.
 3. **`gap`.** Neither: a new page or guide. Gaps with the same product, language and words are one
-   finding. When a page answers at least 60 % of the words, the action names it ("Closest page today: ...").
+   finding. When a page answers at least half of the words (and two of them) and holds at least one word found
+   on fewer than 60 % of all pages, the action names it ("Closest page today: ..."). Closest page ranking:
+   the share of words held by one head field first, then a page of the phrase's own product (the home page
+   last), then the page whose headline fields hold the rarest of the phrase's words (a word on few pages,
+   "cruise", outweighs "tour"; words only in the text count half), then main text, then the deeper page.
+   So "cruise ship tour booking" points to `/embark/guides/sell-shore-excursions-to-cruise-passengers/`, not to
+   `/embark/help/`, an index that repeats the guide's headline.
 
 Every `wording` and `gap` finding carries the phrase's `language`; the digest prints it after the phrase,
 for example "(Norwegian)", and a Norwegian gap asks for Norwegian copy.
 
-**Regression guard.** `seo/fixtures/live-pages-2026-12-09.json` holds ten live pages as crawled on
-09.12.2026 (`/`, `/wheelhouse/`, `/platform/`, `/portlink/coordination/`, `/customers/vela-nordic/`,
-`/embark/`, `/embark/guides/sell-shore-excursions-to-cruise-passengers/`, `/nb/`, `/nb/embark/`,
-`/nb/platform/`). The self-test judges phrases against it with the real config: "ship management
-software", "vessel management system", "maritime crm" and "port call process" are gaps; "maritime project
-management software" is covered by the `/wheelhouse/` description ("Manage maritime tasks ..."), and
-a gap if "project" were not scoped to Wheelhouse; "bookingsystem for turoperatører" is a wording
+**Regression guard.** `seo/fixtures/live-pages-2026-12-09.json` holds every unprefixed and `/nb/` page of
+the live sitemap as crawled on 09.12.2026 with `--snapshot`: 73 pages, all 200, among them the 20 vertical
+pages under `/embark/for/`. Other locales are not stored (the engine judges a phrase only against its own
+language). The self-test judges phrases against it with the real config (76 checks in all):
+"ship management software", "vessel management system", "maritime crm" and "port call process" are gaps;
+"maritime project management software" is covered by the `/wheelhouse/` description ("Manage maritime tasks
+..."), and a gap if "project" were not scoped to Wheelhouse; "bookingsystem for turoperatører" is a wording
 finding on `/nb/embark/`, and moves to `/nb/` (never an English page) if `/nb/embark/` is removed;
-"shipping sales pipeline" is a gap because `/wheelhouse/` never says ship or shipping ("ship" is not
-"maritime"); no wording finding ever targets `/customers/`; no two findings share a target page and
-word set. Refresh the fixture with
+"shipping sales pipeline" is a gap because `/wheelhouse/` never says ship or shipping; "<vertical> tour
+booking software" and "... system" are covered by that vertical's own page for snowmobile, zipline, ski
+touring, bike, rafting, food and kayak, and by no other vertical; "kayak tour booking software" never
+targets `/embark/for/fishing-charters/`; no wording finding ever targets `/customers/`; no two findings share
+a target page and word set. An adversarial set of 40 buyer phrases (Embark, Platform, Wheelhouse,
+Norwegian), each read against the live text, pins its expected outcome. Refresh the fixture with
 `node scripts/seo-engine.mjs --snapshot seo/fixtures/live-pages-<date>.json --page / --page /wheelhouse/ ...`
-and re-decide the expectations from the new text.
+(one `--page` per sitemap URL without a foreign locale prefix) and re-decide the expectations from the new text.
 
 History. On 09.12.2026 the first version cut 52 raw gaps to 14 by reading only title, headings,
 description and slug. Reading the main text, then judging language, passage and scoped synonyms (this
-version) leaves 14 gaps and 1 wording finding in the same run. The gaps are CRM vocabulary (no page says
+version) leaves 14 gaps and 1 wording finding in the same run (31 technical findings; 257 pages crawled, 74
+phrases read); the fifth review's fixes (intent words transparent, vertical pages, teasers, closest page)
+change no count in that run, only the closest-page pointers, because the live autocomplete never offered the
+vertical phrases; the self-test pins them. The gaps are CRM vocabulary (no page says
 "CRM"), "port call" with management, process or coordination (no page says them next to "port call"), "ship
 agent" (the pages say "port agent"), "shipping sales pipeline", "tour guide", "cruise ship tour" and "rib
 safari booking system" (`/embark/for/rib-boat-tours/` says "Booking software for RIB boat tours", not
@@ -165,6 +194,6 @@ A run with no new findings opens nothing and only commits the run file with the 
 | `scripts/seo-engine.mjs` | the engine and its self-test |
 | `scripts/seo-report.mjs` | the weekly Search Console report; also exports the credential and call helpers the engine uses |
 | `seo/config.json` | site, property ids, seeds, anchors, relevance words, scoped synonyms, thresholds |
-| `seo/fixtures/live-pages-2026-12-09.json` | ten live pages as crawled, the regression fixture of the self-test |
+| `seo/fixtures/live-pages-2026-12-09.json` | 73 live pages (unprefixed and `/nb/`) as crawled, the regression fixture of the self-test |
 | `seo/ledger.json` | shipped changes with baseline and verdict (created by the first `--record`) |
 | `seo/runs/<date>.json`, `.md` | each written run |

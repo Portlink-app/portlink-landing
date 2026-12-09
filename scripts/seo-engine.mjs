@@ -31,7 +31,7 @@
  *              title, headings and description do not: put the phrase in that page's title, H1 or description
  *   gap        an autocomplete phrase buyers type that no page of its language answers and we do not rank for: an
  *              article (only on-target phrases: a product anchor plus an intent word and no noise word, see relevant());
- *              it names the closest page when one answers most of the words
+ *              it names the closest page when one answers at least half of the words (head fields first, then own product, rare words, text)
  *              wording and gap findings carry the phrase's language and the digest prints it; phrases with the
  *              same needs on the same page are one finding listing all of them
  *   technical  missing, duplicate or overlong titles and descriptions, missing or repeated H1, noindex, non-200
@@ -98,7 +98,7 @@ export function productOf(url, products) {
   return 'other'
 }
 
-const STOP = new Set('a an and the for of to in on with by at from is are how what best app apps software system systems tool tools platform platforms online free i my your our vs or og for til med en et å'.split(' '))
+const STOP = new Set('a an and the for of to in on with by at from is are how what best app apps software system systems tool tools platform platforms online free solution solutions i my your our vs or og for til med en et å'.split(' '))
 export const terms = (s) => (s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').match(/[a-z0-9æøå]+/g) ?? []).filter((t) => !STOP.has(t))
 
 const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
@@ -158,8 +158,9 @@ export function tokensNb(text) {
   const out = []
   let elide = null, end = 0
   raw.forEach(({ w, at, end: to }, i) => {
+    if (LETTER.test(w)) return
     if (NB_STOP.has(w) || STOP.has(w)) { if ((w === 'og' || w === 'eller') && raw[i - 1]?.hy) elide = stemNb(raw[i - 1].w); return }
-    out.push({ s: stemNb(w.length > 6 && w.endsWith('system') ? w.slice(0, -6) : w), elide, brk: breaks(t.slice(end, at)) })
+    out.push({ s: stemNb(w.length > 6 ? w.replace(/system(?:er|et)?$/, '') : w), elide, brk: breaks(t.slice(end, at)) })
     elide = null
     end = to
   })
@@ -167,14 +168,18 @@ export function tokensNb(text) {
   return out
 }
 /** English tokens {s: canonical stem, brk: punctuation or a word other than a preposition or article sits between this word and the previous content word}. */
-// Prepositions and articles join two words into one phrase ("excursions to cruise passengers"); anything else between them (and, or, punctuation, any other stop word) breaks it.
-const LINK = new Set('of to for in on with by at from the a an av pa til med i fra om ved en et'.split(' '))
-const breaks = (between) => /[^\s-]/.test(between.replace(/[a-zæøå]+/g, (w) => (LINK.has(w) ? ' ' : w)))
-const tokensEn = (text, cn) => {
+// Prepositions, articles and the generic intent words (TRANSPARENT) join two words into one phrase ("excursions to cruise passengers", "booking software for tours"); anything else between them (and, or, punctuation, any other stop word) breaks it.
+// Generic intent words (software, system, app, tool, platform, solution) say what the thing is, not what it is about: on a page they are transparent, so "Booking software for snowmobile tours" holds the words booking, snowmobile, tour touching, exactly as "snowmobile tour booking" does. Same rule in English and Norwegian.
+const TRANSPARENT = 'software system systems app apps tool tools platform platforms solution solutions'.split(' ')
+const LINK = new Set('of to for in on with by at from the a an av pa til med i fra om ved en et'.split(' ').concat(TRANSPARENT))
+// A lone letter is a modifier, not a word of its own ("e-bike", "b2b" stays): transparent like the intent words.
+const LETTER = /^[a-zæøå]$/
+const breaks = (between) => /[^\s-]/.test(between.replace(/[a-zæøå]+/g, (w) => (LINK.has(w) || w.length === 1 ? ' ' : w)))
+export const tokensEn = (text, cn) => {
   const t = norm(text), out = []
   let end = 0
   for (const m of t.matchAll(/[a-z0-9æøå]+/g)) {
-    if (STOP.has(m[0])) continue
+    if (STOP.has(m[0]) || LETTER.test(m[0])) continue
     out.push({ s: cn(m[0]), brk: breaks(t.slice(end, m.index)) })
     end = m.index + m[0].length
   }
@@ -483,7 +488,12 @@ export function analyse(data, cfg) {
       url: p.url, locale: localeOf(p.url), product: productOf(p.url, cfg.products), cache: new Map(),
       head: [p.title, ...(p.h1 ?? []), ...(p.h2 ?? []), p.description, basePath(p.url).replace(/[/-]+/g, ' ')].filter(Boolean),
       body: split(p.main ?? ''),
+      identity: [p.title, ...(p.h1 ?? []), basePath(p.url).replace(/[/-]+/g, ' ')].filter(Boolean), // what a page says it is: title, H1, slug
     }))
+  // A passage that is part of ANOTHER page's title, heading or description is a teaser or link card for that page, not what this page says ("RIB, fjord cruise, kayak and boat tour operators choosing a booking system" is the guide's description, shown as a card on every vertical page): it never counts as this page's main text.
+  const heads = corpus.flatMap((p) => p.head.map((h) => ({ owner: p.url, h })))
+  const headText = heads.map((o) => o.h).join('\n')
+  for (const p of corpus) p.body = p.body.filter((x) => x.length < 25 || !headText.includes(x) || !heads.some((o) => o.owner !== p.url && o.h.includes(x)))
   const tokenised = (page, part, lang, product, cn) => {
     const key = `${part}|${lang}|${product}`
     if (!page.cache.has(key)) page.cache.set(key, page[part].map((x) => (lang === 'nb' ? tokensNb(x) : tokensEn(x, cn))))
@@ -509,21 +519,36 @@ export function analyse(data, cfg) {
     const pages = corpus.filter((p) => p.locale === code)
     // Head fields and every page's text: the words are adjacent in any order, or in the phrase's order with at most `phraseGap` others between them. In the main text of the phrase's own product pages they may also come in the phrase's order within one sentence, up to `ownPageGap` apart (wording only, never "answered").
     const share = (p, part) => tightShare(need, tokenised(p, part, code, s.product, cn), match, gapWords)
-    const shareOwn = (p, part) => (p.product === s.product ? Math.max(share(p, part), phraseShare(need, tokenised(p, part, code, s.product, cn), match, ownGap, true)) : share(p, part))
-    const scored = pages.map((p) => ({ p, head: share(p, 'head'), body: shareOwn(p, 'body') }))
+    // Main text of another product's page: the phrase's own order only ("Manage vessel capacity" on an Embark page never answers Wheelhouse's "vessel management system"); reversed order counts only on the phrase's own product pages.
+    const shareOwn = (p, part) => (p.product === s.product
+      ? Math.max(share(p, part), phraseShare(need, tokenised(p, part, code, s.product, cn), match, ownGap, true))
+      : phraseShare(need, tokenised(p, part, code, s.product, cn), match, gapWords, true))
+    // A vertical landing page (config relevance.verticals, e.g. /embark/for/<vertical>/) answers every phrase of its product whose distinctive words are all in its URL slug, title or H1 (together, touching): the generic words (tour, booking, operator) are the product's own category, not the vertical, so "zipline tour booking" is answered by /embark/for/zipline-adventure-parks/ and "tour guide" (distinctive: guide) never is.
+    const vertical = nb ? null : cfg.relevance?.verticals?.[s.product]
+    const distinct = vertical ? need.filter((T) => !vertical.generic.some((g) => cn(g) === T)) : []
+    const verticalAnswers = (p) => distinct.length > 0 && basePath(p.url).startsWith(vertical.pathPrefix)
+      && p.identity.some((x) => tightShare(distinct, [tokensEn(x, cn)], match, gapWords) === 1)
+    const scored = pages.map((p) => ({ p, head: vertical && verticalAnswers(p) ? 1 : share(p, 'head'), body: shareOwn(p, 'body') }))
     const best = scored.reduce((a, x) => Math.max(a, x.head), 0)
     if (best >= t.gapCoverage) continue
     const answering = scored
       .map((x) => ({ url: x.p.url, share: x.body, own: x.p.product === s.product, home: basePath(x.p.url) === '/' }))
       .filter((p) => p.share >= bodyNeed)
       .sort((a, b) => Number(b.own) - Number(a.own) || b.share - a.share || Number(a.home) - Number(b.home) || b.url.length - a.url.length)[0] // on a tie the deeper, more specific page beats its hub
+    // Closest page: among pages answering at least half the words (and two of them) anywhere and at least one word found on fewer than 60 % of the pages, the one whose HEAD fields (title, headings, description, slug) hold most; on a tie a page of the phrase's own product, not the home page, then the one whose headline fields hold the phrase's RARE words (a word on few pages, "cruise", outweighs one on every page, "tour"; words only in the text count half), then the one whose main text holds most, then the deeper page over its hub.
+    const has1 = (p, T, part) => phraseShare([T], tokenised(p, part, code, s.product, cn), match, 0) === 1
+    const df = new Map(need.map((T) => [T, pages.filter((p) => has1(p, T, 'head') || has1(p, T, 'body')).length]))
+    const rare = (p) => need.reduce((sum, T) => sum + Math.log((pages.length + 1) / (df.get(T) + 1)) * (has1(p, T, 'head') ? 1 : has1(p, T, 'body') ? 0.5 : 0), 0)
     const near = scored
-      .map((x) => ({ url: x.p.url, share: Math.max(x.head, x.body), head: x.head, body: x.body, own: x.p.product === s.product, home: basePath(x.p.url) === '/' }))
-      .sort((a, b) => b.share - a.share || Number(b.own) - Number(a.own) || (b.head + b.body) - (a.head + a.body) || Number(a.home) - Number(b.home) || b.url.length - a.url.length)[0] // on a tie the deeper, more specific page beats its hub
+      .map((x) => ({ url: x.p.url, share: Math.max(x.head, x.body), head: x.head, body: x.body, own: x.p.product === s.product, home: basePath(x.p.url) === '/', page: x.p }))
+      .filter((x) => x.share >= 0.5 && x.share * need.length >= 1.999)
+      .filter((x) => need.some((T) => df.get(T) / pages.length < 0.6 && (has1(x.page, T, 'head') || has1(x.page, T, 'body')))) // a page that shares only words found on most pages (tour, booking) is no pointer
+      .map((x) => ({ ...x, rare: rare(x.page) }))
+      .sort((a, b) => b.head - a.head || Number(b.own) - Number(a.own) || Number(a.home) - Number(b.home) || b.rare - a.rare || b.body - a.body || b.url.length - a.url.length)[0]
     const needKey = [...need].sort().join(' ')
     const bucket = answering ? wordings : gaps
     const key = answering ? `${answering.url}|${needKey}` : `${s.product}|${code}|${needKey}`
-    const f = bucket.get(key) ?? { product: s.product, seed: s.seed, language, needs: need, queries: [], coverage: r1(best), url: answering?.url ?? null, bodyCoverage: answering ? r1(answering.share) : undefined, nearest: !answering && near?.share >= 0.6 ? { url: near.url, share: r1(near.share) } : null }
+    const f = bucket.get(key) ?? { product: s.product, seed: s.seed, language, needs: need, queries: [], coverage: r1(best), url: answering?.url ?? null, bodyCoverage: answering ? r1(answering.share) : undefined, nearest: !answering && near ? { url: near.url, share: r1(near.share) } : null }
     f.queries.push(s.phrase)
     bucket.set(key, f)
   }
@@ -814,14 +839,23 @@ async function selftest() {
     check('verdict: loss and flat are told apart', verdict({ clicks: 10, position: 5, impressions: 100 }, { clicks: 6, position: 8, impressions: 100 }) === 'worse' && verdict({ clicks: 10, position: 5, impressions: 100 }, { clicks: 11, position: 5.5, impressions: 100 }) === 'flat')
     check('markdown digest renders every section that has findings', ['Close to page one', 'Seen but not clicked', 'Split between pages', 'Searches no page answers', 'Technical', 'Changes judged'].every((s) => markdown(r).includes(s)))
 
-    // ---- Regression guard from reality (docs/SEO-ENGINE.md): ten live pages as crawled on 09.12.2026 with --snapshot, real config.
+    // Network checks first: the fixture checks below hold the event loop for seconds, which would reset idle sockets of the stand-in server.
+    const e = buildRun(await run('empty'), cfg, ledger)
+    check('no Search Console rows is an empty run with a note, gaps still found', e.empty && typeof e.note === 'string' && e.findings.some((f) => f.kind === 'gap'), JSON.stringify(e).slice(0, 200))
+    let hidden = 'returned'
+    try { await run('hidden') } catch (x) { hidden = x instanceof Refused ? x.message : String(x) }
+    check('a property the account cannot see is refused, never an empty run', hidden.includes('cannot read'), hidden)
+
+    // ---- Regression guard from reality (docs/SEO-ENGINE.md): every unprefixed and /nb/ live page (73) as crawled on 09.12.2026 with --snapshot, real config.
     const fx = JSON.parse(readFileSync(join(ROOT, 'seo/fixtures/live-pages-2026-12-09.json'), 'utf8'))
     const real = JSON.parse(readFileSync(join(ROOT, 'seo/config.json'), 'utf8'))
     const at = (u) => `https://portlink.app${u}`
     const judge = (product, phrases, pages = fx.pages, c = real) => analyse({ rows: [], previousRows: [], pages, suggestions: [].concat(phrases).map((phrase) => ({ product, seed: phrase, phrase, hl: 'en' })) }, c).filter((f) => f.kind === 'gap' || f.kind === 'wording')
     const outcome = (product, phrase, pages, c) => { const f = judge(product, phrase, pages, c)[0]; return f ? (f.kind === 'wording' ? `wording ${pathOf(f.url)}` : 'gap') : 'covered' }
     const without = (...paths) => fx.pages.filter((p) => !paths.includes(pathOf(p.url)))
-    check('fixture: the ten pages named in the reviews, as crawled, all 200', fx.pages.length === 10 && ['/', '/wheelhouse/', '/platform/', '/portlink/coordination/', '/customers/vela-nordic/', '/embark/', '/embark/guides/sell-shore-excursions-to-cruise-passengers/', '/nb/', '/nb/embark/', '/nb/platform/'].every((u) => fx.pages.some((p) => p.url === at(u) && p.status === 200 && p.main.length > 1000)))
+    const named = ['/', '/wheelhouse/', '/platform/', '/portlink/coordination/', '/customers/vela-nordic/', '/embark/', '/embark/guides/sell-shore-excursions-to-cruise-passengers/', '/nb/', '/nb/embark/', '/nb/platform/']
+    const verticals = fx.pages.filter((p) => pathOf(p.url).startsWith('/embark/for/') && pathOf(p.url) !== '/embark/for/')
+    check('fixture: every unprefixed and /nb/ page of the live sitemap (73), as crawled, all 200, no other locale', fx.pages.length === 73 && fx.pages.every((p) => p.status === 200 && p.main.length > 100 && [undefined, 'nb'].includes(pathOf(p.url).match(LOCALE)?.[0].slice(1))) && new Set(fx.pages.map((p) => p.url)).size === 73 && named.every((u) => fx.pages.some((p) => p.url === at(u))) && verticals.length === 20, `${fx.pages.length} pages, ${verticals.length} verticals`)
     for (const [product, phrase] of [['wheelhouse', 'ship management software'], ['wheelhouse', 'vessel management system'], ['wheelhouse', 'maritime crm'], ['platform', 'port call process']]) {
       check(`live deny: "${phrase}" is a gap (no page covers that market or word)`, outcome(product, phrase) === 'gap', outcome(product, phrase))
     }
@@ -855,11 +889,44 @@ async function selftest() {
     check('phraseShare: adjacent in any order counts, scattered words in one passage do not, order matters once words sit apart', tightShare(pcc, [W('coordinate', 'port', 'call')], matchEn) === 1 && tightShare(pcc, [[...tok(2), ...W('port', 'call'), ...tok(3), ...W('coordinate')]], matchEn) < 1 && tightShare(pcc, [W('port', 'x', 'call', 'y', 'coordinate')], matchEn) === 1 && tightShare(pcc, [W('port', 'x', 'y', 'z', 'call', 'coordinate')], matchEn) < 1 && tightShare(['ship', 'agent'], [W('agent', 'dmc', 'ship')], matchEn) < 1 && tightShare(['ship', 'agent'], [W('ship', 'agent')], matchEn) === 1 && tightShare(['port', 'call'], [W('port'), W('call')], matchEn) === 0.5)
     check('phraseShare: the wide own-page mode needs the phrase order ("port agent ... coordinate ... call" is not "port call coordination")', phraseShare(pcc, [W('port', 'agent', 'and', 'shore', 'coordinate', 'x', 'call')], matchEn, 8, true) < 1 && phraseShare(pcc, [W('port', 'a', 'b', 'c', 'call', 'd', 'e', 'coordinate')], matchEn, 8, true) === 1)
 
-    const e = buildRun(await run('empty'), cfg, ledger)
-    check('no Search Console rows is an empty run with a note, gaps still found', e.empty && typeof e.note === 'string' && e.findings.some((f) => f.kind === 'gap'), JSON.stringify(e).slice(0, 200))
-    let hidden = 'returned'
-    try { await run('hidden') } catch (x) { hidden = x instanceof Refused ? x.message : String(x) }
-    check('a property the account cannot see is refused, never an empty run', hidden.includes('cannot read'), hidden)
+    // ---- Intent words never break a phrase; vertical pages; closest page; adversarial regression set (docs/SEO-ENGINE.md).
+    const soloAnswers = (product, phrase) => verticals.filter((p) => judge(product, phrase, [p]).length === 0).map((p) => pathOf(p.url))
+    const pg = (path, title, main = 'Hello.') => ({ url: at(path), status: 200, title, description: null, noindex: false, h1: [], h2: [], main })
+    const toksIn = (x) => [tokensEn(x, cnE)]
+    check('intent words are transparent: "Booking software for snowmobile tours" holds booking, snowmobile, tour touching; "e-bike" is a modifier; "and" and punctuation still break', tightShare(['snowmobile', 'tour', 'book'], toksIn('Booking software for snowmobile tours.'), matchEn) === 1 && tightShare(['bike', 'tour', 'book'], toksIn('Booking software for e-bike tours.'), matchEn) === 1 && tightShare(['tour', 'book'], toksIn('Booking system, tool and app for tours'), matchEn) < 1 && tightShare(['snowmobile', 'book'], toksIn('Booking and snowmobile tours'), matchEn) < 1 && tightShare(['ship', 'agent'], toksIn('Ship software agent'), matchEn) === 1 && tightShare(['ship', 'agent'], toksIn('Agent software and ship'), matchEn) < 1)
+    check('intent words are transparent end to end: a title "Booking software for snowmobile tours" on any page (no vertical rule) covers "snowmobile tour booking software", "Booking, software and snowmobile tours" does not', judge('embark', 'snowmobile tour booking software', [pg('/embark/x/', 'Booking software for snowmobile tours.')]).length === 0 && judge('embark', 'snowmobile tour booking software', [pg('/embark/x/', 'Booking and snowmobile tours.')]).length === 1)
+    check('intent words are transparent in Norwegian too: "Bookingsystem for turoperatører" and "Booking system for turoperatører" both read booking, turoperatør', phraseShare(['booking', 'turoperatør'], [tokensNb('Bookingsystem for turoperatører')], matchNb, 0) === 1 && phraseShare(['booking', 'turoperatør'], [tokensNb('Booking system for turoperatører')], matchNb, 0) === 1 && phraseShare(['booking', 'turoperatør'], [tokensNb('Booking og turoperatører')], matchNb, 0) < 1)
+    for (const [vertical, slug] of [['snowmobile', 'snowmobile-tours'], ['zipline', 'zipline-adventure-parks'], ['ski touring', 'ski-touring'], ['bike', 'bike-tours'], ['rafting', 'rafting-tours'], ['food', 'food-tours'], ['kayak', 'kayak-tours']]) {
+      for (const kind of ['software', 'system']) {
+        const phrase = `${vertical} tour booking ${kind}`
+        const by = soloAnswers('embark', phrase)
+        check(`live: "${phrase}" is covered by /embark/for/${slug}/ and by no other vertical`, by.includes(`/embark/for/${slug}/`) && !by.some((u) => u.startsWith('/embark/for/') && u !== `/embark/for/${slug}/`) && outcome('embark', phrase) === 'covered', `${outcome('embark', phrase)} / ${by}`)
+      }
+    }
+    const noKayak = judge('embark', 'kayak tour booking software', without('/embark/for/kayak-tours/'))
+    check('live: "kayak tour booking software" never targets fishing-charters (nor any vertical but kayak-tours): without its page it is a gap, not a wording finding elsewhere', noKayak.every((f) => f.kind === 'gap' || !f.url.includes('/embark/for/')) && !judge('embark', 'kayak tour booking software').length, JSON.stringify(noKayak.map((f) => [f.kind, f.url])))
+    check('live: a vertical page answers only its own vertical ("rib safari booking system", "tour guide booking system", "ghost tour booking software" stay gaps)', ['rib safari booking system', 'tour guide booking system', 'ghost tour booking software'].every((q) => outcome('embark', q) === 'gap'), ['rib safari booking system', 'tour guide booking system', 'ghost tour booking software'].map((q) => outcome('embark', q)).join(', '))
+    check('live deny: "vessel management system" is not answered by "Manage vessel capacity" on an Embark page (other products\' text counts in the phrase\'s own order only)', outcome('wheelhouse', 'vessel management system') === 'gap' && outcome('wheelhouse', 'ship agent crm software') === 'gap' && outcome('platform', 'ship agent software') === 'gap')
+    const fill = ['/embark/a/', '/embark/b/', '/embark/c/', '/embark/d/', '/embark/e/'].map((u) => pg(u, 'Welcome'))
+    const nearOf = (pages) => judge('embark', 'zebra quartz walrus ferret otter', pages)[0]?.nearest?.url
+    check('closest page ranks head fields first, then rare words, then text: a title holding 3 of 5 words beats a page whose text holds 4', nearOf([...fill, pg('/embark/text/', 'Welcome', 'zebra quartz walrus ferret'), pg('/embark/head/', 'Zebra quartz walrus')]) === at('/embark/head/') && nearOf([...fill, pg('/embark/head/', 'Zebra quartz walrus'), pg('/embark/text/', 'Welcome', 'zebra quartz walrus ferret')]) === at('/embark/head/') && nearOf([...fill, pg('/embark/text/', 'Welcome', 'zebra quartz walrus')]) === at('/embark/text/'))
+    const cruise = judge('embark', 'cruise ship tour booking')[0]
+    check('live: "cruise ship tour booking" points to the cruise excursion guide, not /embark/help/ (an index that repeats the guide\'s headline)', cruise?.kind === 'gap' && cruise.nearest?.url === at('/embark/guides/sell-shore-excursions-to-cruise-passengers/') && judge('embark', 'ghost tour booking software')[0].nearest === null, JSON.stringify(cruise?.nearest))
+    // Adversarial set: realistic buyer phrases, each read against the page text (docs/SEO-ENGINE.md, "Adversarial set").
+    const adversarial = [
+      ['embark', 'fishing charter booking software', 'covered'], ['embark', 'sailing charter booking system', 'covered'], ['embark', 'kayak booking software', 'covered'], ['embark', 'canoe tour booking software', 'covered'],
+      ['embark', 'husky safari booking software', 'covered'], ['embark', 'whale watching booking system', 'covered'], ['embark', 'brewery tour booking software', 'covered'], ['embark', 'bus tour booking software', 'covered'],
+      ['embark', 'walking tour booking software', 'covered'], ['embark', 'northern lights tour booking software', 'covered'], ['embark', 'dog sledding tour booking system', 'covered'], ['embark', 'rib boat tour booking software', 'covered'],
+      ['embark', 'online booking system for tour operators', 'covered'], ['embark', 'reduce tour no shows software', 'covered'], ['embark', 'gift cards for tour operators software', 'covered'],
+      ['embark', 'ghost tour booking software', 'gap'], ['embark', 'waitlist booking system for tours', 'gap'], ['embark', 'tour operator crm', 'gap'], ['embark', 'tour booking app for guides', 'gap'], ['embark', 'kayak rental booking system', 'gap'],
+      ['embark', 'bookingsystem for turoperatører', 'wording /nb/embark/'], ['embark', 'bookingsystem for båtturer', 'gap'], ['embark', 'bookingsystem for rib safari', 'gap'],
+      ['platform', 'port agent software', 'covered'], ['platform', 'port agent system', 'covered'], ['platform', 'ship agent software', 'gap'], ['platform', 'port call management software', 'gap'], ['platform', 'cruise port call management', 'gap'],
+      ['platform', 'shore excursion management software', 'gap'], ['platform', 'port call checklist software', 'wording /portlink/coordination/'], ['platform', 'rfp software for shore excursions', 'gap'], ['platform', 'dmc proposal software for cruise lines', 'gap'],
+      ['wheelhouse', 'maritime task management app', 'covered'], ['wheelhouse', 'maritime project management tool', 'covered'], ['wheelhouse', 'maritime pipeline software', 'covered'], ['wheelhouse', 'maritime crm tool', 'gap'],
+      ['wheelhouse', 'maritime sales pipeline software', 'gap'], ['wheelhouse', 'ship agent crm software', 'gap'], ['wheelhouse', 'shipping agency crm', 'gap'], ['wheelhouse', 'vessel project management software', 'gap'],
+    ]
+    const wrong = adversarial.filter(([product, phrase, want]) => outcome(product, phrase) !== want).map(([, phrase, want]) => `${phrase}: want ${want}`)
+    check(`adversarial: ${adversarial.length} realistic buyer phrases across Embark, Platform, Wheelhouse and Norwegian, each judged as read against the live text`, wrong.length === 0, wrong.join('; '))
 
     const allowed = new Set(['POST /token', 'GET /gsc/sites', `GET /gsc/sites/${SITE}/sitemaps`, `POST /gsc/sites/${SITE}/searchAnalytics/query`, 'POST /ga4/properties/556318334:runReport', 'GET /suggest'])
     const strays = [...new Set(seen)].filter((s) => !allowed.has(s) && !s.startsWith('GET /site/'))

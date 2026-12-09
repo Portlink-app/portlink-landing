@@ -1,6 +1,6 @@
 {
   "schema": "portlink.seo-run/1",
-  "generatedAt": "2026-12-09T17:28:25.045Z",
+  "generatedAt": "2026-12-09T17:46:16.312Z",
   "site": "sc-domain:portlink.app",
   "serviceAccount": "seo-agent@portlink-seo-agent.iam.gserviceaccount.com",
   "permissionLevel": "siteOwner",
@@ -145,12 +145,9 @@
       "seed": "tour operator booking system",
       "language": "English",
       "coverage": 0.7,
-      "nearest": {
-        "url": "https://portlink.app/embark/help/selling-online/add-the-booking-widget-to-your-website/",
-        "share": 0.7
-      },
+      "nearest": null,
       "score": null,
-      "action": "Write a page or guide in English that answers \"tour guide booking system\" (English) for Embark buyers, linked from the product page. Closest page today: /embark/help/selling-online/add-the-booking-widget-to-your-website/, which answers only 2 of its 3 words."
+      "action": "Write a page or guide in English that answers \"tour guide booking system\" (English) for Embark buyers, linked from the product page."
     },
     {
       "product": "embark",
@@ -169,11 +166,11 @@
       "language": "English",
       "coverage": 0.7,
       "nearest": {
-        "url": "https://portlink.app/embark/guides/rib-and-boat-tour-booking-system/",
+        "url": "https://portlink.app/embark/for/",
         "share": 0.7
       },
       "score": null,
-      "action": "Write a page or guide in English that answers \"rib safari booking system\" (English) for Embark buyers, linked from the product page. Closest page today: /embark/guides/rib-and-boat-tour-booking-system/, which answers only 2 of its 3 words."
+      "action": "Write a page or guide in English that answers \"rib safari booking system\" (English) for Embark buyers, linked from the product page. Closest page today: /embark/for/, which answers only 2 of its 3 words."
     },
     {
       "product": "embark",
@@ -193,11 +190,11 @@
       "language": "English",
       "coverage": 0.5,
       "nearest": {
-        "url": "https://portlink.app/embark/help/",
-        "share": 0.8
+        "url": "https://portlink.app/embark/guides/sell-shore-excursions-to-cruise-passengers/",
+        "share": 0.5
       },
       "score": null,
-      "action": "Write a page or guide in English that answers \"cruise ship tour booking\" (English) for Embark buyers, linked from the product page. Closest page today: /embark/help/, which answers only 3 of its 4 words."
+      "action": "Write a page or guide in English that answers \"cruise ship tour booking\" (English) for Embark buyers, linked from the product page. Closest page today: /embark/guides/sell-shore-excursions-to-cruise-passengers/, which answers only 2 of its 4 words."
     },
     {
       "product": "embark",
@@ -379,11 +376,11 @@
       "language": "English",
       "coverage": 0.7,
       "nearest": {
-        "url": "https://portlink.app/platform/",
+        "url": "https://portlink.app/embark/help/cruise/answer-dmc-requests-from-portlink/",
         "share": 0.7
       },
       "score": null,
-      "action": "Write a page or guide in English that answers \"shore excursion management software\" (English) for Portlink Platform buyers, linked from the product page. Closest page today: /platform/, which answers only 2 of its 3 words."
+      "action": "Write a page or guide in English that answers \"shore excursion management software\" (English) for Portlink Platform buyers, linked from the product page. Closest page today: /embark/help/cruise/answer-dmc-requests-from-portlink/, which answers only 2 of its 3 words."
     },
     {
       "product": "platform",

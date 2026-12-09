@@ -7,8 +7,9 @@ to set it up. Consent and the GA tag itself are in `docs/CONSENT.md`; our own le
 ## State, measured 09.12.2026
 
 **Search Console is set up and the report runs against Google.** Runbook steps 1 to 4 and 8 were run
-on the Mac Studio on 09.12.2026. Steps 5 to 7 (GA4) are open: they start with David adding the
-Portlink Google account to GA account "Portlink AS".
+on the Mac Studio on 09.12.2026, and so were steps 5 and 7 (GA4 access and the Search Console link).
+Step 6 is open: Analytics does not accept the new service account as a user yet. Retry it in
+Analytics Admin; if it is still refused after a day, use the Admin API call in step 6.
 
 | Thing | State 09.12.2026 | How it was read |
 |---|---|---|
@@ -19,7 +20,7 @@ Portlink Google account to GA account "Portlink AS".
 | Site Verification owners of `dns://portlink.app` | the service account and `adminportlink@gmail.com`. David's and Kris's own logins are not added yet (asked 09.12.2026) | response of `webResource` `PUT` |
 | Search Console property `sc-domain:portlink.app` | created; the service account is `siteOwner` | `sites.list`, below |
 | Sitemap `https://portlink.app/sitemap.xml` | submitted and downloaded, 257 URLs, 0 errors, 0 warnings, 0 indexed so far | report, below |
-| GA4 `G-41922W5K8H` (GA account "Portlink AS") | unchanged: owned by David's personal Google login only. `adminportlink@gmail.com` has no Analytics access (Analytics shows it the "create account" page) | analytics.google.com as that account |
+| GA4 `G-41922W5K8H` (GA account "Portlink AS" `409833482`, property `portlink.app` `556318334`) | `adminportlink@gmail.com` is Administrator (added 09.12.2026 from David's login, at his request). The property is linked to Search Console property `portlink.app` (Domain), web stream `15861671503`. **Open:** the service account is not a Viewer yet; Analytics refused it twice with "This email doesn't match a Google Account", about 20 and 45 minutes after it was created | Analytics Admin: Account access management and Search Console links |
 | `scripts/seo-report.mjs` | ran against Google unchanged, exit 0 | below |
 
 **The first real run, 09.12.2026 kl. 13.40** (`op run --env-file=.env.op -- node scripts/seo-report.mjs --json`).
@@ -112,7 +113,7 @@ node scripts/seo-report.mjs --days 28 --limit 50 --end 2026-12-04
 | `sitemaps[]` | `path`, `lastSubmitted`, `lastDownloaded`, `isPending`, `errors`, `warnings`, `contents[]` with `submitted` and `indexed` |
 | `empty`, `note` | `true` and an explanation when Search Console returned no rows |
 
-## Setup runbook (steps 1 to 4 and 8 run 09.12.2026; 5 to 7 open)
+## Setup runbook (run 09.12.2026; only step 6 is open)
 
 Run on the Mac Studio, where 1Password is signed in. Endpoints and field names below were read from
 Google's public discovery documents on 07.12.2026 (`searchconsole` v1, `siteVerification` v1,
@@ -171,7 +172,10 @@ browser and are marked **browser**.
 
 - That a query with no dimensions returns one total row. The self-test assumes it; the first run
   returned no rows at all, so this is confirmed or corrected by the first run that has data.
-- That the GA4 steps (5 to 7) work as written: none of them has been run.
+- That step 6 works as written: it has not succeeded yet.
+- Not in the runbook, learned on 09.12.2026: before step 7 the human account must add the Domain
+  property in its own Search Console (search.google.com/search-console, Add property, Domain). It is
+  verified at once because step 3 made it an owner, and only then does Analytics list it for linking.
 
 Confirmed on 09.12.2026, no longer inferred: a consumer Google account can create the project and
 a service account key with no organisation policy in the way, and `DNS_TXT` is the method name the

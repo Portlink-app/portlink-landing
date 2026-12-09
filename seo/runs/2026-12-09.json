@@ -1,6 +1,6 @@
 {
   "schema": "portlink.seo-run/1",
-  "generatedAt": "2026-12-09T14:22:33.191Z",
+  "generatedAt": "2026-12-09T14:25:48.838Z",
   "site": "sc-domain:portlink.app",
   "serviceAccount": "seo-agent@portlink-seo-agent.iam.gserviceaccount.com",
   "permissionLevel": "siteOwner",
@@ -61,7 +61,7 @@
       },
       "sessions": 0,
       "keyEvents": 0,
-      "findings": 8
+      "findings": 7
     },
     "platform": {
       "search": {
@@ -166,7 +166,7 @@
       "url": null,
       "query": "maritime project management software",
       "seed": "maritime project management software",
-      "coverage": 0.3,
+      "coverage": 0.7,
       "score": null,
       "action": "Write a page or guide that answers \"maritime project management software\" for Wheelhouse buyers, linked from the product page."
     },
@@ -176,7 +176,7 @@
       "url": null,
       "query": "marine project management software",
       "seed": "maritime project management software",
-      "coverage": 0.3,
+      "coverage": 0.7,
       "score": null,
       "action": "Write a page or guide that answers \"marine project management software\" for Wheelhouse buyers, linked from the product page."
     },
@@ -194,19 +194,9 @@
       "product": "wheelhouse",
       "kind": "gap",
       "url": null,
-      "query": "maritime task management",
-      "seed": "maritime task management",
-      "coverage": 0.7,
-      "score": null,
-      "action": "Write a page or guide that answers \"maritime task management\" for Wheelhouse buyers, linked from the product page."
-    },
-    {
-      "product": "wheelhouse",
-      "kind": "gap",
-      "url": null,
       "query": "maritime project management",
       "seed": "maritime task management",
-      "coverage": 0.3,
+      "coverage": 0.7,
       "score": null,
       "action": "Write a page or guide that answers \"maritime project management\" for Wheelhouse buyers, linked from the product page."
     },

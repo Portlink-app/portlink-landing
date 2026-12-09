@@ -7,7 +7,7 @@ property, service account, runbook) is in `docs/SEARCH-CONSOLE.md`.
 ## State, 09.12.2026
 
 - `scripts/seo-engine.mjs` runs against Google: service account `siteOwner`, 257 pages crawled,
-  74 autocomplete phrases read, 15 gaps and 34 technical findings (`seo/runs/2026-12-09.md`).
+  74 autocomplete phrases read, 14 gaps and 34 technical findings (`seo/runs/2026-12-09.md`).
 - Search Console has no rows yet (the property was created on 09.12.2026), so striking, click-rate
   and split-page findings start once data arrives, a few days later.
 - The loop runs as the desktop scheduled task `portlink-seo-loop`, Monday and Thursday kl. 07.00.
@@ -57,8 +57,8 @@ ending, for Norwegian compounds.
 
 **Coverage.** A phrase is answered when one page holds at least 70 % of its words in its title, H1,
 H2, meta description or URL slug, compared on stems and the `relevance.synonyms` map ("reservation"
-counts as "booking", "company" as "operator"). Body text is left out on purpose: the shared navigation
-and footer would make every page cover everything. On 09.12.2026 this cut 52 raw gaps to 15, none of
+counts as "booking", "company" as "operator", "management" as "manage"). Body text is left out on purpose: the shared navigation
+and footer would make every page cover everything. On 09.12.2026 this cut 52 raw gaps to 14, none of
 them answered by an existing page. Tune the lists in the config, never in the script; the self-test
 checks both rules with real examples.
 

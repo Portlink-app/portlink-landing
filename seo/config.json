@@ -122,7 +122,6 @@
       "courses",
       "degree",
       "meaning",
-      "how much",
       "how to become",
       "difference between",
       "near me",
@@ -140,7 +139,12 @@
       "company": "operator",
       "marine": "maritime",
       "shorex": "excursion",
-      "vessel": "ship"
+      "vessel": "ship",
+      "management": "manage",
+      "managing": "manage",
+      "managed": "manage",
+      "coordinate": "coordination",
+      "coordinating": "coordination"
     }
   },
   "thresholds": {

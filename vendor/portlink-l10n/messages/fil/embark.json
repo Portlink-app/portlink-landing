@@ -106,5 +106,9 @@
   "docsCatInvoicingLabel": "Pag-invoice",
   "docsCatInvoicingBlurb": "Mga group invoice at accounting export.",
   "docsCatCruiseLabel": "Cruise at mga DMC",
-  "docsCatCruiseBlurb": "Mga kahilingan para sa shore excursion mula sa Portlink."
+  "docsCatCruiseBlurb": "Mga kahilingan para sa shore excursion mula sa Portlink.",
+  "docsOnThisPage": "Sa pahinang ito",
+  "docsOnThisPageCount": "Sa pahinang ito ({count, number})",
+  "docsWorkflowOverview": "Pangkalahatang daloy ng trabaho",
+  "docsInBrief": "Sa madaling sabi"
 }

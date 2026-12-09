@@ -106,5 +106,9 @@
   "docsCatInvoicingLabel": "Facturation",
   "docsCatInvoicingBlurb": "Factures de groupe et export comptable.",
   "docsCatCruiseLabel": "Croisières et DMC",
-  "docsCatCruiseBlurb": "Demandes d'excursions à terre depuis Portlink."
+  "docsCatCruiseBlurb": "Demandes d'excursions à terre depuis Portlink.",
+  "docsOnThisPage": "Sur cette page",
+  "docsOnThisPageCount": "Sur cette page ({count, number})",
+  "docsWorkflowOverview": "Vue d’ensemble du processus",
+  "docsInBrief": "En bref"
 }

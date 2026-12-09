@@ -106,5 +106,9 @@
   "docsCatInvoicingLabel": "इनवॉइसिंग",
   "docsCatInvoicingBlurb": "ग्रुप इनवॉइस और अकाउंटिंग एक्सपोर्ट।",
   "docsCatCruiseLabel": "क्रूज और DMC",
-  "docsCatCruiseBlurb": "Portlink से शोर एक्सकर्शन अनुरोध।"
+  "docsCatCruiseBlurb": "Portlink से शोर एक्सकर्शन अनुरोध।",
+  "docsOnThisPage": "इस पेज पर",
+  "docsOnThisPageCount": "इस पेज पर ({count, number})",
+  "docsWorkflowOverview": "कार्यप्रवाह का अवलोकन",
+  "docsInBrief": "संक्षेप में"
 }

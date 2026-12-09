@@ -106,5 +106,9 @@
   "docsCatInvoicingLabel": "Faturalama",
   "docsCatInvoicingBlurb": "Grup faturaları ve muhasebe dışa aktarımı.",
   "docsCatCruiseLabel": "Kruvaziyer ve DMC'ler",
-  "docsCatCruiseBlurb": "Portlink'ten gelen kıyı turu talepleri."
+  "docsCatCruiseBlurb": "Portlink'ten gelen kıyı turu talepleri.",
+  "docsOnThisPage": "Bu sayfada",
+  "docsOnThisPageCount": "Bu sayfada ({count, number})",
+  "docsWorkflowOverview": "İş akışına genel bakış",
+  "docsInBrief": "Kısaca"
 }

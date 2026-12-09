@@ -106,5 +106,9 @@
   "docsCatInvoicingLabel": "Fakturiranje",
   "docsCatInvoicingBlurb": "Grupni računi i izvoz za računovodstvo.",
   "docsCatCruiseLabel": "Kruzeri i DMC partneri",
-  "docsCatCruiseBlurb": "Upiti za izlete na kopnu iz Portlinka."
+  "docsCatCruiseBlurb": "Upiti za izlete na kopnu iz Portlinka.",
+  "docsOnThisPage": "Na ovoj stranici",
+  "docsOnThisPageCount": "Na ovoj stranici ({count, number})",
+  "docsWorkflowOverview": "Pregled tijeka rada",
+  "docsInBrief": "Ukratko"
 }

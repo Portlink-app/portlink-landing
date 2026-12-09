@@ -106,5 +106,9 @@
   "docsCatInvoicingLabel": "開立發票",
   "docsCatInvoicingBlurb": "團體發票與會計匯出。",
   "docsCatCruiseLabel": "郵輪與 DMC",
-  "docsCatCruiseBlurb": "來自 Portlink 的岸上觀光請求。"
+  "docsCatCruiseBlurb": "來自 Portlink 的岸上觀光請求。",
+  "docsOnThisPage": "本頁內容",
+  "docsOnThisPageCount": "本頁內容 ({count, number})",
+  "docsWorkflowOverview": "工作流程概覽",
+  "docsInBrief": "摘要"
 }

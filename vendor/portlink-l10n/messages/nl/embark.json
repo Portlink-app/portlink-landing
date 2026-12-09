@@ -106,5 +106,9 @@
   "docsCatInvoicingLabel": "Facturering",
   "docsCatInvoicingBlurb": "Groepsfacturen en boekhoudexport.",
   "docsCatCruiseLabel": "Cruise en DMC's",
-  "docsCatCruiseBlurb": "Aanvragen voor walexcursies vanuit Portlink."
+  "docsCatCruiseBlurb": "Aanvragen voor walexcursies vanuit Portlink.",
+  "docsOnThisPage": "Op deze pagina",
+  "docsOnThisPageCount": "Op deze pagina ({count, number})",
+  "docsWorkflowOverview": "Overzicht van de werkwijze",
+  "docsInBrief": "In het kort"
 }

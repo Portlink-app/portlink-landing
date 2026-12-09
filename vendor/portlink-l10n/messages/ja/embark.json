@@ -106,5 +106,9 @@
   "docsCatInvoicingLabel": "請求書発行",
   "docsCatInvoicingBlurb": "団体向け請求書と会計データのエクスポート。",
   "docsCatCruiseLabel": "クルーズとDMC",
-  "docsCatCruiseBlurb": "Portlinkからの寄港地ツアーのリクエスト。"
+  "docsCatCruiseBlurb": "Portlinkからの寄港地ツアーのリクエスト。",
+  "docsOnThisPage": "このページの内容",
+  "docsOnThisPageCount": "このページの内容 ({count, number})",
+  "docsWorkflowOverview": "ワークフローの概要",
+  "docsInBrief": "要点"
 }

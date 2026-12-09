@@ -106,5 +106,9 @@
   "docsCatInvoicingLabel": "开票",
   "docsCatInvoicingBlurb": "团体发票和会计导出。",
   "docsCatCruiseLabel": "邮轮与 DMC",
-  "docsCatCruiseBlurb": "来自 Portlink 的岸上游览请求。"
+  "docsCatCruiseBlurb": "来自 Portlink 的岸上游览请求。",
+  "docsOnThisPage": "本页内容",
+  "docsOnThisPageCount": "本页内容 ({count, number})",
+  "docsWorkflowOverview": "工作流程概览",
+  "docsInBrief": "概要"
 }

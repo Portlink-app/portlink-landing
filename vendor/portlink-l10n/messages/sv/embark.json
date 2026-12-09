@@ -106,5 +106,9 @@
   "docsCatInvoicingLabel": "Fakturering",
   "docsCatInvoicingBlurb": "Gruppfakturor och bokföringsexport.",
   "docsCatCruiseLabel": "Kryssning och DMC:er",
-  "docsCatCruiseBlurb": "Förfrågningar om landutflykter från Portlink."
+  "docsCatCruiseBlurb": "Förfrågningar om landutflykter från Portlink.",
+  "docsOnThisPage": "På den här sidan",
+  "docsOnThisPageCount": "På den här sidan ({count, number})",
+  "docsWorkflowOverview": "Översikt över arbetsflödet",
+  "docsInBrief": "I korthet"
 }

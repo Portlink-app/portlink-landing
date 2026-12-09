@@ -106,5 +106,9 @@
   "docsCatInvoicingLabel": "الفوترة",
   "docsCatInvoicingBlurb": "فواتير المجموعات وتصدير البيانات المحاسبية.",
   "docsCatCruiseLabel": "الرحلات البحرية وشركات DMC",
-  "docsCatCruiseBlurb": "طلبات الرحلات الشاطئية من Portlink."
+  "docsCatCruiseBlurb": "طلبات الرحلات الشاطئية من Portlink.",
+  "docsOnThisPage": "في هذه الصفحة",
+  "docsOnThisPageCount": "في هذه الصفحة ({count, number})",
+  "docsWorkflowOverview": "نظرة عامة على سير العمل",
+  "docsInBrief": "باختصار"
 }

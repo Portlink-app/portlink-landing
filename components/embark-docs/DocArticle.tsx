@@ -118,6 +118,11 @@ export default function DocArticle({ doc }: { doc: Doc }) {
     .filter((d): d is Doc => Boolean(d))
     .map((d) => docForLocale(d, locale))
   const headings = extractHeadings(doc.body)
+  const tocLabels = {
+    label: t('docsOnThisPage'),
+    summary: t('docsOnThisPageCount', { count: headings.length }),
+    locale,
+  }
   const minutes = readingMinutes(doc.body)
   const guideHeroPhoto = doc.kind === 'guides' ? resolveEditorialPhoto(getGuideMedia(doc.slug).photo) : null
   const helpCategoryPhoto =
@@ -189,11 +194,11 @@ export default function DocArticle({ doc }: { doc: Doc }) {
             <header className="doc-article-head">
               <h1 id="doc-title">{doc.title}</h1>
               <p className="lead">{doc.description}</p>
-              <p className="doc-meta">
+              <p className="doc-meta" lang={locale}>
                 <span>{t('docsMinRead', { minutes })}</span>
                 <span aria-hidden="true">·</span>
                 <span>
-                  {t('docsUpdated')} <time dateTime={doc.updated}>{formatDate(doc.updated, doc.lang)}</time>
+                  {t('docsUpdated')} <time dateTime={doc.updated}>{formatDate(doc.updated, locale)}</time>
                 </span>
               </p>
             </header>
@@ -230,7 +235,7 @@ export default function DocArticle({ doc }: { doc: Doc }) {
               </aside>
             ) : null}
 
-            <DocToc headings={headings} variant="mobile" />
+            <DocToc headings={headings} variant="mobile" {...tocLabels} />
 
             <DocBody source={doc.body} />
 
@@ -251,7 +256,7 @@ export default function DocArticle({ doc }: { doc: Doc }) {
             ) : null}
           </article>
 
-          <DocToc headings={headings} variant="desktop" />
+          <DocToc headings={headings} variant="desktop" {...tocLabels} />
         </div>
       </section>
 

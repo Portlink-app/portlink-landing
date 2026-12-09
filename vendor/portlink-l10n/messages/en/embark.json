@@ -106,5 +106,9 @@
   "docsCatInvoicingLabel": "Invoicing",
   "docsCatInvoicingBlurb": "Group invoices and accounting export.",
   "docsCatCruiseLabel": "Cruise and DMCs",
-  "docsCatCruiseBlurb": "Shore excursion requests from Portlink."
+  "docsCatCruiseBlurb": "Shore excursion requests from Portlink.",
+  "docsOnThisPage": "On this page",
+  "docsOnThisPageCount": "On this page ({count, number})",
+  "docsWorkflowOverview": "Workflow overview",
+  "docsInBrief": "In brief"
 }

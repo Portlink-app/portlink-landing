@@ -106,5 +106,9 @@
   "docsCatInvoicingLabel": "Laskutus",
   "docsCatInvoicingBlurb": "Ryhmälaskut ja kirjanpidon vienti.",
   "docsCatCruiseLabel": "Risteilyt ja DMC:t",
-  "docsCatCruiseBlurb": "Maihinnousuretkien pyynnöt Portlinkista."
+  "docsCatCruiseBlurb": "Maihinnousuretkien pyynnöt Portlinkista.",
+  "docsOnThisPage": "Tällä sivulla",
+  "docsOnThisPageCount": "Tällä sivulla ({count, number})",
+  "docsWorkflowOverview": "Työnkulun yleiskatsaus",
+  "docsInBrief": "Tiivistetysti"
 }

@@ -106,5 +106,9 @@
   "docsCatInvoicingLabel": "Rechnungsstellung",
   "docsCatInvoicingBlurb": "Gruppenrechnungen und Buchhaltungsexport.",
   "docsCatCruiseLabel": "Kreuzfahrt und DMCs",
-  "docsCatCruiseBlurb": "Anfragen für Landausflüge von Portlink."
+  "docsCatCruiseBlurb": "Anfragen für Landausflüge von Portlink.",
+  "docsOnThisPage": "Auf dieser Seite",
+  "docsOnThisPageCount": "Auf dieser Seite ({count, number})",
+  "docsWorkflowOverview": "Ablaufübersicht",
+  "docsInBrief": "Kurz zusammengefasst"
 }

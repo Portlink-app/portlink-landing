@@ -106,5 +106,9 @@
   "docsCatInvoicingLabel": "Reikningagerð",
   "docsCatInvoicingBlurb": "Hópreikningar og bókhaldsútflutningur.",
   "docsCatCruiseLabel": "Skemmtiferðaskip og DMC",
-  "docsCatCruiseBlurb": "Beiðnir um landferðir frá Portlink."
+  "docsCatCruiseBlurb": "Beiðnir um landferðir frá Portlink.",
+  "docsOnThisPage": "Á þessari síðu",
+  "docsOnThisPageCount": "Á þessari síðu ({count, number})",
+  "docsWorkflowOverview": "Yfirlit yfir verkferlið",
+  "docsInBrief": "Í stuttu máli"
 }

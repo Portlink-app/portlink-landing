@@ -106,5 +106,9 @@
   "docsCatInvoicingLabel": "Τιμολόγηση",
   "docsCatInvoicingBlurb": "Ομαδικά τιμολόγια και εξαγωγή λογιστικών.",
   "docsCatCruiseLabel": "Κρουαζιέρα και DMC",
-  "docsCatCruiseBlurb": "Αιτήματα εκδρομών ξηράς από το Portlink."
+  "docsCatCruiseBlurb": "Αιτήματα εκδρομών ξηράς από το Portlink.",
+  "docsOnThisPage": "Σε αυτή τη σελίδα",
+  "docsOnThisPageCount": "Σε αυτή τη σελίδα ({count, number})",
+  "docsWorkflowOverview": "Επισκόπηση της ροής εργασίας",
+  "docsInBrief": "Με λίγα λόγια"
 }

@@ -106,5 +106,9 @@
   "docsCatInvoicingLabel": "청구서 발행",
   "docsCatInvoicingBlurb": "단체 청구서와 회계 내보내기.",
   "docsCatCruiseLabel": "크루즈와 DMC",
-  "docsCatCruiseBlurb": "Portlink에서 받은 기항지 투어 요청."
+  "docsCatCruiseBlurb": "Portlink에서 받은 기항지 투어 요청.",
+  "docsOnThisPage": "이 페이지의 내용",
+  "docsOnThisPageCount": "이 페이지의 내용 ({count, number})",
+  "docsWorkflowOverview": "작업 흐름 개요",
+  "docsInBrief": "요약"
 }

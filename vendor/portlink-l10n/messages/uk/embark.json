@@ -106,5 +106,9 @@
   "docsCatInvoicingLabel": "Виставлення рахунків",
   "docsCatInvoicingBlurb": "Групові рахунки та експорт для бухгалтерії.",
   "docsCatCruiseLabel": "Круїзи та DMC",
-  "docsCatCruiseBlurb": "Запити на берегові екскурсії від Portlink."
+  "docsCatCruiseBlurb": "Запити на берегові екскурсії від Portlink.",
+  "docsOnThisPage": "На цій сторінці",
+  "docsOnThisPageCount": "На цій сторінці ({count, number})",
+  "docsWorkflowOverview": "Огляд робочого процесу",
+  "docsInBrief": "Коротко"
 }

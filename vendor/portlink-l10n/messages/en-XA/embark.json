@@ -106,5 +106,9 @@
   "docsCatInvoicingLabel": "[Îñṽöîçîñĝ ····]",
   "docsCatInvoicingBlurb": "[Ĝŕöûþ îñṽöîçéš áñđ áççöûñţîñĝ éẋþöŕţ. ·············]",
   "docsCatCruiseLabel": "[Çŕûîšé áñđ ĐⱮÇš ······]",
-  "docsCatCruiseBlurb": "[Šĥöŕé éẋçûŕšîöñ ŕéǫûéšţš ƒŕöɱ Þöŕţłîñķ. ··············]"
+  "docsCatCruiseBlurb": "[Šĥöŕé éẋçûŕšîöñ ŕéǫûéšţš ƒŕöɱ Þöŕţłîñķ. ··············]",
+  "docsOnThisPage": "[Öñ ţĥîš þáĝé ·····]",
+  "docsOnThisPageCount": "[Öñ ţĥîš þáĝé ( ·····{count, number}) ·]",
+  "docsWorkflowOverview": "[Ŵöŕķƒłöŵ öṽéŕṽîéŵ ······]",
+  "docsInBrief": "[Îñ ƀŕîéƒ ···]"
 }

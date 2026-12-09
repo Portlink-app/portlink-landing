@@ -106,5 +106,9 @@
   "docsCatInvoicingLabel": "Fakturering",
   "docsCatInvoicingBlurb": "Gruppefakturaer og regnskabseksport.",
   "docsCatCruiseLabel": "Krydstogt og DMC'er",
-  "docsCatCruiseBlurb": "Forespørgsler om landudflugter fra Portlink."
+  "docsCatCruiseBlurb": "Forespørgsler om landudflugter fra Portlink.",
+  "docsOnThisPage": "På denne side",
+  "docsOnThisPageCount": "På denne side ({count, number})",
+  "docsWorkflowOverview": "Overblik over arbejdsgangen",
+  "docsInBrief": "Kort fortalt"
 }

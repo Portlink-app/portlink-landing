@@ -106,5 +106,9 @@
   "docsCatInvoicingLabel": "‏[ينفويسينج]‏",
   "docsCatInvoicingBlurb": "‏[جرووب ينفويسيس اند اسسوونتينج يكبورت.]‏",
   "docsCatCruiseLabel": "‏[سرويسي اند دمسس]‏",
-  "docsCatCruiseBlurb": "‏[سهوري يكسورسيون ريقويستس فروم بورتلينك.]‏"
+  "docsCatCruiseBlurb": "‏[سهوري يكسورسيون ريقويستس فروم بورتلينك.]‏",
+  "docsOnThisPage": "‏[ون تهيس باجي]‏",
+  "docsOnThisPageCount": "‏[ون تهيس باجي ({count, number})]‏",
+  "docsWorkflowOverview": "‏[ووركفلوو وفيرفييو]‏",
+  "docsInBrief": "‏[ين برييف]‏"
 }

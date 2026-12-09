@@ -106,5 +106,9 @@
   "docsCatInvoicingLabel": "Penagihan",
   "docsCatInvoicingBlurb": "Faktur grup dan ekspor akuntansi.",
   "docsCatCruiseLabel": "Kapal pesiar dan DMC",
-  "docsCatCruiseBlurb": "Permintaan wisata darat dari Portlink."
+  "docsCatCruiseBlurb": "Permintaan wisata darat dari Portlink.",
+  "docsOnThisPage": "Di halaman ini",
+  "docsOnThisPageCount": "Di halaman ini ({count, number})",
+  "docsWorkflowOverview": "Gambaran alur kerja",
+  "docsInBrief": "Ringkasan"
 }

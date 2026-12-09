@@ -40,7 +40,7 @@ export const SCOPE = 'https://www.googleapis.com/auth/webmasters.readonly'
 const GOOGLE = { tokenUrl: 'https://oauth2.googleapis.com/token', apiBase: 'https://www.googleapis.com/webmasters/v3' }
 const LAG_DAYS = 3
 
-class Refused extends Error {}
+export class Refused extends Error {}
 
 const b64url = (v) => Buffer.from(v).toString('base64url')
 const iso = (d) => d.toISOString().slice(0, 10)
@@ -57,7 +57,7 @@ export function periods({ days, end, now = new Date() }) {
   }
 }
 
-function loadKey(env = process.env) {
+export function loadKey(env = process.env) {
   const raw = env.GOOGLE_SEO_SA_KEY
     ?? (env.GOOGLE_APPLICATION_CREDENTIALS ? readFileSync(env.GOOGLE_APPLICATION_CREDENTIALS, 'utf8') : null)
   if (!raw) return null
@@ -66,12 +66,12 @@ function loadKey(env = process.env) {
   return key
 }
 
-async function accessToken(key, { tokenUrl }) {
+export async function accessToken(key, { tokenUrl }, scope = SCOPE) {
   const iat = Math.floor(Date.now() / 1000)
   // `aud` is the endpoint this file posts to, never the key file's own token_uri: a key file is
   // data, and it does not get to choose where a signed assertion is sent.
   const unsigned = `${b64url(JSON.stringify({ alg: 'RS256', typ: 'JWT' }))}.${b64url(JSON.stringify({
-    iss: key.client_email, scope: SCOPE, aud: tokenUrl, iat, exp: iat + 600,
+    iss: key.client_email, scope, aud: tokenUrl, iat, exp: iat + 600,
   }))}`
   const assertion = `${unsigned}.${createSign('RSA-SHA256').update(unsigned).sign(key.private_key).toString('base64url')}`
   const res = await fetch(tokenUrl, {
@@ -86,7 +86,7 @@ async function accessToken(key, { tokenUrl }) {
   return body.access_token
 }
 
-async function call(token, url, body) {
+export async function call(token, url, body) {
   const res = await fetch(url, {
     method: body ? 'POST' : 'GET',
     headers: { authorization: `Bearer ${token}`, ...(body ? { 'content-type': 'application/json' } : {}) },

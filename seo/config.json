@@ -1,0 +1,63 @@
+{
+  "schema": "portlink.seo-config/1",
+  "_doc": "Inputs for scripts/seo-engine.mjs (docs/SEO-ENGINE.md). Seeds are what a buyer would type, per product; the engine expands them with Google autocomplete and checks which ones no page answers. Edit seeds here, never in the script.",
+  "site": "https://portlink.app",
+  "gscSite": "sc-domain:portlink.app",
+  "ga4Property": "556318334",
+  "autocomplete": { "hl": "en", "gl": "no" },
+  "products": {
+    "embark": {
+      "name": "Embark",
+      "paths": ["/embark/"],
+      "seeds": [
+        "tour operator booking system",
+        "booking system for boat tours",
+        "rib safari booking system",
+        "online booking for tour operators",
+        "cruise passenger excursion booking",
+        "quay check-in app",
+        "vipps booking system",
+        "tour operator no-shows",
+        "overbooking tours",
+        "gift cards for tour operators",
+        "bookingsystem for turoperatører",
+        "booking system båtturer"
+      ]
+    },
+    "wheelhouse": {
+      "name": "Wheelhouse",
+      "paths": ["/wheelhouse/"],
+      "seeds": [
+        "maritime crm",
+        "ship agency crm",
+        "maritime project management software",
+        "shipping sales pipeline",
+        "maritime task management"
+      ]
+    },
+    "platform": {
+      "name": "Portlink Platform",
+      "paths": ["/platform/", "/portlink/", "/customers/", "/"],
+      "seeds": [
+        "port call software",
+        "port agent software",
+        "shore excursion management software",
+        "cruise port call management",
+        "port call coordination",
+        "shorex operations software",
+        "cruise line port agent communication"
+      ]
+    }
+  },
+  "thresholds": {
+    "minImpressions": 20,
+    "strikingDistance": [8, 20],
+    "lowCtrFactor": 0.5,
+    "cannibalShare": 0.15,
+    "gapCoverage": 0.7,
+    "titleMax": 60,
+    "descriptionMin": 70,
+    "descriptionMax": 160,
+    "judgeAfterDays": 28
+  }
+}

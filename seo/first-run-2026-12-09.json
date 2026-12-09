@@ -1,0 +1,913 @@
+{
+  "schema": "portlink.seo-run/1",
+  "generatedAt": "2026-12-09T14:07:26.807Z",
+  "site": "sc-domain:portlink.app",
+  "serviceAccount": "seo-agent@portlink-seo-agent.iam.gserviceaccount.com",
+  "permissionLevel": "siteOwner",
+  "window": {
+    "current": {
+      "start": "2026-11-09",
+      "end": "2026-12-06",
+      "days": 28
+    },
+    "previous": {
+      "start": "2026-10-12",
+      "end": "2026-11-08",
+      "days": 28
+    }
+  },
+  "totals": {
+    "clicks": 0,
+    "impressions": 0,
+    "ctr": 0,
+    "position": null
+  },
+  "previousTotals": {
+    "clicks": 0,
+    "impressions": 0,
+    "ctr": 0,
+    "position": null
+  },
+  "products": {
+    "embark": {
+      "search": {
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": null
+      },
+      "previous": {
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": null
+      },
+      "sessions": 0,
+      "keyEvents": 0,
+      "findings": 50
+    },
+    "wheelhouse": {
+      "search": {
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": null
+      },
+      "previous": {
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": null
+      },
+      "sessions": 0,
+      "keyEvents": 0,
+      "findings": 20
+    },
+    "platform": {
+      "search": {
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": null
+      },
+      "previous": {
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": null
+      },
+      "sessions": 6,
+      "keyEvents": 0,
+      "findings": 12
+    },
+    "other": {
+      "search": {
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": null
+      },
+      "previous": {
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": null
+      },
+      "sessions": 2,
+      "keyEvents": 0,
+      "findings": 4
+    }
+  },
+  "sitemaps": [
+    {
+      "path": "https://portlink.app/sitemap.xml",
+      "errors": 0,
+      "warnings": 0,
+      "submitted": 257,
+      "indexed": 0
+    }
+  ],
+  "pagesCrawled": 257,
+  "suggestionsRead": 74,
+  "findings": [
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "tour operator reservation systems",
+      "seed": "tour operator booking system",
+      "coverage": 0.7,
+      "score": null,
+      "action": "Write a page or guide that answers \"tour operator reservation systems\" for Embark buyers, linked from the product page."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "travel agents booking system",
+      "seed": "tour operator booking system",
+      "coverage": 0.3,
+      "score": null,
+      "action": "Write a page or guide that answers \"travel agents booking system\" for Embark buyers, linked from the product page."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "tour company booking software",
+      "seed": "tour operator booking system",
+      "coverage": 0.7,
+      "score": null,
+      "action": "Write a page or guide that answers \"tour company booking software\" for Embark buyers, linked from the product page."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "company travel booking system",
+      "seed": "tour operator booking system",
+      "coverage": 0.3,
+      "score": null,
+      "action": "Write a page or guide that answers \"company travel booking system\" for Embark buyers, linked from the product page."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "is tour operator a travel agent",
+      "seed": "tour operator booking system",
+      "coverage": 0.5,
+      "score": null,
+      "action": "Write a page or guide that answers \"is tour operator a travel agent\" for Embark buyers, linked from the product page."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "what is the difference between a tour operator and a travel agency",
+      "seed": "tour operator booking system",
+      "coverage": 0.3,
+      "score": null,
+      "action": "Write a page or guide that answers \"what is the difference between a tour operator and a travel agency\" for Embark buyers, linked from the product page."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "rib safari booking system",
+      "seed": "rib safari booking system",
+      "coverage": 0.7,
+      "score": null,
+      "action": "Write a page or guide that answers \"rib safari booking system\" for Embark buyers, linked from the product page."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "online reservation software for tour operators",
+      "seed": "online booking for tour operators",
+      "coverage": 0.7,
+      "score": null,
+      "action": "Write a page or guide that answers \"online reservation software for tour operators\" for Embark buyers, linked from the product page."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "how to become a tour operator in india",
+      "seed": "online booking for tour operators",
+      "coverage": 0.5,
+      "score": null,
+      "action": "Write a page or guide that answers \"how to become a tour operator in india\" for Embark buyers, linked from the product page."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "cruise ship trip booking",
+      "seed": "cruise passenger excursion booking",
+      "coverage": 0.5,
+      "score": null,
+      "action": "Write a page or guide that answers \"cruise ship trip booking\" for Embark buyers, linked from the product page."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "how much are excursions on cruises",
+      "seed": "cruise passenger excursion booking",
+      "coverage": 0.3,
+      "score": null,
+      "action": "Write a page or guide that answers \"how much are excursions on cruises\" for Embark buyers, linked from the product page."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "key west excursions for cruise ship passengers",
+      "seed": "cruise passenger excursion booking",
+      "coverage": 0.7,
+      "score": null,
+      "action": "Write a page or guide that answers \"key west excursions for cruise ship passengers\" for Embark buyers, linked from the product page."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "when to book excursions for a cruise",
+      "seed": "cruise passenger excursion booking",
+      "coverage": 0.5,
+      "score": null,
+      "action": "Write a page or guide that answers \"when to book excursions for a cruise\" for Embark buyers, linked from the product page."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "can you book your own excursions on a cruise",
+      "seed": "cruise passenger excursion booking",
+      "coverage": 0.5,
+      "score": null,
+      "action": "Write a page or guide that answers \"can you book your own excursions on a cruise\" for Embark buyers, linked from the product page."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "overbooking tours",
+      "seed": "overbooking tours",
+      "coverage": 0.5,
+      "score": null,
+      "action": "Write a page or guide that answers \"overbooking tours\" for Embark buyers, linked from the product page."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "overbooking exim tours",
+      "seed": "overbooking tours",
+      "coverage": 0.3,
+      "score": null,
+      "action": "Write a page or guide that answers \"overbooking exim tours\" for Embark buyers, linked from the product page."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "how does overbooking happen",
+      "seed": "overbooking tours",
+      "coverage": 0.3,
+      "score": null,
+      "action": "Write a page or guide that answers \"how does overbooking happen\" for Embark buyers, linked from the product page."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "how does overbooking a flight work",
+      "seed": "overbooking tours",
+      "coverage": 0.3,
+      "score": null,
+      "action": "Write a page or guide that answers \"how does overbooking a flight work\" for Embark buyers, linked from the product page."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "can you buy a travel gift card",
+      "seed": "gift cards for tour operators",
+      "coverage": 0.3,
+      "score": null,
+      "action": "Write a page or guide that answers \"can you buy a travel gift card\" for Embark buyers, linked from the product page."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "is it ok to give gift cards for christmas",
+      "seed": "gift cards for tour operators",
+      "coverage": 0.5,
+      "score": null,
+      "action": "Write a page or guide that answers \"is it ok to give gift cards for christmas\" for Embark buyers, linked from the product page."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "ways to give gift cards for christmas",
+      "seed": "gift cards for tour operators",
+      "coverage": 0.6,
+      "score": null,
+      "action": "Write a page or guide that answers \"ways to give gift cards for christmas\" for Embark buyers, linked from the product page."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "bookingsystem for turoperatører",
+      "seed": "bookingsystem for turoperatører",
+      "coverage": 0.5,
+      "score": null,
+      "action": "Write a page or guide that answers \"bookingsystem for turoperatører\" for Embark buyers, linked from the product page."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "booking system båtturer",
+      "seed": "booking system båtturer",
+      "coverage": 0.5,
+      "score": null,
+      "action": "Write a page or guide that answers \"booking system båtturer\" for Embark buyers, linked from the product page."
+    },
+    {
+      "product": "wheelhouse",
+      "kind": "gap",
+      "url": null,
+      "query": "maritime crm",
+      "seed": "maritime crm",
+      "coverage": 0.5,
+      "score": null,
+      "action": "Write a page or guide that answers \"maritime crm\" for Wheelhouse buyers, linked from the product page."
+    },
+    {
+      "product": "wheelhouse",
+      "kind": "gap",
+      "url": null,
+      "query": "crm maritime ventures ltd",
+      "seed": "maritime crm",
+      "coverage": 0.3,
+      "score": null,
+      "action": "Write a page or guide that answers \"crm maritime ventures ltd\" for Wheelhouse buyers, linked from the product page."
+    },
+    {
+      "product": "wheelhouse",
+      "kind": "gap",
+      "url": null,
+      "query": "what is crm in shipping",
+      "seed": "maritime crm",
+      "coverage": 0,
+      "score": null,
+      "action": "Write a page or guide that answers \"what is crm in shipping\" for Wheelhouse buyers, linked from the product page."
+    },
+    {
+      "product": "wheelhouse",
+      "kind": "gap",
+      "url": null,
+      "query": "maritime customer service",
+      "seed": "maritime crm",
+      "coverage": 0.3,
+      "score": null,
+      "action": "Write a page or guide that answers \"maritime customer service\" for Wheelhouse buyers, linked from the product page."
+    },
+    {
+      "product": "wheelhouse",
+      "kind": "gap",
+      "url": null,
+      "query": "crm meaning in shipping",
+      "seed": "maritime crm",
+      "coverage": 0,
+      "score": null,
+      "action": "Write a page or guide that answers \"crm meaning in shipping\" for Wheelhouse buyers, linked from the product page."
+    },
+    {
+      "product": "wheelhouse",
+      "kind": "gap",
+      "url": null,
+      "query": "maritime opening hours",
+      "seed": "maritime crm",
+      "coverage": 0.7,
+      "score": null,
+      "action": "Write a page or guide that answers \"maritime opening hours\" for Wheelhouse buyers, linked from the product page."
+    },
+    {
+      "product": "wheelhouse",
+      "kind": "gap",
+      "url": null,
+      "query": "what is maritime management",
+      "seed": "maritime crm",
+      "coverage": 0.5,
+      "score": null,
+      "action": "Write a page or guide that answers \"what is maritime management\" for Wheelhouse buyers, linked from the product page."
+    },
+    {
+      "product": "wheelhouse",
+      "kind": "gap",
+      "url": null,
+      "query": "ship agency crm",
+      "seed": "ship agency crm",
+      "coverage": 0.3,
+      "score": null,
+      "action": "Write a page or guide that answers \"ship agency crm\" for Wheelhouse buyers, linked from the product page."
+    },
+    {
+      "product": "wheelhouse",
+      "kind": "gap",
+      "url": null,
+      "query": "maritime project management software",
+      "seed": "maritime project management software",
+      "coverage": 0.3,
+      "score": null,
+      "action": "Write a page or guide that answers \"maritime project management software\" for Wheelhouse buyers, linked from the product page."
+    },
+    {
+      "product": "wheelhouse",
+      "kind": "gap",
+      "url": null,
+      "query": "marine project management software",
+      "seed": "maritime project management software",
+      "coverage": 0.3,
+      "score": null,
+      "action": "Write a page or guide that answers \"marine project management software\" for Wheelhouse buyers, linked from the product page."
+    },
+    {
+      "product": "wheelhouse",
+      "kind": "gap",
+      "url": null,
+      "query": "shipping sales pipeline",
+      "seed": "shipping sales pipeline",
+      "coverage": 0.3,
+      "score": null,
+      "action": "Write a page or guide that answers \"shipping sales pipeline\" for Wheelhouse buyers, linked from the product page."
+    },
+    {
+      "product": "wheelhouse",
+      "kind": "gap",
+      "url": null,
+      "query": "maritime task management",
+      "seed": "maritime task management",
+      "coverage": 0.3,
+      "score": null,
+      "action": "Write a page or guide that answers \"maritime task management\" for Wheelhouse buyers, linked from the product page."
+    },
+    {
+      "product": "wheelhouse",
+      "kind": "gap",
+      "url": null,
+      "query": "maritime project management",
+      "seed": "maritime task management",
+      "coverage": 0.3,
+      "score": null,
+      "action": "Write a page or guide that answers \"maritime project management\" for Wheelhouse buyers, linked from the product page."
+    },
+    {
+      "product": "wheelhouse",
+      "kind": "gap",
+      "url": null,
+      "query": "marine project management course",
+      "seed": "maritime task management",
+      "coverage": 0.3,
+      "score": null,
+      "action": "Write a page or guide that answers \"marine project management course\" for Wheelhouse buyers, linked from the product page."
+    },
+    {
+      "product": "wheelhouse",
+      "kind": "gap",
+      "url": null,
+      "query": "marine project management jobs",
+      "seed": "maritime task management",
+      "coverage": 0.3,
+      "score": null,
+      "action": "Write a page or guide that answers \"marine project management jobs\" for Wheelhouse buyers, linked from the product page."
+    },
+    {
+      "product": "wheelhouse",
+      "kind": "gap",
+      "url": null,
+      "query": "maritime management job scope",
+      "seed": "maritime task management",
+      "coverage": 0.3,
+      "score": null,
+      "action": "Write a page or guide that answers \"maritime management job scope\" for Wheelhouse buyers, linked from the product page."
+    },
+    {
+      "product": "wheelhouse",
+      "kind": "gap",
+      "url": null,
+      "query": "maritime management job",
+      "seed": "maritime task management",
+      "coverage": 0.3,
+      "score": null,
+      "action": "Write a page or guide that answers \"maritime management job\" for Wheelhouse buyers, linked from the product page."
+    },
+    {
+      "product": "wheelhouse",
+      "kind": "gap",
+      "url": null,
+      "query": "what is marine management",
+      "seed": "maritime task management",
+      "coverage": 0.5,
+      "score": null,
+      "action": "Write a page or guide that answers \"what is marine management\" for Wheelhouse buyers, linked from the product page."
+    },
+    {
+      "product": "wheelhouse",
+      "kind": "gap",
+      "url": null,
+      "query": "what is the marine management organisation",
+      "seed": "maritime task management",
+      "coverage": 0.3,
+      "score": null,
+      "action": "Write a page or guide that answers \"what is the marine management organisation\" for Wheelhouse buyers, linked from the product page."
+    },
+    {
+      "product": "wheelhouse",
+      "kind": "gap",
+      "url": null,
+      "query": "maritime management salary",
+      "seed": "maritime task management",
+      "coverage": 0.3,
+      "score": null,
+      "action": "Write a page or guide that answers \"maritime management salary\" for Wheelhouse buyers, linked from the product page."
+    },
+    {
+      "product": "platform",
+      "kind": "gap",
+      "url": null,
+      "query": "port call management software",
+      "seed": "port call software",
+      "coverage": 0.7,
+      "score": null,
+      "action": "Write a page or guide that answers \"port call management software\" for Portlink Platform buyers, linked from the product page."
+    },
+    {
+      "product": "platform",
+      "kind": "gap",
+      "url": null,
+      "query": "port call process",
+      "seed": "port call software",
+      "coverage": 0.7,
+      "score": null,
+      "action": "Write a page or guide that answers \"port call process\" for Portlink Platform buyers, linked from the product page."
+    },
+    {
+      "product": "platform",
+      "kind": "gap",
+      "url": null,
+      "query": "port call meaning",
+      "seed": "port call software",
+      "coverage": 0.7,
+      "score": null,
+      "action": "Write a page or guide that answers \"port call meaning\" for Portlink Platform buyers, linked from the product page."
+    },
+    {
+      "product": "platform",
+      "kind": "gap",
+      "url": null,
+      "query": "port call number",
+      "seed": "port call software",
+      "coverage": 0.7,
+      "score": null,
+      "action": "Write a page or guide that answers \"port call number\" for Portlink Platform buyers, linked from the product page."
+    },
+    {
+      "product": "platform",
+      "kind": "gap",
+      "url": null,
+      "query": "ship agent software",
+      "seed": "port agent software",
+      "coverage": 0.5,
+      "score": null,
+      "action": "Write a page or guide that answers \"ship agent software\" for Portlink Platform buyers, linked from the product page."
+    },
+    {
+      "product": "platform",
+      "kind": "gap",
+      "url": null,
+      "query": "shipping agent software platform",
+      "seed": "port agent software",
+      "coverage": 0.7,
+      "score": null,
+      "action": "Write a page or guide that answers \"shipping agent software platform\" for Portlink Platform buyers, linked from the product page."
+    },
+    {
+      "product": "platform",
+      "kind": "gap",
+      "url": null,
+      "query": "shore excursion management software",
+      "seed": "shore excursion management software",
+      "coverage": 0.7,
+      "score": null,
+      "action": "Write a page or guide that answers \"shore excursion management software\" for Portlink Platform buyers, linked from the product page."
+    },
+    {
+      "product": "platform",
+      "kind": "gap",
+      "url": null,
+      "query": "port call coordination",
+      "seed": "port call coordination",
+      "coverage": 0.7,
+      "score": null,
+      "action": "Write a page or guide that answers \"port call coordination\" for Portlink Platform buyers, linked from the product page."
+    },
+    {
+      "product": "platform",
+      "kind": "gap",
+      "url": null,
+      "query": "shorex operations software",
+      "seed": "shorex operations software",
+      "coverage": 0.5,
+      "score": null,
+      "action": "Write a page or guide that answers \"shorex operations software\" for Portlink Platform buyers, linked from the product page."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/",
+      "issue": "title 61 characters (over 60, cut in results)",
+      "score": null,
+      "action": "/embark/: title 61 characters (over 60, cut in results)."
+    },
+    {
+      "product": "platform",
+      "kind": "technical",
+      "url": "https://portlink.app/portlink/planning/",
+      "issue": "meta description 59 characters (aim 70 to 160)",
+      "score": null,
+      "action": "/portlink/planning/: meta description 59 characters (aim 70 to 160)."
+    },
+    {
+      "product": "platform",
+      "kind": "technical",
+      "url": "https://portlink.app/portlink/coordination/",
+      "issue": "meta description 56 characters (aim 70 to 160)",
+      "score": null,
+      "action": "/portlink/coordination/: meta description 56 characters (aim 70 to 160)."
+    },
+    {
+      "product": "platform",
+      "kind": "technical",
+      "url": "https://portlink.app/portlink/accounts/",
+      "issue": "meta description 55 characters (aim 70 to 160)",
+      "score": null,
+      "action": "/portlink/accounts/: meta description 55 characters (aim 70 to 160)."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/departures/",
+      "issue": "meta description 60 characters (aim 70 to 160)",
+      "score": null,
+      "action": "/embark/departures/: meta description 60 characters (aim 70 to 160)."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/capacity/",
+      "issue": "meta description 54 characters (aim 70 to 160)",
+      "score": null,
+      "action": "/embark/capacity/: meta description 54 characters (aim 70 to 160)."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/for/snowmobile-tours/",
+      "issue": "title 61 characters (over 60, cut in results)",
+      "score": null,
+      "action": "/embark/for/snowmobile-tours/: title 61 characters (over 60, cut in results)."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/for/ski-touring/",
+      "issue": "title 61 characters (over 60, cut in results)",
+      "score": null,
+      "action": "/embark/for/ski-touring/: title 61 characters (over 60, cut in results)."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/for/walking-tours/",
+      "issue": "title 61 characters (over 60, cut in results)",
+      "score": null,
+      "action": "/embark/for/walking-tours/: title 61 characters (over 60, cut in results)."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/for/bus-day-tours/",
+      "issue": "title 62 characters (over 60, cut in results)",
+      "score": null,
+      "action": "/embark/for/bus-day-tours/: title 62 characters (over 60, cut in results)."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/for/zipline-adventure-parks/",
+      "issue": "title 68 characters (over 60, cut in results)",
+      "score": null,
+      "action": "/embark/for/zipline-adventure-parks/: title 68 characters (over 60, cut in results)."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/help/",
+      "issue": "title 71 characters (over 60, cut in results)",
+      "score": null,
+      "action": "/embark/help/: title 71 characters (over 60, cut in results)."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/guides/weather-cancellation-policy-for-boat-tours/",
+      "issue": "meta description 224 characters (aim 70 to 160)",
+      "score": null,
+      "action": "/embark/guides/weather-cancellation-policy-for-boat-tours/: meta description 224 characters (aim 70 to 160)."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/help/payments/accept-vipps-mobilepay/",
+      "issue": "meta description 164 characters (aim 70 to 160)",
+      "score": null,
+      "action": "/embark/help/payments/accept-vipps-mobilepay/: meta description 164 characters (aim 70 to 160)."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/help/selling-online/add-the-booking-widget-to-your-website/",
+      "issue": "meta description 161 characters (aim 70 to 160)",
+      "score": null,
+      "action": "/embark/help/selling-online/add-the-booking-widget-to-your-website/: meta description 161 characters (aim 70 to 160)."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/help/cruise/answer-dmc-requests-from-portlink/",
+      "issue": "meta description 196 characters (aim 70 to 160)",
+      "score": null,
+      "action": "/embark/help/cruise/answer-dmc-requests-from-portlink/: meta description 196 characters (aim 70 to 160)."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/help/bookings/cancel-and-refund-a-booking/",
+      "issue": "meta description 171 characters (aim 70 to 160)",
+      "score": null,
+      "action": "/embark/help/bookings/cancel-and-refund-a-booking/: meta description 171 characters (aim 70 to 160)."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/help/on-tour/check-in-guests-with-qr-tickets/",
+      "issue": "meta description 165 characters (aim 70 to 160)",
+      "score": null,
+      "action": "/embark/help/on-tour/check-in-guests-with-qr-tickets/: meta description 165 characters (aim 70 to 160)."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/help/selling-online/create-discount-codes/",
+      "issue": "meta description 170 characters (aim 70 to 160)",
+      "score": null,
+      "action": "/embark/help/selling-online/create-discount-codes/: meta description 170 characters (aim 70 to 160)."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/help/selling-online/embed-on-wordpress-wix-squarespace/",
+      "issue": "title 63 characters (over 60, cut in results)",
+      "score": null,
+      "action": "/embark/help/selling-online/embed-on-wordpress-wix-squarespace/: title 63 characters (over 60, cut in results)."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/guides/fareharbor-and-bokun-alternatives/",
+      "issue": "title 62 characters (over 60, cut in results); meta description 198 characters (aim 70 to 160)",
+      "score": null,
+      "action": "/embark/guides/fareharbor-and-bokun-alternatives/: title 62 characters (over 60, cut in results); meta description 198 characters (aim 70 to 160)."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/help/departures/generate-departures-for-a-season/",
+      "issue": "meta description 170 characters (aim 70 to 160)",
+      "score": null,
+      "action": "/embark/help/departures/generate-departures-for-a-season/: meta description 170 characters (aim 70 to 160)."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/guides/reduce-no-shows-on-tours/",
+      "issue": "meta description 282 characters (aim 70 to 160)",
+      "score": null,
+      "action": "/embark/guides/reduce-no-shows-on-tours/: meta description 282 characters (aim 70 to 160)."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/guides/sell-shore-excursions-to-cruise-passengers/",
+      "issue": "meta description 233 characters (aim 70 to 160)",
+      "score": null,
+      "action": "/embark/guides/sell-shore-excursions-to-cruise-passengers/: meta description 233 characters (aim 70 to 160)."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/guides/avoid-overbooking-boat-tours/",
+      "issue": "meta description 267 characters (aim 70 to 160)",
+      "score": null,
+      "action": "/embark/guides/avoid-overbooking-boat-tours/: meta description 267 characters (aim 70 to 160)."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/help/invoicing/invoice-groups-and-export-to-accounting/",
+      "issue": "title 72 characters (over 60, cut in results); meta description 210 characters (aim 70 to 160)",
+      "score": null,
+      "action": "/embark/help/invoicing/invoice-groups-and-export-to-accounting/: title 72 characters (over 60, cut in results); meta description 210 characters (aim 70 to 160)."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/help/bookings/let-guests-cancel-or-move/",
+      "issue": "meta description 164 characters (aim 70 to 160)",
+      "score": null,
+      "action": "/embark/help/bookings/let-guests-cancel-or-move/: meta description 164 characters (aim 70 to 160)."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/guides/sell-gift-cards-for-tours/",
+      "issue": "meta description 202 characters (aim 70 to 160)",
+      "score": null,
+      "action": "/embark/guides/sell-gift-cards-for-tours/: meta description 202 characters (aim 70 to 160)."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/guides/direct-bookings-without-ota-commission/",
+      "issue": "meta description 217 characters (aim 70 to 160)",
+      "score": null,
+      "action": "/embark/guides/direct-bookings-without-ota-commission/: meta description 217 characters (aim 70 to 160)."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/guides/rib-and-boat-tour-booking-system/",
+      "issue": "meta description 276 characters (aim 70 to 160)",
+      "score": null,
+      "action": "/embark/guides/rib-and-boat-tour-booking-system/: meta description 276 characters (aim 70 to 160)."
+    },
+    {
+      "product": "other",
+      "kind": "technical",
+      "url": "https://portlink.app/contact/",
+      "issue": "meta description 188 characters (aim 70 to 160)",
+      "score": null,
+      "action": "/contact/: meta description 188 characters (aim 70 to 160)."
+    },
+    {
+      "product": "other",
+      "kind": "technical",
+      "url": "https://portlink.app/fil/embark/",
+      "issue": "title 73 characters (over 60, cut in results)",
+      "score": null,
+      "action": "/fil/embark/: title 73 characters (over 60, cut in results)."
+    },
+    {
+      "product": "other",
+      "kind": "technical",
+      "url": "https://portlink.app/fil/contact/",
+      "issue": "meta description 215 characters (aim 70 to 160)",
+      "score": null,
+      "action": "/fil/contact/: meta description 215 characters (aim 70 to 160)."
+    },
+    {
+      "product": "other",
+      "kind": "technical",
+      "url": "https://portlink.app/privacy/",
+      "issue": "title shared by 2 pages",
+      "pages": [
+        "/privacy/",
+        "/fil/privacy/"
+      ],
+      "score": null,
+      "action": "Give each of /privacy/, /fil/privacy/ its own title (all read \"Privacy · Portlink\")."
+    }
+  ],
+  "judgements": [],
+  "empty": true,
+  "note": "Search Console has no rows for this window yet: only gap and technical findings are possible. That is \"no data yet\", not a failed call."
+}

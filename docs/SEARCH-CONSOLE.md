@@ -2,7 +2,8 @@
 
 Entry doc for who owns Portlink's Google search and analytics setup, how an agent reads it, and how
 to set it up. Consent and the GA tag itself are in `docs/CONSENT.md`; our own lead tracking is in
-`docs/VISITOR-INTELLIGENCE.md` and has nothing to do with Google.
+`docs/VISITOR-INTELLIGENCE.md` and has nothing to do with Google. The loop that turns this data into
+page changes and judges them (`scripts/seo-engine.mjs`) is in `docs/SEO-ENGINE.md`.
 
 ## State, measured 09.12.2026
 

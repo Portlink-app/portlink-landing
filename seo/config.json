@@ -1,0 +1,217 @@
+{
+  "schema": "portlink.seo-config/1",
+  "_doc": "Inputs for scripts/seo-engine.mjs (docs/SEO-ENGINE.md). Seeds are what a buyer would type, per product; the engine expands them with Google autocomplete and checks which ones no page answers. Edit seeds here, never in the script.",
+  "site": "https://portlink.app",
+  "gscSite": "sc-domain:portlink.app",
+  "ga4Property": "556318334",
+  "autocomplete": {
+    "hl": "en",
+    "gl": "no"
+  },
+  "products": {
+    "embark": {
+      "name": "Embark",
+      "paths": [
+        "/embark/"
+      ],
+      "seeds": [
+        "tour operator booking system",
+        "booking system for boat tours",
+        "rib safari booking system",
+        "online booking for tour operators",
+        "cruise passenger excursion booking",
+        "quay check-in app",
+        "vipps booking system",
+        "tour operator no-shows",
+        "overbooking tours",
+        "gift cards for tour operators",
+        "bookingsystem for turoperatører",
+        "booking system båtturer"
+      ],
+      "anchors": [
+        "tour",
+        "boat",
+        "rib",
+        "safari",
+        "excursion",
+        "quay",
+        "vipps",
+        "no-show",
+        "overbooking",
+        "turoperatør*",
+        "båt*",
+        "kayak",
+        "charter",
+        "snowmobile",
+        "zipline",
+        "rafting",
+        "sightseeing",
+        "whale",
+        "sledding"
+      ]
+    },
+    "wheelhouse": {
+      "name": "Wheelhouse",
+      "paths": [
+        "/wheelhouse/"
+      ],
+      "seeds": [
+        "maritime crm",
+        "ship agency crm",
+        "maritime project management software",
+        "shipping sales pipeline",
+        "maritime task management"
+      ],
+      "anchors": [
+        "maritime",
+        "marine",
+        "ship",
+        "shipping",
+        "vessel",
+        "agency"
+      ]
+    },
+    "platform": {
+      "name": "Portlink Platform",
+      "paths": [
+        "/platform/",
+        "/portlink/",
+        "/customers/",
+        "/"
+      ],
+      "seeds": [
+        "port call software",
+        "port agent software",
+        "shore excursion management software",
+        "cruise port call management",
+        "port call coordination",
+        "shorex operations software",
+        "cruise line port agent communication"
+      ],
+      "anchors": [
+        "port",
+        "shorex",
+        "excursion",
+        "ship agent",
+        "shipping agent",
+        "cruise line"
+      ]
+    }
+  },
+  "relevance": {
+    "_doc": "A non-seed autocomplete phrase becomes a gap only if it holds one of its product's anchors AND one intent word, and no noise word. Terms match whole words with English plural and -ing endings (\"tour\" hits \"tours\", never \"tourism\"); a trailing * matches any ending, for Norwegian compounds. Coverage is judged per page, in the phrase's own language only (English = unprefixed pages, Norwegian = /nb/ with a light Norwegian stemmer and compound matching), and the phrase's terms must sit together in ONE passage (at most thresholds.phraseGap other words inside the window): first in a title, a heading, the meta description or the URL slug (answered), then in the page's main text (a wording finding, not a gap). Pages under skipPaths, noindex pages and non-200 pages never count. variants are true equivalents only (one lemma or an abbreviation) and apply to every phrase; productSynonyms are concept-level equivalences, each scoped to one product and justified in _why, and apply only to that product's phrases. Nothing broader is merged: ship, vessel and management never fold into maritime or coordination, because ship management is a different market. norwegian lists marker words that label a phrase Norwegian. Seeds always count. verticals names a family of landing pages and the product's generic words: such a page answers every phrase of its product whose other words all sit in its URL slug, title or H1. Generic intent words (software, system, app, tool, platform, solution) are transparent in the engine, not configured here.",
+    "intent": [
+      "system",
+      "software",
+      "app",
+      "platform",
+      "tool",
+      "crm",
+      "booking",
+      "reservation",
+      "pipeline",
+      "check-in",
+      "coordination",
+      "process",
+      "scheduling",
+      "bookingsystem",
+      "management software",
+      "management system",
+      "project management",
+      "task management",
+      "call management",
+      "excursion management"
+    ],
+    "noise": [
+      "job",
+      "jobs",
+      "salary",
+      "course",
+      "courses",
+      "degree",
+      "meaning",
+      "how to become",
+      "difference between",
+      "near me",
+      "ltd",
+      "opening hours",
+      "christmas",
+      "flight",
+      "india",
+      "free download",
+      "organisation"
+    ],
+    "norwegian": [
+      "bookingsystem",
+      "turoperat*",
+      "båt*",
+      "reiseliv*",
+      "avgang*",
+      "og",
+      "til",
+      "med"
+    ],
+    "skipPaths": [
+      "/customers/",
+      "/privacy/",
+      "/terms/",
+      "/legal/",
+      "/cookies/"
+    ],
+    "variants": {
+      "management": "manage",
+      "managing": "manage",
+      "managed": "manage",
+      "coordination": "coordinate",
+      "coordinating": "coordinate",
+      "coordinated": "coordinate",
+      "shorex": "excursion"
+    },
+    "_variants_why": "manage and coordinate are each one lemma (management = manage, coordination = coordinate) but stay two different words; shorex is the trade abbreviation of shore excursion.",
+    "productSynonyms": {
+      "embark": {
+        "reservation": "book",
+        "company": "operator",
+        "winery": "wine"
+      },
+      "wheelhouse": {
+        "marine": "maritime",
+        "project": "task"
+      }
+    },
+    "_productSynonyms_why": {
+      "embark": "Tour buyers say reservation for booking and tour company for tour operator; Embark's pages use booking and operator. Buyers type wine tour where the vertical page says winery tours.",
+      "wheelhouse": "Wheelhouse is project management for maritime teams: boards, tasks and timelines. Its pages say maritime and tasks where a buyer types marine and project. Ship and vessel are NOT folded in: ship management is a different market."
+    },
+    "verticals": {
+      "embark": {
+        "pathPrefix": "/embark/for/",
+        "generic": [
+          "tour",
+          "booking",
+          "reservation",
+          "operator",
+          "company",
+          "book"
+        ]
+      }
+    }
+  },
+  "thresholds": {
+    "minImpressions": 20,
+    "strikingDistance": [
+      8,
+      20
+    ],
+    "lowCtrFactor": 0.5,
+    "cannibalShare": 0.15,
+    "gapCoverage": 0.7,
+    "bodyCoverage": 1,
+    "titleMax": 60,
+    "descriptionMin": 70,
+    "descriptionMax": 160,
+    "judgeAfterDays": 28,
+    "phraseGap": 2,
+    "ownPageGap": 8
+  }
+}

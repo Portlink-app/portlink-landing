@@ -8,8 +8,8 @@ to set it up. Consent and the GA tag itself are in `docs/CONSENT.md`; our own le
 
 **Search Console is set up and the report runs against Google.** Runbook steps 1 to 4 and 8 were run
 on the Mac Studio on 09.12.2026, and so were steps 5 and 7 (GA4 access and the Search Console link).
-Step 6 is open: Analytics does not accept the new service account as a user yet. Retry it in
-Analytics Admin; if it is still refused after a day, use the Admin API call in step 6.
+Step 6 was done the same day through the Admin API (the Analytics screen kept refusing the service
+account). Every runbook step is now done.
 
 | Thing | State 09.12.2026 | How it was read |
 |---|---|---|
@@ -17,10 +17,10 @@ Analytics Admin; if it is still refused after a day, use the Admin API call in s
 | Google Cloud project `portlink-seo-agent` | created by that account; `searchconsole`, `siteverification`, `analyticsdata`, `analyticsadmin` enabled | `gcloud services list --enabled` |
 | Service account `seo-agent@portlink-seo-agent.iam.gserviceaccount.com` | created, one JSON key, stored in vault Portlink (item `76da22k24z7ml3k4ynp2pp75re`, field `password`), no copy on disk | readback of `client_email` and `project_id` through `secret get` |
 | `google-site-verification` TXT on `portlink.app` | present on the apex of the Cloudflare zone `portlink.app` (record `8784d54cc56399dee18eb7a7d8240ec6`); nothing else changed | DNS over HTTPS against `dns.google` |
-| Site Verification owners of `dns://portlink.app` | the service account and `adminportlink@gmail.com`. David's and Kris's own logins are not added yet (asked 09.12.2026) | response of `webResource` `PUT` |
+| Site Verification owners of `dns://portlink.app` | the service account and `adminportlink@gmail.com`. Final: David and Kris both use the shared `adminportlink@gmail.com`, so no personal logins are added (David, 09.12.2026) | response of `webResource` `PUT` |
 | Search Console property `sc-domain:portlink.app` | created; the service account is `siteOwner` | `sites.list`, below |
 | Sitemap `https://portlink.app/sitemap.xml` | submitted and downloaded, 257 URLs, 0 errors, 0 warnings, 0 indexed so far | report, below |
-| GA4 `G-41922W5K8H` (GA account "Portlink AS" `409833482`, property `portlink.app` `556318334`) | `adminportlink@gmail.com` is Administrator (added 09.12.2026 from David's login, at his request). The property is linked to Search Console property `portlink.app` (Domain), web stream `15861671503`. **Open:** the service account is not a Viewer yet; Analytics refused it twice with "This email doesn't match a Google Account", about 20 and 45 minutes after it was created | Analytics Admin: Account access management and Search Console links |
+| GA4 `G-41922W5K8H` (GA account "Portlink AS" `409833482`, property `portlink.app` `556318334`) | Access list: `adminportlink@gmail.com` Administrator and the service account Viewer, nothing else. David's personal `davidbakke85@gmail.com` was removed at his request (Bakke & Co logins stay out of Portlink). The property is linked to Search Console property `portlink.app` (Domain), web stream `15861671503`. The service account reads it: `accountSummaries` lists "Portlink AS" with property `556318334`, and a `runReport` for the last 7 days returned 200 with 1 active user | Analytics Admin: Account access management (reloaded) and Search Console links; Admin and Data API calls as the service account |
 | `scripts/seo-report.mjs` | ran against Google unchanged, exit 0 | below |
 
 **The first real run, 09.12.2026 kl. 13.40** (`op run --env-file=.env.op -- node scripts/seo-report.mjs --json`).
@@ -78,10 +78,9 @@ project and the property, then remove the Gmail one.
   Portlink and is referenced from `.env.op` as `GOOGLE_SEO_SA_KEY`. It is the identity agents use.
 - **Search Console:** the Domain property `sc-domain:portlink.app`, verified by a DNS TXT record, so
   it covers every protocol and subdomain (`platform.portlink.app` included). Owners: the service
-  account (it performs the verification), `adminportlink@gmail.com`, and the Google logins David and Kris
-  name for themselves.
-- **GA4:** GA account "Portlink AS" stays where it is. `adminportlink@gmail.com` becomes Administrator, the
-  service account becomes Viewer, and the property is linked to the Search Console property.
+  account (it performs the verification) and `adminportlink@gmail.com`, which both founders use.
+- **GA4:** GA account "Portlink AS" stays where it is. `adminportlink@gmail.com` is the only Administrator, the
+  service account is Viewer, and the property is linked to the Search Console property.
 
 ## The weekly report (the agent feed)
 
@@ -113,7 +112,7 @@ node scripts/seo-report.mjs --days 28 --limit 50 --end 2026-12-04
 | `sitemaps[]` | `path`, `lastSubmitted`, `lastDownloaded`, `isPending`, `errors`, `warnings`, `contents[]` with `submitted` and `indexed` |
 | `empty`, `note` | `true` and an explanation when Search Console returned no rows |
 
-## Setup runbook (run 09.12.2026; only step 6 is open)
+## Setup runbook (run 09.12.2026; every step done)
 
 Run on the Mac Studio, where 1Password is signed in. Endpoints and field names below were read from
 Google's public discovery documents on 07.12.2026 (`searchconsole` v1, `siteVerification` v1,
@@ -148,7 +147,7 @@ browser and are marked **browser**.
    - `POST https://www.googleapis.com/siteVerification/v1/webResource?verificationMethod=DNS_TXT`
      with the same `site` object. The service account is now the verified owner of `dns://portlink.app`.
    - Add the human owners: `PUT .../webResource/dns%3A%2F%2Fportlink.app` with `owners` listing the
-     service account, `adminportlink@gmail.com` and the logins David and Kris name.
+     service account and `adminportlink@gmail.com` (both founders use that account, so no other logins).
 4. **Search Console property and sitemap.** As the service account, with scope
    `https://www.googleapis.com/auth/webmasters` (the write scope, used here and nowhere else):
    `PUT https://www.googleapis.com/webmasters/v3/sites/sc-domain%3Aportlink.app`, then
@@ -159,6 +158,12 @@ browser and are marked **browser**.
    `https://www.googleapis.com/auth/analytics.manage.users`:
    `POST https://analyticsadmin.googleapis.com/v1alpha/accounts/<id>/accessBindings` with
    `{"user":"seo-agent@portlink-seo-agent.iam.gserviceaccount.com","roles":["predefinedRoles/viewer"]}`.
+   Done 09.12.2026 this way, returning 200 with the new access binding. The Analytics screen refused the
+   service account four times in the first two hours ("This email doesn't match a Google Account"), so
+   use the API directly. The token came from the Google OAuth 2.0 Playground
+   (developers.google.com/oauthplayground, own scope `analytics.manage.users`, consent as
+   `adminportlink@gmail.com` in the app's Browser pane); the Playground grant was revoked in Google
+   Account, Linked apps, right after.
 7. **Link GA4 to Search Console (browser).** GA Admin, Product links, Search Console links, as
    `adminportlink@gmail.com` (it must be a verified owner in Search Console and Editor or above in GA,
    which steps 3 and 5 give it). The Analytics Admin API has links for Google Ads, BigQuery, AdSense,
@@ -172,7 +177,6 @@ browser and are marked **browser**.
 
 - That a query with no dimensions returns one total row. The self-test assumes it; the first run
   returned no rows at all, so this is confirmed or corrected by the first run that has data.
-- That step 6 works as written: it has not succeeded yet.
 - Not in the runbook, learned on 09.12.2026: before step 7 the human account must add the Domain
   property in its own Search Console (search.google.com/search-console, Add property, Domain). It is
   verified at once because step 3 made it an owner, and only then does Analytics list it for linking.

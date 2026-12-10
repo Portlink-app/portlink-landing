@@ -49,6 +49,7 @@ export const SCOPE = [
   'components/acquisition/ProductFragment.tsx',
   'components/seatrade/Shell.tsx', 'components/havn',
   'components/embark-docs/docs.css',
+  'components/resources',
   'components/embark-verticals',
   'components/customers',
 ]

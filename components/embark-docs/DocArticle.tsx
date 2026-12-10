@@ -8,16 +8,19 @@ import {
 } from '@/lib/editorial-media'
 import {
   docForLocale,
+  EDITORIAL_AUTHORS,
   extractHeadings,
   findDoc,
   firstShotSrc,
   formatDate,
-  guideDocs,
   HELP_CATEGORIES,
   helpDocs,
+  PRODUCT_GUIDE_META,
+  productGuideDocs,
   readingMinutes,
+  RESOURCE_TOPICS,
   type Doc,
-} from '@/lib/embark-docs'
+} from '@/lib/guides'
 import { ogImage } from '@/lib/metadata'
 import { getActiveLocale, getServerTranslator } from '@/lib/i18n/request-locale'
 import { localizeHref } from '@/lib/i18n/routing'
@@ -37,7 +40,8 @@ export function categoryText(t: T, id: string): { label: string; blurb: string }
 
 function SidebarNav({ doc, t, locale }: { doc: Doc; t: T; locale: ReturnType<typeof getActiveLocale> }) {
   const help = helpDocs().map((d) => docForLocale(d, locale))
-  const guides = guideDocs().map((d) => docForLocale(d, locale))
+  const guides = productGuideDocs(doc.product).map((d) => docForLocale(d, locale))
+  const productMeta = PRODUCT_GUIDE_META[doc.product]
   const L = (href: string) => localizeHref(href, locale)
 
   if (doc.kind === 'help') {
@@ -64,6 +68,7 @@ function SidebarNav({ doc, t, locale }: { doc: Doc; t: T; locale: ReturnType<typ
         })}
         <div className="doc-nav-switch">
           <Link href={L('/embark/guides/')} className="interactive-link">{t('docsOperatorGuides')}</Link>
+          <Link href={L('/resources/')} className="interactive-link">All resources</Link>
         </div>
       </div>
     )
@@ -72,7 +77,9 @@ function SidebarNav({ doc, t, locale }: { doc: Doc; t: T; locale: ReturnType<typ
   return (
     <div className="doc-nav-groups">
       <div>
-        <Link href={L('/embark/guides/')} className="doc-nav-group-title">{t('docsOperatorGuides')}</Link>
+        <Link href={L(productMeta.guidesHref)} className="doc-nav-group-title">
+          {doc.product === 'embark' ? t('docsOperatorGuides') : `${productMeta.label} guides`}
+        </Link>
         <ul className="doc-nav-list">
           {guides.map((item) => (
             <li key={item.href}>
@@ -84,7 +91,12 @@ function SidebarNav({ doc, t, locale }: { doc: Doc; t: T; locale: ReturnType<typ
         </ul>
       </div>
       <div className="doc-nav-switch">
-        <Link href={L('/embark/help/')} className="interactive-link">{t('docsEmbarkHelpCenter')}</Link>
+        <Link href={L('/resources/')} className="interactive-link">All resources</Link>
+        {doc.product === 'embark' ? (
+          <Link href={L('/embark/help/')} className="interactive-link">{t('docsEmbarkHelpCenter')}</Link>
+        ) : (
+          <Link href={L(productMeta.productHref)} className="interactive-link">{productMeta.ctaExploreLabel}</Link>
+        )}
       </div>
     </div>
   )
@@ -95,6 +107,9 @@ export default function DocArticle({ doc }: { doc: Doc }) {
   const locale = getActiveLocale()
   const t = getServerTranslator('embark', locale)
   const L = (href: string) => localizeHref(href, locale)
+  const productMeta = PRODUCT_GUIDE_META[doc.product]
+  const topic = RESOURCE_TOPICS[doc.topic]
+  const author = EDITORIAL_AUTHORS[doc.author]
   const found = HELP_CATEGORIES.find((c) => c.id === doc.category)
   const category = found ? { ...found, ...categoryText(t, found.id) } : undefined
   const crumbs: Crumb[] =
@@ -106,8 +121,8 @@ export default function DocArticle({ doc }: { doc: Doc }) {
           { label: doc.title },
         ]
       : [
-          { label: 'Embark', href: L('/embark/') },
-          { label: t('docsGuides'), href: L('/embark/guides/') },
+          { label: productMeta.shortName, href: L(productMeta.productHref) },
+          { label: t('docsGuides'), href: L(productMeta.guidesHref) },
           { label: doc.title },
         ]
   const pageHref = L(doc.href)
@@ -124,12 +139,13 @@ export default function DocArticle({ doc }: { doc: Doc }) {
     locale,
   }
   const minutes = readingMinutes(doc.body)
-  const guideHeroPhoto = doc.kind === 'guides' ? resolveEditorialPhoto(getGuideMedia(doc.slug).photo) : null
+  const guideHeroPhoto = doc.kind === 'guides' ? resolveEditorialPhoto(getGuideMedia(doc.slug, doc.product).photo) : null
   const helpCategoryPhoto =
     doc.kind === 'help' && doc.category
       ? resolveEditorialPhoto(getHelpCategoryMedia(doc.category).photo)
       : null
   const articleImage = `${siteUrl}${firstShotSrc(doc.body) ?? guideHeroPhoto?.src ?? ogImage}`
+  const hasDistinctUpdate = doc.updated !== doc.published
 
   const jsonLd = [
     {
@@ -138,12 +154,32 @@ export default function DocArticle({ doc }: { doc: Doc }) {
       headline: doc.title,
       description: doc.description,
       image: articleImage,
+      datePublished: doc.published,
       dateModified: doc.updated,
       inLanguage: doc.lang,
-      mainEntityOfPage: `${siteUrl}${pageHref}`,
-      author: { '@type': 'Organization', name: 'Portlink AS', url: siteUrl },
-      publisher: { '@type': 'Organization', name: 'Portlink AS', url: siteUrl },
-      about: { '@type': 'SoftwareApplication', name: 'Embark by Portlink', applicationCategory: 'BusinessApplication' },
+      mainEntityOfPage: {
+        '@type': 'WebPage',
+        '@id': `${siteUrl}${pageHref}`,
+      },
+      author: {
+        '@type': 'Organization',
+        name: author.name,
+        url: `${siteUrl}${author.href}`,
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: 'Portlink AS',
+        url: siteUrl,
+        logo: {
+          '@type': 'ImageObject',
+          url: `${siteUrl}/icon-512.png`,
+        },
+      },
+      about: {
+        '@type': 'SoftwareApplication',
+        name: productMeta.softwareName,
+        applicationCategory: 'BusinessApplication',
+      },
     },
     {
       '@context': 'https://schema.org',
@@ -157,8 +193,13 @@ export default function DocArticle({ doc }: { doc: Doc }) {
     },
   ]
 
+  const ctaTitle = doc.product === 'embark' ? t('docsCtaTitle') : productMeta.ctaTitle
+  const ctaBody = doc.product === 'embark' ? t('docsCtaBody') : productMeta.ctaBody
+  const ctaBook = doc.product === 'embark' ? t('docsCtaBook') : productMeta.ctaBookLabel
+  const ctaExplore = doc.product === 'embark' ? t('docsCtaExplore') : productMeta.ctaExploreLabel
+
   return (
-    <UnifiedShell motion={false} access="/contact/?product=embark">
+    <UnifiedShell motion={false} access={productMeta.contactHref}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <section className="u-chapter u-chapter--first" aria-labelledby="doc-title">
         <div className="unified-wrap doc-layout">
@@ -196,13 +237,32 @@ export default function DocArticle({ doc }: { doc: Doc }) {
             <header className="doc-article-head">
               <h1 id="doc-title">{doc.title}</h1>
               <p className="lead">{doc.description}</p>
-              <p className="doc-meta" lang={locale}>
-                <span>{t('docsMinRead', { minutes })}</span>
+              <div className="doc-meta">
+                <span lang="en">
+                  By <Link href={L(author.href)} className="doc-meta-link">{author.name}</Link>
+                </span>
+                <span aria-hidden="true">·</span>
+                <span lang={locale}>{t('docsMinRead', { minutes })}</span>
                 <span aria-hidden="true">·</span>
                 <span>
-                  {t('docsUpdated')} <time dateTime={doc.updated}>{formatDate(doc.updated, locale)}</time>
+                  <span lang="en">Published</span>{' '}
+                  <time dateTime={doc.published} lang={locale}>{formatDate(doc.published, locale)}</time>
                 </span>
-              </p>
+                {hasDistinctUpdate ? (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span lang={locale}>
+                      {t('docsUpdated')} <time dateTime={doc.updated}>{formatDate(doc.updated, locale)}</time>
+                    </span>
+                  </>
+                ) : null}
+                {doc.kind === 'guides' ? (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <Link href={L(topic.href)} className="doc-meta-link" lang="en">{topic.label}</Link>
+                  </>
+                ) : null}
+              </div>
             </header>
 
             {guideHeroPhoto ? (
@@ -265,11 +325,11 @@ export default function DocArticle({ doc }: { doc: Doc }) {
       <section className="u-chapter" data-tone="surface" aria-labelledby="doc-article-cta">
         <div className="unified-wrap doc-layout">
           <div className="doc-cta-inner">
-            <h2 id="doc-article-cta">{t('docsCtaTitle')}</h2>
-            <p>{t('docsCtaBody')}</p>
+            <h2 id="doc-article-cta">{ctaTitle}</h2>
+            <p>{ctaBody}</p>
             <div className="doc-cta-actions">
-              <Link href={L('/contact/?product=embark')} className="commit-action">{t('docsCtaBook')}</Link>
-              <Link href={L('/embark/')} className="interactive-link">{t('docsCtaExplore')}</Link>
+              <Link href={L(productMeta.contactHref)} className="commit-action">{ctaBook}</Link>
+              <Link href={L(productMeta.productHref)} className="interactive-link">{ctaExplore}</Link>
             </div>
           </div>
         </div>

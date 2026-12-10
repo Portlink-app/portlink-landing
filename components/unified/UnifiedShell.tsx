@@ -58,15 +58,18 @@ export function UnifiedFooter({ note }: { note?: ReactNode }) {
         <nav aria-label={tNav('products')}>
           <p className="unified-footer-heading">{tNav('products')}</p>
           <Link href={lHref('/platform/')}><ProductMark product="platform" ground="navy" size={18} label="Platform" /></Link>
+          <Link href={lHref('/platform/guides/')}>Platform guides</Link>
           <Link href={lHref('/embark/')}><ProductMark product="embark" ground="navy" size={18} /></Link>
           <Link href={lHref('/embark/for/')}>{tNav('embarkByTourType')}</Link>
           <Link href={lHref('/wheelhouse/')}><ProductMark product="wheelhouse" ground="navy" size={18} /></Link>
+          <Link href={lHref('/wheelhouse/guides/')}>Wheelhouse guides</Link>
         </nav>
         <nav aria-label={tNav('exploreGroup')}>
           <p className="unified-footer-heading">{tNav('exploreGroup')}</p>
           <Link href={lHref('/#pain')}>{tNav('threeProducts')}</Link>
           <Link href={lHref('/#roles')}>{tNav('rolesOnOneCall')}</Link>
           <Link href={lHref('/#dashboard')}>{tNav('insideThePlatform')}</Link>
+          <Link href={lHref('/resources/')}>Resources</Link>
           <Link href={lHref('/help/')}>{tNav('helpAndSupport')}</Link>
           <Link href={lHref('/embark/help/')}>{tNav('embarkHelpCenter')}</Link>
           <Link href={lHref('/embark/guides/')}>{tNav('operatorGuides')}</Link>

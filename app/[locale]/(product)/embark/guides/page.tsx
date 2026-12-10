@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import DocIndex from '@/components/embark-docs/DocIndex'
+import { rssAlternateTypes } from '@/lib/guides'
 import { ogDefaults, twitterDefaults } from '@/lib/metadata'
 import { robotsForLocalized } from '@/lib/routes'
 import { buildContentAlternates, ogLocaleFor } from '@/lib/i18n/alternates'
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return {
     title,
     description,
-    alternates: buildContentAlternates('/embark/guides/', locale),
+    alternates: { ...buildContentAlternates('/embark/guides/', locale), types: rssAlternateTypes(locale) },
     robots: robotsForLocalized(locale, '/embark/guides/'),
     openGraph: { ...ogDefaults, locale: ogLocaleFor(locale), title, description, url: localizePath('/embark/guides/', locale) },
     twitter: { ...twitterDefaults, title, description },
@@ -37,5 +38,5 @@ export default async function LocalizedGuidesIndex({ params }: Params) {
   const { locale } = await params
   if (!isRenderableLocale(locale) || locale === DEFAULT_LOCALE) notFound()
   setActiveLocale(locale)
-  return <DocIndex kind="guides" />
+  return <DocIndex kind="guides" product="embark" />
 }

@@ -1,0 +1,180 @@
+/* Shared discovery surfaces: /resources/, /resources/topics/<topic>/, /resources/authors/<slug>/.
+   Uses canonical @portlink/tokens (--ds-*) and the unified spacing/radius contract. */
+
+[data-unified] .res-filters {
+  display: grid;
+  gap: var(--pl-space-4);
+  margin: 0 0 var(--pl-space-6);
+  padding: var(--pl-space-5);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-surface-2);
+}
+
+[data-unified] .res-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pl-space-2);
+}
+
+[data-unified] .res-filter-label {
+  font-size: var(--type-small);
+  font-weight: 600;
+  color: var(--ds-text-2);
+  margin: 0 var(--pl-space-2) 0 0;
+  min-width: 72px;
+}
+
+[data-unified] .res-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pl-space-2);
+  min-height: 40px;
+  padding: var(--pl-space-2) var(--pl-space-4);
+  border: 1px solid var(--ds-border-2);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-surface-1);
+  color: var(--ds-text-1);
+  font: inherit;
+  font-size: var(--type-small);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+[data-unified] .res-filter-btn:hover {
+  border-color: var(--ds-accent);
+  color: var(--ds-accent);
+}
+
+[data-unified] .res-filter-btn[aria-pressed='true'] {
+  background: var(--ds-accent);
+  border-color: var(--ds-accent);
+  color: var(--ds-surface-1);
+}
+
+[data-unified] .res-filter-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pl-space-3);
+  margin: 0 0 var(--pl-space-5);
+  font-size: var(--type-small);
+  color: var(--ds-text-2);
+}
+
+[data-unified] .res-reset-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--pl-space-2) var(--pl-space-3);
+  border: 1px solid var(--ds-border-2);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-surface-1);
+  color: var(--ds-text-1);
+  font: inherit;
+  font-size: var(--type-small);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+[data-unified] .res-reset-btn:hover {
+  border-color: var(--ds-accent);
+  color: var(--ds-accent);
+}
+
+[data-unified] .res-topic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--pl-space-5);
+  list-style: none;
+  margin: var(--pl-space-5) 0 0;
+  padding: 0;
+}
+
+[data-unified] .res-topic-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pl-space-3);
+  height: 100%;
+  padding: var(--pl-space-5);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-surface-2);
+  color: var(--ds-text-1);
+  text-decoration: none;
+  transition: background-color 140ms ease;
+}
+
+[data-unified] .res-topic-card:hover {
+  background: var(--ds-surface-3);
+}
+
+[data-unified] .res-topic-card h3 {
+  margin: 0;
+  font-size: var(--type-h3);
+  line-height: 1.25;
+}
+
+[data-unified] .res-topic-card p {
+  margin: 0;
+  color: var(--ds-text-2);
+  line-height: 1.55;
+}
+
+[data-unified] .res-topic-meta {
+  margin-top: auto;
+  padding-top: var(--pl-space-2);
+  font-size: var(--type-small);
+  font-weight: 600;
+  color: var(--ds-accent);
+}
+
+[data-unified] .res-editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--pl-space-5);
+  margin: var(--pl-space-5) 0 0;
+}
+
+[data-unified] .res-editorial-block {
+  display: grid;
+  gap: var(--pl-space-3);
+  align-content: start;
+  padding: var(--pl-space-5);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-surface-1);
+}
+
+[data-unified] .res-editorial-block h3 {
+  margin: 0;
+  font-size: var(--type-h3);
+  line-height: 1.25;
+}
+
+[data-unified] .res-editorial-block p {
+  margin: 0;
+  color: var(--ds-text-2);
+  line-height: 1.6;
+}
+
+[data-unified] .res-empty-state {
+  display: grid;
+  gap: var(--pl-space-4);
+  margin-top: var(--pl-space-6);
+  padding: var(--pl-space-6);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-surface-2);
+  max-width: 64ch;
+}
+
+[data-unified] .res-empty-state h3 {
+  margin: 0;
+  font-size: var(--type-h3);
+}
+
+[data-unified] .res-empty-state p {
+  margin: 0;
+  color: var(--ds-text-2);
+  line-height: 1.6;
+}

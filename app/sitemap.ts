@@ -4,7 +4,7 @@ import { SITE_ROUTES } from '@/lib/routes'
 import { contentLanguages } from '@/lib/i18n/alternates'
 import { stripLocalePrefix } from '@/lib/i18n/routing'
 
-const ARTICLE_RE = /^\/embark\/(?:help|guides)\/.+\/$/
+const ARTICLE_RE = /^\/(?:platform|wheelhouse|embark)\/(?:help|guides)\/.+\/$/
 
 /**
  * The sitemap: exactly the routes `lib/routes.ts` marks indexable on production, nothing else

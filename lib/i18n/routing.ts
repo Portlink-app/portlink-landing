@@ -16,6 +16,9 @@ export const LOCALIZED_CONTENT_PREFIXES = [
   '/embark/for/',
   '/embark/help/',
   '/embark/guides/',
+  '/platform/guides/',
+  '/wheelhouse/guides/',
+  '/resources/',
 ] as const
 
 // Which non-English content pages are indexed is decided per article and per locale by the

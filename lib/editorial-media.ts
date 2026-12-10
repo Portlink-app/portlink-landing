@@ -83,6 +83,26 @@ export const DOC_INDEX_HERO: Record<'guides' | 'help', { photo: EditorialPhotoRe
   },
 }
 
+export const PRODUCT_GUIDE_HERO: Record<'platform' | 'wheelhouse' | 'embark', GuideMediaSpec> = {
+  platform: {
+    photo: { source: 'contextual', id: 'platform-bridge-env' },
+    surface: 'readiness',
+  },
+  wheelhouse: {
+    photo: { source: 'contextual', id: 'wheelhouse-desk-ots' },
+    surface: 'pipeline',
+  },
+  embark: {
+    photo: { source: 'contextual', id: 'embark-guides-env' },
+    surface: 'operator',
+  },
+}
+
+export const RESOURCES_INDEX_HERO: GuideMediaSpec = {
+  photo: { source: 'contextual', id: 'platform-ops-ots' },
+  surface: 'readiness',
+}
+
 export const GUIDE_MEDIA: Record<string, GuideMediaSpec> = {
   'avoid-overbooking-boat-tours': {
     photo: { source: 'vertical', id: 'boat-sightseeing-experience' },
@@ -270,10 +290,11 @@ export const TOPIC_MEDIA: Record<string, TopicMediaSpec> = {
   },
 }
 
-export function getGuideMedia(slug: string): GuideMediaSpec {
+export function getGuideMedia(slug: string, product?: 'platform' | 'wheelhouse' | 'embark'): GuideMediaSpec {
   const spec = GUIDE_MEDIA[slug]
-  if (!spec) throw new Error(`Missing guide media mapping for slug: ${slug}`)
-  return spec
+  if (spec) return spec
+  if (product) return PRODUCT_GUIDE_HERO[product]
+  throw new Error(`Missing guide media mapping for slug: ${slug}`)
 }
 
 export function getHelpCategoryMedia(categoryId: string): HelpCategoryMediaSpec {

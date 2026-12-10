@@ -25,8 +25,11 @@ const nextConfig: NextConfig = {
   // Hub-verified article translations are read from disk at request time (lib/i18n/content-locales.ts,
   // on-demand ISR); ship them with every route that renders an article, an index or the sitemap.
   outputFileTracingIncludes: {
-    '/**/embark/**': ['./vendor/portlink-l10n/content/**/*', './content/embark/**/*'],
-    '/sitemap.xml': ['./vendor/portlink-l10n/content/**/*', './content/embark/**/*'],
+    '/**/embark/**': ['./vendor/portlink-l10n/content/**/*', './content/**/*'],
+    '/**/platform/**': ['./vendor/portlink-l10n/content/**/*', './content/**/*'],
+    '/**/wheelhouse/**': ['./vendor/portlink-l10n/content/**/*', './content/**/*'],
+    '/**/resources/**': ['./vendor/portlink-l10n/content/**/*', './content/**/*'],
+    '/sitemap.xml': ['./vendor/portlink-l10n/content/**/*', './content/**/*'],
   },
   images: {
     // Only the acquisition phone crops use optimisation. Keep candidates within their native width.

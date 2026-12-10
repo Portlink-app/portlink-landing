@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import DocArticle from '@/components/embark-docs/DocArticle'
-import { findDoc, firstShotSrc, guideDocs } from '@/lib/embark-docs'
+import { findDoc, firstShotSrc, productGuideDocs, rssAlternateTypes } from '@/lib/guides'
 import { ogDefaults, twitterDefaults } from '@/lib/metadata'
 import { robotsFor } from '@/lib/routes'
 import { buildContentAlternates } from '@/lib/i18n/alternates'
@@ -9,7 +9,7 @@ import { buildContentAlternates } from '@/lib/i18n/alternates'
 export const dynamicParams = false
 
 export function generateStaticParams() {
-  return guideDocs().map((d) => ({ slug: d.slug }))
+  return productGuideDocs('embark').map((d) => ({ slug: d.slug }))
 }
 
 type Params = { params: Promise<{ slug: string }> }
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return {
     title: `${doc.title} · Embark`,
     description: doc.description,
-    alternates: buildContentAlternates(doc.href, 'en'),
+    alternates: { ...buildContentAlternates(doc.href, 'en'), types: rssAlternateTypes('en') },
     robots: robotsFor(doc.href),
     openGraph: { ...ogDefaults, title: doc.title, description: doc.description, type: 'article', url: doc.href, images },
     twitter: { ...twitterDefaults, title: doc.title, description: doc.description, images: shot ? [shot] : twitterDefaults.images },

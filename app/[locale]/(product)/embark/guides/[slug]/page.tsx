@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import DocArticle from '@/components/embark-docs/DocArticle'
-import { findDoc, findLocalizedDoc, firstShotSrc } from '@/lib/embark-docs'
+import { findDoc, findLocalizedDoc, firstShotSrc, rssAlternateTypes } from '@/lib/guides'
 import { ogDefaults, twitterDefaults } from '@/lib/metadata'
 import { robotsForLocalized } from '@/lib/routes'
 import { buildContentAlternates, ogLocaleFor } from '@/lib/i18n/alternates'
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return {
     title: `${doc.title} · Embark`,
     description: doc.description,
-    alternates: buildContentAlternates(doc.href, locale),
+    alternates: { ...buildContentAlternates(doc.href, locale), types: rssAlternateTypes(locale) },
     robots: robotsForLocalized(locale, doc.href),
     openGraph: {
       ...ogDefaults,

@@ -67,6 +67,9 @@ export function UnifiedFooter({ note }: { note?: ReactNode }) {
           <Link href={lHref('/#pain')}>{tNav('threeProducts')}</Link>
           <Link href={lHref('/#roles')}>{tNav('rolesOnOneCall')}</Link>
           <Link href={lHref('/#dashboard')}>{tNav('insideThePlatform')}</Link>
+          <Link href={lHref('/resources/')}>Resources</Link>
+          <Link href={lHref('/platform/guides/')}>Platform guides</Link>
+          <Link href={lHref('/wheelhouse/guides/')}>Wheelhouse guides</Link>
           <Link href={lHref('/help/')}>{tNav('helpAndSupport')}</Link>
           <Link href={lHref('/embark/help/')}>{tNav('embarkHelpCenter')}</Link>
           <Link href={lHref('/embark/guides/')}>{tNav('operatorGuides')}</Link>

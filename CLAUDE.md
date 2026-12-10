@@ -30,13 +30,13 @@ design system is copied in rather than fetched at runtime. Funnel entry doc:
 to **portlink.app**, the company's public front door. Merging into `main` is publishing. A push to
 the `v2` remote deploys nothing.
 
-**Who may publish, settled 17.09.2026 and updated 14.11.2026.** **A change David asked for is
-published by whoever carries it out, all the way to the live domain, with no intermediate ask.**
-What stays his is the publish nobody requested: an agent-initiated edit to the public site.
+**Who may publish, aligned with PRINCIPLES #45 (10.12.2026).** Every scoped change (requested or
+agent-initiated) ships through the same route: PR, `ci.yml` (`verify`) green, independent
+`portlink/verdict` PASS, and squash-merge to `main`. Wait for founder approval only for: DNS or
+domain changes, new spend, or outbound messages in David's name.
 
 **Publishing uses squash-merged pull requests (ruleset `27278269`, 14.11.2026).** Direct pushes to
-`main` (`git push origin main`) are blocked by the `main-pr-only` ruleset. To ship a change David
-asked for:
+`main` (`git push origin main`) are blocked by the `main-pr-only` ruleset. To ship any change:
 1. Push a branch and open a pull request as `portlink-app-factory[bot]`.
 2. Wait for `.github/workflows/ci.yml` (`verify`) to pass on the PR head SHA.
 3. Have an independent Portlink verifier inspect the PR (`orgs/portlink/VERIFIER_ROLE.md`) and post
@@ -46,8 +46,6 @@ asked for:
 4. Squash-merge the PR into `main` (the production gate verifies both green checks and the
    commit-bound `portlink/verdict` status before admitting `gh pr merge`), then confirm the Netlify
    deploy record (`commit_ref`, `state`, `published_at`).
-
-For an agent-initiated change nobody asked for, open the PR and leave merge approval to David.
 
 **Credentials (references only, never values).** Vault `cypqkqoeuibf4f6aud47v3qooa` (*Portlink*):
 
@@ -90,10 +88,10 @@ before external work.
 
 | Step | Owner | Note |
 |---|---|---|
-| Squash-merging a PR to `main`, carrying out a change **David asked for** | **you land it** | his ruling, 17.09.2026: *"whenever i ask for somthing i expecot yoiu to tkae the instrcurtucon and land it all the way, without quaestion"*. Pass `verify`, obtain an independent `portlink/verdict` PASS status, squash-merge, and verify the Netlify deploy record without filing a decision row |
-| Squash-merging a PR to `main`, carrying a change **nobody asked for** | **David approves** | it publishes portlink.app, the company's public front door. An agent-initiated edit to the public site stays his |
+| Squash-merging a verified PR to `main` (requested or agent-initiated) | **ships automatically** | PRINCIPLES #45: pass `verify`, obtain an independent `portlink/verdict` PASS status, squash-merge, and verify the Netlify deploy record without filing a decision row |
+| Bumping vendored `@portlink/tokens` in `vendor/portlink-tokens/` + `vendor/tokens.d14.css` | **ships via standard PR route** | Portlink Rule #51: sync verbatim from `Portlink-app/portlink-platform`, update `PORTLINK_COMMIT` in `scripts/tokens-d14.mjs`, pass `npm run ds:parity` + `npm run verify`, and obtain `portlink/verdict` PASS |
 | `git push v2 ...` | **avoid** | that remote is a stale parallel repo and deploys nothing; pushing there splits history |
 | Changing the custom domain or DNS for portlink.app | **David only** | it takes the company's public site offline |
-| Bumping vendored `@portlink/tokens` in `vendor/portlink-tokens/` + `vendor/tokens.d14.css` | **Founder review (`CODEOWNERS`)** | Portlink Rule #51: sync verbatim from `Portlink-app/portlink-platform`, update `PORTLINK_COMMIT` in `scripts/tokens-d14.mjs`, and pass `npm run ds:parity` + `npm run verify` |
+| New spend or outbound messages in David's name | **David only** | PRINCIPLES §0 five classes |
 
 **Local server loopback binding:** `npm run dev` (`scripts/dev.sh`) and `npm run start` bind `-H 127.0.0.1` by default on the shared host so `next-server` never listens on `*:port`. Any direct `npx next dev` or `npx next start` invocation must also include `-H 127.0.0.1`.

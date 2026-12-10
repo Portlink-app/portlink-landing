@@ -119,7 +119,6 @@
 [data-unified] .res-topic-card p {
   margin: 0;
   color: var(--ds-text-2);
-  font-size: var(--type-small);
   line-height: 1.55;
 }
 

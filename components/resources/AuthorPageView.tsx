@@ -6,7 +6,7 @@ import {
   DEFAULT_AUTHOR,
   docForLocale,
   EDITORIAL_AUTHORS,
-  feedPathForLocale,
+  resolvedFeedPathForLocale,
 } from '@/lib/guides'
 import { getActiveLocale, getServerTranslator } from '@/lib/i18n/request-locale'
 import { localizeHref } from '@/lib/i18n/routing'
@@ -21,7 +21,7 @@ export default function AuthorPageView() {
   const author = EDITORIAL_AUTHORS[DEFAULT_AUTHOR]
   const guides = authorGuideDocs(DEFAULT_AUTHOR, true).map((d) => docForLocale(d, locale))
   const pageHref = L(author.href)
-  const feedHref = feedPathForLocale(locale)
+  const feedHref = resolvedFeedPathForLocale(locale)
 
   const jsonLd = [
     {

@@ -237,20 +237,21 @@ export default function DocArticle({ doc }: { doc: Doc }) {
             <header className="doc-article-head">
               <h1 id="doc-title">{doc.title}</h1>
               <p className="lead">{doc.description}</p>
-              <div className="doc-meta" lang={locale}>
-                <span>
+              <div className="doc-meta">
+                <span lang="en">
                   By <Link href={L(author.href)} className="doc-meta-link">{author.name}</Link>
                 </span>
                 <span aria-hidden="true">·</span>
-                <span>{t('docsMinRead', { minutes })}</span>
+                <span lang={locale}>{t('docsMinRead', { minutes })}</span>
                 <span aria-hidden="true">·</span>
                 <span>
-                  Published <time dateTime={doc.published}>{formatDate(doc.published, locale)}</time>
+                  <span lang="en">Published</span>{' '}
+                  <time dateTime={doc.published} lang={locale}>{formatDate(doc.published, locale)}</time>
                 </span>
                 {hasDistinctUpdate ? (
                   <>
                     <span aria-hidden="true">·</span>
-                    <span>
+                    <span lang={locale}>
                       {t('docsUpdated')} <time dateTime={doc.updated}>{formatDate(doc.updated, locale)}</time>
                     </span>
                   </>
@@ -258,7 +259,7 @@ export default function DocArticle({ doc }: { doc: Doc }) {
                 {doc.kind === 'guides' ? (
                   <>
                     <span aria-hidden="true">·</span>
-                    <Link href={L(topic.href)} className="doc-meta-link">{topic.label}</Link>
+                    <Link href={L(topic.href)} className="doc-meta-link" lang="en">{topic.label}</Link>
                   </>
                 ) : null}
               </div>

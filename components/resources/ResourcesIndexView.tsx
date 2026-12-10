@@ -14,7 +14,7 @@ import {
   DEFAULT_AUTHOR,
   docForLocale,
   EDITORIAL_AUTHORS,
-  feedPathForLocale,
+  resolvedFeedPathForLocale,
   formatDate,
   GUIDE_PRODUCTS,
   PRODUCT_GUIDE_META,
@@ -35,7 +35,7 @@ export default function ResourcesIndexView() {
   const t = getServerTranslator('embark', locale)
   const L = (href: string) => localizeHref(href, locale)
   const author = EDITORIAL_AUTHORS[DEFAULT_AUTHOR]
-  const feedHref = feedPathForLocale(locale)
+  const feedHref = resolvedFeedPathForLocale(locale)
   const heroPhoto = resolveEditorialPhoto(RESOURCES_INDEX_HERO.photo)
 
   const approved = approvedGuideDocs()
@@ -88,7 +88,7 @@ export default function ResourcesIndexView() {
       description:
         'Operational guides across Portlink Platform, Wheelhouse and Embark for cruise lines, port agents, maritime agencies and tour operators.',
       url: `${siteUrl}${pageHref}`,
-      inLanguage: locale,
+      inLanguage: 'en',
       publisher: {
         '@type': 'Organization',
         name: 'Portlink AS',

@@ -483,10 +483,19 @@ export function feedPathForLocale(locale: AppLocale | string = DEFAULT_LOCALE): 
   return locale === DEFAULT_LOCALE ? '/resources/feed.xml' : `/${locale}/resources/feed.xml`
 }
 
+/** Canonical RSS target locale: falls back to English when a locale has no indexable guides. */
+export function resolvedFeedLocale(locale: AppLocale | string = DEFAULT_LOCALE): string {
+  return locale !== DEFAULT_LOCALE && indexableGuidesForLocale(locale).length > 0 ? locale : DEFAULT_LOCALE
+}
+
+/** Canonical RSS feed path shared by <link rel="alternate"> metadata and visible UI feed links. */
+export function resolvedFeedPathForLocale(locale: AppLocale | string = DEFAULT_LOCALE): string {
+  return feedPathForLocale(resolvedFeedLocale(locale))
+}
+
 export function rssAlternateTypes(locale: AppLocale | string = DEFAULT_LOCALE): Record<string, { url: string; title: string }[]> {
-  const hasLocalizedFeed = locale !== DEFAULT_LOCALE && indexableGuidesForLocale(locale).length > 0
-  const targetLocale = hasLocalizedFeed ? locale : DEFAULT_LOCALE
-  const url = `${siteUrl}${feedPathForLocale(targetLocale)}`
+  const targetLocale = resolvedFeedLocale(locale)
+  const url = `${siteUrl}${resolvedFeedPathForLocale(locale)}`
   const title =
     targetLocale === DEFAULT_LOCALE
       ? 'Portlink Resources RSS feed (English)'

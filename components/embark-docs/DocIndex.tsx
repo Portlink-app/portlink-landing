@@ -12,7 +12,7 @@ import {
 import {
   docForLocale,
   EDITORIAL_AUTHORS,
-  feedPathForLocale,
+  resolvedFeedPathForLocale,
   formatDate,
   HELP_CATEGORIES,
   helpDocs,
@@ -140,7 +140,7 @@ export default function DocIndex({ kind, product = 'embark' }: { kind: DocKind; 
   const ctaBook = isEmbark ? t('docsCtaBook') : productMeta.ctaBookLabel
   const ctaExplore = isEmbark ? t('docsCtaExplore') : productMeta.ctaExploreLabel
   const pageHref = L(isHelp ? '/embark/help/' : productMeta.guidesHref)
-  const feedHref = feedPathForLocale(locale)
+  const feedHref = resolvedFeedPathForLocale(locale)
 
   const breadcrumbJsonLd = {
     '@context': 'https://schema.org',

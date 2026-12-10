@@ -745,6 +745,16 @@
   color: var(--ds-text-2);
 }
 
+[data-unified] .doc-meta-link {
+  color: var(--ds-text-1);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+[data-unified] .doc-meta-link:hover {
+  color: var(--ds-accent);
+}
+
 [data-unified] .doc-hero-figure {
   max-width: 65ch;
   margin: 0 0 var(--pl-space-6);
@@ -1054,6 +1064,28 @@
   font-size: var(--type-small);
   line-height: 1.5;
   color: var(--ds-text-2);
+}
+
+/* Empty-state card on product guide indexes without published guides yet */
+[data-unified] .doc-empty-state {
+  display: grid;
+  gap: var(--pl-space-4);
+  margin-top: var(--pl-space-6);
+  padding: var(--pl-space-6);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-surface-2);
+  max-width: 64ch;
+}
+
+[data-unified] .doc-empty-state h3 {
+  margin: 0;
+  font-size: var(--type-h3);
+}
+
+[data-unified] .doc-empty-state p {
+  margin: 0;
+  color: var(--ds-text-2);
+  line-height: 1.6;
 }
 
 /* Enterprise CTA band */

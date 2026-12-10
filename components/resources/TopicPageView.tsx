@@ -6,7 +6,7 @@ import { GuideCards } from '@/components/embark-docs/DocIndex'
 import { PRODUCT_GUIDE_HERO, resolveEditorialPhoto } from '@/lib/editorial-media'
 import {
   docForLocale,
-  feedPathForLocale,
+  resolvedFeedPathForLocale,
   PRODUCT_GUIDE_META,
   RESOURCE_TOPIC_IDS,
   RESOURCE_TOPICS,
@@ -30,7 +30,7 @@ export default function TopicPageView({ topicId }: { topicId: TopicId }) {
   const guides = topicGuideDocs(topicId, true).map((d) => docForLocale(d, locale))
   const otherTopics = RESOURCE_TOPIC_IDS.filter((id) => id !== topicId).map((id) => RESOURCE_TOPICS[id])
   const pageHref = L(topic.href)
-  const feedHref = feedPathForLocale(locale)
+  const feedHref = resolvedFeedPathForLocale(locale)
 
   const jsonLd = [
     {
@@ -39,7 +39,7 @@ export default function TopicPageView({ topicId }: { topicId: TopicId }) {
       name: topic.label,
       description: topic.description,
       url: `${siteUrl}${pageHref}`,
-      inLanguage: locale,
+      inLanguage: 'en',
       publisher: {
         '@type': 'Organization',
         name: 'Portlink AS',

@@ -683,6 +683,33 @@
   background: var(--ds-accent-subtle);
 }
 
+.pl-checklist-row[data-selected="true"] .pl-item-sub {
+  color: var(--ds-text-1);
+}
+
+.pl-row-select-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  max-width: 100%;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--ds-text-1);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.pl-row-select-btn:hover {
+  color: var(--ds-accent);
+  text-decoration: underline;
+}
+
 .pl-item-title {
   font-size: 13px;
   font-weight: 600;
@@ -721,7 +748,7 @@
 .pl-activity-body {
   font-size: 12px;
   line-height: 1.4;
-  color: var(--ds-text-2);
+  color: var(--ds-text-1);
 }
 
 .pl-activity-body strong {
@@ -737,7 +764,7 @@
   padding: 12px 16px;
   background: var(--ds-surface-3);
   font-size: 12px;
-  color: var(--ds-text-2);
+  color: var(--ds-text-1);
 }
 
 .pl-row-detail {
@@ -749,7 +776,7 @@
   padding: 12px 16px;
   background: var(--ds-surface-3);
   font-size: 12px;
-  color: var(--ds-text-2);
+  color: var(--ds-text-1);
 }
 
 .pl-row-detail strong {
@@ -1354,6 +1381,10 @@
   background: var(--ds-accent-subtle);
 }
 
+.wh-card[data-selected="true"] .wh-card-meta {
+  color: var(--ds-text-1);
+}
+
 .wh-card-title {
   font-size: 13px;
   font-weight: 600;
@@ -1367,7 +1398,7 @@
   align-items: center;
   gap: 4px 8px;
   font-size: 12px;
-  color: var(--ds-text-3);
+  color: var(--ds-text-2);
   font-variant-numeric: tabular-nums;
 }
 
@@ -1378,9 +1409,10 @@
   padding: 4px 8px;
   border-radius: 4px;
   background: var(--ds-surface-3);
-  color: var(--ds-text-2);
+  color: var(--ds-text-1);
   font-size: 12px;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 /* Timeline point-scheduling matrix (no Gantt bars, per UNIFIED-LANDING-TRUTH.md) */
@@ -1446,6 +1478,9 @@
   font-weight: 600;
   line-height: 1.25;
   text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   cursor: pointer;
 }
 
@@ -1729,7 +1764,16 @@
   .pl-deploy-agent {
     display: none;
   }
+}
 
+@media (max-width: 767px) {
+  .pl-shell[data-ui] {
+    max-height: 960px;
+    overflow-y: auto;
+  }
+}
+
+@container (max-width: 639px) {
   /* Below 640 px swap the 2880 px chart still for the crisp SVG Kystverket fairway schematic
      so text stays >= 12 px and check-rasters never sees a shrunk desktop screenshot. */
   .pl-voyage-chart-raster {

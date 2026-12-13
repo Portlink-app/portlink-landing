@@ -204,33 +204,37 @@ export default function PlatformVoyageSurface({
           <div className="pl-voyage-legs">
             {VOYAGE_LEGS.map((leg) => {
               const isSelected = leg.id === activeLeg.id
+              const selectLeg = () =>
+                setProgressNm(
+                  Math.min(
+                    VOYAGE_TOTAL_NM,
+                    Math.round((leg.cumulativeStartNm + leg.distanceNm * 0.6) * 2) / 2,
+                  ),
+                )
               return (
-                <button
+                <div
                   key={leg.id}
-                  type="button"
                   className="pl-leg-btn"
-                  aria-pressed={isSelected}
-                  onClick={() =>
-                    setProgressNm(
-                      Math.min(
-                        VOYAGE_TOTAL_NM,
-                        Math.round((leg.cumulativeStartNm + leg.distanceNm * 0.6) * 2) / 2,
-                      ),
-                    )
-                  }
+                  data-selected={isSelected ? 'true' : undefined}
+                  onClick={selectLeg}
                 >
                   <span className="pl-leg-idx">{leg.index}</span>
                   <span className="pl-leg-main">
-                    <strong>
+                    <button
+                      type="button"
+                      className="pl-row-select-btn"
+                      aria-pressed={isSelected}
+                      onClick={selectLeg}
+                    >
                       {leg.from} to {leg.to}
-                    </strong>
+                    </button>
                     <span>{leg.window}</span>
                   </span>
                   <span className="pl-leg-metrics">
                     <strong>{formatNm(leg.distanceNm)} NM</strong>
                     <span>{leg.speedKn}</span>
                   </span>
-                </button>
+                </div>
               )
             })}
           </div>

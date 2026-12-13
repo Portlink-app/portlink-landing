@@ -104,15 +104,21 @@ export default function PlatformDeploymentSurface({
           {visibleRows.map((call) => {
             const isSelected = call.id === selected.id
             return (
-              <button
+              <div
                 key={call.id}
-                type="button"
                 className="pl-deploy-row"
                 data-selected={isSelected ? 'true' : undefined}
                 onClick={() => setSelectedId(call.id)}
               >
                 <div>
-                  <div className="pl-item-title">{call.vessel}</div>
+                  <button
+                    type="button"
+                    className="pl-row-select-btn"
+                    aria-pressed={isSelected}
+                    onClick={() => setSelectedId(call.id)}
+                  >
+                    {call.vessel}
+                  </button>
                   <div className="pl-item-sub pl-mono">
                     {call.date} · {call.window}
                   </div>
@@ -129,7 +135,7 @@ export default function PlatformDeploymentSurface({
                 <span className="pl-item-title pl-mono" style={{ textAlign: 'right' }}>
                   {call.pda}
                 </span>
-              </button>
+              </div>
             )
           })}
         </div>

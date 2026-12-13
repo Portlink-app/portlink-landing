@@ -114,16 +114,20 @@ export default function PlatformReadinessSurface({
                 {checklistRows.map((item) => {
                   const isSelected = item.id === selected.id
                   return (
-                    <button
+                    <div
                       key={item.id}
-                      type="button"
                       className="pl-checklist-row"
                       data-selected={isSelected ? 'true' : undefined}
                       onClick={() => setSelectedId(item.id)}
                     >
-                      <span className="pl-item-title">
+                      <button
+                        type="button"
+                        className="pl-row-select-btn"
+                        aria-pressed={isSelected}
+                        onClick={() => setSelectedId(item.id)}
+                      >
                         {item.step}. {item.label}
-                      </span>
+                      </button>
                       <span className="pl-item-sub pl-checklist-owner">
                         {item.owner === 'line' ? (
                           <VisitorName fallback={item.ownerLabel} />
@@ -136,7 +140,7 @@ export default function PlatformReadinessSurface({
                       <span className="pl-checklist-status">
                         <span className={`pls-chip pls-chip--${item.tone}`}>{item.status}</span>
                       </span>
-                    </button>
+                    </div>
                   )
                 })}
               </div>

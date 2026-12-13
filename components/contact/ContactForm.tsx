@@ -461,6 +461,15 @@ export default function ContactForm({
         ...(vertical ? { vertical } : {}),
         ...readFirstPartyUtms(),
       }
+      const isPreviewHost =
+        typeof window !== 'undefined' &&
+        (window.location.hostname === '127.0.0.1' ||
+          window.location.hostname === 'localhost' ||
+          window.location.hostname.endsWith('.ts.net'))
+      if (isPreviewHost) {
+        go('done', 1)
+        return
+      }
       const res = await fetch('/api/access', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -514,11 +523,11 @@ export default function ContactForm({
               {buildIntent ? 'We got it.' : 'We got your request.'}
             </h3>
             <p style={{ fontSize: 16, color: 'var(--text-secondary)', lineHeight: 1.65, marginBottom: 8 }}>
-              We have sent a confirmation to{' '}
+              Your walkthrough request has been recorded for{' '}
               <strong style={{ color: 'var(--text-primary)' }}>{data.email}</strong>.{' '}
-              {walkthrough ? 'The team will follow up to arrange a walkthrough.' : buildIntent
+              {walkthrough ? 'This is a request, not an automatic calendar booking. The Portlink team will reply within one business day with proposed times.' : buildIntent
                 ? 'You will get a written reply within 48 hours from the person who will be your contact.'
-                : 'Within 48 hours you get proposed times for a walkthrough on your own operation.'}
+                : 'Within one business day you get proposed times for a walkthrough on your own operation.'}
             </p>
             <p style={{ fontSize: 14, color: 'var(--text-muted)', lineHeight: 1.55 }}>
               Check your spam folder if you do not see it.
@@ -729,11 +738,11 @@ export default function ContactForm({
                   transition={stepTransition}
                   onSubmit={handleSubmit}
                 >
-                  <h3 ref={headingRef} tabIndex={-1} style={stepHeading}>{buildIntent ? 'What do you need built?' : 'Your operation'}</h3>
+                  <h3 ref={headingRef} tabIndex={-1} style={stepHeading}>{buildIntent ? 'What do you need built?' : 'Optional context for your walkthrough'}</h3>
                   <p style={stepLede}>
-                    {walkthrough ? 'Tell us about the work you would like to explore.' : buildIntent
+                    {walkthrough ? 'Every field below is optional. Add what helps us prepare, or send your request directly.' : buildIntent
                       ? 'The more concrete this is, the more useful our first reply will be.'
-                      : 'So we can spend the walkthrough on your own operation.'}
+                      : 'Every field below is optional so you can send your request immediately.'}
                   </p>
 
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
@@ -769,51 +778,51 @@ export default function ContactForm({
                     ) : (
                       <>
                         {data.role === 'Cruise Line' && <>
-                          <Field id={fid('fleetSize')} label="Number of vessels in your fleet" type="number" required
+                          <Field id={fid('fleetSize')} label="Number of vessels in your fleet" type="number" optional
                             placeholder="e.g. 12" value={data.fleetSize} onChange={(v) => set('fleetSize', v)} />
-                          <SelectField id={fid('portCallsPerYear')} label="Estimated port calls per year" required
+                          <SelectField id={fid('portCallsPerYear')} label="Estimated port calls per year" optional
                             value={data.portCallsPerYear} onChange={(v) => set('portCallsPerYear', v)}
                             options={['< 100', '100-500', '500-2,000', '2,000-10,000', '10,000+']} />
                           <Field id={fid('keyPorts')} label="Key ports of call" optional
                             placeholder="e.g. Barcelona, Miami, Piraeus, Southampton"
                             value={data.keyPorts} onChange={(v) => set('keyPorts', v)} />
-                          <SelectField id={fid('currentPdaTool')} label="How do you currently manage PDAs?" required
+                          <SelectField id={fid('currentPdaTool')} label="How do you currently manage PDAs?" optional
                             value={data.currentPdaTool} onChange={(v) => set('currentPdaTool', v)}
                             options={['Email + spreadsheets', 'Internal system', 'Third-party software', 'Port agent manages it', 'No formal process']} />
                         </>}
 
                         {data.role === 'Port or Terminal' && <>
-                          <SelectField id={fid('cruiseCallsPerYear')} label="Cruise calls per year" required
+                          <SelectField id={fid('cruiseCallsPerYear')} label="Cruise calls per year" optional
                             value={data.cruiseCallsPerYear} onChange={(v) => set('cruiseCallsPerYear', v)}
                             options={['Under 50', '50 to 200', '200 to 500', '500 and above']} />
                           <Field id={fid('berths')} label="Berths" optional
                             placeholder="e.g. 3 cruise berths"
                             value={data.berths} onChange={(v) => set('berths', v)} />
-                          <SelectField id={fid('currentSystem')} label="What runs it today?" required
+                          <SelectField id={fid('currentSystem')} label="What runs it today?" optional
                             value={data.currentSystem} onChange={(v) => set('currentSystem', v)}
                             options={['Email and spreadsheets', 'A port community system', 'An internal system', 'Something else']} />
                         </>}
 
                         {data.role === 'Port Agent' && <>
-                          <Field id={fid('portsOperated')} label="Ports you operate in" required
+                          <Field id={fid('portsOperated')} label="Ports you operate in" optional
                             placeholder="e.g. Rotterdam, Hamburg, Antwerp"
                             value={data.portsOperated} onChange={(v) => set('portsOperated', v)} />
-                          <SelectField id={fid('cruiseLinesServed')} label="Cruise lines you currently serve" required
+                          <SelectField id={fid('cruiseLinesServed')} label="Cruise lines you currently serve" optional
                             value={data.cruiseLinesServed} onChange={(v) => set('cruiseLinesServed', v)}
                             options={['1-3', '4-10', '11-25', '25+']} />
-                          <SelectField id={fid('agentSoftware')} label="Current tools for managing port calls" required
+                          <SelectField id={fid('agentSoftware')} label="Current tools for managing port calls" optional
                             value={data.agentSoftware} onChange={(v) => set('agentSoftware', v)}
                             options={['Email only', 'Spreadsheets', 'Casper / Mespas', 'Custom/internal system', 'Other']} />
                         </>}
 
                         {data.role === 'Tour Operator' && <>
-                          <Field id={fid('destinationsCount')} label="Number of cruise port destinations you cover" type="number" required
+                          <Field id={fid('destinationsCount')} label="Number of cruise port destinations you cover" type="number" optional
                             placeholder="e.g. 18"
                             value={data.destinationsCount} onChange={(v) => set('destinationsCount', v)} />
-                          <SelectField id={fid('groupSizeTypical')} label="Typical group size per excursion" required
+                          <SelectField id={fid('groupSizeTypical')} label="Typical group size per excursion" optional
                             value={data.groupSizeTypical} onChange={(v) => set('groupSizeTypical', v)}
                             options={['1-15 pax', '16-40 pax', '41-100 pax', '100+ pax', 'Varies widely']} />
-                          <SelectField id={fid('bookingLeadTime')} label="How far in advance do you receive bookings?" required
+                          <SelectField id={fid('bookingLeadTime')} label="How far in advance do you receive bookings?" optional
                             value={data.bookingLeadTime} onChange={(v) => set('bookingLeadTime', v)}
                             options={['Days before arrival', '1-4 weeks', '1-3 months', '3+ months']} />
                           <Field id={fid('keyPortsTour')} label="Key ports or regions" optional

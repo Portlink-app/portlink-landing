@@ -90,9 +90,12 @@ export default function WheelhouseTimelineSurface({
                             className="wh-tl-pill"
                             data-tone={tone}
                             data-selected={card.id === selected.id ? 'true' : undefined}
+                            title={`${card.title} (${card.owner}, due ${card.due})`}
+                            aria-label={`${card.title}. Owner ${card.owner}, due ${card.due}`}
                             onClick={() => setSelectedId(card.id)}
+                            onFocus={() => setSelectedId(card.id)}
                           >
-                            {card.title}
+                            {card.title.split(' · ')[0]}
                           </button>
                         )
                       })}

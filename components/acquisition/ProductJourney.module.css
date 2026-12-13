@@ -630,15 +630,18 @@
 }
 
 .departureTab {
-  display: grid;
-  gap: 4px;
-  min-height: 64px;
-  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 12px;
   border: 1px solid var(--ds-border-1, #d6d9de);
   border-radius: 8px;
   background: var(--ds-surface-2, #f7f8fa);
   color: var(--ds-text-1, #111418);
   text-align: left;
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -839,16 +842,18 @@
 }
 
 .optionBtn {
-  display: grid;
-  gap: 4px;
-  min-height: 56px;
-  padding: 12px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 12px;
   border: 1px solid var(--ds-border-1, #d6d9de);
   border-radius: 8px;
   background: var(--ds-surface-2, #f7f8fa);
   color: var(--ds-text-1, #111418);
   text-align: left;
   font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
 }
 

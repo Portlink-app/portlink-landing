@@ -125,15 +125,14 @@ export default function EmbarkDepartureStudio({
               type="button"
               className={`${styles.departureTab} ${active ? styles.departureTabActive : ''}`}
               aria-pressed={active}
+              aria-label={`${dep.time} ${depBooked}/${depVessel.capacity} ${dep.title}`}
+              title={dep.title}
               onClick={() => setDepartureId(dep.id)}
             >
-              <span className={styles.departureTabTop}>
-                <strong className="pp-mono">{dep.time}</strong>
-                <span className={`${styles.miniTag} ${depOver ? styles.miniTagWarn : styles.miniTagOk}`}>
-                  {depBooked}/{depVessel.capacity}
-                </span>
+              <strong className="pp-mono">{dep.time}</strong>
+              <span className={`${styles.miniTag} ${depOver ? styles.miniTagWarn : styles.miniTagOk}`}>
+                {depBooked}/{depVessel.capacity}
               </span>
-              <span className={styles.departureTabTitle}>{dep.title}</span>
             </button>
           )
         })}
@@ -230,10 +229,10 @@ export default function EmbarkDepartureStudio({
                     type="button"
                     className={`${styles.optionBtn} ${selected ? styles.optionBtnActive : ''}`}
                     aria-pressed={selected}
+                    title={v.note}
                     onClick={() => handleSelectVessel(v.id)}
                   >
-                    <strong>{v.name}</strong>
-                    <span>{v.note}</span>
+                    {v.name}
                   </button>
                 )
               })}
@@ -254,10 +253,10 @@ export default function EmbarkDepartureStudio({
                     type="button"
                     className={`${styles.optionBtn} ${selected ? styles.optionBtnActive : ''}`}
                     aria-pressed={selected}
+                    title={`${g.name} (${g.langs.join(' / ')})`}
                     onClick={() => handleSelectGuide(g.id)}
                   >
-                    <strong>{g.name}</strong>
-                    <span className="pp-mono">{g.langs.join(' / ')}</span>
+                    {g.name}
                   </button>
                 )
               })}

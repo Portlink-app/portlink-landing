@@ -3,7 +3,12 @@ import SeatradeShell from '@/components/seatrade/Shell'
 import { DRAW, EVENT, PRIZE_NAME, REFERRAL_CAP, SAME_DOMAIN_CAP } from '@/lib/seatrade/config'
 import { robotsFor } from '@/lib/routes'
 
-export const metadata = { robots: robotsFor('/seatrade/terms/'), title: 'Draw terms · Seatrade Med · Portlink', description: `Terms of the Portlink Seatrade Cruise Med 2026 draw for ${PRIZE_NAME}.` }
+export const metadata = {
+  robots: robotsFor('/seatrade/terms/'),
+  alternates: { canonical: 'https://portlink.app/seatrade/terms/' },
+  title: 'Draw terms · Seatrade Med · Portlink',
+  description: `Terms of the Portlink Seatrade Cruise Med 2026 draw for ${PRIZE_NAME}.`,
+}
 
 const h: React.CSSProperties = { fontSize: '1.05rem', fontWeight: 700, margin: 'var(--pl-space-6) 0 6px' }
 const p: React.CSSProperties = { margin: '0 0 10px', color: 'var(--text-secondary)', lineHeight: 1.65, fontSize: 'var(--pl-text-14)' }

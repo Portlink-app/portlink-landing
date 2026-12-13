@@ -135,16 +135,18 @@ export default function Scorecard() {
       else if (code) setSource('referral')
       if (code) setRef(code)
     })
-    if (code) {
-      fetch(`/api/seatrade/ref/?c=${code}`)
+    if (!isPreviewHost()) {
+      if (code && drawIsOpen()) {
+        fetch(`/api/seatrade/ref/?c=${code}`)
+          .then(r => (r.ok ? r.json() : null))
+          .then((d: { ok: boolean; firstName?: string } | null) => { if (d?.ok && d.firstName) setInvitedBy(d.firstName) })
+          .catch(() => {})
+      }
+      fetch('/api/seatrade/stats/')
         .then(r => (r.ok ? r.json() : null))
-        .then((d: { ok: boolean; firstName?: string } | null) => { if (d?.ok && d.firstName) setInvitedBy(d.firstName) })
+        .then((s: LiveStats | null) => { if (s) setStats({ n: s.n, avg: s.avg, emailShare: s.emailShare, topEntries: s.topEntries }) })
         .catch(() => {})
     }
-    fetch('/api/seatrade/stats/')
-      .then(r => (r.ok ? r.json() : null))
-      .then((s: LiveStats | null) => { if (s) setStats({ n: s.n, avg: s.avg, emailShare: s.emailShare, topEntries: s.topEntries }) })
-      .catch(() => {})
   }, [])
 
   const question = QUESTIONS[index]

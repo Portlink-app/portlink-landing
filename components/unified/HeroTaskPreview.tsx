@@ -7,17 +7,14 @@ import './hero-task-preview.css'
 
 type ProductPreviewKind = 'platform' | 'embark' | 'wheelhouse'
 
+const identityHref = (p: string) => p
+
 export default function HeroTaskPreview({
   product,
-  localePrefix = '',
 }: {
   product: ProductPreviewKind
-  localePrefix?: string
 }) {
-  if (localePrefix) return null
-  const href = (p: string) => (localePrefix ? `${localePrefix}${p}` : p)
-
-  if (product === 'platform') return <PlatformHeroCard href={href} />
-  if (product === 'embark') return <EmbarkHeroCard href={href} />
-  return <WheelhouseHeroCard href={href} />
+  if (product === 'platform') return <PlatformHeroCard href={identityHref} />
+  if (product === 'embark') return <EmbarkHeroCard href={identityHref} />
+  return <WheelhouseHeroCard href={identityHref} />
 }

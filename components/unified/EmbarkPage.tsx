@@ -16,7 +16,6 @@ export default function EmbarkPage() {
   const t = getServerTranslator('embark', locale)
   const tNav = getServerTranslator('nav', locale)
   const lHref = (href: string) => localizeHref(href, locale)
-  const localePrefix = locale === DEFAULT_LOCALE ? '' : `/${locale}`
 
   const quickTourTypes = [
     { label: t('quickRib'), href: lHref('/embark/for/rib-boat-tours/') },
@@ -27,7 +26,7 @@ export default function EmbarkPage() {
   ] as const
 
   return <UnifiedShell>
-    <div id="overview"><Hero product="embark" title={t('heroTitle')} description={t('heroDesc')} explore={{ href: '#dispatch', label: t('heroExplore') }} aside={<HeroTaskPreview product="embark" localePrefix={localePrefix} />}>
+    <div id="overview"><Hero product="embark" title={t('heroTitle')} description={t('heroDesc')} explore={{ href: '#dispatch', label: t('heroExplore') }} aside={locale === DEFAULT_LOCALE ? <HeroTaskPreview product="embark" /> : undefined}>
       <CameraStage liveSurface="embark-departures" caption={t('stageCaption')} steps={[
         { title: t('step1Title'), body: t('step1Body'), region: { x: 0.24, y: 0.21, w: 0.42, h: 0.19 } },
         { title: t('step2Title'), body: t('step2Body'), region: { x: 0.495, y: 0.21, w: 0.245, h: 0.19 } },

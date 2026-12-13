@@ -24,10 +24,9 @@ export default function WheelhousePage() {
   const t = getServerTranslator('wheelhouse', locale)
   const tHome = getServerTranslator('home', locale)
   const lHref = (href: string) => localizeHref(href, locale)
-  const localePrefix = locale === DEFAULT_LOCALE ? '' : `/${locale}`
 
   return <UnifiedShell>
-    <Hero product="wheelhouse" title={t('heroTitle')} description={t('heroDesc')} explore={{ href: '#views', label: t('heroExplore') }} aside={<HeroTaskPreview product="wheelhouse" localePrefix={localePrefix} />}>
+    <Hero product="wheelhouse" title={t('heroTitle')} description={t('heroDesc')} explore={{ href: '#views', label: t('heroExplore') }} aside={locale === DEFAULT_LOCALE ? <HeroTaskPreview product="wheelhouse" /> : undefined}>
       <CameraStage liveSurface="wheelhouse-board" caption="Wheelhouse port operations board. Live interactive preview." steps={[
         { title: t('step1Title'), body: t('step1Body'), region: { x: 0.18, y: 0.16, w: 0.55, h: 0.14 } },
         { title: t('step2Title'), body: t('step2Body'), region: { x: 0.19, y: 0.3, w: 0.41, h: 0.56 } },

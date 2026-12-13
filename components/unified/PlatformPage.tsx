@@ -12,10 +12,9 @@ import { DEFAULT_LOCALE } from '@/lib/i18n/locales'
 export default function PlatformPage() {
   const locale = getActiveLocale()
   const t = getServerTranslator('platform', locale)
-  const localePrefix = locale === DEFAULT_LOCALE ? '' : `/${locale}`
 
   return <UnifiedShell>
-    <div id="overview"><Hero product="platform" title={t('heroTitle')} description={t('heroDesc')} explore={{ href: '#workspace', label: t('heroExplore') }} aside={<HeroTaskPreview product="platform" localePrefix={localePrefix} />}>
+    <div id="overview"><Hero product="platform" title={t('heroTitle')} description={t('heroDesc')} explore={{ href: '#workspace', label: t('heroExplore') }} aside={locale === DEFAULT_LOCALE ? <HeroTaskPreview product="platform" /> : undefined}>
       <CameraStage liveSurface="platform-readiness" caption="Portlink Platform port-call readiness. Live interactive preview." steps={[
         { title: t('step1Title'), body: t('step1Body'), region: { x: 0.184, y: 0.155, w: 0.304, h: 0.195 } },
         { title: t('step2Title'), body: t('step2Body'), region: { x: 0.184, y: 0.36, w: 0.478, h: 0.625 } },

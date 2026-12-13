@@ -73,7 +73,7 @@ export default function InlineBrandBar({
           aria-expanded={false}
           onClick={() => setExpanded(true)}
         >
-          {t('brandYourCompany')}
+          {t('brandSeeWithYourBrand')}
         </button>
       </div>
     )

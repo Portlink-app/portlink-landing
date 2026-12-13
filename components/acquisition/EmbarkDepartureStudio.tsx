@@ -125,8 +125,7 @@ export default function EmbarkDepartureStudio({
               type="button"
               className={`${styles.departureTab} ${active ? styles.departureTabActive : ''}`}
               aria-pressed={active}
-              aria-label={`${dep.time} ${depBooked}/${depVessel.capacity} ${dep.title}`}
-              title={dep.title}
+              title={`${dep.time} ${dep.title} (${depBooked}/${depVessel.capacity})`}
               onClick={() => setDepartureId(dep.id)}
             >
               <strong className="pp-mono">{dep.time}</strong>

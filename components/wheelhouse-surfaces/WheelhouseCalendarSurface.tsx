@@ -70,7 +70,7 @@ export default function WheelhouseCalendarSurface({
               data-outside={cell.outsideMonth ? 'true' : undefined}
               data-today={cell.isToday ? 'true' : undefined}
               data-selected={cell.iso === selectedDay.iso ? 'true' : undefined}
-              aria-label={`${formatIsoDate(cell.iso)}: ${cell.events.length} scheduled items`}
+              title={`${formatIsoDate(cell.iso)}: ${cell.events.length} scheduled items`}
               onClick={() => setSelectedIso(cell.iso)}
             >
               <span className="wh-cal-daynum">{cell.dayNum}</span>

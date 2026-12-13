@@ -655,7 +655,7 @@
   background: var(--ds-surface-3);
   font-size: 12px;
   font-weight: 600;
-  color: var(--ds-text-3);
+  color: var(--ds-text-1);
 }
 
 .pl-checklist-rows {

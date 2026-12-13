@@ -8,6 +8,7 @@ import OpenQuestions from '@/components/seatrade/OpenQuestions'
 import { PrizeChip } from '@/components/seatrade/PrizeImage'
 import ShareBox from '@/components/seatrade/ShareBox'
 import { DRAW, PRIZE_NAME, REFERRAL_CAP, TERMS_PATH, drawIsOpen } from '@/lib/seatrade/config'
+import { isPreviewHost } from '@/lib/preview'
 import { cleanCode, workEmailProblem } from '@/lib/seatrade/eligibility'
 import {
   QUESTIONS, ROLE_LINES, isComplete, score,
@@ -175,6 +176,24 @@ export default function Scorecard() {
     setSubmitting(true)
     setError('')
     try {
+      if (isPreviewHost() && local) {
+        setResponse({
+          ok: true,
+          score: local.score,
+          band: local.band,
+          findings: local.findings,
+          stats: stats ?? { n: 0, avg: null, emailShare: null },
+          isNew: true,
+          verified: true,
+          referralCode: null,
+          referralUrl: null,
+          notesToken: null,
+          invitedBy: null,
+        })
+        setPhase('sent')
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+        return
+      }
       const res = await fetch('/api/seatrade/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -197,7 +216,7 @@ export default function Scorecard() {
   if (phase === 'quiz') {
     return (
       <section aria-labelledby="sc-title">
-        {ref && (
+        {drawIsOpen() && ref && (
           <div style={{ background: 'var(--brand-faint)', border: '1px solid var(--brand)', borderRadius: 'var(--ds-radius-lg)', padding: '10px 14px', marginBottom: 'var(--ds-gap-4)', fontSize: 'var(--pl-text-14)', color: 'var(--text-primary)' }}>
             {invitedBy ? <><strong>{invitedBy}</strong> invited you to score your port calls.</> : <>You came through an invitation link.</>} Confirm your work email after scoring and you are both in the draw.
           </div>
@@ -405,12 +424,22 @@ export default function Scorecard() {
             {response.verified ? <Check size={28} /> : <MailCheck size={28} />}
           </span>
           <h1 id="sent-title" style={{ fontSize: 'clamp(1.5rem, 6vw, 2rem)', fontWeight: 700, margin: '0 0 8px', lineHeight: 1.15 }}>
-            {response.verified ? 'Sent. Your entry is active.' : 'One more tap, in your inbox'}
+            {isPreviewHost()
+              ? 'Preview scorecard simulated.'
+              : !drawIsOpen()
+                ? 'Your scorecard is on its way.'
+                : response.verified
+                  ? 'Sent. Your entry is active.'
+                  : 'One more tap, in your inbox'}
           </h1>
           <p style={{ color: 'var(--text-secondary)', lineHeight: 1.6, margin: '0 0 var(--pl-space-5)', fontSize: 'var(--ds-text-body)' }}>
-            {response.verified
-              ? <>Your scorecard is on its way to {email}.</>
-              : <>Your scorecard is on its way to <strong style={{ color: 'var(--text-primary)' }}>{email}</strong>. Open it and press <strong style={{ color: 'var(--text-primary)' }}>Confirm my email</strong> to activate your entry in the draw for {PRIZE_NAME}. If it is not there in a minute, check spam and look for pilot@portlink.app.</>}
+            {isPreviewHost()
+              ? <>Preview mode: simulated submission only for <strong style={{ color: 'var(--text-primary)' }}>{email}</strong>. No email was sent and no lead was stored.</>
+              : !drawIsOpen()
+                ? <>Your scorecard is on its way to <strong style={{ color: 'var(--text-primary)' }}>{email}</strong>. The Seatrade Cruise Med 2026 prize draw closed on {DRAW.closesLabel}.</>
+                : response.verified
+                  ? <>Your scorecard is on its way to {email}.</>
+                  : <>Your scorecard is on its way to <strong style={{ color: 'var(--text-primary)' }}>{email}</strong>. Open it and press <strong style={{ color: 'var(--text-primary)' }}>Confirm my email</strong> to activate your entry in the draw for {PRIZE_NAME}. If it is not there in a minute, check spam and look for pilot@portlink.app.</>}
           </p>
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, margin: '0 0 var(--pl-space-5)' }}>
@@ -429,7 +458,7 @@ export default function Scorecard() {
           <p style={{ fontSize: 'var(--pl-text-14)', color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0, textAlign: 'left' }}>{roleLine}</p>
         </motion.div>
 
-        {response.referralCode && response.referralUrl && (
+        {drawIsOpen() && response.referralCode && response.referralUrl && (
           <>
             <p style={{ fontSize: 'var(--pl-text-14)', color: 'var(--text-secondary)', lineHeight: 1.55, margin: '0 0 10px' }}>
               <strong style={{ color: 'var(--text-primary)' }}>More entries:</strong> every colleague or partner who scores their port calls through your link and confirms their work email adds one, up to {REFERRAL_CAP}. Entries close {DRAW.closesLabel}.
@@ -444,7 +473,9 @@ export default function Scorecard() {
           <Link href="/seatrade/report/" style={{ ...primaryButton, textDecoration: 'none' }}>See the live benchmark <ArrowRight size={16} /></Link>
         </div>
         <p style={{ fontSize: 'var(--ds-text-xs)', color: 'var(--text-muted)', margin: '14px 0 0', lineHeight: 1.5, textAlign: 'center' }}>
-          Your personal entries link is in the email we just sent. Want to see Portlink on one of your own port calls? Reply to the email and we will find you at the terminal.
+          {drawIsOpen()
+            ? 'Your personal entries link is in the email we just sent. Want to see Portlink on one of your own port calls? Reply to the email and we will find you at the terminal.'
+            : 'The Seatrade Cruise Med 2026 prize draw closed on 17 October 2026. Want to see Portlink on one of your own port calls? Request a walkthrough at portlink.app.'}
         </p>
       </section>
     )

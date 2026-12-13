@@ -55,7 +55,7 @@ export default function PlatformReadinessSurface({
       activeTab={tab}
       onTabChange={(next) => setTab(next as 'checklist' | 'services')}
     >
-      <div className="pl-kpi-grid">
+      <div className="pl-kpi-grid" data-ui="">
         <div className="pl-kpi-card pl-region" data-region="readiness">
           <div className="pl-kpi-top">
             <span className="pl-kpi-label">Pre-arrival readiness</span>
@@ -94,7 +94,7 @@ export default function PlatformReadinessSurface({
       </div>
 
       <div className="pl-readiness-grid">
-        <div className="pl-card pl-region" data-region="checklist">
+        <div className="pl-card pl-region" data-region="checklist" data-ui="">
           {tab === 'checklist' ? (
             <>
               <div className="pl-card-head">
@@ -198,7 +198,7 @@ export default function PlatformReadinessSurface({
         </div>
 
         {!compact && (
-          <div className="pl-card pl-region" data-region="stream">
+          <div className="pl-card pl-region" data-region="stream" data-ui="">
             <div className="pl-card-head">
               <span className="pl-card-title">Call activity stream</span>
               <span className="pl-card-meta">3 parties on one record</span>

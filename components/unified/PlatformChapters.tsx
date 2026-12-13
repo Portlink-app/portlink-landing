@@ -217,6 +217,7 @@ export function CostPilotChapter() {
 export function PlatformContextChapter() {
   const locale = getActiveLocale()
   const t = getServerTranslator('platform', locale)
+  const tHome = getServerTranslator('home', locale)
 
   return (
     <ContextualGallery
@@ -237,13 +238,13 @@ export function PlatformContextChapter() {
         },
         {
           id: 'agent-gangway-ots',
-          role: 'Port agent at the gangway',
-          caption: 'Signed departure reports and service confirmations recorded straight on the shared call.',
+          role: tHome('galleryItem2Role'),
+          caption: tHome('galleryItem2Caption'),
         },
         {
           id: 'agent-harbour-env',
-          role: 'Harbour and berth operations',
-          caption: 'Berth allocation, pilotage, towage and quay services coordinated on one live schedule.',
+          role: tHome('galleryItem1Role'),
+          caption: tHome('galleryItem1Caption'),
         },
       ]}
     />

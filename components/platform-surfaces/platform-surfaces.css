@@ -31,7 +31,7 @@
   min-width: 0;
   background: var(--ds-canvas);
   color: var(--ds-text-1);
-  border: 1px solid var(--ds-border-1);
+  border: 0;
   border-radius: 12px;
   overflow: hidden;
   font-family: var(--landing-font-sans);
@@ -645,7 +645,7 @@
 .pl-checklist-head,
 .pl-checklist-row {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1.45fr) auto auto;
+  grid-template-columns: minmax(196px, 1.9fr) minmax(0, 0.9fr) minmax(0, 1.2fr) auto auto;
   gap: 8px 12px;
   align-items: center;
   padding: 12px 16px;
@@ -1764,16 +1764,7 @@
   .pl-deploy-agent {
     display: none;
   }
-}
 
-@media (max-width: 767px) {
-  .pl-shell[data-ui] {
-    max-height: 960px;
-    overflow-y: auto;
-  }
-}
-
-@container (max-width: 639px) {
   /* Below 640 px swap the 2880 px chart still for the crisp SVG Kystverket fairway schematic
      so text stays >= 12 px and check-rasters never sees a shrunk desktop screenshot. */
   .pl-voyage-chart-raster {

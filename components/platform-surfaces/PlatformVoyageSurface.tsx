@@ -73,7 +73,7 @@ export default function PlatformVoyageSurface({
       compact={compact}
       testId="platform-voyage-surface"
     >
-      <div className="pl-voyage-toolbar">
+      <div className="pl-voyage-toolbar" data-ui="">
         <div className="pl-btn-group" role="group" aria-label="Chart lighting mode">
           {(
             [
@@ -109,7 +109,7 @@ export default function PlatformVoyageSurface({
         </div>
       </div>
 
-      <div className="pl-voyage-grid">
+      <div className="pl-voyage-grid" data-ui="">
         <div className="pl-voyage-chart-card">
           <div className="pl-voyage-hud">
             <strong>

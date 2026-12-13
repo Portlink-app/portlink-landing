@@ -59,7 +59,7 @@ export default function PlatformDeploymentSurface({
       }
     >
       {!compact && (
-        <div className="pl-kpi-grid pl-kpi-grid--4">
+        <div className="pl-kpi-grid pl-kpi-grid--4" data-ui="">
           <div className="pl-kpi-card">
             <span className="pl-kpi-label">Season calls assigned</span>
             <span className="pl-kpi-value">42 / 42</span>
@@ -83,7 +83,7 @@ export default function PlatformDeploymentSurface({
         </div>
       )}
 
-      <div className="pl-card">
+      <div className="pl-card" data-ui="">
         <div className="pl-card-head">
           <span className="pl-card-title">Upcoming August 2026 fleet calls</span>
           <span className="pl-card-meta">

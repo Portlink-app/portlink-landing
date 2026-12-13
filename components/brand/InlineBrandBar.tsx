@@ -66,14 +66,14 @@ export default function InlineBrandBar({
         aria-label={resolvedLabel}
         data-testid="inline-brand-bar"
       >
-        <p className="ib-collapsed-note">Viewing sample Portlink data. Want to see your own company name and brand colour?</p>
+        <span className="ib-collapsed-note">{resolvedLabel}</span>
         <button
           type="button"
           className="ib-toggle-btn"
           aria-expanded={false}
           onClick={() => setExpanded(true)}
         >
-          Preview with my brand
+          {t('brandYourCompany')}
         </button>
       </div>
     )

@@ -28,6 +28,8 @@ export const EN_OVERRIDES: Partial<{ [K in keyof LocaleMessages]: Partial<Locale
     heroTitle: 'Plan port calls and run tours',
     heroLead:
       'Cruise lines, port agents and tour operators follow the same call, from berth planning to guest check-in.',
+    explorePlatform: 'Explore a port call',
+    exploreEmbark: 'Explore tour bookings',
     routerMaritimeTitle: 'Cruise lines, port agents and DMCs',
     routerMaritimeBody:
       'Keep port-call readiness, services, PDA estimates and linked operational tasks on one shared record.',

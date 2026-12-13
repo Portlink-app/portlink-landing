@@ -183,6 +183,7 @@ export function HelpGuidesChapter() {
 export function EmbarkContextChapter() {
   const locale = getActiveLocale()
   const t = getServerTranslator('embark', locale)
+  const tHome = getServerTranslator('home', locale)
 
   return (
     <ContextualGallery
@@ -202,13 +203,13 @@ export function EmbarkContextChapter() {
         },
         {
           id: 'embark-skipper-env',
-          role: 'Boat and RIB departures',
-          caption: 'Live manifests, vessel capacity and boarding lists stay connected from booking to pier.',
+          role: tHome('galleryItem4Role'),
+          caption: tHome('galleryItem4Caption'),
         },
         {
           id: 'embark-guides-env',
-          role: 'Small-group and land tours',
-          caption: 'Kayak, floating sauna, walking and guided departures run on the same booking and check-in board.',
+          role: tHome('galleryItem3Role'),
+          caption: tHome('galleryItem3Caption'),
         },
       ]}
     />

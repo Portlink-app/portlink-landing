@@ -22,6 +22,7 @@ import { localizeHref } from '@/lib/i18n/routing'
 export default function WheelhousePage() {
   const locale = getActiveLocale()
   const t = getServerTranslator('wheelhouse', locale)
+  const tHome = getServerTranslator('home', locale)
   const lHref = (href: string) => localizeHref(href, locale)
   const localePrefix = locale === DEFAULT_LOCALE ? '' : `/${locale}`
 
@@ -81,13 +82,13 @@ export default function WheelhousePage() {
         },
         {
           id: 'platform-ops-ots',
-          role: 'Linked to live port calls',
-          caption: 'Open any berth or clearance task to see the vessel, call record and deadline behind it.',
+          role: tHome('galleryItem1Role'),
+          caption: tHome('galleryItem1Caption'),
         },
         {
           id: 'agent-gangway-ots',
-          role: 'Updated from the quay',
-          caption: 'Field updates and sign-offs stay tied to the same task owner and due date.',
+          role: tHome('galleryItem2Role'),
+          caption: tHome('galleryItem2Caption'),
         },
       ]}
     />

@@ -44,6 +44,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import { motion, AnimatePresence } from 'framer-motion'
 import { isRtlLocale } from '@/lib/i18n/locales'
 import { reportIdentity, send } from '@/lib/intel/client'
+import { isPreviewHost } from '@/lib/preview'
 import { useBrand } from '@/components/brand/useBrand'
 import { CheckCircle, ChevronRight, ChevronLeft, Hammer, Ship } from 'lucide-react'
 import {
@@ -388,6 +389,7 @@ export default function ContactForm({
   const [step, setStep] = useState<StepId>('who')
   const [dir, setDir] = useState(1)
   const [submitting, setSubmitting] = useState(false)
+  const [previewSimulated, setPreviewSimulated] = useState(false)
   const [submitError, setSubmitError] = useState('')
   const [emailHint, setEmailHint] = useState('')
   const headingRef = useRef<HTMLHeadingElement>(null)
@@ -461,12 +463,8 @@ export default function ContactForm({
         ...(vertical ? { vertical } : {}),
         ...readFirstPartyUtms(),
       }
-      const isPreviewHost =
-        typeof window !== 'undefined' &&
-        (window.location.hostname === '127.0.0.1' ||
-          window.location.hostname === 'localhost' ||
-          window.location.hostname.endsWith('.ts.net'))
-      if (isPreviewHost) {
+      if (isPreviewHost()) {
+        setPreviewSimulated(true)
         go('done', 1)
         return
       }
@@ -520,18 +518,27 @@ export default function ContactForm({
           >
             <CheckCircle size={52} color="var(--brand)" style={{ display: 'block', margin: '0 auto 20px' }} />
             <h3 ref={headingRef} tabIndex={-1} style={{ scrollMarginTop: 88, fontSize: 26, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 12 }}>
-              {buildIntent ? 'We got it.' : 'We got your request.'}
+              {previewSimulated ? 'Preview submission simulated.' : buildIntent ? 'We got it.' : 'We got your request.'}
             </h3>
-            <p style={{ fontSize: 16, color: 'var(--text-secondary)', lineHeight: 1.65, marginBottom: 8 }}>
-              Your walkthrough request has been recorded for{' '}
-              <strong style={{ color: 'var(--text-primary)' }}>{data.email}</strong>.{' '}
-              {walkthrough ? 'This is a request, not an automatic calendar booking. The Portlink team will reply within one business day with proposed times.' : buildIntent
-                ? 'You will get a written reply within 48 hours from the person who will be your contact.'
-                : 'Within one business day you get proposed times for a walkthrough on your own operation.'}
-            </p>
-            <p style={{ fontSize: 14, color: 'var(--text-muted)', lineHeight: 1.55 }}>
-              Check your spam folder if you do not see it.
-            </p>
+            {previewSimulated ? (
+              <p data-testid="preview-simulated-notice" style={{ fontSize: 16, color: 'var(--text-secondary)', lineHeight: 1.65, marginBottom: 8 }}>
+                Preview mode: simulated submission only for{' '}
+                <strong style={{ color: 'var(--text-primary)' }}>{data.email}</strong>. No email was sent and no request was recorded on portlink.app.
+              </p>
+            ) : (
+              <>
+                <p style={{ fontSize: 16, color: 'var(--text-secondary)', lineHeight: 1.65, marginBottom: 8 }}>
+                  Your walkthrough request has been recorded for{' '}
+                  <strong style={{ color: 'var(--text-primary)' }}>{data.email}</strong>.{' '}
+                  {walkthrough ? 'This is a request, not an automatic calendar booking. The Portlink team will reply within one business day with proposed times.' : buildIntent
+                    ? 'You will get a written reply within 48 hours from the person who will be your contact.'
+                    : 'Within one business day you get proposed times for a walkthrough on your own operation.'}
+                </p>
+                <p style={{ fontSize: 14, color: 'var(--text-muted)', lineHeight: 1.55 }}>
+                  Check your spam folder if you do not see it.
+                </p>
+              </>
+            )}
           </motion.div>
         ) : (
           <motion.div key="form">

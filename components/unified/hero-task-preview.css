@@ -202,11 +202,22 @@
 
 @media (max-width: 767px) {
   [data-unified] .htp-card {
-    padding: 16px;
-    gap: 12px;
+    padding: 12px;
+    gap: 8px;
   }
 
   [data-unified] .htp-metrics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 8px 12px;
+    gap: 8px;
+  }
+
+  [data-unified] .htp-metric-wide {
+    display: none;
+  }
+
+  [data-unified] .htp-row {
+    padding: 8px 12px;
+    gap: 8px;
   }
 }

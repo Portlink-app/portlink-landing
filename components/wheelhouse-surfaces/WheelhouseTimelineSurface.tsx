@@ -32,7 +32,7 @@ export default function WheelhouseTimelineSurface({
       compact={compact}
       testId="wheelhouse-timeline-surface"
     >
-      <div className="wh-subnav" aria-label="Wheelhouse views">
+      <div className="wh-subnav" data-ui="" aria-label="Wheelhouse views">
         {WHEELHOUSE_VIEW_TABS.map((view) => (
           <span
             key={view}
@@ -44,7 +44,7 @@ export default function WheelhouseTimelineSurface({
         ))}
       </div>
 
-      <div className="pl-card">
+      <div className="pl-card" data-ui="">
         <div className="pl-card-head">
           <span className="pl-card-title">Tasks by lane &amp; target week</span>
           <span className="pl-card-meta">Point schedule · 5 weeks</span>

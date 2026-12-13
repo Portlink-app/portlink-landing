@@ -111,7 +111,7 @@ export default function Home() {
             </div>
           </div>
         </div>
-        <HomeCallBridge />
+        {locale === 'en' && <HomeCallBridge />}
       </div>
     </section>
 

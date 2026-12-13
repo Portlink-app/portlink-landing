@@ -109,8 +109,8 @@ export default function Showreel() {
                       <p className="sr-lead">{lead}</p>
                       <div className="sr-actions">
                         <a href="#access" className="sr-primary" data-unified-primary>{tCommon('bookWalkthrough')}</a>
-                        <a href={localizeHref('/platform/', locale)} className="sr-secondary">Explore a port call</a>
-                        <a href={localizeHref('/embark/', locale)} className="sr-secondary">Explore tour bookings</a>
+                        <a href={localizeHref('/platform/', locale)} className="sr-secondary">{tHome('explorePlatform')}</a>
+                        <a href={localizeHref('/embark/', locale)} className="sr-secondary">{tHome('exploreEmbark')}</a>
                       </div>
                     </div>
                   </div>

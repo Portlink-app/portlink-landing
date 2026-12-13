@@ -242,10 +242,12 @@ html[data-motion="off"] [data-unified] .unified-products[open] .unified-products
   [data-unified] :where(section, div, span)[id] { scroll-margin-top: 88px; }
   [data-unified] .unified-cta-full { display: none; }
   [data-unified] .unified-cta-short { display: inline; }
-  [data-unified] .unified-hero { padding-block: 24px 48px; }
-  [data-unified] .unified-hero-copy .lead { margin-top: 24px; }
-  [data-unified] .unified-actions { gap: 16px; margin-top: 24px; }
-  [data-unified] .unified-hero-evidence { margin-top: 32px; }
+  [data-unified] .unified-hero { padding-block: 16px 32px; }
+  [data-unified] .unified-hero-product { margin-bottom: 12px; }
+  [data-unified] .unified-hero-top { row-gap: 16px; }
+  [data-unified] .unified-hero-copy .lead { margin-top: 12px; }
+  [data-unified] .unified-actions { gap: 8px 16px; margin-top: 16px; }
+  [data-unified] .unified-hero-evidence { margin-top: 24px; }
   [data-unified] .unified-evidence img { border-radius: var(--ds-radius-md); }
   [data-unified] .unified-footer { padding-block: 48px; }
   [data-unified] .unified-footer-grid > * { grid-column: span 2; }

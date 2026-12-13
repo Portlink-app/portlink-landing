@@ -5,6 +5,7 @@
  * and only when the visitor has switched on "Remember me" (lib/consent.ts calls ensureVid).
  */
 import { OPTOUT_COOKIE, UNTRACKED_PREFIXES, VID_COOKIE, VID_DAYS } from './config'
+import { isPreviewHost } from '@/lib/preview'
 
 const ENDPOINT = '/api/intel/v/'  // trailing slash: next.config trailingSlash would 308 the bare path
 
@@ -31,7 +32,7 @@ export function trackingRefused(): boolean {
 
 export function send(event: Record<string, unknown>) {
   try {
-    if (trackingRefused()) return
+    if (isPreviewHost() || trackingRefused()) return
     const body = new Blob([JSON.stringify(event)], { type: 'application/json' })
     if (navigator.sendBeacon?.(ENDPOINT, body)) return
     void fetch(ENDPOINT, { method: 'POST', body, keepalive: true, credentials: 'same-origin' }).catch(() => {})

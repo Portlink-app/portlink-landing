@@ -209,6 +209,9 @@ export default function EmbarkDepartureStudio({
               <strong>Capacity conflict: {overflowSeats} {overflowSeats === 1 ? 'guest exceeds' : 'guests exceed'} {vessel.name}.</strong>
               <span> Reassign a larger vessel or remove the walk-in. Embark keeps unresolved seats visible for a human decision.</span>
             </div>
+            <p className={styles.guideHint}>
+              <strong>{vessel.name}:</strong> {vessel.note}
+            </p>
           </div>
         )}
 
@@ -236,6 +239,9 @@ export default function EmbarkDepartureStudio({
                 )
               })}
             </div>
+            <p className={styles.guideHint}>
+              <strong>{vessel.name}:</strong> {vessel.note}
+            </p>
           </div>
 
           <div className={styles.dispatchControlGroup}>
@@ -261,8 +267,9 @@ export default function EmbarkDepartureStudio({
               })}
             </div>
             <p className={styles.guideHint}>
+              <strong>{guide.name} ({guide.langs.join(' / ')}):</strong>{' '}
               {missingLangs.length === 0
-                ? `${guide.name} covers every guest language on this manifest (${guestLangs.join(', ')}).`
+                ? `Covers every guest language on this manifest (${guestLangs.join(', ')}).`
                 : `Guest manifest includes ${missingLangs.join(', ')}. Consider assigning a guide with ${missingLangs.join('/')} coverage.`}
             </p>
           </div>
@@ -294,6 +301,9 @@ export default function EmbarkDepartureStudio({
                 Check in all
               </button>
             </div>
+            <p className={styles.guideHint}>
+              <strong>{vessel.name}:</strong> {vessel.note}
+            </p>
           </div>
 
           <div className={styles.manifestRows}>

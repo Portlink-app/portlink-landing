@@ -1,5 +1,5 @@
 /**
- * Lead store for the Seatrade funnel — Netlify Blobs, one JSON document per lead.
+ * Lead store for the Seatrade funnel, Netlify Blobs, one JSON document per lead.
  *
  * Why Blobs and not Supabase: the landing site has no database on purpose (CLAUDE.md), and the
  * product database belongs to portlink-platform, where a marketing table would need a migration

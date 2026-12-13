@@ -200,6 +200,16 @@ export function EmbarkContextChapter() {
           role: t('contextItem2Role'),
           caption: t('contextItem2Caption'),
         },
+        {
+          id: 'embark-skipper-env',
+          role: 'Boat and RIB departures',
+          caption: 'Live manifests, vessel capacity and boarding lists stay connected from booking to pier.',
+        },
+        {
+          id: 'embark-guides-env',
+          role: 'Small-group and land tours',
+          caption: 'Kayak, floating sauna, walking and guided departures run on the same booking and check-in board.',
+        },
       ]}
     />
   )

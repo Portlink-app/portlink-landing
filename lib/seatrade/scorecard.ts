@@ -1,5 +1,5 @@
 /**
- * Port Call Friction Score — the model behind portlink.app/seatrade.
+ * Port Call Friction Score, the model behind portlink.app/seatrade.
  *
  * Pure module: no React, no Node APIs. Imported by the client quiz, the API route (which
  * re-scores server-side and never trusts the client's number), the emails and the live report.

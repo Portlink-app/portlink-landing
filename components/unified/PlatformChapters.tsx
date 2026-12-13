@@ -235,6 +235,16 @@ export function PlatformContextChapter() {
           role: t('contextItem2Role'),
           caption: t('contextItem2Caption'),
         },
+        {
+          id: 'agent-gangway-ots',
+          role: 'Port agent at the gangway',
+          caption: 'Signed departure reports and service confirmations recorded straight on the shared call.',
+        },
+        {
+          id: 'agent-harbour-env',
+          role: 'Harbour and berth operations',
+          caption: 'Berth allocation, pilotage, towage and quay services coordinated on one live schedule.',
+        },
       ]}
     />
   )

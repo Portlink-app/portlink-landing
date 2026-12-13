@@ -7,7 +7,7 @@ import { getLead, getStats, listLeads, tallyEntries, tallyFor } from '@/lib/seat
 import { robotsFor } from '@/lib/routes'
 
 /**
- * portlink.app/seatrade/me/?t=<lead id> — one person's page: score, confirmation status, entries,
+ * portlink.app/seatrade/me/?t=<lead id>, one person's page: score, confirmation status, entries,
  * invitation link and share buttons. Reached from the confirmation click and from every email.
  * Rendered per request; never indexed.
  */

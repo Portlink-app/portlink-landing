@@ -1,5 +1,5 @@
 /**
- * POST /api/seatrade/ — the scorecard sign-up.
+ * POST /api/seatrade/, the scorecard sign-up.
  *
  * 1. Validate (honeypot, consent, complete answers, sane name/company, a WORK email: free-mail and
  *    disposable providers are refused with a message).

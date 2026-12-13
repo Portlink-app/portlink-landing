@@ -1,5 +1,5 @@
 /**
- * The public draw leaderboard — who is in the draw, and how many entries they hold.
+ * The public draw leaderboard, who is in the draw, and how many entries they hold.
  *
  * WHAT THIS IS, PLAINLY. The draw gives you one entry for confirming your own work email and one
  * more for every colleague you invite who confirms theirs. This turns that into a public table so

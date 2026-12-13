@@ -79,6 +79,16 @@ export default function WheelhousePage() {
           role: t('contextItem2Role'),
           caption: t('contextItem2Caption'),
         },
+        {
+          id: 'platform-ops-ots',
+          role: 'Linked to live port calls',
+          caption: 'Open any berth or clearance task to see the vessel, call record and deadline behind it.',
+        },
+        {
+          id: 'agent-gangway-ots',
+          role: 'Updated from the quay',
+          caption: 'Field updates and sign-offs stay tied to the same task owner and due date.',
+        },
       ]}
     />
 

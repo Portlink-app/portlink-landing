@@ -12,7 +12,7 @@
 
 /** The big consumer providers, by the one label that identifies them, so that outlook.es,
  *  hotmail.co.uk and yahoo.fr are all caught without listing every country they operate in.
- *  A label counts as free mail only when it is the WHOLE registrable domain — see `isFreeMail`. */
+ *  A label counts as free mail only when it is the WHOLE registrable domain, see `isFreeMail`. */
 export const FREE_MAIL_LABELS = new Set([
   'gmail', 'googlemail', 'hotmail', 'outlook', 'live', 'msn', 'yahoo', 'ymail', 'rocketmail',
   'icloud', 'me', 'mac', 'aol', 'protonmail', 'proton', 'pm', 'gmx', 'mail', 'email', 'yandex',
@@ -54,14 +54,14 @@ export function emailDomain(email: string): string {
  *
  * WHY A HAND TABLE AND NOT `psl`. This is lead qualification, not a security control, and the two
  * want opposite failure directions. A suffix missing from this table makes `isFreeMail` ACCEPT an
- * address it should have refused — one free-mail lead on a list David reads, which costs nothing
+ * address it should have refused, one free-mail lead on a list David reads, which costs nothing
  * and is visible. The failure it prevents is the silent refusal of a real prospect, which costs a
  * customer and tells nobody. Twenty-nine auditable lines beat a dependency and its data file on a
  * marketing site that rebuilds on every push. Revisit if this rule is ever used to gate something
  * that matters more than a lead, because then the failure direction flips and `psl` is the answer.
  *
  * Only genuine multi-label public suffixes belong here: a wrong entry refuses a real company. And
- * none may lead with a provider label — `me.uk` is a real suffix and is left out for that reason,
+ * none may lead with a provider label, `me.uk` is a real suffix and is left out for that reason,
  * because it would make `mail.me.uk` read as the provider `mail` standing alone. It buys nothing:
  * no consumer provider operates under it, and a company at `acme.me.uk` is accepted either way.
  */
@@ -82,8 +82,8 @@ export const TWO_LABEL_SUFFIXES = new Set([
  * The earlier rule tested only the first label, which refused every such company: any firm whose
  * mail host sits on `mail.`, `email.`, `web.`, `home.` or `online.` under its own domain was read
  * as free mail. That is a silently lost lead, the direction nobody reports, and it reached two
- * funnels through `workEmailProblem`. MSC Cruises — this file's own worked example of a company a
- * person recognises — would have been refused at `email.msccruises.com`.
+ * funnels through `workEmailProblem`. MSC Cruises, this file's own worked example of a company a
+ * person recognises, would have been refused at `email.msccruises.com`.
  *
  * This is strictly a widening of the old rule, by construction rather than by inspection: it can
  * only refuse when the first label is a free-mail label, which is exactly when the old rule already

@@ -33,7 +33,7 @@
    Exposes DS semantic tokens as Tailwind theme values so that
    class="bg-surface text-primary border-default" etc. emit
    DS-aligned colors. Only the names that landing actually uses
-   are mapped — keep this list small and intentional.
+   are mapped, keep this list small and intentional.
    ========================================================= */
 @theme {
   --color-canvas:           var(--ds-canvas);
@@ -192,7 +192,7 @@ body {
 [data-theme="dark"] .logo-img { filter: brightness(0) invert(1); }
 .logo-img { filter: none; }
 
-/* Scroll reveal system — marketing-only animation */
+/* Scroll reveal system, marketing-only animation */
 .reveal {
   opacity: 0;
   /* 12px, not 24. At 24 the element arrives from off its own baseline and reads as flying in;
@@ -251,7 +251,7 @@ body {
 main:focus,
 main:focus-visible { outline: none; }
 
-/* Focus ring — global accessibility */
+/* Focus ring, global accessibility */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -363,14 +363,14 @@ textarea:focus-visible {
   }
 }
 
-/* PersonaToggle mobile — icon only */
+/* PersonaToggle mobile, icon only */
 @media (max-width: 480px) {
   .toggle-label {
     display: none !important;
   }
 }
 
-/* Live indicator pulse — reused from DS (--pl-pulse was added in v4.1).
+/* Live indicator pulse, reused from DS (--pl-pulse was added in v4.1).
    Kept here so existing inline styles keyed to pulse-live continue to work. */
 @keyframes pulse-live {
   0%, 100% { opacity: 1; }
@@ -378,7 +378,7 @@ textarea:focus-visible {
 }
 
 /* =========================================================
-   Feature scenes — two authored compositions, not one squeezed
+   Feature scenes, two authored compositions, not one squeezed
    layout. Exactly one of the pair is in the DOM's render tree at
    any width, so the hidden one is also out of the a11y tree.
    ========================================================= */
@@ -391,7 +391,7 @@ textarea:focus-visible {
 }
 
 /* =========================================================
-   Film hero — a pinned scroll stage.
+   Film hero, a pinned scroll stage.
 
    The reader stays on the film while scrolling advances it through
    its stages, and the page only carries on to the feature scenes
@@ -401,7 +401,7 @@ textarea:focus-visible {
    scrolling stays exactly as native as it was before.
 
    The pin is CSS, not state, on purpose. A reduced-motion visitor
-   gets no track and no pin — but that has to be true of the HTML
+   gets no track and no pin, but that has to be true of the HTML
    the server sends, and the server cannot read a media preference.
    A media query can. Deciding the pin in JavaScript would restructure
    the page on hydration for every visitor, which is the layout shift
@@ -443,7 +443,7 @@ textarea:focus-visible {
 
 /* Zero-height scroll targets, one per stage, at the scroll position
    where that stage is the active one. They are what the stage pills
-   link to — a plain anchor, so the browser scrolls, honours its own
+   link to, a plain anchor, so the browser scrolls, honours its own
    reduced-motion setting, and no script has to call scrollTo. */
 .film-marker {
   position: absolute;
@@ -599,7 +599,7 @@ textarea:focus-visible {
   margin: 0;
   max-width: 44ch;
   /* Two lines, always. One stage's caption wraps and the other's does not, and
-     a centred column re-centres when it changes — measured as an 11 px jump of
+     a centred column re-centres when it changes, measured as an 11 px jump of
      the film at the exact moment the reader is watching it change. */
   min-height: 40px;
 }
@@ -649,7 +649,7 @@ textarea:focus-visible {
   .film-slide-cap b { color: var(--ds-text-1); font-weight: 600; }
 }
 
-/* Anchored sections clear the fixed nav — without this, "See the platform"
+/* Anchored sections clear the fixed nav, without this, "See the platform"
    lands with the section heading hidden behind the 64 px bar. */
 section[id] { scroll-margin-top: 80px; }
 

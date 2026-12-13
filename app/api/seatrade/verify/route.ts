@@ -1,5 +1,5 @@
 /**
- * GET /api/seatrade/verify/?t=<lead id> — "Confirm my email".
+ * GET /api/seatrade/verify/?t=<lead id>, "Confirm my email".
  *
  * Marks the lead verified, cancels the +20 h reminder, and, if they came through someone's link,
  * tells that referrer they gained an entry. Then sends the person to their own page. Idempotent:

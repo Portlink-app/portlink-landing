@@ -1,5 +1,5 @@
 /**
- * Seatrade Cruise Med 2026 funnel — constants. Nothing secret lives here.
+ * Seatrade Cruise Med 2026 funnel, constants. Nothing secret lives here.
  *
  * Secrets (RESEND_API_KEY) and the admin address (ADMIN_EMAIL) come from the Netlify site env
  * (set for all contexts) and locally from `op run --env-file=.env.op`. See CLAUDE.md.

@@ -6,9 +6,15 @@ import type { DocHeading } from '@/lib/embark-docs'
 export default function DocToc({
   headings,
   variant,
+  label,
+  summary,
+  locale,
 }: {
   headings: DocHeading[]
   variant: 'desktop' | 'mobile'
+  label: string
+  summary: string
+  locale: string
 }) {
   const [activeId, setActiveId] = useState<string>('')
   const detailsRef = useRef<HTMLDetailsElement>(null)
@@ -57,8 +63,8 @@ export default function DocToc({
 
   if (variant === 'mobile') {
     return (
-      <details ref={detailsRef} className="doc-toc-mobile">
-        <summary>On this page ({headings.length})</summary>
+      <details ref={detailsRef} className="doc-toc-mobile" lang={locale}>
+        <summary>{summary}</summary>
         <ol>
           {headings.map((h) => (
             <li key={h.id}>
@@ -78,8 +84,8 @@ export default function DocToc({
   }
 
   return (
-    <aside className="doc-toc" aria-label="On this page">
-      <p className="doc-toc-title">On this page</p>
+    <aside className="doc-toc" aria-label={label} lang={locale}>
+      <p className="doc-toc-title">{label}</p>
       <ol>
         {headings.map((h) => (
           <li key={h.id}>

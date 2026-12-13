@@ -1,0 +1,148 @@
+---
+title: Software de reservas para excursiones en barco y RIB
+description: Lista de verificación para operadores de RIB, cruceros por fiordos, kayak y excursiones en barco que eligen un software de reservas para excursiones en barco, escrita desde el muelle y no desde la página de ventas: plazas por casco, barcos compartidos, tripulación, meteorología, registro de pasajeros, días de cruceros, pagos locales, idiomas, reservas directas y contabilidad.
+keyword: boat tour booking system
+status: approved
+updated: 2026-11-30
+related: [/embark/guides/avoid-overbooking-boat-tours/, /embark/guides/weather-cancellation-policy-for-boat-tours/]
+locale: es
+translationState: ai-verified
+sourceHash: 5c6285a2a0406b74503e8092deeaf8bc752c9a1219830dbb3042e8140e1d3384
+localKeyword: software de reservas para excursiones en barco
+---
+
+La mayoría de los sistemas de reservas para excursiones se diseñaron pensando en un tour a pie o en una entrada de museo: una franja horaria, un precio y un número de entradas. Un barco es distinto. Tiene un número fijo de plazas en un certificado, se comparte entre viajes, no puede salir sin patrón y el tiempo puede cancelar el día entero a las siete de la mañana. Un sistema que no sabe nada de eso te deja los huecos para que los rellenes con hojas de cálculo y llamadas.
+
+Esta es una lista de verificación para llevar a una demo. Está escrita desde la operativa, no desde las funciones: cada punto explica por qué importa en el muelle y qué pedirle al proveedor que te enseñe.
+
+<Takeaway title="En resumen">
+- Comprueba los límites de plazas ligados al casco, el bloqueo de conflictos en barcos compartidos y los avisos de turnos de patrones antes de fijarte en funciones estéticas.
+- Prueba con casos reales el registro desde el móvil, las suspensiones por mal tiempo en un solo paso y la gestión de la hora límite de embarque de los cruceros.
+- Verifica los métodos de pago locales (tarjeta por Stripe más Vipps MobilePay), la integración directa en tu web y una exportación contable limpia.
+</Takeaway>
+
+## 1. Capacidad de plazas que viene del barco
+
+Una salida nunca debería poder vender más plazas de las que el barco que la hace puede llevar legalmente.
+
+Pide que te enseñen:
+
+- Dónde se fija el número de plazas de un barco y si la salida toma sus plazas de él.
+- Qué pasa cuando cambias un barco de 24 plazas por uno de 12 en una salida que ya tiene 16 pasajeros. La respuesta correcta es que el sistema te lo impida o te diga exactamente quién ya no cabe.
+- Que una reserva de cualquier canal, incluidas las reservas telefónicas que introduce tu equipo, se descuenta del mismo recuento en tiempo real.
+
+Nuestra guía sobre [cómo evitar el overbooking en un barco con plazas fijas](/embark/guides/avoid-overbooking-boat-tours/) explica por qué esto falla.
+
+## 2. Barcos como recursos compartidos entre excursiones
+
+Si la misma RIB hace el paseo turístico de la mañana y el safari de la tarde, el sistema tiene que saber que es el mismo barco.
+
+Pide que te enseñen:
+
+- Qué pasa cuando pones un barco en dos salidas que se solapan en el tiempo.
+- Si los chárteres privados, el mantenimiento y otros trabajos pueden bloquear un barco igual que una salida pública.
+- Si las salidas tienen hora de fin, porque sin ella no se pueden comprobar los solapamientos.
+
+## 3. Patrón, guía y tripulación en cada salida
+
+Un viaje sin un patrón titulado no sale. Necesitas ver, con días de antelación, qué salidas no tienen a nadie asignado.
+
+Pide que te enseñen:
+
+- Cómo indicas lo que necesita cada excursión (por ejemplo, un patrón y un guía).
+- Cómo te avisa el sistema de una salida a la que le falta tripulación, o de tripulantes que están de vacaciones ese día.
+- Qué recibe el patrón antes del viaje: la lista de pasajeros, alergias y notas de la oficina.
+
+<Surface name="dispatch" caption="Flota y turnos de guías en Embark: barcos, límites de plazas y salidas alineados, sin ninguna asignación de casco solapada." />
+
+## 4. Suspensiones por mal tiempo que llegan a todos los pasajeros
+
+En un mal día cancelarás varias salidas antes del desayuno. Eso deberían ser unos pocos clics, no una hora de emails.
+
+Pide que te enseñen:
+
+- Cancelar una salida: ¿reembolsa a los pasajeros que han pagado y les envía un email a todos en un solo paso, en su idioma?
+- Mover una reserva a otro día al mismo precio.
+- Si hay una previsión meteorológica en el sistema y si un guía en el muelle puede registrar que un viaje se ha suspendido.
+
+De cómo redactar tu política se ocupa nuestra [guía sobre cancelaciones por mal tiempo](/embark/guides/weather-cancellation-policy-for-boat-tours/).
+
+## 5. Registro desde el móvil, en el muelle
+
+Tu tripulación registrará a los pasajeros con el móvil, con viento y quizá con guantes. Una pantalla de escritorio encogida en un móvil no basta.
+
+Pide que te enseñen, en un móvil de verdad:
+
+- La lista de pasajeros de la salida de hoy, con registrados, aún no llegados y no presentados.
+- Escanear un billete QR de la confirmación del pasajero.
+- Añadir un pasajero de paso y cobrarle.
+- Qué pasa con poca cobertura. Muchos muelles tienen mala señal: pregunta claramente al proveedor si el registro funciona sin conexión, y pruébalo.
+
+## 6. Días de cruceros
+
+Si tu puerto recibe escalas de cruceros, esos días necesitan una gestión propia: salidas programadas según la llegada y la hora límite de embarque, plazas retenidas para la naviera o un agente receptivo, y un aviso claro cuando una excursión está prevista para volver demasiado tarde.
+
+Pide que te enseñen cómo se configura una escala y cómo se liberan las plazas retenidas. Nuestra guía sobre [cómo vender excursiones en tierra a pasajeros de cruceros](/embark/guides/sell-shore-excursions-to-cruise-passengers/) explica por qué importa.
+
+## 7. Los pagos que de verdad usan los clientes de tu país
+
+El pago con tarjeta al reservar es lo mínimo. En los países nórdicos no basta por sí solo: en Noruega muchos clientes esperan pagar con Vipps, y en Dinamarca y Finlandia con MobilePay.
+
+Pregunta:
+
+- Qué métodos de pago ve el cliente al pagar y a quién va el dinero. Lo que quieres es que se transfiera a tu propia cuenta, no que lo cobre el proveedor y te lo pague más tarde.
+- Cómo funcionan los reembolsos con cada método, incluidos los parciales.
+- Cómo funcionan los depósitos para grupos y chárteres reservados con mucha antelación.
+- Cuál es la comisión del proveedor por reserva o por pago, además de la del propio proveedor de pagos.
+
+## 8. Idiomas
+
+Tus clientes suelen ser turistas extranjeros. La página de reservas, la confirmación y el email de cancelación deberían llegarles en su idioma, y tus propias descripciones de excursiones también deberían poder traducirse.
+
+Pregunta en qué idiomas están el proceso de reserva y los emails a los clientes, y cómo añades tus propias traducciones.
+
+## 9. Reservas directas en tu propia web
+
+Cada reserva que entra por tu propia web es una por la que no pagas comisión a una agencia. El sistema debería ponértelo fácil.
+
+Pregunta:
+
+- Cómo funciona el proceso de reserva en tu web actual (WordPress, Wix, Squarespace o una propia) y si el cliente se queda en tu web.
+- Si se ve con la imagen de tu marca.
+- Si funciona bien en el móvil, que es donde reserva la mayoría.
+
+## 10. Canales de agencias, si los usas
+
+Las agencias de viajes online traen clientes a los que de otro modo no llegarías. Si vendes a través de ellas, la disponibilidad tiene que fluir en ambos sentidos en tiempo real, o acabarás con overbooking. Pregunta qué canales están conectados hoy y cuáles están previstos. Previsto no es lo mismo que activo.
+
+## 11. Facturación y contabilidad
+
+Los grupos, colegios, empresas y socios quieren facturas. Tu gestor quiere números limpios.
+
+Pregunta:
+
+- Si el sistema puede facturar a un grupo o a un socio, incluidos depósitos y facturas rectificativas.
+- Con qué sistemas contables se conecta y qué datos pasan: facturas, pagos, clientes.
+- Qué puedes exportar, y en qué formato, cuando tu gestor te pida el año.
+
+## 12. Cosas que se olvidan fácilmente
+
+- **¿De quién son los datos de los clientes,** y puedes exportarlos si te vas?
+- **Roles:** ¿puede un guía de temporada registrar a los pasajeros sin ver tus ingresos?
+- **Soporte en temporada:** ¿quién contesta un sábado de julio?
+
+## Cómo lo resuelve Embark
+
+Embark es el sistema de reservas y operaciones que desarrollamos en Portlink para operadores de excursiones y barcos. Así responde a la lista de verificación, incluidos los puntos que aún no cubre.
+
+1. **Plazas desde el barco.** Cada salida tiene un único recuento de plazas del que se descuenta cada reserva. Asigna un barco de **Equipos** a una salida y las plazas de la salida bajan a las del barco; Embark lo rechaza si ya hay más pasajeros reservados de los que caben en el barco.
+2. **Barcos compartidos.** El mismo barco no puede estar en dos salidas programadas cuyos horarios se solapen: Embark lo rechaza. Dos excursiones aún no pueden compartir las plazas de un mismo barco en el mismo viaje. Consulta [Asignar guías, tripulación y equipos](/embark/help/departures/assign-guides-and-equipment/).
+3. **Tripulación.** Indicas lo que necesita cada excursión, asignas personas a cada salida y Embark avisa si un guía no está disponible. Los guías asignados reciben el manifiesto de pasajeros en PDF por email 12 horas antes de la salida.
+4. **Meteorología.** Una previsión de Yr (met.no) aparece en el panel y en On Tour, con avisos de viento en las salidas. **Cancelar salida** reembolsa las reservas pagadas y envía un email a todos los pasajeros; **Mover** pasa una reserva a otra salida. Consulta [Suspender una excursión por el tiempo](/embark/help/departures/call-off-a-tour-for-weather/).
+5. **Registro desde el móvil.** **On Tour** está hecho para el móvil: lista de pasajeros, registro, no presentados, clientes de paso y **Escanear billete** para el código QR de la confirmación del pasajero. Necesita conexión a la red; no funciona sin conexión. Consulta [Registrar pasajeros con billetes QR](/embark/help/on-tour/check-in-guests-with-qr-tickets/).
+6. **Días de cruceros.** **Escalas de cruceros** vincula salidas a un barco, retiene plazas para la naviera y las libera antes del inicio, y marca las excursiones que vuelven demasiado tarde para la hora límite de embarque. Las DMC pueden enviar solicitudes a través de Portlink: consulta [Responder a solicitudes de excursiones en tierra de las DMC](/embark/help/cruise/answer-dmc-requests-from-portlink/).
+7. **Pagos.** Pagos con tarjeta a través de tu propia cuenta de Stripe ([Aceptar pagos con tarjeta con Stripe](/embark/help/payments/accept-card-payments-with-stripe/)), y Vipps y MobilePay con tu propio acuerdo de Vipps MobilePay en Noruega, Dinamarca y Finlandia ([Aceptar Vipps MobilePay](/embark/help/payments/accept-vipps-mobilepay/)). Embark cobra una comisión por cada pago con tarjeta, fijada por tu plan.
+8. **Idiomas.** El widget de reservas y los emails a los clientes están disponibles en doce idiomas.
+9. **Reservas directas.** El [widget de reservas](/embark/help/selling-online/add-the-booking-widget-to-your-website/) se integra en tu web con una sola línea de código, también en [WordPress, Wix y Squarespace](/embark/help/selling-online/embed-on-wordpress-wix-squarespace/). Sin comisión de agencia en estas reservas.
+10. **Canales de agencias.** No están activos. En **Canales**, GetYourGuide, Viator y Google Things to do aparecen como **Próximamente**. Si hoy dependes de un canal de agencia, tenlo en cuenta.
+11. **Facturación y contabilidad.** Facturas, depósitos y facturas rectificativas desde Embark, con conexión a Fiken, Tripletex y e-conomic, y exportación a Excel o CSV para tu gestor. Consulta [Facturar a grupos y exportar a contabilidad](/embark/help/invoicing/invoice-groups-and-export-to-accounting/).

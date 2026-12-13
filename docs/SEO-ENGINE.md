@@ -19,7 +19,8 @@ property, service account, runbook) is in `docs/SEARCH-CONSOLE.md`.
 | Search Console `sc-domain:portlink.app` | `sites.list`, `sitemaps.list`, `searchAnalytics.query` | `webmasters.readonly` |
 | GA4 property `556318334` | `runReport` (sessions and key events per page) | `analytics.readonly` |
 | portlink.app | `GET /sitemap.xml` and every page in it (title, meta description, headings, robots, main text) | public |
-| Google autocomplete | the seeds in `seo/config.json`, one call per seed | public |
+| Google autocomplete | the seeds of each market in `seo/config.json`, one call per seed per market, each with that market's `hl` and `gl` (161 calls per run, see Markets) | public |
+| Language Hub bundle `vendor/portlink-l10n/content/manifest.json` | file reads only: the manifest, `content/<doc>.mdx` (hash) and the translated files, no network | local files |
 
 The token only carries read-only scopes, so Google refuses any write made with it. The self-test
 (`npm run check:seo-engine`, part of `npm run verify`) fails if any other request leaves the process.
@@ -45,6 +46,13 @@ property is not readable, 2 means no credential or a bad argument.
 | `wording` | an on-target phrase that one page's main text answers (all its words together) but its title, headings and description do not | put the phrase in that page's title, H1 or meta description (not a new page) |
 | `gap` | an on-target phrase buyers type that no page of its language answers and we do not rank for | a new page or guide; the finding names the closest page when one answers most of the words |
 | `technical` | missing, shared or overlong titles and descriptions, missing or repeated H1, noindex, non-200 | fix the page or drop it from the sitemap |
+| `locale` | a doc whose translated copies are not indexable: hub state below the indexing bar, tier B waiting for native review, English changed since translation (`stale`), translated file missing, or a market locale with no copy. One finding per doc, listing each locale with its state and reason | retranslate and pass the hub judge, get the native review, re-sync the hub |
+
+A `locale` finding has score `null` and ranks last; the digest shows it as "Translations not indexable"
+and `--json` carries it in `findings` with `doc` and `locales: [{locale, state, reason}]`. It judges a
+copy the way `lib/i18n/content-locales.ts` serves it: indexable in the manifest, `enSourceHash` equal to
+the SHA-256 of `content/<doc>.mdx`, and the translated file present. `gap` and `wording` findings of a
+market carry that language (`language`, e.g. German).
 
 `score` is the extra clicks over the period if the finding is fixed. Gaps have no volume source,
 so they score `null` and rank after scored findings.
@@ -65,7 +73,8 @@ and tour touching, exactly as "snowmobile tour booking" does. Every other stop w
 punctuation still break a phrase.
 
 - **Language.** English phrases are judged only against unprefixed pages, Norwegian ones only against
-  `/nb/` pages (other languages against their own folder; only English and Norwegian are stemmed). A
+  `/nb/` pages (every other market locale against its own `/<locale>/` folder, never against English pages; only English
+  and Norwegian are stemmed). A
   phrase is Norwegian when the autocomplete language is not English, or it holds `æøå` or one of
   `relevance.norwegian`. The Norwegian side has a light stemmer (`-ene`, `-ane`, `-er`, `-en`, `-et`, `-a`,
   `-e`) and reads compounds: a phrase word matches as the start or end of a longer compound (4+ letters), as
@@ -141,7 +150,7 @@ for example "(Norwegian)", and a Norwegian gap asks for Norwegian copy.
 **Regression guard.** `seo/fixtures/live-pages-2026-12-09.json` holds every unprefixed and `/nb/` page of
 the live sitemap as crawled on 09.12.2026 with `--snapshot`: 73 pages, all 200, among them the 20 vertical
 pages under `/embark/for/`. Other locales are not stored (the engine judges a phrase only against its own
-language). The self-test judges phrases against it with the real config (86 checks in all):
+language). The self-test judges phrases against it with the real config (103 checks in all):
 "ship management software", "vessel management system", "maritime crm" and "port call process" are gaps;
 "maritime project management software" is covered by the `/wheelhouse/` description ("Manage maritime tasks
 ..."), and a gap if "project" were not scoped to Wheelhouse; "bookingsystem for turoperatører" is a wording
@@ -166,6 +175,39 @@ agent" (the pages say "port agent"), "shipping sales pipeline", "tour guide", "c
 safari booking system" (`/embark/for/rib-boat-tours/` says "Booking software for RIB boat tours", not
 "safari"), and one Norwegian phrase ("booking system båtturer": no Norwegian page says "båttur"). Tune the
 lists in the config, never in the script; the self-test checks every rule with examples modelled on live pages.
+
+## Markets
+
+`seo/config.json` `markets` lists `{locale, hl, gl}` for `en` (`gl` no, as before) and the 11 site
+locales: nb no, sv se, da dk, fi fi, de de, fr fr, es es, it it, pt pt, nl nl, pl pl. Per product,
+`seedsByLocale` and `anchorsByLocale` hold the local phrasing and anchors (embark has all 11);
+`relevance.intentByLocale`, `noiseByLocale` and `stopByLocale` add local intent, noise and filler
+words. Each locale also gets the hub-chosen `keyword` of every doc copy in the manifest as a seed, with no
+config edit. A product without seeds for a locale makes no calls for that market. A local seed that the
+English market already asks (the two Norwegian ones in embark's `seeds`) is not asked a second time.
+
+- English behaviour is unchanged: English seeds, `anchors`, stem and scoped-synonym coverage over the
+  unprefixed pages.
+- A non-English phrase is on target with a local anchor plus an intent word (English loan words such as
+  "software" and "app" count) and no noise word, matched as whole Unicode words.
+- Each suggestion carries its market's `hl` and `locale`, so the language-aware matching above applies:
+  it is covered only by pages under `/<locale>/`. Norwegian keeps its stemmer and compound rules.
+- **No stemmer for sv, da, fi, de, fr, es, it, pt, nl, pl.** Their phrases and pages are read as
+  diacritic-folded Unicode words, `stopByLocale` filler words dropped (transparent between two words),
+  each word cut to six letters so plain inflections ("buchung", "buchungen") meet, then matched exactly:
+  no compound splitting, no synonyms. That can only under-match, so such a language reports more gaps and
+  never counts as covered by English pages. A real stemmer for a language replaces its branch in
+  `tokensLoc`.
+- **Call count:** one request per seed per market, 250 ms apart: 161 on 09.12.2026 (24 English, 137
+  local), about a minute, up from 24. The self-test makes no real call.
+
+**Chose:** one autocomplete market per locale (`hl` = language, `gl` = its home country), judged by that
+locale's anchors and covered by that locale's pages. **Over:** English-only autocomplete with a
+translated gap list; one `hl` with many `gl`s. **Because:** buyers type local phrasing ("buchungssystem
+touranbieter") that translation of an English gap never produces, and an English page does not answer
+a German search. **Revisit-if:** Search Console shows real queries per locale (then seed from those and
+drop autocomplete for that locale), a locale gets a stemmer, or a locale needs two countries (add a
+second market row with the same `locale`).
 
 ## The ledger: judging changes
 
@@ -211,7 +253,8 @@ A run with no new findings opens nothing and only commits the run file with the 
 |---|---|
 | `scripts/seo-engine.mjs` | the engine and its self-test |
 | `scripts/seo-report.mjs` | the weekly Search Console report; also exports the credential and call helpers the engine uses |
-| `seo/config.json` | site, property ids, seeds, anchors, relevance words, scoped synonyms, thresholds |
+| `seo/config.json` | site, property ids, markets, seeds and anchors (also per locale), relevance words, scoped synonyms, thresholds |
 | `seo/fixtures/live-pages-2026-12-09.json` | 73 live pages (unprefixed and `/nb/`) as crawled, the regression fixture of the self-test |
 | `seo/ledger.json` | shipped changes with baseline and verdict (created by the first `--record`) |
 | `seo/runs/<date>.json`, `.md` | each written run |
+| `vendor/portlink-l10n/` | the Language Hub bundle: UI messages and translated articles with their quality state. Refresh it with `npm run l10n:sync` (hub checkout at `../portlink-l10n`, or set `L10N_HUB`); it re-verifies the checksums. A translated article is indexable only at the state the hub policy allows and only while its English source hash matches |

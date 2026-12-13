@@ -10,9 +10,11 @@ const root = new URL('..', import.meta.url).pathname
 const { SITE_ROUTES, NOT_FOUND_PATH } = await import('../lib/routes.ts')
 const { NON_DEFAULT_LOCALES } = await import('../lib/i18n/locales.ts')
 const { topics } = await import('../components/acquisition/journey-content.ts')
-const { guideDocs, helpDocs } = await import('../lib/embark-docs.ts')
+const { guideDocs, helpDocs, productGuideDocs, RESOURCE_TOPIC_IDS, RESOURCE_TOPICS } = await import('../lib/guides.ts')
 const { PUBLISHED_VERTICALS, verticalHref } = await import('../lib/embark-verticals/registry.ts')
 const { siteUrl } = await import('../lib/site.ts')
+const { indexableArticleLocales } = await import('../lib/i18n/content-locales.ts')
+const localizedArticles = docs => docs.filter(d => d.status === 'approved').flatMap(d => indexableArticleLocales(d.href).map(l => `/${l}${d.href}`))
 const sitemap = (await import('../app/sitemap.ts')).default
 const robots = (await import('../app/robots.ts')).default
 const nextConfig = (await import('../next.config.ts')).default
@@ -23,7 +25,10 @@ const DYNAMIC = {
   'app/(default)/(product)/embark/[topic]': topics.embark.map(t => `/embark/${t.id}/`),
   'app/(default)/(product)/embark/for/[slug]': PUBLISHED_VERTICALS.map(v => verticalHref(v.slug)),
   'app/(default)/(product)/embark/help/[category]/[slug]': helpDocs().map(d => d.href),
-  'app/(default)/(product)/embark/guides/[slug]': guideDocs().map(d => d.href),
+  'app/(default)/(product)/embark/guides/[slug]': productGuideDocs('embark').map(d => d.href),
+  'app/(default)/(product)/platform/guides/[slug]': productGuideDocs('platform').map(d => d.href),
+  'app/(default)/(product)/wheelhouse/guides/[slug]': productGuideDocs('wheelhouse').map(d => d.href),
+  'app/(default)/resources/topics/[topic]': RESOURCE_TOPIC_IDS.map(id => RESOURCE_TOPICS[id].href),
   'app/[locale]': NON_DEFAULT_LOCALES.map(l => `/${l}/`),
   'app/[locale]/(product)/platform': NON_DEFAULT_LOCALES.map(l => `/${l}/platform/`),
   'app/[locale]/(product)/embark': NON_DEFAULT_LOCALES.map(l => `/${l}/embark/`),
@@ -32,9 +37,14 @@ const DYNAMIC = {
   'app/[locale]/privacy': NON_DEFAULT_LOCALES.map(l => `/${l}/privacy/`),
   'app/[locale]/team': NON_DEFAULT_LOCALES.map(l => `/${l}/team/`),
   'app/[locale]/help': NON_DEFAULT_LOCALES.map(l => `/${l}/help/`),
+  // Article copies the Language Hub verified (lib/i18n/content-locales.ts); every other locale copy is on-demand noindex.
+  'app/[locale]/(product)/embark/guides/[slug]': localizedArticles(productGuideDocs('embark')),
+  'app/[locale]/(product)/platform/guides/[slug]': localizedArticles(productGuideDocs('platform')),
+  'app/[locale]/(product)/wheelhouse/guides/[slug]': localizedArticles(productGuideDocs('wheelhouse')),
+  'app/[locale]/(product)/embark/help/[category]/[slug]': localizedArticles(helpDocs()),
 }
 
-// On-demand ISR localized content routes stay noindex, follow on non-English until INDEXED_CONTENT_LOCALES enables them.
+// On-demand ISR localized content routes stay noindex, follow on non-English unless the Language Hub verified that article copy.
 const ON_DEMAND_LOCALIZED = new Set([
   'app/[locale]/customers/vela-nordic',
   'app/[locale]/(product)/embark/for',
@@ -43,6 +53,13 @@ const ON_DEMAND_LOCALIZED = new Set([
   'app/[locale]/(product)/embark/help/[category]/[slug]',
   'app/[locale]/(product)/embark/guides',
   'app/[locale]/(product)/embark/guides/[slug]',
+  'app/[locale]/(product)/platform/guides',
+  'app/[locale]/(product)/platform/guides/[slug]',
+  'app/[locale]/(product)/wheelhouse/guides',
+  'app/[locale]/(product)/wheelhouse/guides/[slug]',
+  'app/[locale]/resources',
+  'app/[locale]/resources/topics/[topic]',
+  'app/[locale]/resources/authors/portlink-editorial-team',
 ])
 
 function pageFiles(dir) {

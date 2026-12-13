@@ -101,7 +101,12 @@ export default function SiteHeader({ access = '#access' }: { access?: string }) 
 
   const current = (href: string) => basePath.replace(/\/$/, '') === href.slice(0, -1)
   const helpCurrent =
-    current('/help/') || basePath.startsWith('/embark/help') || basePath.startsWith('/embark/guides')
+    current('/help/') ||
+    basePath.startsWith('/resources') ||
+    basePath.startsWith('/embark/help') ||
+    basePath.startsWith('/embark/guides') ||
+    basePath.startsWith('/platform/guides') ||
+    basePath.startsWith('/wheelhouse/guides')
   const verticalsCurrent = basePath.startsWith('/embark/for')
 
   return (
@@ -136,6 +141,21 @@ export default function SiteHeader({ access = '#access' }: { access?: string }) 
                     <span className="unified-products-line">{tNav(p.lineKey)}</span>
                   </Link>
                 ))}
+                <div className="unified-products-verticals">
+                  <p className="unified-products-subhead">Product guides</p>
+                  <ul className="unified-products-vlist">
+                    <li>
+                      <Link href={lHref('/platform/guides/')} aria-current={basePath.startsWith('/platform/guides') ? 'page' : undefined}>
+                        Platform guides
+                      </Link>
+                    </li>
+                    <li>
+                      <Link href={lHref('/wheelhouse/guides/')} aria-current={basePath.startsWith('/wheelhouse/guides') ? 'page' : undefined}>
+                        Wheelhouse guides
+                      </Link>
+                    </li>
+                  </ul>
+                </div>
               </div>
 
               <div className="unified-products-col">
@@ -171,6 +191,9 @@ export default function SiteHeader({ access = '#access' }: { access?: string }) 
               </div>
 
               <div className="unified-products-resources">
+                <Link href={lHref('/resources/')} aria-current={basePath.startsWith('/resources') ? 'page' : undefined}>
+                  Resources
+                </Link>
                 <Link href={lHref('/help/')} aria-current={current('/help/') ? 'page' : undefined}>
                   {tNav('helpAndSupport')}
                 </Link>
@@ -242,6 +265,10 @@ export default function SiteHeader({ access = '#access' }: { access?: string }) 
                 <span className="unified-menu-product-line">{tNav(p.mobileLineKey)}</span>
               </Link>
             ))}
+            <div className="unified-menu-sublinks">
+              <Link href={lHref('/platform/guides/')}>Platform guides</Link>
+              <Link href={lHref('/wheelhouse/guides/')}>Wheelhouse guides</Link>
+            </div>
           </div>
 
           <div className="unified-menu-section">
@@ -262,6 +289,7 @@ export default function SiteHeader({ access = '#access' }: { access?: string }) 
           <div className="unified-menu-section">
             <p className="unified-menu-group">{tNav('companyGroup')}</p>
             <div className="unified-menu-links">
+              <Link href={lHref('/resources/')}>Resources</Link>
               <Link href={lHref('/help/')}>{tNav('helpAndSupport')}</Link>
               <Link href={lHref('/team/')}>{tNav('team')}</Link>
               <Link href={lHref('/contact/')}>{tNav('contact')}</Link>

@@ -7,7 +7,8 @@ import {
   toOgLocale,
   type AppLocale,
 } from './locales'
-import { ensureTrailingSlash, INDEXED_CONTENT_LOCALES, localizePath } from './routing'
+import { indexableArticleLocales } from './content-locales'
+import { ensureTrailingSlash, localizePath } from './routing'
 
 export function buildCoreAlternates(
   basePath: string,
@@ -27,22 +28,27 @@ export function buildCoreAlternates(
   }
 }
 
+/**
+ * hreflang for a content page: English, every locale whose copy passed the Language Hub's quality
+ * gate (reciprocal: each listed page lists the same set, itself included), and x-default English.
+ * Pages without a verified translation list English only.
+ */
+export function contentLanguages(basePath: string): Record<string, string> {
+  const cleanBase = ensureTrailingSlash(basePath)
+  const languages: Record<string, string> = { [DEFAULT_LOCALE]: `${siteUrl}${cleanBase}` }
+  for (const tag of indexableArticleLocales(cleanBase)) languages[tag] = `${siteUrl}/${tag}${cleanBase}`
+  languages['x-default'] = `${siteUrl}${cleanBase}`
+  return languages
+}
+
 export function buildContentAlternates(
   basePath: string,
   locale: AppLocale = DEFAULT_LOCALE,
 ): NonNullable<Metadata['alternates']> {
   const cleanBase = ensureTrailingSlash(basePath)
-  const languages: Record<string, string> = {}
-  for (const tag of CANONICAL_LOCALES) {
-    if (!INDEXED_CONTENT_LOCALES.has(tag)) continue
-    const localized = tag === DEFAULT_LOCALE ? cleanBase : `/${tag}${cleanBase}`
-    languages[tag] = `${siteUrl}${localized}`
-  }
-  languages['x-default'] = `${siteUrl}${cleanBase}`
-
   return {
     canonical: isPseudoLocale(locale) ? cleanBase : localizePath(cleanBase, locale),
-    languages,
+    languages: contentLanguages(cleanBase),
   }
 }
 

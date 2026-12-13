@@ -5,6 +5,7 @@ import { compileMDX } from 'next-mdx-remote/rsc'
 import ProductSurface from '@/components/product/ProductSurface'
 import { createHeadingSlugger } from '@/lib/embark-docs'
 import { PRODUCT_SURFACES, type SurfaceKey } from '@/lib/product-surfaces'
+import { getServerTranslator } from '@/lib/i18n/request-locale'
 
 /**
  * Renders one MDX page body inside the unified shell.
@@ -49,7 +50,7 @@ function Note({ children, title }: { children: ReactNode; title?: string }) {
 }
 
 /** A scannable key-takeaway summary block: surface tone step + accent bar, zero 1px card outline. */
-function Takeaway({ children, title = 'In brief' }: { children: ReactNode; title?: string }) {
+function Takeaway({ children, title }: { children: ReactNode; title: string }) {
   return (
     <aside className="doc-takeaway" aria-label={title}>
       <p className="doc-takeaway-title">{title}</p>
@@ -59,14 +60,14 @@ function Takeaway({ children, title = 'In brief' }: { children: ReactNode; title
 }
 
 /** A scannable workflow strip written as pipe-separated steps (`steps="Step A | Step B | Step C"`). */
-function Workflow({ title, steps }: { title?: string; steps: string }) {
+function Workflow({ title, steps, label }: { title?: string; steps: string; label: string }) {
   const items = steps
     .split('|')
     .map((s) => s.trim())
     .filter(Boolean)
   if (items.length === 0) return null
   return (
-    <section className="doc-workflow" aria-label={title ?? 'Workflow overview'}>
+    <section className="doc-workflow" aria-label={title ?? label}>
       {title ? <p className="doc-workflow-title">{title}</p> : null}
       <ol className="doc-workflow-steps">
         {items.map((item, i) => (
@@ -103,6 +104,13 @@ function A({ href = '', children }: { href?: string; children?: ReactNode }) {
 }
 
 export default async function DocBody({ source }: { source: string }) {
+  const t = getServerTranslator('embark')
+  const LocalizedTakeaway = ({ children, title }: { children: ReactNode; title?: string }) => (
+    <Takeaway title={title ?? t('docsInBrief')}>{children}</Takeaway>
+  )
+  const LocalizedWorkflow = ({ title, steps }: { title?: string; steps: string }) => (
+    <Workflow title={title} steps={steps} label={t('docsWorkflowOverview')} />
+  )
   const nextId = createHeadingSlugger()
   const H2 = ({ children }: { children?: ReactNode }) => {
     const id = nextId(textOf(children))
@@ -110,7 +118,7 @@ export default async function DocBody({ source }: { source: string }) {
   }
   const { content } = await compileMDX({
     source,
-    components: { Shot, Note, Takeaway, Workflow, Surface, a: A, h2: H2 },
+    components: { Shot, Note, Takeaway: LocalizedTakeaway, Workflow: LocalizedWorkflow, Surface, a: A, h2: H2 },
   })
   return <div className="doc-prose">{content}</div>
 }

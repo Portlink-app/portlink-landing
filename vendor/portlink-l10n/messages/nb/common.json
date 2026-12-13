@@ -5,9 +5,9 @@
   "exploreProducts": "Utforsk produktene",
   "interactiveExample": "Interaktivt eksempel",
   "illustrativeWorkflow": "Eksempel på arbeidsflyt",
-  "illustrativeExample": "Eksempelvisning",
-  "sampleDataNotLive": "Eksempeldata, ikke en aktiv konto.",
-  "sampleDeparturesNotLive": "Eksempelavganger, ikke en aktiv konto.",
+  "illustrativeExample": "Illustrativt eksempel",
+  "sampleDataNotLive": "Eksempeldata, ikke en live konto.",
+  "sampleDeparturesNotLive": "Eksempelavganger, ikke en live konto.",
   "sampleFiguresNotCustomer": "Eksempeltall, ikke en kundekonto.",
   "languagePickerLabel": "Språk",
   "languageSearchPlaceholder": "Søk etter språk...",
@@ -17,7 +17,7 @@
   "languageSuggestionDismiss": "Fortsett på engelsk",
   "closeLabel": "Lukk",
   "governingLanguageTitle": "Merknad om gjeldende språk",
-  "governingLanguageBody": "Denne oversettelsen er laget for enkelhets skyld. Ved avvik gjelder den engelske versjonen.",
+  "governingLanguageBody": "Denne oversettelsen tilbys for enkelhets skyld. Ved eventuelle avvik gjelder den engelske versjonen.",
   "motionOn": "Bevegelse på",
   "motionOff": "Bevegelse av",
   "cookieSettings": "Informasjonskapsler",
@@ -25,5 +25,5 @@
   "notFoundBody": "Siden du ba om, finnes ikke på Portlink.",
   "notFoundHome": "Tilbake til Portlink",
   "orgJsonLdDescription": "Én plattform der cruiserederier, havneagenter og turoperatører koordinerer anløp i sanntid.",
-  "emailFooterTagline": "Samlet programvare for maritim drift."
+  "emailFooterTagline": "Sammenkoblet programvare for maritim drift."
 }

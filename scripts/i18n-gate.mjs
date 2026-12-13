@@ -68,6 +68,13 @@ const ISR_FILES = [
   'app/[locale]/(product)/embark/help/[category]/[slug]/page.tsx',
   'app/[locale]/(product)/embark/guides/page.tsx',
   'app/[locale]/(product)/embark/guides/[slug]/page.tsx',
+  'app/[locale]/(product)/platform/guides/page.tsx',
+  'app/[locale]/(product)/platform/guides/[slug]/page.tsx',
+  'app/[locale]/(product)/wheelhouse/guides/page.tsx',
+  'app/[locale]/(product)/wheelhouse/guides/[slug]/page.tsx',
+  'app/[locale]/resources/page.tsx',
+  'app/[locale]/resources/topics/[topic]/page.tsx',
+  'app/[locale]/resources/authors/portlink-editorial-team/page.tsx',
 ]
 for (const file of ISR_FILES) {
   if (!exists(file)) { failures.push(`${file}: missing on-demand ISR localized route`); continue }

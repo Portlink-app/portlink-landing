@@ -18,9 +18,9 @@ test("adapter loads the canonical checkout engine and passes only consumer paths
   assert.deepEqual(JSON.parse(result.stdout), { upstream: realpathSync(source), consumerRoot: realpathSync(consumer) + "/", paths: {
     vendor: "vendor/portlink-tokens", generator: "scripts/tokens-d14.mjs", parity: "scripts/check-ds-version.mjs", css: "vendor/tokens.d14.css",
   } });
-  writeFileSync(join(source, "scripts/lib/publish-portlink-tokens.mjs"), 'export function prepareTokenBranch(c){console.log(JSON.stringify(c));return {pending:true};} export function publishTokenBranch(){return "fixture-head";}\n');
+  writeFileSync(join(source, "scripts/lib/publish-portlink-tokens.mjs"), 'export function prepareTokenBranch(c){console.log(JSON.stringify(c));return {pending:true,updated:false};} export function publishTokenBranch(){return "fixture-head";}\n');
   const prepare = run("source", "--prepare-branch"); assert.equal(prepare.status, 0, prepare.stderr);
-  assert.match(prepare.stdout, /pending=true/);
+  assert.match(prepare.stdout, /pending=true\nupdated=false/);
   assert.match(run("source", "--publish-branch").stdout, /published=fixture-head/);
   assert.notEqual(run("source", "--unknown").status, 0);
   assert.equal(run().status, 2);
@@ -37,7 +37,8 @@ test("receiver preserves hosted CI, exact sync artifacts and independent merge g
   assert.match(workflow, /--prepare-branch >> "\$GITHUB_OUTPUT"/);
   assert.match(workflow, /--publish-branch/);
   assert.ok(workflow.indexOf("Prepare history-preserving sync branch") < workflow.indexOf("Copy and regenerate"));
-  assert.match(workflow, /steps.prepare.outputs.pending == 'true'/);
+  assert.equal((workflow.match(/if: steps\.sync\.outputs\.result == 'changed' \|\| steps\.prepare\.outputs\.updated == 'true'/g) ?? []).length, 2);
+  assert.doesNotMatch(workflow, /steps\.prepare\.outputs\.pending/);
   assert.doesNotMatch(workflow, /git push|git checkout -B|gh pr merge|--force|--admin|--auto/);
 
   assert.match(workflow, /actions: write/);
@@ -66,13 +67,22 @@ if [ "$1 $2" = 'pr list' ]; then
   if [ "$CASE" = open ]; then printf '42'; fi
 fi
 `, { mode: 0o755 });
-  for (const [state, action] of [["open", "pr edit 42"], ["none", "pr create"], ["closed", "pr create"], ["merged", "pr create"], ["error", null]]) {
+  for (const [state, syncResult, action] of [
+    ["open", "changed", "pr edit 42"],
+    ["open", "unchanged", "none"],
+    ["none", "changed", "pr create"],
+    ["none", "unchanged", "pr create"],
+    ["closed", "changed", "pr create"],
+    ["merged", "changed", "pr create"],
+    ["error", "changed", null],
+  ]) {
     writeFileSync(log, "");
     const result = spawnSync("bash", ["-euo", "pipefail", "-c", block], { encoding: "utf8", env: {
-      PATH: `${temp}:${process.env.PATH}`, CALL_LOG: log, CASE: state, BRANCH: "chore/portlink-tokens-sync", COMMIT: "fixture", body: join(temp, "body"),
+      PATH: `${temp}:${process.env.PATH}`, CALL_LOG: log, CASE: state, BRANCH: "chore/portlink-tokens-sync", COMMIT: "fixture", SYNC_RESULT: syncResult, body: join(temp, "body"),
     } });
     const calls = readFileSync(log, "utf8");
-    if (action) { assert.equal(result.status, 0, result.stderr); assert.ok(calls.includes(action), calls); }
+    if (action === "none") { assert.equal(result.status, 0, result.stderr); assert.doesNotMatch(calls, /pr edit|pr create/); }
+    else if (action) { assert.equal(result.status, 0, result.stderr); assert.ok(calls.includes(action), calls); }
     else { assert.notEqual(result.status, 0); assert.doesNotMatch(calls, /pr edit|pr create/); }
     assert.doesNotMatch(calls, /pr view/);
   }

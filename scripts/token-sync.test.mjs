@@ -198,7 +198,7 @@ test("real receiver preserves an existing reviewed branch through shared publica
     });
     assert.equal(result.status, 0, result.stderr); return result.stdout;
   };
-  assert.match(action(f.repo, "--prepare-branch"), /pending=false/);
+  assert.match(action(f.repo, "--prepare-branch"), /pending=false\nupdated=false/);
   const generator = join(f.web, "scripts/tokens-d14.mjs");
   writeFileSync(generator, readFileSync(generator, "utf8").replace(/const PORTLINK_COMMIT = "[a-f0-9]+"/, 'const PORTLINK_COMMIT = "bbbbbbbbb"'));
   execFileSync(process.execPath, [generator], { cwd: f.web, stdio: "pipe" });
@@ -208,8 +208,20 @@ test("real receiver preserves an existing reviewed branch through shared publica
   git(f.repo, "add", "reviewer-note"); git(f.repo, "-c", "user.name=Reviewer", "commit", "-qm", "review note"); git(f.repo, "push", "origin", branch);
   const reviewed = git(f.repo, "rev-parse", "HEAD"), next = join(f.root, "next");
   git(f.root, "clone", "-q", "-b", "main", remote, next); git(next, "config", "core.hooksPath", "/dev/null");
-  assert.match(action(next, "--prepare-branch"), /pending=true/);
+  assert.match(action(next, "--prepare-branch"), /pending=true\nupdated=false/);
   assert.equal(readFileSync(join(next, "reviewer-note"), "utf8"), "preserved review");
   action(next, "--publish-branch");
   assert.equal(git(remote, "rev-parse", `refs/heads/${branch}`), reviewed);
+
+  const mainClone = join(f.root, "main-advance");
+  git(f.root, "clone", "-q", "-b", "main", remote, mainClone); git(mainClone, "config", "core.hooksPath", "/dev/null");
+  write(join(mainClone, "main-note"), "disjoint main update");
+  commit(mainClone); git(mainClone, "push", "origin", "main");
+  const afterMain = join(f.root, "after-main");
+  git(f.root, "clone", "-q", "-b", "main", remote, afterMain); git(afterMain, "config", "core.hooksPath", "/dev/null");
+  assert.match(action(afterMain, "--prepare-branch"), /pending=true\nupdated=true/);
+  action(afterMain, "--publish-branch");
+  const merged = git(remote, "rev-parse", `refs/heads/${branch}`);
+  assert.notEqual(merged, reviewed);
+  git(afterMain, "merge-base", "--is-ancestor", reviewed, merged);
 });

@@ -68,13 +68,14 @@ jobs:
           echo "result=$(echo "$out" | tail -1)" >> "$GITHUB_OUTPUT"
           echo "commit=$(echo "$out" | sed -n 's/^portlink-platform \([0-9a-f]*\).*/\1/p')" >> "$GITHUB_OUTPUT"
       - name: Verify token parity
-        if: steps.sync.outputs.result == 'changed' || steps.prepare.outputs.pending == 'true'
+        if: steps.sync.outputs.result == 'changed' || steps.prepare.outputs.updated == 'true'
         run: npm run ds:parity
       - name: Open reviewed sync PR and trigger existing full CI
-        if: steps.sync.outputs.result == 'changed' || steps.prepare.outputs.pending == 'true'
+        if: steps.sync.outputs.result == 'changed' || steps.prepare.outputs.updated == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           COMMIT: ${{ steps.sync.outputs.commit }}
+          SYNC_RESULT: ${{ steps.sync.outputs.result }}
         run: |
           set -euo pipefail
           # GITHUB_TOKEN-created PR runs can await approval. Explicit workflow_dispatch
@@ -93,7 +94,9 @@ jobs:
           # BEGIN open sync PR selection (tested with the actual shell block)
           open_pr="$(gh pr list --state open --head "$BRANCH" --base main --json number --jq '.[0].number // empty')"
           if [ -n "$open_pr" ]; then
-            gh pr edit "$open_pr" --title "chore(tokens): sync canonical Portlink release $COMMIT" --body-file "$body"
+            if [ "$SYNC_RESULT" = "changed" ]; then
+              gh pr edit "$open_pr" --title "chore(tokens): sync canonical Portlink release $COMMIT" --body-file "$body"
+            fi
           else
             gh pr create --base main --head "$BRANCH" --title "chore(tokens): sync canonical Portlink release $COMMIT" --body-file "$body"
           fi

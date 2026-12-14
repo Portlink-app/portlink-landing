@@ -19,7 +19,10 @@ if (!process.argv[2]) {
     if (action === "--prepare-branch" || action === "--publish-branch") {
       const { prepareTokenBranch, publishTokenBranch } = await import(pathToFileURL(resolve(upstream, "scripts/lib/publish-portlink-tokens.mjs")));
       const publication = { ...config, branch: process.env.BRANCH, botName: process.env.BOT_NAME };
-      if (action === "--prepare-branch") console.log(`pending=${prepareTokenBranch(publication).pending}`);
+      if (action === "--prepare-branch") {
+        const { pending, updated } = prepareTokenBranch(publication);
+        console.log(`pending=${pending}\nupdated=${updated}`);
+      }
       else console.log(`published=${publishTokenBranch(publication)}`);
     } else {
       if (action) throw new Error(`unknown action: ${action}`);

@@ -1,0 +1,104 @@
+# Consume the same canonical package, release pin and sync engine checkout.
+# PR only. Founder review and independent portlink/verdict acceptance still apply.
+name: Sync Portlink tokens
+on:
+  workflow_dispatch:
+  repository_dispatch:
+    types: [portlink-tokens]
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+concurrency:
+  group: sync-portlink-tokens
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      BOT_NAME: portlink-tokens-bot
+      BRANCH: chore/portlink-tokens-sync
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Require upstream read credential
+        env:
+          READ_TOKEN: ${{ secrets.PORTLINK_TOKENS_READ }}
+        run: |
+          if [ -z "$READ_TOKEN" ]; then
+            echo '::error::PORTLINK_TOKENS_READ is missing; upstream tokens cannot be synchronized.'
+            exit 1
+          fi
+      - name: Check out canonical release and engine
+        uses: actions/checkout@v4
+        with:
+          repository: Portlink-app/portlink-platform
+          ref: main
+          path: portlink
+          token: ${{ secrets.PORTLINK_TOKENS_READ }}
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /packages/portlink-tokens/
+            /src/design-system/package-releases.json
+            /scripts/lib/sync-portlink-tokens.mjs
+            /scripts/lib/publish-portlink-tokens.mjs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Test receiver against real generator and parity
+        env:
+          PORTLINK_SYNC_SOURCE: ${{ github.workspace }}/portlink
+        run: node --test scripts/token-sync.test.mjs
+      - name: Prepare history-preserving sync branch
+        id: prepare
+        run: |
+          set -euo pipefail
+          node scripts/sync-portlink-tokens.mjs portlink --prepare-branch >> "$GITHUB_OUTPUT"
+
+      - name: Copy and regenerate
+        id: sync
+        run: |
+          set -euo pipefail
+          out="$(node scripts/sync-portlink-tokens.mjs portlink)"
+          echo "$out"
+          echo "result=$(echo "$out" | tail -1)" >> "$GITHUB_OUTPUT"
+          echo "commit=$(echo "$out" | sed -n 's/^portlink-platform \([0-9a-f]*\).*/\1/p')" >> "$GITHUB_OUTPUT"
+      - name: Verify token parity
+        if: steps.sync.outputs.result == 'changed' || steps.prepare.outputs.updated == 'true'
+        run: npm run ds:parity
+      - name: Open reviewed sync PR and trigger existing full CI
+        if: steps.sync.outputs.result == 'changed' || steps.prepare.outputs.updated == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMIT: ${{ steps.sync.outputs.commit }}
+          SYNC_RESULT: ${{ steps.sync.outputs.result }}
+        run: |
+          set -euo pipefail
+          # GITHUB_TOKEN-created PR runs can await approval. Explicit workflow_dispatch
+          # invokes the existing CI on this branch, with the same checks and no bypass.
+          git add vendor/portlink-tokens scripts/tokens-d14.mjs scripts/check-ds-version.mjs vendor/tokens.d14.css
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(tokens): sync canonical Portlink release $COMMIT"
+          fi
+          node scripts/sync-portlink-tokens.mjs portlink --publish-branch
+          body="$RUNNER_TEMP/portlink-token-sync-pr.md"
+          cat > "$body" <<EOF_BODY
+          Canonical @portlink/tokens synchronized from portlink-platform main $COMMIT using the shared source-owned transaction. Package verification, release pin, D14 generation and consumer parity passed.
+
+          Full site CI is explicitly dispatched on this branch. Merge requires the current head's green CI, founder review and independent portlink/verdict acceptance. This workflow does not merge or claim rendered acceptance.
+          EOF_BODY
+          # BEGIN open sync PR selection (tested with the actual shell block)
+          open_pr="$(gh pr list --state open --head "$BRANCH" --base main --json number --jq '.[0].number // empty')"
+          if [ -n "$open_pr" ]; then
+            if [ "$SYNC_RESULT" = "changed" ]; then
+              gh pr edit "$open_pr" --title "chore(tokens): sync canonical Portlink release $COMMIT" --body-file "$body"
+            fi
+          else
+            gh pr create --base main --head "$BRANCH" --title "chore(tokens): sync canonical Portlink release $COMMIT" --body-file "$body"
+          fi
+          # END open sync PR selection
+          gh workflow run ci.yml --ref "$BRANCH"

@@ -25,6 +25,8 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Token sync adapter and receiver contract
+        run: node --test scripts/token-sync-adapter.test.mjs
       - name: ffmpeg (check:clips measures the films with ffprobe)
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - run: npm ci --no-audit --no-fund

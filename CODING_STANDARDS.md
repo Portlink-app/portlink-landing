@@ -7,7 +7,7 @@ Review-time coding standards, Studio Website Pipeline checks, vendored design-sy
 1. **Direction and live references:** Ground every visual or layout change in `DIRECTION.md` and `docs/LANDING-DIRECTION.md` with `design-taste-frontend` and `signature-design`.
 2. **Real product choreography:** Capture real desktop (`1440x900`) and mobile (`390x844`) product frames via `capture.mjs`, keep every chapter's separate Wide and Narrow composition in `components/scenes/chapters.ts`, and wire motion with `Lenis` and `GSAP ScrollTrigger`.
 3. **Floor and Reflex gates:** Never use banned fonts (`Fraunces`, `Instrument Serif`), external placeholder URLs (`picsum.photos`), macOS traffic-light chrome, emoji icons, 3-column icon card grids, or headlines exceeding 2 lines. Pass the Cold Hero Gate (`website-verify --hero-only`) and record a `0 FAIL` receipt from `/Users/nyx/.local/bin/website-verify` at `HEAD` before reporting completion on visual changes.
-4. **Vendored design system:** Do not edit generated files under `app/_ds/*`; keep `npm run ds:check` and `check:viz-type` green.
+4. **Vendored design system:** Consume canonical `@portlink/tokens` verbatim under `vendor/portlink-tokens/`; generate `vendor/tokens.d14.css` with `scripts/tokens-d14.mjs`. The retired `app/_ds/` token fork must not return. Keep `npm run ds:parity` and `check:viz-type` green; follow [docs/TOKEN_SYNC.md](docs/TOKEN_SYNC.md).
 
 ## 2. Copy, Privacy & Verification Gates (`npm run verify`)
 

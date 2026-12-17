@@ -9,7 +9,7 @@ const { PILOT_ROLES } = await import('../lib/access/eligibility.ts')
 const { renderAccessAdmin, renderConfirmation } = await import('../lib/email/access.ts')
 const { renderAlert, renderDigest, renderHavn } = await import('../lib/email/operations.ts')
 const { renderE1, renderE2, renderE3, renderE4, renderVerifyReminder, renderReferralCredited, renderAdmin, renderOpenAnswers, renderExport, unsubscribeHeaders } = await import('../lib/seatrade/emails.ts')
-const { score } = await import('../lib/seatrade/scorecard.ts')
+const { score, bandFor } = await import('../lib/seatrade/scorecard.ts')
 const { email } = JSON.parse(readFileSync('vendor/portlink-tokens/output-profiles.json', 'utf8'))
 const gallery = []
 const access = 'lib/email/access.ts'
@@ -86,6 +86,19 @@ for (const { id, html, text, subject, audience } of gallery) {
     assert.equal(headers['List-Unsubscribe-Post'], 'List-Unsubscribe=One-Click')
     if (!id.endsWith('-draw')) assert.doesNotMatch(text, /iPhone Duo|your entry is active|entries close/i)
   }
+}
+// Check the scorecard hierarchy in both MIME parts, across every score band.
+for (const value of [0, 55, 100]) {
+  const band = bandFor(value)
+  const result = { ...lead.result, score: value, band }
+  const mail = renderE1({ ...lead, result }, { when: closed })
+  assert.ok(mail.html.includes(`>${value}</strong><br>`))
+  assert.ok(mail.html.includes(`>${band.label}</strong>`))
+  assert.ok(mail.text.includes(`${value} out of 100 · ${band.label}`))
+  assert.equal(mail.html.match(/<li /g)?.length, result.findings.length)
+  result.findings.forEach((item, index) => assert.ok(mail.text.includes(`${index + 1}. ${item.title}\n${item.body}`)))
+  assert.ok(mail.html.indexOf('out of 100') < mail.html.indexOf('<ol '))
+  assert.ok(mail.html.indexOf('</ol>') < mail.html.indexOf('Confirm my email'))
 }
 const { QUESTION_IDS, ANSWER_MAX } = await import('../lib/havn/questions.ts')
 const answersAtLimit = new Map([...QUESTION_IDS].map(id => [id, 'å'.repeat(ANSWER_MAX)]))

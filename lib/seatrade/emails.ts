@@ -1,6 +1,6 @@
 /** Seatrade scorecard and follow-ups. Scheduled mail is frozen when booked, so callers
  * pass the intended delivery date to any copy that depends on the draw deadline. */
-import { ctaButton, fields, link, paragraph, renderMessage, replyLink, section, type RenderedEmail } from '@/lib/email/wrap'
+import { ctaButton, fields, link, numberedFindings, paragraph, renderMessage, replyLink, scoreSummary, section, type RenderedEmail } from '@/lib/email/wrap'
 import { DRAW, EVENT, PILOT_URL, PRIZE_NAME, REFERRAL_CAP, REPORT_PATH, SITE_URL, TERMS_PATH, drawIsOpen, meUrl, referralUrl, verifyUrl } from './config'
 import { ROLE_LABELS, ROLE_LINES, type ScoreResult, QUESTIONS, type Answers, optionFor } from './scorecard'
 import { OPEN_QUESTIONS, type OpenAnswers } from './openQuestions'
@@ -63,10 +63,11 @@ function drawDetails(lead: LeadEmailInput, confirmed: boolean, when: Date) {
 export function renderE1(lead: LeadEmailInput, opts: { confirmed?: boolean; when?: Date } = {}) {
   const { result } = lead
   return toLead(lead, `Your port call friction score: ${result.score}/100`, 'See where your team spends time on each port call.', [
-    paragraph(`Based on your answers for ${lead.company}, your result is ${result.band.label}. ${result.band.descriptor}`),
-    ...drawDetails(lead, !!opts.confirmed, opts.when ?? new Date()),
+    paragraph(`Here is the scorecard you requested at ${EVENT.name}, based on your answers for ${lead.company}.`),
+    scoreSummary(result.score, result.band.label, result.band.descriptor),
     section('Where the friction is'),
-    ...result.findings.map(f => paragraph(`${f.title} ${f.body}`)),
+    numberedFindings(result.findings),
+    ...drawDetails(lead, !!opts.confirmed, opts.when ?? new Date()),
     paragraph(ROLE_LINES[lead.answers.role] ?? ROLE_LINES.other),
     link('Compare your result with the Seatrade benchmark', reportUrl),
     paragraph('Reply if you’d like to walk through one of your port calls with us.'),

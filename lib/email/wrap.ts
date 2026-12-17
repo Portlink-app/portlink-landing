@@ -35,6 +35,31 @@ export function section(text: string): Block {
   return { text, html: `<h2 style="margin:24px 0 8px;${bodyStyle};font-weight:${type.strongWeight}">${escapeHtml(text)}</h2>` }
 }
 
+/** The score and its meaning remain side by side in clients without stylesheets.
+ * The existing canvas role also reverses the panel in dark mode. */
+export function scoreSummary(score: number, label: string, descriptor: string): Block {
+  return {
+    text: `${score} out of 100 · ${label}\n${descriptor}`,
+    html: `<table ${table} width="100%" class="canvas" style="table-layout:fixed;margin:0 0 24px;background:${color.canvas};border-radius:${radius.surface}px">
+      <tr><td width="32%" align="center" valign="middle" style="${bodyStyle};padding:16px 0">
+        <strong style="font-size:${type.headingSize * 2}px;font-weight:${type.strongWeight};line-height:1">${score}</strong><br>
+        <span style="font-size:${type.metaSize}px">out of 100</span>
+      </td><td valign="middle" style="${bodyStyle};padding:16px 16px 16px 0">
+        <strong style="display:inline-block;padding:4px 10px;margin-bottom:8px;background:${color.accent};color:${color.onAccent};border-radius:${radius.control}px;font-weight:${type.strongWeight}">${escapeHtml(label)}</strong>
+        <p style="margin:0;${bodyStyle}">${escapeHtml(descriptor)}</p>
+      </td></tr></table>`,
+  }
+}
+
+export function numberedFindings(items: readonly { title: string; body: string }[]): Block {
+  return {
+    text: items.map((item, i) => `${i + 1}. ${item.title}\n${item.body}`).join('\n\n'),
+    html: `<ol style="margin:0 0 24px;padding-left:24px;list-style-type:decimal">${items.map(item =>
+      `<li style="margin:0 0 14px;padding-left:4px"><strong style="font-weight:${type.strongWeight}">${escapeHtml(item.title)}</strong><br>${escapeHtml(item.body)}</li>`,
+    ).join('')}</ol>`,
+  }
+}
+
 export function fields(rows: [string, string | undefined][]): Block {
   const values = rows.filter((r): r is [string, string] => Boolean(r[1]))
   return {

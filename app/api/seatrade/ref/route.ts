@@ -1,5 +1,5 @@
 /**
- * GET /api/seatrade/ref/?c=<code> — who invited me? Returns only a first name, so the landing
+ * GET /api/seatrade/ref/?c=<code>, who invited me? Returns only a first name, so the landing
  * page can say "Ana invited you". Unknown or test codes return ok:false.
  */
 import { NextResponse } from 'next/server'

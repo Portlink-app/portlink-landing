@@ -1,5 +1,6 @@
 /** Static per-locale catalogue loader so Next.js and Netlify trace every Hub JSON file cleanly. */
 import { DEFAULT_LOCALE, isRenderableLocale, type AppLocale } from './locales'
+import { EN_OVERRIDES } from './en-overrides'
 
 import en_common from '@/vendor/portlink-l10n/messages/en/common.json'
 import en_company from '@/vendor/portlink-l10n/messages/en/company.json'
@@ -248,8 +249,20 @@ import ar_XB_wheelhouse from '@/vendor/portlink-l10n/messages/ar-XB/wheelhouse.j
 export type MessageNamespace = 'common' | 'company' | 'demos' | 'embark' | 'home' | 'meta' | 'nav' | 'platform' | 'wheelhouse'
 export type LocaleMessages = Record<MessageNamespace, Record<string, string>>
 
+const EN_MERGED: LocaleMessages = {
+  common: { ...en_common, ...EN_OVERRIDES.common },
+  company: { ...en_company, ...EN_OVERRIDES.company },
+  demos: { ...en_demos, ...EN_OVERRIDES.demos },
+  embark: { ...en_embark, ...EN_OVERRIDES.embark },
+  home: { ...en_home, ...EN_OVERRIDES.home },
+  meta: { ...en_meta, ...EN_OVERRIDES.meta },
+  nav: { ...en_nav, ...EN_OVERRIDES.nav },
+  platform: { ...en_platform, ...EN_OVERRIDES.platform },
+  wheelhouse: { ...en_wheelhouse, ...EN_OVERRIDES.wheelhouse },
+}
+
 const CATALOGUES: Record<string, LocaleMessages> = {
-  'en': { common: en_common, company: en_company, demos: en_demos, embark: en_embark, home: en_home, meta: en_meta, nav: en_nav, platform: en_platform, wheelhouse: en_wheelhouse },
+  'en': EN_MERGED,
   'nb': { common: nb_common, company: nb_company, demos: nb_demos, embark: nb_embark, home: nb_home, meta: nb_meta, nav: nb_nav, platform: nb_platform, wheelhouse: nb_wheelhouse },
   'sv': { common: sv_common, company: sv_company, demos: sv_demos, embark: sv_embark, home: sv_home, meta: sv_meta, nav: sv_nav, platform: sv_platform, wheelhouse: sv_wheelhouse },
   'da': { common: da_common, company: da_company, demos: da_demos, embark: da_embark, home: da_home, meta: da_meta, nav: da_nav, platform: da_platform, wheelhouse: da_wheelhouse },

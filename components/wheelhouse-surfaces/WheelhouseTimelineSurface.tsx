@@ -32,7 +32,7 @@ export default function WheelhouseTimelineSurface({
       compact={compact}
       testId="wheelhouse-timeline-surface"
     >
-      <div className="wh-subnav" aria-label="Wheelhouse views">
+      <div className="wh-subnav" data-ui="" aria-label="Wheelhouse views">
         {WHEELHOUSE_VIEW_TABS.map((view) => (
           <span
             key={view}
@@ -44,7 +44,7 @@ export default function WheelhouseTimelineSurface({
         ))}
       </div>
 
-      <div className="pl-card">
+      <div className="pl-card" data-ui="">
         <div className="pl-card-head">
           <span className="pl-card-title">Tasks by lane &amp; target week</span>
           <span className="pl-card-meta">Point schedule · 5 weeks</span>
@@ -90,9 +90,12 @@ export default function WheelhouseTimelineSurface({
                             className="wh-tl-pill"
                             data-tone={tone}
                             data-selected={card.id === selected.id ? 'true' : undefined}
+                            title={`${card.title} (${card.owner}, due ${card.due})`}
+                            aria-label={`${card.title}. Owner ${card.owner}, due ${card.due}`}
                             onClick={() => setSelectedId(card.id)}
+                            onFocus={() => setSelectedId(card.id)}
                           >
-                            {card.title}
+                            {card.title.split(' · ')[0]}
                           </button>
                         )
                       })}

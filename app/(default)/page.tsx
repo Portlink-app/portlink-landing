@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import UnifiedShell from '@/components/unified/UnifiedShell'
 import Showreel from '@/components/showreel/Showreel'
+import HomeCallBridge from '@/components/unified/HomeCallBridge'
 import EmbarkDeparturesSurface from '@/components/embark-surfaces/EmbarkDeparturesSurface'
 import PlatformDeploymentSurface from '@/components/platform-surfaces/PlatformDeploymentSurface'
 import PlatformReadinessSurface from '@/components/platform-surfaces/PlatformReadinessSurface'
@@ -90,24 +91,27 @@ export default function Home() {
     <Showreel />
 
     <section id="start-here" className="u-router-band" aria-label={tHome('routerAria')}>
-      <div className="unified-wrap u-pair u-pair--even">
-        <div className="u-router-card">
-          <h3>{tHome('routerMaritimeTitle')}</h3>
-          <p>{tHome('routerMaritimeBody')}</p>
-          <div className="u-router-links">
-            <Link href={lHref('/platform/')} className="interactive-link">{tHome('explorePlatform')}</Link>
-            <Link href={lHref('/wheelhouse/')} className="interactive-link">{tHome('exploreWheelhouse')}</Link>
-            <a href="#dashboard" className="interactive-link">{tHome('insideThePlatform')}</a>
+      <div className="unified-wrap">
+        <div className="u-pair u-pair--even">
+          <div className="u-router-card">
+            <h2>{tHome('routerMaritimeTitle')}</h2>
+            <p>{tHome('routerMaritimeBody')}</p>
+            <div className="u-router-links">
+              <Link href={lHref('/platform/')} className="interactive-link">{tHome('explorePlatform')}</Link>
+              <Link href={lHref('/wheelhouse/')} className="interactive-link">{tHome('exploreWheelhouse')}</Link>
+              <a href="#dashboard" className="interactive-link">{tHome('insideThePlatform')}</a>
+            </div>
+          </div>
+          <div className="u-router-card">
+            <h2>{tHome('routerOperatorsTitle')}</h2>
+            <p>{tHome('routerOperatorsBody')}</p>
+            <div className="u-router-links">
+              <Link href={lHref('/embark/')} className="interactive-link">{tHome('exploreEmbark')}</Link>
+              <Link href={lHref('/embark/for/')} className="interactive-link">{tHome('browse20TourTypes')}</Link>
+            </div>
           </div>
         </div>
-        <div className="u-router-card">
-          <h3>{tHome('routerOperatorsTitle')}</h3>
-          <p>{tHome('routerOperatorsBody')}</p>
-          <div className="u-router-links">
-            <Link href={lHref('/embark/')} className="interactive-link">{tHome('exploreEmbark')}</Link>
-            <Link href={lHref('/embark/for/')} className="interactive-link">{tHome('browse20TourTypes')}</Link>
-          </div>
-        </div>
+        {locale === 'en' && <HomeCallBridge />}
       </div>
     </section>
 

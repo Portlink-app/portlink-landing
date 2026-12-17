@@ -55,7 +55,7 @@ export default function PlatformReadinessSurface({
       activeTab={tab}
       onTabChange={(next) => setTab(next as 'checklist' | 'services')}
     >
-      <div className="pl-kpi-grid">
+      <div className="pl-kpi-grid" data-ui="">
         <div className="pl-kpi-card pl-region" data-region="readiness">
           <div className="pl-kpi-top">
             <span className="pl-kpi-label">Pre-arrival readiness</span>
@@ -94,7 +94,7 @@ export default function PlatformReadinessSurface({
       </div>
 
       <div className="pl-readiness-grid">
-        <div className="pl-card pl-region" data-region="checklist">
+        <div className="pl-card pl-region" data-region="checklist" data-ui="">
           {tab === 'checklist' ? (
             <>
               <div className="pl-card-head">
@@ -114,16 +114,20 @@ export default function PlatformReadinessSurface({
                 {checklistRows.map((item) => {
                   const isSelected = item.id === selected.id
                   return (
-                    <button
+                    <div
                       key={item.id}
-                      type="button"
                       className="pl-checklist-row"
                       data-selected={isSelected ? 'true' : undefined}
                       onClick={() => setSelectedId(item.id)}
                     >
-                      <span className="pl-item-title">
+                      <button
+                        type="button"
+                        className="pl-row-select-btn"
+                        aria-pressed={isSelected}
+                        onClick={() => setSelectedId(item.id)}
+                      >
                         {item.step}. {item.label}
-                      </span>
+                      </button>
                       <span className="pl-item-sub pl-checklist-owner">
                         {item.owner === 'line' ? (
                           <VisitorName fallback={item.ownerLabel} />
@@ -136,7 +140,7 @@ export default function PlatformReadinessSurface({
                       <span className="pl-checklist-status">
                         <span className={`pls-chip pls-chip--${item.tone}`}>{item.status}</span>
                       </span>
-                    </button>
+                    </div>
                   )
                 })}
               </div>
@@ -194,7 +198,7 @@ export default function PlatformReadinessSurface({
         </div>
 
         {!compact && (
-          <div className="pl-card pl-region" data-region="stream">
+          <div className="pl-card pl-region" data-region="stream" data-ui="">
             <div className="pl-card-head">
               <span className="pl-card-title">Call activity stream</span>
               <span className="pl-card-meta">3 parties on one record</span>

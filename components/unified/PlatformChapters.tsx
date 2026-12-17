@@ -217,6 +217,7 @@ export function CostPilotChapter() {
 export function PlatformContextChapter() {
   const locale = getActiveLocale()
   const t = getServerTranslator('platform', locale)
+  const tHome = getServerTranslator('home', locale)
 
   return (
     <ContextualGallery
@@ -234,6 +235,16 @@ export function PlatformContextChapter() {
           id: 'platform-bridge-env',
           role: t('contextItem2Role'),
           caption: t('contextItem2Caption'),
+        },
+        {
+          id: 'agent-gangway-ots',
+          role: tHome('galleryItem2Role'),
+          caption: tHome('galleryItem2Caption'),
+        },
+        {
+          id: 'agent-harbour-env',
+          role: tHome('galleryItem1Role'),
+          caption: tHome('galleryItem1Caption'),
         },
       ]}
     />

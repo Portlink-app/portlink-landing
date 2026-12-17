@@ -183,6 +183,7 @@ export function HelpGuidesChapter() {
 export function EmbarkContextChapter() {
   const locale = getActiveLocale()
   const t = getServerTranslator('embark', locale)
+  const tHome = getServerTranslator('home', locale)
 
   return (
     <ContextualGallery
@@ -199,6 +200,16 @@ export function EmbarkContextChapter() {
           id: 'embark-pier-ots',
           role: t('contextItem2Role'),
           caption: t('contextItem2Caption'),
+        },
+        {
+          id: 'embark-skipper-env',
+          role: tHome('galleryItem4Role'),
+          caption: tHome('galleryItem4Caption'),
+        },
+        {
+          id: 'embark-guides-env',
+          role: tHome('galleryItem3Role'),
+          caption: tHome('galleryItem3Caption'),
         },
       ]}
     />

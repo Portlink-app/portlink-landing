@@ -13,6 +13,40 @@ Competitor test: a generic task app can show a board, but cannot supply Portlink
 
 Inventory: shared port-call record, cruise line, port agent, Shorex DMC, vessel, gangway, estimate versus final account, direct booking, quay check-in, departure, linked task, Norwegian team. No invented customer logos, proof statistics or commercial promises.
 
+## Information & Communication Architecture (13.12.2026 Rescore Direction)
+
+### Audience, Context & Goal Matrix
+
+| Primary audience | What they know on arrival | #1 question or objection | Single action the page must earn |
+|---|---|---|---|
+| Cruise line marine / shorex ops | Know port-call email chaos; do not know if Portlink covers agents, vessels and shorex together | Can all parties work on one port call without exposing private commercial terms? | Inspect the live Bergen port call and request a walkthrough |
+| Port agent / terminal ops | Live in email, spreadsheets and PDA/FDA updates | Will this show what is still open on a call and who owns the next step? | Switch role views on the Bergen checklist and request a walkthrough |
+| Tour & activity operator (maritime or land-based) | Need direct bookings, capacity and check-in; may not work with cruise ships | Does Embark fit my tour type (sauna, walking, kayak, RIB) and how is a season quoted? | Inspect a live departure, check tour-type fit and request a walkthrough |
+| Maritime operations lead evaluating task boards | Familiar with generic boards (Trello, Monday, Asana) | How is Wheelhouse different from a generic board, and can we use it standalone? | Open a berth task linked to MS Aster Brisa and request a walkthrough |
+
+### 3-Second Above-the-Fold Hero Contract
+
+Every route establishes Category, Audience, Core Differentiator and Next Action on screen 1 at 1440x900, 1280x800 and 390x844 before scrolling, with company branding controls collapsed behind "Preview with my brand":
+
+- `/` (Home): `Plan port calls and run tours` + supporting line naming cruise lines, port agents and tour operators + direct maritime/tour paths + live Bergen call, departure and task evidence.
+- `/platform/`: `One record for each port call` + supporting line naming confirmed vs open arrangements and ownership + working Bergen open-items switcher (Port agent vs Cruise line) beside the copy on desktop and immediately below actions on phone.
+- `/embark/`: `Tour bookings and check-in` + supporting line covering website bookings and arrival tracking + live departure board supporting both maritime (Fjord RIB Safari) and non-maritime (Floating Sauna) tours.
+- `/wheelhouse/`: `Track work by port call` + supporting line stating vessel, owner, deadline and standalone option + interactive linked berth task card (`Confirm berth allocation · Skolten North 3`) openable on screen 1.
+
+### Decision-Ordered IA & Stakeholder Visibility
+
+1. **Immediate value prop + working task proof** (Screen 1 hero + interactive task card; brand customizer collapsed on demand).
+2. **Audience or role routing + interactive product demonstration** (Home: maritime vs tour operator paths + linked call-change demo; Platform: Bergen workspace + roles; Embark: 20 tour types + bookings/dispatch/check-in; Wheelhouse: linked berth tasks + departure-date automation).
+3. **Substantiated customer proof near the first task** (Vela Nordic in Greenland: 150+ shore excursions, 26 ports, 250+ contacts on Platform and Wheelhouse; on Embark attributed strictly to Platform and the DMC relationship, never direct Embark adoption).
+4. **Practical details, pricing basis and roadmap separation** (Embark pricing inputs stated plainly; Wheelhouse standalone use and iPhone roadmap clearly separated from live web capabilities; Seatrade expired prize draw labelled closed in isolated preview).
+5. **Low-friction walkthrough request** (`Request a walkthrough`, carrying product and role context, optional qualification details, clear distinction between a request and a confirmed booking, preview-safe submission).
+
+### Copy & Voice Rules
+
+- Operational English, concrete nouns and verbs, zero marketing puffery, zero em dashes (U+2014) or en dashes (U+2013), always `Portlink` (Rule #36).
+- Every `h1`-`h6` stays at 2 lines or fewer at 1440, 1280, 768 and 390.
+- Updated 13.12.2026 catalog references (`design-catalog --org portlink`): Refero styles `cc4a63c8-2160-4006-8b5e-b70c9476b3da` (Asana, light-first enterprise coordination) and `5faa8caf-af3b-4cf9-a784-407a15c2347f` (Zendesk, compact interactive fragments); 21st.dev `14886` (Alqemist Interactive Demo) and `9679` (Spatial Product Showcase), adapted strictly into canonical `@portlink/tokens`.
+
 ## References
 
 Primary composition: https://linear.app/ . Secondary paired evidence fields: https://akercompanies.com/ . Secondary exploration/acquisition separation: https://lightshiprv.com/ . All captured with playwright-cli at 1440x900 and 390x844, at 0/25/50/75/100 percent scroll on 24.11.2026. Evidence: `/Users/nyx/Projects/_evidence/portlink-unified-landing-20261124/tiller/references/` (expires 24.12.2026).

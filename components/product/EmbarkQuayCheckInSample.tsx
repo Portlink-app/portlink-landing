@@ -21,8 +21,8 @@ const DEFAULT_OPERATIONS_SCENARIO: VerticalOperationsScenario = {
   guideControlLabel: '2. Assign certified guide',
   guideAriaLabel: 'Assign guide',
   allocationControlLabel: '3. Incoming Portlink DMC allocation',
-  allocationOffLabel: 'Accept MS Aster Brisa DMC allocation (+12 cruise guests)',
-  allocationOnLabel: 'Accepted: MS Aster Brisa (+12 cruise guests on MS Fjordsyn)',
+  allocationOffLabel: 'Accept +12 cruise guests',
+  allocationOnLabel: 'Accepted: +12 cruise guests',
   dateTimeLabel: '06.08.2026 kl. 10.00',
   departureTitle: '10.00 Icefjord & Fjord RIB Safari',
   phoneShortTitle: '10.00 RIB Safari',
@@ -393,11 +393,9 @@ export function EmbarkQuayCheckInSample({ scenario }: { scenario?: VerticalOpera
                 {activeRows.map((row) => {
                   const isChecked = Boolean(checkedMap[row.id])
                   return (
-                    <button
+                    <div
                       key={row.id}
-                      type="button"
                       className={`pp-phone-guest-btn ${isChecked ? 'is-checked' : ''}`}
-                      aria-pressed={isChecked}
                       onClick={() => toggleRow(row.id)}
                     >
                       <span className="pp-phone-guest-info">
@@ -406,10 +404,19 @@ export function EmbarkQuayCheckInSample({ scenario }: { scenario?: VerticalOpera
                           {row.pax} pax · {row.channel}
                         </small>
                       </span>
-                      <span className="pp-phone-tick" aria-hidden="true">
-                        {isChecked ? <Check size={16} strokeWidth={2.5} /> : <Plus size={16} strokeWidth={2.5} />}
-                      </span>
-                    </button>
+                      <button
+                        type="button"
+                        className="pp-phone-tick"
+                        aria-pressed={isChecked}
+                        aria-label={`${isChecked ? 'Checked in' : 'Check in'}: ${row.label}`}
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          toggleRow(row.id)
+                        }}
+                      >
+                        {isChecked ? <Check size={16} strokeWidth={2.5} aria-hidden="true" /> : <Plus size={16} strokeWidth={2.5} aria-hidden="true" />}
+                      </button>
+                    </div>
                   )
                 })}
               </div>

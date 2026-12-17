@@ -1,5 +1,5 @@
 /**
- * GET /api/seatrade/export/ — mails the full lead list as CSV to ADMIN_EMAIL.
+ * GET /api/seatrade/export/, mails the full lead list as CSV to ADMIN_EMAIL.
  *
  * No authentication on purpose: the only thing a stranger can make it do is send the admin an
  * email, and a 10-minute throttle caps that. Nothing is returned to the caller but a status.

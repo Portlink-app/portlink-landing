@@ -104,7 +104,7 @@ export default function WheelhouseBoardSurface({
       activeRegion={activeRegion}
       testId="wheelhouse-board-surface"
     >
-      <div className="wh-subnav pl-region" data-region="views" aria-label="Wheelhouse views">
+      <div className="wh-subnav pl-region" data-region="views" data-ui="" aria-label="Wheelhouse views">
         {WHEELHOUSE_VIEW_TABS.map((view) => (
           <span
             key={view}
@@ -116,7 +116,7 @@ export default function WheelhouseBoardSurface({
         ))}
       </div>
 
-      <div className="wh-board-toolbar">
+      <div className="wh-board-toolbar" data-ui="">
         <div className="pl-btn-group" role="group" aria-label="Filter cards by priority">
           {(
             [
@@ -142,7 +142,7 @@ export default function WheelhouseBoardSurface({
       </div>
 
       <div className="wh-lanes-wrap">
-        <div className="wh-lanes-group pl-region" data-region="lanes">
+        <div className="wh-lanes-group pl-region" data-region="lanes" data-ui="">
           <LaneColumn
             laneId="backlog"
             cards={cardsForLane('backlog')}
@@ -157,7 +157,7 @@ export default function WheelhouseBoardSurface({
           />
         </div>
 
-        <div className="wh-lanes-group pl-region" data-region="review">
+        <div className="wh-lanes-group pl-region" data-region="review" data-ui="">
           <LaneColumn
             laneId="review"
             cards={cardsForLane('review')}
@@ -173,7 +173,7 @@ export default function WheelhouseBoardSurface({
         </div>
       </div>
 
-      <div className="pl-card">
+      <div className="pl-card" data-ui="">
         <div className="pl-row-detail" style={{ borderTop: 0 }}>
           <span>
             <strong>{selected.title}</strong>

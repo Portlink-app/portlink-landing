@@ -1,5 +1,5 @@
 /**
- * GET /api/seatrade/stats/ — the live benchmark, no PII.
+ * GET /api/seatrade/stats/, the live benchmark, no PII.
  * Cached in-process for 30 s (lib/seatrade/store.ts); safe to poll from a booth screen.
  */
 import { NextResponse } from 'next/server'

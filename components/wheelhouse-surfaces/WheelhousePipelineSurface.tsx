@@ -33,7 +33,7 @@ export default function WheelhousePipelineSurface({
       compact={compact}
       testId="wheelhouse-pipeline-surface"
     >
-      <div className="wh-subnav" aria-label="Wheelhouse views">
+      <div className="wh-subnav" data-ui="" aria-label="Wheelhouse views">
         {WHEELHOUSE_VIEW_TABS.map((view) => (
           <span
             key={view}
@@ -45,7 +45,7 @@ export default function WheelhousePipelineSurface({
         ))}
       </div>
 
-      <div className="wh-pipeline-grid">
+      <div className="wh-pipeline-grid" data-ui="">
         {WHEELHOUSE_PIPELINE_STAGES.map((stage) => (
           <div key={stage.id} className="wh-lane">
             <div className="wh-lane-head">
@@ -57,20 +57,26 @@ export default function WheelhousePipelineSurface({
             </div>
 
             {(compact ? stage.deals.slice(0, 2) : stage.deals).map((deal) => (
-              <button
+              <div
                 key={deal.id}
-                type="button"
                 className="wh-deal-card"
                 data-selected={deal.id === selected.id ? 'true' : undefined}
                 onClick={() => setSelectedId(deal.id)}
               >
-                <span className="wh-deal-title">{deal.title}</span>
+                <button
+                  type="button"
+                  className="pl-row-select-btn"
+                  aria-pressed={deal.id === selected.id}
+                  onClick={() => setSelectedId(deal.id)}
+                >
+                  {deal.title}
+                </button>
                 <div className="wh-card-meta">
                   <span className="wh-deal-value">{deal.value}</span>
                   <span className="wh-record-pill">{deal.linked}</span>
                   {deal.owner && <span>{deal.owner}</span>}
                 </div>
-              </button>
+              </div>
             ))}
 
             <div className="wh-stage-sum">{stage.summary}</div>
@@ -78,7 +84,7 @@ export default function WheelhousePipelineSurface({
         ))}
       </div>
 
-      <div className="pl-card">
+      <div className="pl-card" data-ui="">
         <div className="pl-row-detail" style={{ borderTop: 0 }}>
           <span>
             <strong>{selected.title}</strong> · Stage: {selected.stageLabel} ·{' '}

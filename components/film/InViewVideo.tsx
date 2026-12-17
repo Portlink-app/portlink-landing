@@ -4,7 +4,7 @@ import { useMotionAllowed, useInViewPlayback } from './useFilm'
 
 /**
  * One clip of the product, played only while on screen. Until the browser has
- * said motion is welcome — which includes the server render — the element is an
+ * said motion is welcome, which includes the server render, the element is an
  * image: there is no media element to start and none to fetch, so "starts no
  * playback" and "downloads no film" are both true by construction rather than
  * by a paused flag.

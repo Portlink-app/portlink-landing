@@ -37,7 +37,7 @@ export default function WheelhouseCalendarSurface({
       compact={compact}
       testId="wheelhouse-calendar-surface"
     >
-      <div className="wh-subnav" aria-label="Wheelhouse views">
+      <div className="wh-subnav" data-ui="" aria-label="Wheelhouse views">
         {WHEELHOUSE_VIEW_TABS.map((view) => (
           <span
             key={view}
@@ -49,7 +49,7 @@ export default function WheelhouseCalendarSurface({
         ))}
       </div>
 
-      <div className="pl-card">
+      <div className="pl-card" data-ui="">
         <div className="pl-card-head">
           <span className="pl-card-title">September 2026</span>
           <span className="pl-card-meta">Weeks 36 to 38 · Select a date to inspect</span>
@@ -70,10 +70,12 @@ export default function WheelhouseCalendarSurface({
               data-outside={cell.outsideMonth ? 'true' : undefined}
               data-today={cell.isToday ? 'true' : undefined}
               data-selected={cell.iso === selectedDay.iso ? 'true' : undefined}
-              aria-label={`${formatIsoDate(cell.iso)}: ${cell.events.length} scheduled items`}
               onClick={() => setSelectedIso(cell.iso)}
             >
               <span className="wh-cal-daynum">{cell.dayNum}</span>
+              <span className="sr-only">
+                {' '}({formatIsoDate(cell.iso)}, {cell.events.length} scheduled items)
+              </span>
               {cell.events.map((ev) => (
                 <span key={ev.id} className="wh-cal-event" data-tone={ev.tone}>
                   {ev.title}

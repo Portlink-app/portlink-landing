@@ -391,6 +391,27 @@ async function auditPage(page, label, route, viewport) {
   }, { label, route, viewport })
 }
 
+// Exercise the jump while the motion layer is still settling. The form must stay mounted.
+async function checkOfficeVisit(page, label) {
+  const name = page.locator('#contact-form input[autocomplete="name"]')
+  await name.fill('Test visitor')
+  await page.locator('a[href="#where-we-are"]').press('Enter')
+  const office = page.locator('#where-we-are')
+  await page.waitForFunction(() => {
+    const section = document.querySelector('#where-we-are')
+    return section && Math.abs(section.getBoundingClientRect().top - parseFloat(getComputedStyle(section).scrollMarginTop)) < 3
+  }, null, { timeout: 5000 })
+  await office.locator('img').evaluate(img => img.decode())
+  const map = new URL(await office.locator('a[href^="https://www.google.com/maps/dir/"]').getAttribute('href'))
+  if (map.searchParams.get('destination') !== 'Schweigaards gate 15, 0191 Oslo, Norway') {
+    throw new Error(`${label}: directions miss the office address`)
+  }
+  await office.locator('a[href="#contact-form"]').press('Enter')
+  await page.waitForFunction(() => document.querySelector('#contact-form')?.getBoundingClientRect().top >= 0,
+    null, { timeout: 5000 })
+  if (await name.inputValue() !== 'Test visitor') throw new Error(`${label}: office visit cleared the enquiry`)
+}
+
 async function main() {
   let baseUrl = process.env.BASE
   let server = null
@@ -475,6 +496,11 @@ async function main() {
         }
       }
 
+      await page.emulateMedia({ reducedMotion: 'no-preference' })
+      await page.goto(baseUrl + '/contact/?product=embark')
+      await page.getByTestId('contact-product-context').waitFor({ timeout: 5000 })
+      await checkOfficeVisit(page, `${w}x${h} /contact/`)
+      pagesChecked++
       await ctx.close()
     }
   } finally {

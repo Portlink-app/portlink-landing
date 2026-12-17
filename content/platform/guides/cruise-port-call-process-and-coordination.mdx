@@ -4,7 +4,7 @@ description: How port call coordination works for a cruise ship: who does what b
 keyword: port call process
 status: draft
 published: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-17
 topic: port-operations
 author: portlink-editorial-team
 related: [/embark/guides/sell-shore-excursions-to-cruise-passengers/, /embark/help/cruise/answer-dmc-requests-from-portlink/]
@@ -82,14 +82,13 @@ Three failure points are common.
 
 Portlink Platform is built around one port-call record that cruise lines, port agents and shorex teams all work from, with access shaped around each role.
 
-- **A readiness checklist for the call.** It covers the agent, berth, PDA, clearance, pilotage, towage and manifest, each with an owner and a status, so the next action and who owns it are visible.
-- **One stream of updates.** Messages and updates about the ship, the agent's services and the shore programme land on the same call, with the time they happened.
-- **Cruise line and agent on the same record.** The cruise line plans the voyage, requests an agent for each port and reviews the PDA on the call. Accepting a request staffs the one call, and the agent sends the estimate on that record.
+- **A readiness checklist for the call.** Agent appointed, berth, PDA sent, clearance filed, pilot booked, tugs booked and documents uploaded, each with an owner, a due date counted back from arrival and a status, so the next action and who owns it are visible.
+- **One stream of updates.** Messages about a call sit on that call's own thread, in the order they happened.
+- **Cruise line and agent on the same record.** The cruise line requests an agent for each port call. No agent sees a call until it accepts a request for it. The agent then sends the PDA, and the cruise line reviews it.
 - **Shore requests on the call they belong to.** A DMC request arrives as intake marked quote requested. Nothing reads as confirmed until the DMC confirms it. Operators using Embark answer these requests as described in [how to answer DMC requests from Portlink](/embark/help/cruise/answer-dmc-requests-from-portlink/).
-- **Departure report and final account.** The port agent and the ship complete the departure report on a phone at the gangway. Once both have signed, it stays on the call and feeds the draft final account, which can be compared with the estimate line by line.
+- **Departure report and final account.** The port agent completes and signs the departure report on a phone at the gangway, and the ship's officer signs on the same phone. Once both have signed, the report stays on the call and the final account is generated from it, with each line's estimate shown next to the invoiced amount.
 - **Voyage planning.** Draw the route, check typical conditions for the dates, and import and export RTZ, GPX or CSV. It is planning, not navigation: the bridge still reviews and approves the passage plan.
 
-Vessel access to the call record is on the roadmap and is not in the product today.
 
 <Note title="See it on your own calls">
 Bring a recent call and we will walk through it on the shared record. Start at [Portlink Platform](/platform/).

@@ -16,8 +16,8 @@
  */
 import { NextResponse } from 'next/server'
 import { Resend } from 'resend'
-import { escapeHtml as esc, wrap } from '@/lib/email/wrap'
-import { ANSWER_MAX, GROUPS, QUESTION_BY_ID, QUESTION_IDS, WHO_MAX } from '@/lib/havn/questions'
+import { renderHavn } from '@/lib/email/operations'
+import { ANSWER_MAX, QUESTION_BY_ID, QUESTION_IDS, WHO_MAX } from '@/lib/havn/questions'
 import { clientIp, rateLimit } from '@/lib/rateLimit'
 import { newSubmissionId, saveSubmission } from '@/lib/havn/store'
 
@@ -96,62 +96,10 @@ export async function POST(request: Request) {
   const resend = new Resend(process.env.RESEND_API_KEY)
 
   const sentAt = new Date()
-  const stamp = sentAt.toLocaleString('nb-NO', { timeZone: 'Europe/Oslo', dateStyle: 'medium', timeStyle: 'short' })
-  const subject = `Havnesvar${who ? ` fra ${who}` : ''} (${answeredIds.size} av ${QUESTION_IDS.size})`
-
-  const htmlGroups = GROUPS.map((group) => {
-    const rows = group.questions
-      .map((q) => {
-        const a = answers.get(q.id)
-        const c = choices.get(q.id)
-        const number = q.id.slice(1).padStart(2, '0')
-        const choiceHtml = c
-          ? `<p style="margin:6px 0 0;font-size:13px;color:#1e4a6e"><strong>Valgt:</strong> ${esc(c.join(', '))}</p>`
-          : ''
-        const answerHtml = a
-          ? `<p style="margin:6px 0 0;font-size:14px;line-height:1.6;color:#111827;white-space:pre-wrap">${esc(a)}</p>`
-          : c ? '' : `<p style="margin:6px 0 0;font-size:13px;color:#94a3b8">Ikke besvart</p>`
-        return `<tr><td style="padding:14px 0 18px">
-          <p style="margin:0;font-size:12px;color:#94a3b8;font-variant-numeric:tabular-nums">${number}</p>
-          <p style="margin:4px 0 0;font-size:14px;font-weight:600;color:#1e4a6e;line-height:1.45">${esc(q.text)}</p>
-          ${choiceHtml}${answerHtml}
-        </td></tr>`
-      })
-      .join('')
-    return `<h2 style="margin:28px 0 4px;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:#374151">${esc(group.title)}</h2>
-      <table width="100%" cellpadding="0" cellspacing="0">${rows}</table>`
-  }).join('')
-
-  const html = wrap(
-    `<p style="margin:0 0 6px;font-size:12px;color:#94a3b8">${esc(stamp)} (Oslo)</p>
-     <h1 style="margin:0 0 8px;font-size:22px;color:#111827">Svar fra havnefolk</h1>
-     <p style="margin:0;font-size:14px;color:#374151;line-height:1.6">${who ? `Fra: <strong>${esc(who)}</strong>. ` : ''}${answeredIds.size} av ${QUESTION_IDS.size} spørsmål besvart via portlink.app/portlink+griegconnect.</p>
-     ${htmlGroups}`,
-    { preheader: `${answeredIds.size} svar${who ? ` fra ${who}` : ''}` },
-  )
-
-  const text = [
-    `Svar fra havnefolk, ${stamp} (Oslo)`,
-    who ? `Fra: ${who}` : '',
-    `${answeredIds.size} av ${QUESTION_IDS.size} besvart.`,
-    '',
-    ...GROUPS.flatMap((group) => [
-      `== ${group.title} ==`,
-      ...group.questions.flatMap((q) => [
-        `${q.id.slice(1).padStart(2, '0')}. ${q.text}`,
-        ...(choices.get(q.id) ? [`Valgt: ${choices.get(q.id)!.join(', ')}`] : []),
-        answers.get(q.id) ?? (choices.get(q.id) ? '' : '(ikke besvart)'),
-        '',
-      ]),
-    ]),
-  ].filter((line, i, arr) => !(line === '' && arr[i - 1] === '')).join('\n')
-
   const res = await resend.emails.send({
     from: FROM,
     to: HAVN_TO,
-    subject,
-    html,
-    text,
+    ...renderHavn(who, answers, choices, sentAt),
     headers: { 'X-Portlink-Havn': 'answers' },
   })
   if (res.error) {

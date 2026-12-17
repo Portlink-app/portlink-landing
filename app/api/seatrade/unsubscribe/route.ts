@@ -21,7 +21,7 @@ async function unsubscribe(id: string | null): Promise<void> {
   if (!lead || lead.unsubscribedAt) return
 
   const resend = new Resend(process.env.RESEND_API_KEY)
-  for (const key of ['e2', 'e3', 'e4'] as const) {
+  for (const key of ['verify', 'e2', 'e3', 'e4'] as const) {
     const msgId = lead.resend[key]
     if (!msgId) continue
     try {

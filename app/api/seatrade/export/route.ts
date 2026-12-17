@@ -1,9 +1,7 @@
 /**
  * GET /api/seatrade/export/, mails the full lead list as CSV to ADMIN_EMAIL.
  *
- * No authentication on purpose: the only thing a stranger can make it do is send the admin an
- * email, and a 10-minute throttle caps that. Nothing is returned to the caller but a status.
- * The admin notification for every lead links here, so David is one click from a fresh list.
+ * Requires an admin cookie and throttles requests to one export per 10 minutes.
  */
 import { cookies } from 'next/headers'
 import { NextResponse } from 'next/server'
@@ -11,6 +9,7 @@ import { Resend } from 'resend'
 import { ADMIN_COOKIE } from '@/lib/intel/config'
 import { isAdminCookie } from '@/lib/intel/token'
 import { ADMIN_EMAIL, EXPORT_MIN_INTERVAL_MS, FROM } from '@/lib/seatrade/config'
+import { renderExport } from '@/lib/seatrade/emails'
 import { computeStats, getMeta, leadsToCsv, listLeads, setMeta } from '@/lib/seatrade/store'
 
 export const dynamic = 'force-dynamic'
@@ -39,12 +38,7 @@ export async function GET() {
   const res = await resend.emails.send({
     from: FROM,
     to: ADMIN_EMAIL,
-    subject: `Seatrade leads export · ${leads.length} leads · ${stamp}Z`,
-    text: [
-      `Attached: every Seatrade Med 2026 scorecard lead as CSV (${leads.length} rows, ${stats.n} counted in the live benchmark).`,
-      stats.avg !== null ? `Show average so far: ${stats.avg}/100. Email or single-inbox port calls: ${Math.round((stats.emailShare ?? 0) * 100)} %.` : 'No benchmark yet.',
-      'Columns: createdAt, name, email, company, role, score, band, source, volume, system, reentry, change, status, pain, openFriction, openWish, unsubscribedAt, submissions, test, id.',
-    ].join('\n\n'),
+    ...renderExport(leads.length, stats, stamp),
     attachments: [{ filename: `seatrade-leads-${stamp.slice(0, 10)}.csv`, content: Buffer.from(csv, 'utf8'), contentType: 'text/csv' }],
   })
 

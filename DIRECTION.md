@@ -867,3 +867,62 @@ Data-driven landing pages for 20 tour operator verticals, starting with 3 pilots
   - **Over:** 20 hand-coded pages (unmaintainable drift across copy, grid, and product truth) or thin SEO doorway pages with swapped headlines and static screenshots (weak conversion and indistinguishable from competitors).
   - **Because:** Operators arriving from high-intent search or ad campaigns immediately recognise their own resources, add-ons, and daily workflow in real interactive Embark surfaces while preserving one source of truth for routes, sitemap, copy voice, and grid compliance.
   - **Revisit-if:** Public pricing figures are approved for launch (flip one data flag in `lib/embark-verticals/`), or a vertical proves distinct operational geometry that outgrows the 7-band storyboard.
+
+## Contact, 17.12.2026
+
+Someone coming to meet Portlink needs to recognise the building from the bridge.
+The existing form stays first. A link under the introduction jumps to the office
+before the team biographies. The visitor can open directions or ask for a meeting
+without losing a half-written enquiry. The form does not confirm a booking.
+
+### References and decision
+
+At 1440 and 390 px, [Tollgaarden](https://tollgaarden.no/huset) uses street and
+aerial views to explain arrival. [Aker](https://akercompanies.com/) pairs a large
+landscape with compact, left-aligned facts. [Stykka](https://stykka.com/) keeps
+the setting visible behind the subject. Here the copy sits beside the image,
+the photograph keeps its full frame, and only the action opens a map.
+
+- Chose the aerial view with the approach from Bjørvika. The building, bridge and
+  street are all visible. The [photograph](https://www.arkitektur.no/media/c2ohgrfq/tollgaarden-foto-2.jpg)
+  is the full-resolution source of Tollgaarden's aerial view, credited to Magent.no
+  by [Arkitektur](https://www.arkitektur.no/notiser/bransje/direktoratet-for-byggkvalitet-inn-i-tollgaarden/).
+- Over a facade close-up that loses the bridge or an embedded map that calls a
+  third party before the visitor asks for directions.
+- Because [Portlink's address](https://virksomhet.brreg.no/en/oppslag/enheter/937347553)
+  and [Entra's building](https://www.entra.no/vare-eiendommer/alle-eiendommer/schweigaards-gate-15-tollgaarden)
+  agree on Schweigaards gate 15. Bjørvika is across the tracks.
+- Revisit if the office or visitor entrance changes. Check the street address and
+  the directions destination together.
+
+### Composition and checks
+
+The English and locale routes share ContactPage. UnifiedShell supplies the
+existing D14 light palette and grid. The 1440 × 900 capture leaves the form in
+the right column. The next chapter reverses the pair, giving the photograph six
+columns and the text five. At 390 × 844 the address and actions precede the full
+image. Use the existing Lenis and GSAP ScrollTrigger chapter reveal, with the
+static reading order intact for reduced motion and direct fragment visits.
+Retain local street and landmark names in every language. Generated bundles,
+tokens, form intent, delivery and other products stay unchanged. Check the form
+round trip, the map destination, image loading and both text directions. Revert
+the Contact change and its image files together. Visitor hours are unconfirmed.
+
+### Fragment navigation
+
+On the 1440 px first load a keyboard or pointer jump could stop above the office
+during the first layout refresh. The same links worked with reduced motion or
+after load. UnifiedShell owns UnifiedMotion for the marketing routes. Its startup
+refresh must defer measurement during active scrolling, preserving the browser's
+fragment destination. Resting pages still measure immediately. Recheck the office
+and form round trip, direct fragments and neighbouring product anchors when
+changing ScrollTrigger timing. No separate contact scroll handler is needed.
+
+### The people visitors will meet
+
+Contact and Home are the two consumers of TeamProofSection. Contact uses
+portrait mode so the building is followed by recognisable faces from the same
+team records. The original 640 px square portraits fit the desktop columns
+without cropping. On narrower screens they sit beside each bio. Home retains
+its compact introduction. A second gallery of lobby and street photos would
+repeat the location and push the team farther down the page.

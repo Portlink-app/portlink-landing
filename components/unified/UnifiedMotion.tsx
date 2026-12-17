@@ -263,7 +263,11 @@ export default function UnifiedMotion() {
     window.addEventListener('portlink:dialog-state', syncLenisState)
     window.addEventListener(MOTION_CHANGE_EVENT, syncLenisState)
     // Images, CameraStage, Showreel and PlatformRoles settle layout after mount/load; refresh and re-align hash.
-    const refresh = () => { ScrollTrigger.refresh(); alignHash() }
+    const refresh = () => {
+      // A forced refresh resets the scroll position mid-flight on an early fragment jump.
+      ScrollTrigger.refresh(ScrollTrigger.isScrolling())
+      alignHash()
+    }
     const raf = requestAnimationFrame(() => refresh())
     const settleTimer = window.setTimeout(refresh, 180)
     window.addEventListener('load', refresh)

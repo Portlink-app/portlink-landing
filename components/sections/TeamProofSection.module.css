@@ -8,6 +8,7 @@
 .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: var(--u-tracks, repeat(12, minmax(0, 1fr))); column-gap: var(--u-gap, 24px); row-gap: var(--pl-space-8); }
 .person { grid-column: 1 / -1; min-width: 0; display: flex; align-items: flex-start; gap: 16px; }
 .photo { flex: none; width: 56px; height: 56px; object-fit: cover; border-radius: 50%; border: 1px solid var(--ds-border-1); background: var(--ds-surface-3); display: block; }
+.grid[data-layout="portraits"] .photo { width: var(--pl-space-11); height: auto; object-fit: contain; border: 0; border-radius: var(--ds-radius-md); }
 .bio { min-width: 0; }
 .name { font-size: 15px; font-weight: 600; color: var(--ds-text-1); }
 .role { margin-top: 4px; font-size: 13px; font-weight: 600; color: var(--ds-accent-strong); }
@@ -20,4 +21,5 @@
 @media (min-width: 1024px) {
   .person { grid-column: span 3; display: block; }
   .photo { width: 64px; height: 64px; margin-bottom: 16px; }
+  .grid[data-layout="portraits"] .photo { width: 100%; border-radius: var(--ds-radius-lg); }
 }

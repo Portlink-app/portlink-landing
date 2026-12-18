@@ -20,19 +20,13 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 import { MOTION_CHANGE_EVENT, useMotionAllowed } from '@/components/film/useFilm'
+import { isInnerScrollable } from '@/lib/motion/lenis'
 
 const INPUT = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const
 const SCROLL_KEYS = new Set(['PageUp', 'PageDown', 'Home', 'End', 'ArrowUp', 'ArrowDown', ' '])
 const isEditableTarget = (target: EventTarget | null) => {
   if (!(target instanceof HTMLElement)) return false
   return target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)
-}
-const isInnerScrollable = (node: HTMLElement) => {
-  if (node === document.body || node === document.documentElement) return false
-  if (node.tagName === 'DIALOG') return true
-  if (node.scrollHeight <= node.clientHeight + 1) return false
-  const overflowY = getComputedStyle(node).overflowY
-  return overflowY === 'auto' || overflowY === 'scroll' || overflowY === 'overlay'
 }
 const COPY = ':scope .u-intro p, :scope .u-copy > p, :scope .u-copy > .u-next, :scope [data-reveal], :scope .u-roles li, :scope .u-points li, :scope .u-record-types li, :scope .u-sample, :scope .u-role-tabs, :scope .u-pilot-list li'
 const outsideOwned = (el: Element) => !el.closest('[data-ui], .unified-hero, .u-camera, .sr')
@@ -104,6 +98,7 @@ export default function UnifiedMotion() {
     const canAlignHash = () => !scrolledByVisitorRef.current && !manualMotionToggledRef.current
 
     if (!motion) {
+      document.documentElement.style.removeProperty('scroll-behavior')
       // Even when motion is off, hydration (e.g. PlatformRoles collapsing tabs) can shift a direct hash target.
       const alignStatic = () => {
         if (!canAlignHash()) return
@@ -131,6 +126,7 @@ export default function UnifiedMotion() {
     let onHashChange: (() => void) | null = null
     let onScrollKeyDown: ((event: KeyboardEvent) => void) | null = null
     if (window.matchMedia('(pointer: fine) and (min-width: 1024px)').matches) {
+      document.documentElement.style.removeProperty('scroll-behavior')
       lenis = new Lenis({
         lerp: 0.1,
         smoothWheel: true,
@@ -318,6 +314,7 @@ export default function UnifiedMotion() {
       if (onHashChange) window.removeEventListener('hashchange', onHashChange)
       if (onScrollKeyDown) window.removeEventListener('keydown', onScrollKeyDown)
       lenis?.destroy()
+      document.documentElement.style.removeProperty('scroll-behavior')
     }
   }, [motion, pathname])
 

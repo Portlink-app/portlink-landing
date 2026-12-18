@@ -168,10 +168,13 @@
   }
   p { color: var(--ds-text-2); }
 }
-html { scroll-behavior: smooth; }
+html:not(.lenis):not([data-motion="off"]) { scroll-behavior: smooth; }
 html.lenis,
 html.lenis.lenis-smooth,
 html[data-motion="off"] { scroll-behavior: auto; }
+@media (pointer: fine) and (min-width: 1024px) {
+  html[data-motion-ready="1"] { scroll-behavior: auto; }
+}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
   font-family: var(--landing-font-sans);

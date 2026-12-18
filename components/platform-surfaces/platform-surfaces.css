@@ -69,11 +69,22 @@
   min-height: 44px;
 }
 
+[data-unified] .pl-shell[data-theme="dark"],
+.pl-shell[data-theme="dark"] {
+  color-scheme: dark;
+}
+
 [data-unified] .unified-evidence .pl-shell img:not(.pl-voyage-map-media),
 [data-unified] .u-phone .pl-phone img {
   width: auto;
   max-width: 100%;
   border-radius: 0;
+}
+
+[data-unified] .unified-evidence .pl-shell img.pl-wordmark,
+.pl-shell img.pl-wordmark {
+  height: 20px;
+  width: auto;
 }
 
 .pl-layout {
@@ -509,11 +520,7 @@
 /* ── CameraStage Semantic Region Spotlighting ────────────────────────────── */
 
 .pl-region {
-  transition: border-color 0.22s ease, outline-color 0.22s ease, opacity 0.22s ease;
-}
-
-.pl-shell[data-active-region] .pl-region {
-  opacity: 0.92;
+  transition: border-color 0.22s ease, outline-color 0.22s ease;
 }
 
 .pl-shell[data-active-region="readiness"] .pl-region[data-region="readiness"],
@@ -522,7 +529,6 @@
 .pl-shell[data-active-region="views"] .pl-region[data-region="views"],
 .pl-shell[data-active-region="lanes"] .pl-region[data-region="lanes"],
 .pl-shell[data-active-region="review"] .pl-region[data-region="review"] {
-  opacity: 1;
   border-color: var(--ds-accent);
   outline: 2px solid var(--ds-accent);
   outline-offset: 2px;

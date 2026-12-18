@@ -124,7 +124,7 @@ export default function LiveAppShell({
       <div className="es-layout">
       <aside className="es-sidebar" aria-label="Embark workspace navigation">
         <div className="es-workspace">
-          <ProductMark product="embark" size={20} showName={false} />
+          <ProductMark product="embark" ground="navy" size={20} showName={false} />
           <div className="es-workspace-text">
             <span className="es-workspace-name">
               <VisitorName fallback="Fjordland Adventures AS" />
@@ -166,7 +166,13 @@ export default function LiveAppShell({
           ))}
         </nav>
 
-        <div className="es-sidebar-foot">Sample workspace · 06.08.2026</div>
+        <div className="es-sidebar-user">
+          <span className="es-user-avatar" aria-hidden="true">ML</span>
+          <div className="es-user-meta">
+            <strong>Marte Lind</strong>
+            <span>Operations · Bergen</span>
+          </div>
+        </div>
       </aside>
 
       <div className="es-main">

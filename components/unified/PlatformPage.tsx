@@ -15,7 +15,7 @@ export default function PlatformPage() {
 
   return <UnifiedShell>
     <div id="overview"><Hero product="platform" title={t('heroTitle')} description={t('heroDesc')} explore={{ href: '#workspace', label: t('heroExplore') }} aside={locale === DEFAULT_LOCALE ? <HeroTaskPreview product="platform" /> : undefined}>
-      <CameraStage liveSurface="platform-readiness" caption="Portlink Platform port-call readiness. Live interactive preview." steps={[
+      <CameraStage liveSurface="platform-readiness" caption="Portlink Platform port-call workspace: cruise line, port agent and vessel share one readiness checklist, cost estimate and activity log." steps={[
         { title: t('step1Title'), body: t('step1Body'), region: { x: 0.184, y: 0.155, w: 0.304, h: 0.195 } },
         { title: t('step2Title'), body: t('step2Body'), region: { x: 0.184, y: 0.36, w: 0.478, h: 0.625 } },
         { title: t('step3Title'), body: t('step3Body'), region: { x: 0.672, y: 0.36, w: 0.316, h: 0.625 } },

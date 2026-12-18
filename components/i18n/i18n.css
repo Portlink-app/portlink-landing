@@ -142,6 +142,7 @@
 .pl-lang-list {
   max-height: 280px;
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 4px;
   margin: 0;
   list-style: none;

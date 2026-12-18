@@ -115,7 +115,7 @@ export default function LanguagePicker({ variant = 'header', onSelect }: Languag
       </button>
 
       {open && (
-        <div className="pl-lang-popover">
+        <div className="pl-lang-popover" data-lenis-prevent="">
           <div className="pl-lang-search-wrap">
             <input
               ref={inputRef}

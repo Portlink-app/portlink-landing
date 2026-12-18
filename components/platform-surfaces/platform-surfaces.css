@@ -200,6 +200,11 @@
   font-weight: 700;
 }
 
+.pl-shell[data-theme="dark"] .pl-nav-item[data-active="true"] {
+  background: var(--landing-brand-raised);
+  color: var(--pl-rail-ink);
+}
+
 .pl-nav-badge {
   display: inline-flex;
   align-items: center;
@@ -238,7 +243,7 @@
   height: 28px;
   border-radius: 50%;
   background: var(--landing-brand-raised);
-  color: var(--ds-primary-ink);
+  color: var(--pl-rail-ink);
   font-size: 12px;
   font-weight: 700;
   flex: none;

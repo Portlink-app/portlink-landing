@@ -168,7 +168,7 @@
   }
   p { color: var(--ds-text-2); }
 }
-html:not(.lenis):not([data-motion="off"]) { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; }
 html.lenis,
 html.lenis.lenis-smooth,
 html[data-motion="off"] { scroll-behavior: auto; }

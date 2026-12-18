@@ -75,7 +75,7 @@ export default function HarbourStage({ children, planes }: { children: ReactNode
       lenisRef.current = lenis
       lenis.on('scroll', ScrollTrigger.update)
       const tick = (t: number) => lenis.raf(t * 1000)
-      gsap.ticker.add(tick)
+      gsap.ticker.add(tick, false, true)
       gsap.ticker.lagSmoothing(0)
 
       // The camera (DIRECTION.md 12.2, 12.6): the keyframes are wishes, clampCamera is the law, so

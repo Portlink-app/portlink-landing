@@ -22,6 +22,11 @@ import Lenis from 'lenis'
 import { MOTION_CHANGE_EVENT, useMotionAllowed } from '@/components/film/useFilm'
 
 const INPUT = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const
+const SCROLL_KEYS = new Set(['PageUp', 'PageDown', 'Home', 'End', 'ArrowUp', 'ArrowDown', ' '])
+const isEditableTarget = (target: EventTarget | null) => {
+  if (!(target instanceof HTMLElement)) return false
+  return target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)
+}
 const COPY = ':scope .u-intro p, :scope .u-copy > p, :scope .u-copy > .u-next, :scope [data-reveal], :scope .u-roles li, :scope .u-points li, :scope .u-record-types li, :scope .u-sample, :scope .u-role-tabs, :scope .u-pilot-list li'
 const outsideOwned = (el: Element) => !el.closest('[data-ui], .unified-hero, .u-camera, .sr')
 
@@ -115,10 +120,12 @@ export default function UnifiedMotion() {
 
     let lenis: Lenis | null = null
     let tick: ((time: number) => void) | null = null
-    let resync: (() => void) | null = null
+    let onOutsideScroll: (() => void) | null = null
+    let onHashChange: (() => void) | null = null
+    let onScrollKeyDown: ((event: KeyboardEvent) => void) | null = null
     if (window.matchMedia('(pointer: fine) and (min-width: 1024px)').matches) {
       lenis = new Lenis({
-        duration: 1,
+        lerp: 0.1,
         smoothWheel: true,
         prevent: (node) => node.tagName === 'DIALOG',
       })
@@ -127,17 +134,35 @@ export default function UnifiedMotion() {
       lenis.on('scroll', ScrollTrigger.update)
       const instance = lenis
       tick = (time: number) => instance.raf(time * 1000)
-      gsap.ticker.add(tick)
+      // Prioritize Lenis at the head of GSAP's ticker so ScrollTrigger and ShowreelDriver always
+      // read the current frame's scroll position instead of lagging one frame behind.
+      gsap.ticker.add(tick, false, true)
       gsap.ticker.lagSmoothing(0)
-      // A jump made outside Lenis (fragment link, keyboard, find in page, scrollTo) during an
-      // ease would be overwritten on the next frame, pulling the page back. Lenis writes scrollY
-      // to its animated position itself, so a native scroll more than 2px away from it is an
-      // outside jump: adopt it. Scroll events run before animation frames, so this lands first.
-      // A wheel turn straight after a jump can arrive before that scroll event; it would ease from
-      // the old position and pull the page back, so the same check runs first on wheel (capture).
-      resync = () => { if (!instance.isStopped && Math.abs(window.scrollY - instance.animatedScroll) > 2) instance.scrollTo(window.scrollY, { immediate: true, force: true }) }
-      window.addEventListener('scroll', resync, { passive: true })
-      window.addEventListener('wheel', resync, { passive: true, capture: true })
+      // Adopt genuine outside jumps (hash link, keyboard, find in page, programmatic scrollTo)
+      // without snapping Lenis mid-ease on normal mousewheel steps or 1-frame compositor lag.
+      // Lenis's built-in onNativeScroll already syncs when isScrolling !== 'smooth'.
+      onOutsideScroll = () => {
+        if (instance.isStopped || instance.isScrolling !== 'smooth') return
+        const threshold = Math.max(80, Math.abs(instance.velocity) * 4)
+        if (Math.abs(window.scrollY - instance.animatedScroll) > threshold) {
+          instance.scrollTo(window.scrollY, { immediate: true, force: true })
+        }
+      }
+      onHashChange = () => {
+        if (instance.isStopped) return
+        const top = hashTargetTop() ?? window.scrollY
+        instance.scrollTo(top, { immediate: true, force: true })
+        ScrollTrigger.update()
+      }
+      onScrollKeyDown = (event: KeyboardEvent) => {
+        if (instance.isStopped || instance.isScrolling !== 'smooth') return
+        if (event.metaKey || event.ctrlKey || event.altKey || !SCROLL_KEYS.has(event.key)) return
+        if (isEditableTarget(event.target)) return
+        instance.scrollTo(window.scrollY, { immediate: true, force: true })
+      }
+      window.addEventListener('scroll', onOutsideScroll, { passive: true })
+      window.addEventListener('hashchange', onHashChange)
+      window.addEventListener('keydown', onScrollKeyDown, { passive: true })
     }
 
     const restores: (() => void)[] = []
@@ -210,7 +235,7 @@ export default function UnifiedMotion() {
           {
             clipPath: 'inset(0% 0% 0% 0% round 12px)',
             ease: 'none',
-            scrollTrigger: { trigger: frame, start: 'top 98%', end: 'top 60%', scrub: 0.4 },
+            scrollTrigger: { trigger: frame, start: 'top 98%', end: 'top 60%', scrub: lenis ? true : 0.4 },
           },
         )
       })
@@ -226,7 +251,7 @@ export default function UnifiedMotion() {
       root.querySelectorAll<HTMLElement>('.u-chapter[data-ds-scope="brand"], .u-marquee').forEach(section => {
         gsap.fromTo(section, { clipPath: 'inset(4% 3% 4% 3% round 32px)' }, {
           clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none',
-          scrollTrigger: { trigger: section, start: 'top bottom', end: 'top 30%', scrub: 0.5 },
+          scrollTrigger: { trigger: section, start: 'top bottom', end: 'top 30%', scrub: lenis ? true : 0.5 },
         })
       })
 
@@ -242,12 +267,12 @@ export default function UnifiedMotion() {
       const bar = document.querySelector<HTMLElement>('[data-unified] .u-progress span')
       if (bar) {
         gsap.set(bar, { transformOrigin: isRtl ? '100% 50%' : '0% 50%' })
-        gsap.to(bar, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: document.documentElement, start: 'top top', end: 'bottom bottom', scrub: 0.3 } })
+        gsap.to(bar, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: document.documentElement, start: 'top top', end: 'bottom bottom', scrub: lenis ? true : 0.3 } })
       }
 
       // Marquee: moves with the visitor's scroll only, never on its own (WCAG 2.2.2, ASSESSMENT C4).
       root.querySelectorAll<HTMLElement>('.u-marquee-track').forEach(track => {
-        gsap.fromTo(track, { xPercent: 0 }, { xPercent: isRtl ? 25 : -25, ease: 'none', scrollTrigger: { trigger: track.parentElement, start: 'top bottom', end: 'bottom top', scrub: 0.4 } })
+        gsap.fromTo(track, { xPercent: 0 }, { xPercent: isRtl ? 25 : -25, ease: 'none', scrollTrigger: { trigger: track.parentElement, start: 'top bottom', end: 'bottom top', scrub: lenis ? true : 0.4 } })
       })
     }, root)
 
@@ -282,7 +307,9 @@ export default function UnifiedMotion() {
       ctx.revert()
       restores.forEach(fn => fn())
       if (tick) gsap.ticker.remove(tick)
-      if (resync) { window.removeEventListener('scroll', resync); window.removeEventListener('wheel', resync, { capture: true }) }
+      if (onOutsideScroll) window.removeEventListener('scroll', onOutsideScroll)
+      if (onHashChange) window.removeEventListener('hashchange', onHashChange)
+      if (onScrollKeyDown) window.removeEventListener('keydown', onScrollKeyDown)
       lenis?.destroy()
     }
   }, [motion, pathname])

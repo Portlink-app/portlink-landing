@@ -54,7 +54,7 @@ export default function CameraStage({
           trigger: el,
           start: 'top 88px',
           end: 'bottom bottom',
-          scrub: 0.6,
+          scrub: true,
           invalidateOnRefresh: true,
           onUpdate: isLive
             ? (self) => {

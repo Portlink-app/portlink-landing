@@ -48,7 +48,7 @@
 /* ---------- Showreel layout ---------- */
 html[data-showreel] [data-unified] .u-marquee { display: none; }
 html[data-showreel] [data-unified] .sr { width: auto; margin: 0; padding: 0; }
-html[data-showreel] [data-unified] .sr-track { height: 210vh; }
+html[data-showreel] [data-unified] .sr-track { height: 620vh; }
 html[data-showreel] [data-unified] .sr-stage {
   --sr-light: var(--ds-canvas); /* resolved here, outside the brand scope, for frames drawn inside it */
   --sr-top: 72px; --sr-cw: 37; --sr-ch: 54; --sr-r: 23; --sr-fb: 40;
@@ -57,7 +57,7 @@ html[data-showreel] [data-unified] .sr-stage {
 @media (max-width: 1023px) { html[data-showreel] [data-unified] .sr-stage { --sr-top: 64px; } }
 @media (orientation: portrait) and (max-width: 1024px) { html[data-showreel] [data-unified] .sr-stage { --sr-cw: 48; --sr-ch: 72; --sr-r: 31; --sr-fb: 48; } }
 @media (orientation: portrait) and (max-width: 639px) {
-  html[data-showreel] [data-unified] .sr-track { height: 190vh; }
+  html[data-showreel] [data-unified] .sr-track { height: 520vh; }
   html[data-showreel] [data-unified] .sr-stage { --sr-cw: 64; --sr-ch: 94; --sr-r: 41; --sr-fb: 60; }
 }
 

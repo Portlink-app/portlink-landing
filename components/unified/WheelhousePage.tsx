@@ -27,7 +27,7 @@ export default function WheelhousePage() {
 
   return <UnifiedShell>
     <Hero product="wheelhouse" title={t('heroTitle')} description={t('heroDesc')} explore={{ href: '#views', label: t('heroExplore') }} aside={locale === DEFAULT_LOCALE ? <HeroTaskPreview product="wheelhouse" /> : undefined}>
-      <CameraStage liveSurface="wheelhouse-board" caption="Wheelhouse port operations board. Live interactive preview." steps={[
+      <CameraStage liveSurface="wheelhouse-board" caption="Wheelhouse task board: track maritime operations across Backlog, In progress, Review and Done with every card linked to its port call." steps={[
         { title: t('step1Title'), body: t('step1Body'), region: { x: 0.18, y: 0.16, w: 0.55, h: 0.14 } },
         { title: t('step2Title'), body: t('step2Body'), region: { x: 0.19, y: 0.3, w: 0.41, h: 0.56 } },
         { title: t('step3Title'), body: t('step3Body'), region: { x: 0.6, y: 0.3, w: 0.4, h: 0.56 } },
@@ -121,11 +121,11 @@ export default function WheelhousePage() {
         <div className="u-figures">
           <figure className="unified-evidence">
             <WheelhouseTimelineSurface compact />
-            <figcaption>Wheelhouse point-scheduled timeline. Live interactive preview.</figcaption>
+            <figcaption>Wheelhouse timeline: see every task placed on the week its linked port call arrives so deadlines shift automatically with the vessel.</figcaption>
           </figure>
           <figure className="unified-evidence">
             <WheelhouseCalendarSurface compact />
-            <figcaption>Wheelhouse monthly calendar view. Live interactive preview.</figcaption>
+            <figcaption>Wheelhouse calendar: monthly view of port-call deadlines, berth confirmations and compliance renewals across your fleet.</figcaption>
           </figure>
         </div>
       </div>
@@ -139,7 +139,7 @@ export default function WheelhousePage() {
         </div>
         <figure className="unified-evidence">
           <WheelhousePipelineSurface compact />
-          <figcaption>Wheelhouse commercial pipeline in native currencies. Live interactive preview.</figcaption>
+          <figcaption>Wheelhouse commercial pipeline: follow agency quotes, charter leads and confirmed calls in native currencies next to operational tasks.</figcaption>
         </figure>
       </div>
     </section>
@@ -153,7 +153,7 @@ export default function WheelhousePage() {
         </div>
         <figure className="u-phone">
           <WheelhouseMobileSurface />
-          <figcaption>Wheelhouse mobile web workspace in a phone browser. Live interactive preview.</figcaption>
+          <figcaption>Wheelhouse on mobile web: review your assigned port-call tasks, priorities and linked vessel records from the quay.</figcaption>
         </figure>
       </div>
     </section>

@@ -36,6 +36,10 @@ export const EN_OVERRIDES: Partial<{ [K in keyof LocaleMessages]: Partial<Locale
     routerOperatorsTitle: 'Tour and activity operators',
     routerOperatorsBody:
       'Take direct website bookings, manage boat or guide capacity and check guests in for every departure.',
+    suiteEmbarkCaption:
+      'Embark: daily departures dashboard showing live guest check-in, boat and guide assignments, and direct bookings in one view.',
+    showreelQuayChip:
+      'Portlink Platform on mobile: port agent and ship master review and sign the departure report at the gangway.',
     walkthroughHeading: 'Request a walkthrough',
     walkthroughDesc:
       'Tell us which product and workflow you want to inspect. The Portlink team replies within one business day with proposed times.',
@@ -45,6 +49,8 @@ export const EN_OVERRIDES: Partial<{ [K in keyof LocaleMessages]: Partial<Locale
     heroDesc:
       'See which arrangements are confirmed, which are still open and who can act on them.',
     heroExplore: 'Check the Bergen call',
+    planningCaption:
+      'Portlink Platform voyage planner: draw coastal routes on nautical planning charts, check seasonal conditions and export RTZ or GPX.',
     walkthroughHeading: 'Request a Platform walkthrough',
     walkthroughDesc:
       'Share your role and a typical port call. The Portlink team replies within one business day to schedule a live walkthrough.',
@@ -54,6 +60,14 @@ export const EN_OVERRIDES: Partial<{ [K in keyof LocaleMessages]: Partial<Locale
     heroDesc:
       'Take bookings on your website and see who has arrived for each departure, on water or on land.',
     heroExplore: 'Try a sample departure',
+    stageCaption:
+      'Embark daily operations: track live guest check-in on the quay, boat and guide capacity, and every departure manifest in one screen.',
+    bookingsCaption:
+      'Embark booking widget and payouts: guests book directly on your website while Vipps, card payments and group invoices settle automatically.',
+    dispatchCaption:
+      'Embark dispatch and crew roster: assign boats, vehicles and guides by language and capacity with automatic conflict checks.',
+    paymentsCaption:
+      'Embark payments and season overview: track direct web and cruise-trade revenue alongside Fiken, Tripletex and e-conomic exports.',
     pricingBody:
       'Season pricing depends on your annual booking volume, number of tour products or resources, and whether you connect cruise-trade allocations. Share those details in a walkthrough request to receive a written quote within one business day.',
     walkthroughHeading: 'Request an Embark walkthrough',

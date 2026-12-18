@@ -136,7 +136,7 @@ export default function PlatformAppShell({
   return (
     <div
       className="pl-shell"
-      data-theme="light"
+      data-theme={product === 'wheelhouse' ? 'dark' : 'light'}
       data-compact={compact ? '' : undefined}
       data-active-region={activeRegion}
       data-testid={testId}
@@ -197,7 +197,7 @@ export default function PlatformAppShell({
           <div className="pl-topbar" data-ui="">
             <div className="pls-breadcrumb">
               <span className="pl-mobile-mark">
-                <ProductMark product={product} size={18} showName={false} />
+                <ProductMark product={product} ground={product === 'wheelhouse' ? 'navy' : 'light'} size={18} showName={false} />
               </span>
               <span className="pls-breadcrumb-company">
                 <VisitorName fallback="Nordkyst Cruise Line" />

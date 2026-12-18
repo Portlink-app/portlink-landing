@@ -74,10 +74,10 @@ export default function CameraStage({
         const at = i * 2
         const c = centre(step.region)
         const r = step.region
-        // Overlap outgoing and incoming note fades so max(note opacity) stays >= 0.50 across the entire scroll.
-        tl.to(notes[i - 1], { autoAlpha: 0, y: -8, duration: 0.32, ease: 'power2.inOut' }, at)
-        if (frame) tl.to(frame, { '--fx': c.x, '--fy': c.y, '--sx': r.x, '--sy': r.y, '--sw': r.w, '--sh': r.h, duration: 1 }, at)
-        tl.to(notes[i], { autoAlpha: 1, y: 0, duration: 0.4, ease: 'power2.out' }, at + 0.08)
+        // Sequential exit -> enter with a clean gap so two step captions never overlap mid-scroll.
+        tl.to(notes[i - 1], { autoAlpha: 0, y: -6, duration: 0.16, ease: 'power2.in' }, at - 0.18)
+        if (frame) tl.to(frame, { '--fx': c.x, '--fy': c.y, '--sx': r.x, '--sy': r.y, '--sw': r.w, '--sh': r.h, duration: 0.7 }, at - 0.1)
+        tl.fromTo(notes[i], { autoAlpha: 0, y: 6 }, { autoAlpha: 1, y: 0, duration: 0.22, ease: 'power2.out' }, at + 0.02)
       })
       const isRtl = document.documentElement.dir === 'rtl'
       if (bar) gsap.set(bar, { transformOrigin: isRtl ? '100% 50%' : '0% 50%' })

@@ -21,7 +21,7 @@ export default function WheelhouseMobileSurface() {
     <div
       className="pl-phone"
       data-ui=""
-      data-theme="light"
+      data-theme="dark"
       data-testid="wheelhouse-mobile-surface"
     >
       <div className="wh-mobile-urlbar">
@@ -31,7 +31,7 @@ export default function WheelhouseMobileSurface() {
 
       <div className="pl-phone-topbar">
         <span className="pl-phone-back">
-          <ProductMark product="wheelhouse" size={18} showName={false} />
+          <ProductMark product="wheelhouse" ground="navy" size={18} showName={false} />
           <VisitorName fallback="Nordkyst Cruise Line" />
         </span>
         <span className="pls-chip pls-chip--info">43 cards</span>

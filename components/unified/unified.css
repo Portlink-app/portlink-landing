@@ -315,7 +315,7 @@ html[data-intro] [data-unified] .unified-hero-evidence { animation: u-open 0.55s
    sticky pan without replaying hero entrance keyframes (html[data-intro]). The full 12-column width
    of the capture or live surface stays uncropped horizontally below the step header. */
 @media (pointer: fine) and (min-width: 1024px) {
-  html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] { height: calc(100vh + var(--steps, 3) * 40vh); }
+  html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] { height: calc(100vh + var(--steps, 3) * 24vh); }
   html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-sticky { position: sticky; top: 88px; }
   html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-frame { position: relative; display: flex; flex-direction: column; gap: 16px; }
   html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-frame > :is(.cap, .u-camera-live) { order: 2; }

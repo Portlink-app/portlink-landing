@@ -20,10 +20,16 @@ export default function EmbarkDeparturesSurface({
   activeStep?: number
   compact?: boolean
 }) {
-  const [tab, setTab] = useState<'departures' | 'fleet' | 'calls'>('departures')
+  const [prevStep, setPrevStep] = useState(activeStep)
+  const [tabOverride, setTabOverride] = useState<'departures' | 'fleet' | 'calls' | null>(null)
   const [selectedId, setSelectedId] = useState<string>('dep-1000')
   const [generatedNote, setGeneratedNote] = useState(false)
   const [extraCheckedIn, setExtraCheckedIn] = useState(0)
+
+  if (prevStep !== activeStep) {
+    setPrevStep(activeStep)
+    setTabOverride(null)
+  }
 
   const rows = compact
     ? [TODAY_SCHEDULE_ROWS[0], TODAY_SCHEDULE_ROWS[2], TODAY_SCHEDULE_ROWS[3], TODAY_SCHEDULE_ROWS[4]]
@@ -31,10 +37,7 @@ export default function EmbarkDeparturesSurface({
 
   const selected = rows.find((r) => r.id === selectedId) ?? rows[0]
   const activeRegion = activeStep !== undefined ? REGION_BY_STEP[activeStep] : undefined
-  const effectiveTab =
-    activeStep === 1 && tab === 'departures'
-      ? 'fleet'
-      : tab
+  const effectiveTab = tabOverride ?? (activeStep === 1 ? 'fleet' : 'departures')
   const boardingChecked = Math.min(12, 8 + extraCheckedIn)
   const totalChecked = 118 + extraCheckedIn
 
@@ -52,7 +55,7 @@ export default function EmbarkDeparturesSurface({
         { id: 'calls', label: 'Ship calls', count: SHIP_CALL_ROWS.length },
       ]}
       activeTab={effectiveTab}
-      onTabChange={(next) => setTab(next as 'departures' | 'fleet' | 'calls')}
+      onTabChange={(next) => setTabOverride(next as 'departures' | 'fleet' | 'calls')}
       headerAction={
         !compact ? (
           <button

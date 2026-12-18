@@ -69,8 +69,8 @@
   min-height: 44px;
 }
 
-[data-unified] .pl-shell[data-theme="dark"],
-.pl-shell[data-theme="dark"] {
+[data-unified] :is(.pl-shell, .pl-phone)[data-theme="dark"],
+:is(.pl-shell, .pl-phone)[data-theme="dark"] {
   color-scheme: dark;
 }
 
@@ -880,7 +880,7 @@
 }
 
 .pl-voyage-hud strong {
-  color: var(--ds-primary-ink);
+  color: var(--pl-rail-ink);
   font-weight: 700;
 }
 
@@ -1684,7 +1684,7 @@
 }
 
 .wh-mobile-navbtn[data-active="true"] {
-  color: var(--ds-primary-ink);
+  color: var(--pl-rail-ink);
   background: rgba(255, 255, 255, 0.12);
 }
 

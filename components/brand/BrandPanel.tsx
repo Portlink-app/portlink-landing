@@ -80,7 +80,7 @@ export default function BrandPanel({ tone = 'light' }: { tone?: 'light' | 'dark'
         </span>
       </summary>
       <span id={`${id}-hint`} className="bp-visually-hidden">{t('brandPreviewLabel')}</span>
-      <div className="bp-body" role="group" aria-labelledby={`${id}-title`}>
+      <div className="bp-body" role="group" aria-labelledby={`${id}-title`} data-lenis-prevent="">
         <p className="bp-title" id={`${id}-title`}>{t('brandSeeWithYourBrand')}</p>
         <p className="bp-note">Every product example and screenshot shows your name. The coded examples also take your colour.</p>
 

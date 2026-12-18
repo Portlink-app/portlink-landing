@@ -27,6 +27,13 @@ const isEditableTarget = (target: EventTarget | null) => {
   if (!(target instanceof HTMLElement)) return false
   return target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)
 }
+const isInnerScrollable = (node: HTMLElement) => {
+  if (node === document.body || node === document.documentElement) return false
+  if (node.tagName === 'DIALOG') return true
+  if (node.scrollHeight <= node.clientHeight + 1) return false
+  const overflowY = getComputedStyle(node).overflowY
+  return overflowY === 'auto' || overflowY === 'scroll' || overflowY === 'overlay'
+}
 const COPY = ':scope .u-intro p, :scope .u-copy > p, :scope .u-copy > .u-next, :scope [data-reveal], :scope .u-roles li, :scope .u-points li, :scope .u-record-types li, :scope .u-sample, :scope .u-role-tabs, :scope .u-pilot-list li'
 const outsideOwned = (el: Element) => !el.closest('[data-ui], .unified-hero, .u-camera, .sr')
 
@@ -127,7 +134,7 @@ export default function UnifiedMotion() {
       lenis = new Lenis({
         lerp: 0.1,
         smoothWheel: true,
-        prevent: (node) => node.tagName === 'DIALOG',
+        prevent: isInnerScrollable,
       })
       // Start Lenis at the browser's current scroll position so direct hash / restored loads never snap back to 0.
       lenis.scrollTo(window.scrollY, { immediate: true, force: true })

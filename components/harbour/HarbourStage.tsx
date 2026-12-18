@@ -71,7 +71,15 @@ export default function HarbourStage({ children, planes }: { children: ReactNode
     () => {
       if (!enabled || !track.current) return
       ScrollTrigger.config({ ignoreMobileResize: true })
-      const lenis = new Lenis()
+      const lenis = new Lenis({
+        prevent: (node) => {
+          if (node === document.body || node === document.documentElement) return false
+          if (node.tagName === 'DIALOG') return true
+          if (node.scrollHeight <= node.clientHeight + 1) return false
+          const overflowY = getComputedStyle(node).overflowY
+          return overflowY === 'auto' || overflowY === 'scroll' || overflowY === 'overlay'
+        },
+      })
       lenisRef.current = lenis
       lenis.on('scroll', ScrollTrigger.update)
       const tick = (t: number) => lenis.raf(t * 1000)

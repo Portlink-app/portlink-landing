@@ -70,7 +70,12 @@ export default function ConsentManager() {
   if (!visible) return null
 
   const banner = (
-    <section className={`${styles.banner} ${target ? styles.inline : ''}`} role="region" aria-labelledby="consent-title">
+    <section
+      className={`${styles.banner} ${target ? styles.inline : ''}`}
+      role="region"
+      aria-labelledby="consent-title"
+      data-lenis-prevent={target ? undefined : ''}
+    >
       {layer === 'first' ? (
         <>
           <p id="consent-title" className={styles.lead}>

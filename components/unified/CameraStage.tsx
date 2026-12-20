@@ -40,6 +40,19 @@ export default function CameraStage({
   const isLive = Boolean(liveSurface)
   const pan = isLive || (asset ? isSharp(asset) : false)
 
+  const selectStep = (index: number) => {
+    setActiveStep(index)
+    const el = root.current
+    if (!pan || !motion || !el || !window.matchMedia(LIVE).matches) return
+    const rect = el.getBoundingClientRect()
+    const startOffset = window.innerHeight <= 840 ? 72 : 80
+    const startY = rect.top + window.scrollY - startOffset
+    const scrollable = Math.max(1, el.offsetHeight - window.innerHeight + startOffset)
+    const progress = (index + 0.5) / steps.length
+    const targetY = Math.max(0, Math.round(startY + scrollable * progress))
+    window.scrollTo({ top: targetY, behavior: 'smooth' })
+  }
+
   useEffect(() => {
     const el = root.current
     if (!pan || !motion || !el || !window.matchMedia(LIVE).matches) return
@@ -52,7 +65,7 @@ export default function CameraStage({
         defaults: { ease: 'power2.inOut' },
         scrollTrigger: {
           trigger: el,
-          start: 'top 88px',
+          start: () => `top ${window.innerHeight <= 840 ? 72 : 80}px`,
           end: 'bottom bottom',
           scrub: true,
           invalidateOnRefresh: true,
@@ -109,34 +122,52 @@ export default function CameraStage({
             ) : asset ? (
               <CaptureFrame asset={asset} focus={centre(steps[0].region)} spotlight={pan ? steps[0].region : undefined} eager />
             ) : null}
-            <ol className="u-camera-steps">
-              {steps.map((step, i) => (
-                <li key={step.title} data-active={isLive && activeStep === i ? 'true' : undefined}>
-                  {isLive ? (
+            <div className="u-camera-header">
+              <ol className="u-camera-steps">
+                {steps.map((step, i) => (
+                  <li key={step.title} data-active={isLive && activeStep === i ? 'true' : undefined}>
+                    {isLive ? (
+                      <button
+                        type="button"
+                        className="u-step-trigger"
+                        aria-pressed={activeStep === i}
+                        onClick={() => selectStep(i)}
+                      >
+                        <span className="u-step-head">
+                          <span className="u-step-count">{i + 1} of {steps.length}</span>
+                          <strong>{step.title}</strong>
+                        </span>
+                        <p>{step.body}</p>
+                      </button>
+                    ) : (
+                      <>
+                        <span className="u-step-head">
+                          <span className="u-step-count">{i + 1} of {steps.length}</span>
+                          <strong>{step.title}</strong>
+                        </span>
+                        <p>{step.body}</p>
+                      </>
+                    )}
+                  </li>
+                ))}
+              </ol>
+              {isLive && (
+                <div className="u-camera-nav" role="group" aria-label="Showcase steps">
+                  {steps.map((step, i) => (
                     <button
+                      key={step.title}
                       type="button"
-                      className="u-step-trigger"
+                      className="u-camera-nav-btn"
                       aria-pressed={activeStep === i}
-                      onClick={() => setActiveStep(i)}
+                      aria-label={`Step ${i + 1} of ${steps.length}: ${step.title}`}
+                      onClick={() => selectStep(i)}
                     >
-                      <span className="u-step-head">
-                        <span className="u-step-count">{i + 1} of {steps.length}</span>
-                        <strong>{step.title}</strong>
-                      </span>
-                      <p>{step.body}</p>
+                      {i + 1}
                     </button>
-                  ) : (
-                    <>
-                      <span className="u-step-head">
-                        <span className="u-step-count">{i + 1} of {steps.length}</span>
-                        <strong>{step.title}</strong>
-                      </span>
-                      <p>{step.body}</p>
-                    </>
-                  )}
-                </li>
-              ))}
-            </ol>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
           <figcaption>{caption ?? asset?.caption}</figcaption>
         </figure>

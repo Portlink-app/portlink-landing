@@ -660,7 +660,7 @@
 .pl-checklist-head,
 .pl-checklist-row {
   display: grid;
-  grid-template-columns: minmax(156px, 1.6fr) minmax(96px, 0.85fr) minmax(112px, 1.15fr) 80px 116px;
+  grid-template-columns: minmax(124px, 1.55fr) minmax(88px, 0.85fr) minmax(100px, 1.15fr) 76px 116px;
   gap: 8px;
   align-items: center;
 }
@@ -1705,7 +1705,7 @@
 
 /* ── Container-Query Responsive Rules ────────────────────────────────────── */
 
-@container (max-width: 1040px) {
+@container (max-width: 1120px) {
   .pl-readiness-grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1871,8 +1871,13 @@
   }
 
   .u-camera-live .pl-readiness-grid {
-    grid-template-columns: minmax(0, 2.05fr) minmax(0, 1fr);
     gap: 8px;
+  }
+
+  @container (min-width: 1121px) {
+    .u-camera-live .pl-readiness-grid {
+      grid-template-columns: minmax(0, 2.05fr) minmax(0, 1fr);
+    }
   }
 
   .u-camera-live .pl-card-head {

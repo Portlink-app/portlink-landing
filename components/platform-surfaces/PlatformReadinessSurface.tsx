@@ -130,7 +130,7 @@ export default function PlatformReadinessSurface({
                       </button>
                       <span className="pl-item-sub pl-checklist-owner">
                         {item.owner === 'line' ? (
-                          <VisitorName fallback={item.ownerLabel} />
+                          <VisitorName fallback={item.ownerLabel} clamp />
                         ) : (
                           item.ownerLabel
                         )}

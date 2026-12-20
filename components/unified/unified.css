@@ -310,25 +310,36 @@ html[data-intro] [data-unified] .unified-hero-evidence { animation: u-open 0.55s
 [data-unified] .u-step-trigger[aria-pressed="true"] { border-color: var(--ds-accent); background: var(--ds-surface-1); }
 [data-unified] .u-camera-live { min-width: 0; }
 [data-unified] .u-camera-bar { display: none; }
+[data-unified] .u-camera-nav { display: none; }
 /* Live (fine pointer, 1024px and up, motion ready): decided before paint by html[data-motion-ready]
    so reserved height is in the first layout (no shift) and Motion off -> Motion on cleanly restores
    sticky pan without replaying hero entrance keyframes (html[data-intro]). The full 12-column width
    of the capture or live surface stays uncropped horizontally below the step header. */
 @media (pointer: fine) and (min-width: 1024px) {
   html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] { height: calc(100vh + var(--steps, 3) * 24vh); }
-  html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-sticky { position: sticky; top: 88px; }
-  html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-frame { position: relative; display: flex; flex-direction: column; gap: 16px; }
+  html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-sticky { position: sticky; top: 80px; }
+  html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-frame { position: relative; display: flex; flex-direction: column; gap: 12px; }
   html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-frame > :is(.cap, .u-camera-live) { order: 2; }
-  html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-frame > .cap .cap-raster { --frame-h: min(calc(100cqw / var(--ar)), calc(100vh - 224px)); }
+  html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-frame > .cap .cap-raster { --frame-h: min(calc(100cqw / var(--ar)), calc(100vh - 200px)); }
   html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-frame > .cap .cap-spotlight-layer { display: block; }
-  html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-steps { order: 1; grid-template-columns: minmax(0, 1fr); margin: 0; padding-top: 12px; }
-  html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-steps li { grid-area: 1 / 1; grid-template-columns: var(--u-tracks); column-gap: var(--u-gap); align-items: end; opacity: 0; visibility: hidden; }
-  html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-steps li .u-step-trigger { grid-column: 1 / -1; grid-template-columns: var(--u-tracks); column-gap: var(--u-gap); align-items: end; padding: 0; border-color: transparent; background: transparent; }
-  html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-steps li .u-step-head { grid-column: 1 / span 5; }
-  html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-steps li p { grid-column: 6 / -1; }
+  html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-header { order: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 16px; padding-top: 12px; }
+  html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-steps { grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; }
+  html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-steps li { grid-area: 1 / 1; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: var(--u-gap); align-items: end; opacity: 0; visibility: hidden; }
+  html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-steps li .u-step-trigger { grid-column: 1 / -1; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: var(--u-gap); align-items: end; padding: 0; border-color: transparent; background: transparent; }
+  html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-steps li .u-step-head { grid-column: 1; }
+  html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-steps li p { grid-column: 2; }
   html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-steps li:first-child { opacity: 1; visibility: visible; }
+  html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-nav { display: inline-flex; align-items: center; gap: 4px; padding: 4px; border-radius: 8px; background: var(--ds-surface-2); border: 1px solid var(--ds-border-1); }
+  html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-nav-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 28px; padding: 4px 12px; border: 1px solid transparent; border-radius: 4px; background: transparent; color: var(--ds-text-2); font-size: 12px; font-weight: 600; line-height: 1.2; cursor: pointer; transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease; }
+  html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-nav-btn:hover { background: var(--ds-surface-1); color: var(--ds-text-1); }
+  html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-nav-btn[aria-pressed="true"] { background: var(--ds-primary); border-color: var(--ds-primary); color: var(--ds-primary-ink); }
   html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-bar { display: block; position: absolute; left: 0; right: 0; top: 0; height: 3px; z-index: 2; border-radius: 4px; overflow: hidden; background: var(--ds-surface-3); }
   html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-bar span { display: block; height: 100%; background: var(--ds-accent); transform: scaleX(0); transform-origin: 0 50%; }
+}
+@media (pointer: fine) and (min-width: 1024px) and (max-height: 840px) {
+  html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-sticky { top: 76px; }
+  html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-frame { gap: 8px; }
+  html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-header { padding-top: 8px; }
 }
 @media (max-width: 767px) { [data-unified] .u-camera-steps { row-gap: 16px; } [data-unified] .u-camera-steps li { grid-column: 1 / -1; } }
 

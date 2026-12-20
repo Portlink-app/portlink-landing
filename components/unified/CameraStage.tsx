@@ -45,8 +45,9 @@ export default function CameraStage({
     const el = root.current
     if (!pan || !motion || !el || !window.matchMedia(LIVE).matches) return
     const rect = el.getBoundingClientRect()
-    const startY = rect.top + window.scrollY - 80
-    const scrollable = Math.max(1, el.offsetHeight - window.innerHeight)
+    const startOffset = window.innerHeight <= 840 ? 72 : 80
+    const startY = rect.top + window.scrollY - startOffset
+    const scrollable = Math.max(1, el.offsetHeight - window.innerHeight + startOffset)
     const progress = (index + 0.5) / steps.length
     const targetY = Math.max(0, Math.round(startY + scrollable * progress))
     window.scrollTo({ top: targetY, behavior: 'smooth' })
@@ -64,7 +65,7 @@ export default function CameraStage({
         defaults: { ease: 'power2.inOut' },
         scrollTrigger: {
           trigger: el,
-          start: 'top 80px',
+          start: () => `top ${window.innerHeight <= 840 ? 72 : 80}px`,
           end: 'bottom bottom',
           scrub: true,
           invalidateOnRefresh: true,

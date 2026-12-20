@@ -318,6 +318,7 @@ html[data-intro] [data-unified] .unified-hero-evidence { animation: u-open 0.55s
 @media (pointer: fine) and (min-width: 1024px) {
   html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] { height: calc(100vh + var(--steps, 3) * 24vh); }
   html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-sticky { position: sticky; top: 80px; }
+  html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .unified-evidence figcaption { margin-top: 8px; }
   html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-frame { position: relative; display: flex; flex-direction: column; gap: 12px; }
   html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-frame > :is(.cap, .u-camera-live) { order: 2; }
   html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-frame > .cap .cap-raster { --frame-h: min(calc(100cqw / var(--ar)), calc(100vh - 200px)); }
@@ -337,9 +338,10 @@ html[data-intro] [data-unified] .unified-hero-evidence { animation: u-open 0.55s
   html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-bar span { display: block; height: 100%; background: var(--ds-accent); transform: scaleX(0); transform-origin: 0 50%; }
 }
 @media (pointer: fine) and (min-width: 1024px) and (max-height: 840px) {
-  html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-sticky { top: 76px; }
-  html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-frame { gap: 8px; }
-  html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-header { padding-top: 8px; }
+  html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-sticky { top: 72px; }
+  html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-frame { gap: 4px; }
+  html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .u-camera-header { padding-top: 4px; }
+  html[data-motion-ready]:not([data-motion="off"]) [data-unified] .u-camera[data-camera="pan"] .unified-evidence figcaption { margin-top: 4px; }
 }
 @media (max-width: 767px) { [data-unified] .u-camera-steps { row-gap: 16px; } [data-unified] .u-camera-steps li { grid-column: 1 / -1; } }
 

@@ -30,8 +30,8 @@ import type { PMarkScene } from './pMarkScene'
 const P_CENTRE = [32.78, 32.65] as const
 const P_STEM = [18.3, 51] as const
 const smoothstep = (t: number) => t * t * (3 - 2 * t)
-/** Marquee passes over the whole track: the words drift with the scroll, about a fifth of a pass while on show. */
-const MARQUEE_LOOPS = 4
+/** Marquee passes over the whole track: calibrated so words drift at ~1.2x scroll speed on desktop while visible. */
+const MARQUEE_LOOPS = 2
 
 /**
  * Hardware WebGL only. On a software rasteriser every frame of a canvas is drawn on the CPU and read

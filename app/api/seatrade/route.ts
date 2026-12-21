@@ -1,5 +1,5 @@
 /**
- * POST /api/seatrade/ — the scorecard sign-up.
+ * POST /api/seatrade/, the scorecard sign-up.
  *
  * 1. Validate (honeypot, consent, complete answers, sane name/company, a WORK email: free-mail and
  *    disposable providers are refused with a message).
@@ -200,7 +200,8 @@ export async function POST(request: Request) {
 
   // ── Reminder + e2–e4 scheduled (first submission only) ──
   if (isNew) {
-    const reminder = renderVerifyReminder(input)
+    const reminderAt = new Date(now.getTime() + VERIFY_REMINDER_HOURS * 60 * 60 * 1000)
+    const reminder = renderVerifyReminder(input, reminderAt)
     const remRes = await resend.emails.send({
       from: FROM,
       to: email,
@@ -208,7 +209,7 @@ export async function POST(request: Request) {
       subject: reminder.subject,
       html: reminder.html,
       text: reminder.text,
-      scheduledAt: new Date(now.getTime() + VERIFY_REMINDER_HOURS * 60 * 60 * 1000).toISOString(),
+      scheduledAt: reminderAt.toISOString(),
       headers: { ...unsubscribeHeaders(lead.id), 'X-Portlink-Seatrade': 'verify' },
     })
     if (remRes.error) console.error('[seatrade] verify reminder schedule failed', remRes.error)
@@ -216,7 +217,8 @@ export async function POST(request: Request) {
 
     const renderers = { e2: renderE2, e3: renderE3, e4: renderE4 } as const
     for (const step of SEQUENCE) {
-      const rendered = renderers[step.key](input)
+      const scheduledAt = scheduleAt(now, step.daysAfter)
+      const rendered = renderers[step.key](input, new Date(scheduledAt))
       const res = await resend.emails.send({
         from: FROM,
         to: email,
@@ -224,7 +226,7 @@ export async function POST(request: Request) {
         subject: rendered.subject,
         html: rendered.html,
         text: rendered.text,
-        scheduledAt: scheduleAt(now, step.daysAfter),
+        scheduledAt,
         headers: { ...unsubscribeHeaders(lead.id), 'X-Portlink-Seatrade': step.key },
       })
       if (res.error) console.error(`[seatrade] ${step.key} schedule failed`, res.error)

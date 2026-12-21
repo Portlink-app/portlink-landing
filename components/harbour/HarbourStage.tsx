@@ -6,6 +6,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import Lenis from 'lenis'
+import { isInnerScrollable } from '@/lib/motion/lenis'
 import { useMotionAllowed, useNarrow } from '@/components/film/useFilm'
 import { CAPTURES_READY, SHOTS, STAGED_SHOTS, STOPS, TRACK_SCREENS, liftAt, shotAt } from './script'
 import type { Shot } from './script'
@@ -71,11 +72,12 @@ export default function HarbourStage({ children, planes }: { children: ReactNode
     () => {
       if (!enabled || !track.current) return
       ScrollTrigger.config({ ignoreMobileResize: true })
-      const lenis = new Lenis()
+      document.documentElement.style.removeProperty('scroll-behavior')
+      const lenis = new Lenis({ prevent: isInnerScrollable })
       lenisRef.current = lenis
       lenis.on('scroll', ScrollTrigger.update)
       const tick = (t: number) => lenis.raf(t * 1000)
-      gsap.ticker.add(tick)
+      gsap.ticker.add(tick, false, true)
       gsap.ticker.lagSmoothing(0)
 
       // The camera (DIRECTION.md 12.2, 12.6): the keyframes are wishes, clampCamera is the law, so
@@ -171,6 +173,7 @@ export default function HarbourStage({ children, planes }: { children: ReactNode
         gsap.ticker.remove(tick)
         lenis.destroy()
         lenisRef.current = null
+        document.documentElement.style.removeProperty('scroll-behavior')
       }
     },
     { dependencies: [enabled, route], scope: track, revertOnUpdate: true },

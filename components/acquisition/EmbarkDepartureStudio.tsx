@@ -125,15 +125,13 @@ export default function EmbarkDepartureStudio({
               type="button"
               className={`${styles.departureTab} ${active ? styles.departureTabActive : ''}`}
               aria-pressed={active}
+              title={`${dep.time} ${dep.title} (${depBooked}/${depVessel.capacity})`}
               onClick={() => setDepartureId(dep.id)}
             >
-              <span className={styles.departureTabTop}>
-                <strong className="pp-mono">{dep.time}</strong>
-                <span className={`${styles.miniTag} ${depOver ? styles.miniTagWarn : styles.miniTagOk}`}>
-                  {depBooked}/{depVessel.capacity}
-                </span>
+              <strong className="pp-mono">{dep.time}</strong>
+              <span className={`${styles.miniTag} ${depOver ? styles.miniTagWarn : styles.miniTagOk}`}>
+                {depBooked}/{depVessel.capacity}
               </span>
-              <span className={styles.departureTabTitle}>{dep.title}</span>
             </button>
           )
         })}
@@ -230,14 +228,17 @@ export default function EmbarkDepartureStudio({
                     type="button"
                     className={`${styles.optionBtn} ${selected ? styles.optionBtnActive : ''}`}
                     aria-pressed={selected}
+                    title={v.note}
                     onClick={() => handleSelectVessel(v.id)}
                   >
-                    <strong>{v.name}</strong>
-                    <span>{v.note}</span>
+                    {v.name}
                   </button>
                 )
               })}
             </div>
+            <p className={styles.guideHint}>
+              <strong>{vessel.name}:</strong> {vessel.note}
+            </p>
           </div>
 
           <div className={styles.dispatchControlGroup}>
@@ -254,17 +255,18 @@ export default function EmbarkDepartureStudio({
                     type="button"
                     className={`${styles.optionBtn} ${selected ? styles.optionBtnActive : ''}`}
                     aria-pressed={selected}
+                    title={`${g.name} (${g.langs.join(' / ')})`}
                     onClick={() => handleSelectGuide(g.id)}
                   >
-                    <strong>{g.name}</strong>
-                    <span className="pp-mono">{g.langs.join(' / ')}</span>
+                    {g.name}
                   </button>
                 )
               })}
             </div>
             <p className={styles.guideHint}>
+              <strong>{guide.name} ({guide.langs.join(' / ')}):</strong>{' '}
               {missingLangs.length === 0
-                ? `${guide.name} covers every guest language on this manifest (${guestLangs.join(', ')}).`
+                ? `Covers every guest language on this manifest (${guestLangs.join(', ')}).`
                 : `Guest manifest includes ${missingLangs.join(', ')}. Consider assigning a guide with ${missingLangs.join('/')} coverage.`}
             </p>
           </div>

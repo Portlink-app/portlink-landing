@@ -9,10 +9,10 @@
  * it. Nothing else was removed.
  *
  * TO PUT IT BACK, three lines, and that is the whole change:
- *   1. app/page.tsx      — `import DrawSection from '@/components/sections/DrawSection'` and
+ *   1. app/page.tsx     , `import DrawSection from '@/components/sections/DrawSection'` and
  *                          `<DrawSection />` directly under `<FilmHero />`
- *   2. components/Nav.tsx     — `{ label: 'Draw', href: '#draw' },` after the Pilot row
- *   3. components/PageNav.tsx — `{ label: 'Draw', href: '/#draw' },` after the Pilot row
+ *   2. components/Nav.tsx    , `{ label: 'Draw', href: '#draw' },` after the Pilot row
+ *   3. components/PageNav.tsx, `{ label: 'Draw', href: '/#draw' },` after the Pilot row
  * One `git revert` of the removal commit does all three together.
  *
  * WHY IT WAS HERE. The draw and its referral mechanics already existed at /seatrade/, reachable only

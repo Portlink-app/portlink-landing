@@ -40,6 +40,19 @@ export default function CameraStage({
   const isLive = Boolean(liveSurface)
   const pan = isLive || (asset ? isSharp(asset) : false)
 
+  const selectStep = (index: number) => {
+    setActiveStep(index)
+    const el = root.current
+    if (!pan || !motion || !el || !window.matchMedia(LIVE).matches) return
+    const rect = el.getBoundingClientRect()
+    const startOffset = window.innerHeight <= 840 ? 72 : 80
+    const startY = rect.top + window.scrollY - startOffset
+    const scrollable = Math.max(1, el.offsetHeight - window.innerHeight + startOffset)
+    const progress = (index + 0.5) / steps.length
+    const targetY = Math.max(0, Math.round(startY + scrollable * progress))
+    window.scrollTo({ top: targetY, behavior: 'smooth' })
+  }
+
   useEffect(() => {
     const el = root.current
     if (!pan || !motion || !el || !window.matchMedia(LIVE).matches) return
@@ -52,9 +65,9 @@ export default function CameraStage({
         defaults: { ease: 'power2.inOut' },
         scrollTrigger: {
           trigger: el,
-          start: 'top 88px',
+          start: () => `top ${window.innerHeight <= 840 ? 72 : 80}px`,
           end: 'bottom bottom',
-          scrub: 0.6,
+          scrub: true,
           invalidateOnRefresh: true,
           onUpdate: isLive
             ? (self) => {
@@ -74,10 +87,10 @@ export default function CameraStage({
         const at = i * 2
         const c = centre(step.region)
         const r = step.region
-        // Overlap outgoing and incoming note fades so max(note opacity) stays >= 0.50 across the entire scroll.
-        tl.to(notes[i - 1], { autoAlpha: 0, y: -8, duration: 0.32, ease: 'power2.inOut' }, at)
-        if (frame) tl.to(frame, { '--fx': c.x, '--fy': c.y, '--sx': r.x, '--sy': r.y, '--sw': r.w, '--sh': r.h, duration: 1 }, at)
-        tl.to(notes[i], { autoAlpha: 1, y: 0, duration: 0.4, ease: 'power2.out' }, at + 0.08)
+        // Sequential exit -> enter with a clean gap so two step captions never overlap mid-scroll.
+        tl.to(notes[i - 1], { autoAlpha: 0, y: -6, duration: 0.16, ease: 'power2.in' }, at - 0.18)
+        if (frame) tl.to(frame, { '--fx': c.x, '--fy': c.y, '--sx': r.x, '--sy': r.y, '--sw': r.w, '--sh': r.h, duration: 0.7 }, at - 0.1)
+        tl.fromTo(notes[i], { autoAlpha: 0, y: 6 }, { autoAlpha: 1, y: 0, duration: 0.22, ease: 'power2.out' }, at + 0.02)
       })
       const isRtl = document.documentElement.dir === 'rtl'
       if (bar) gsap.set(bar, { transformOrigin: isRtl ? '100% 50%' : '0% 50%' })
@@ -109,34 +122,52 @@ export default function CameraStage({
             ) : asset ? (
               <CaptureFrame asset={asset} focus={centre(steps[0].region)} spotlight={pan ? steps[0].region : undefined} eager />
             ) : null}
-            <ol className="u-camera-steps">
-              {steps.map((step, i) => (
-                <li key={step.title} data-active={isLive && activeStep === i ? 'true' : undefined}>
-                  {isLive ? (
+            <div className="u-camera-header">
+              <ol className="u-camera-steps">
+                {steps.map((step, i) => (
+                  <li key={step.title} data-active={isLive && activeStep === i ? 'true' : undefined}>
+                    {isLive ? (
+                      <button
+                        type="button"
+                        className="u-step-trigger"
+                        aria-pressed={activeStep === i}
+                        onClick={() => selectStep(i)}
+                      >
+                        <span className="u-step-head">
+                          <span className="u-step-count">{i + 1} of {steps.length}</span>
+                          <strong>{step.title}</strong>
+                        </span>
+                        <p>{step.body}</p>
+                      </button>
+                    ) : (
+                      <>
+                        <span className="u-step-head">
+                          <span className="u-step-count">{i + 1} of {steps.length}</span>
+                          <strong>{step.title}</strong>
+                        </span>
+                        <p>{step.body}</p>
+                      </>
+                    )}
+                  </li>
+                ))}
+              </ol>
+              {isLive && (
+                <div className="u-camera-nav" role="group" aria-label="Showcase steps">
+                  {steps.map((step, i) => (
                     <button
+                      key={step.title}
                       type="button"
-                      className="u-step-trigger"
+                      className="u-camera-nav-btn"
                       aria-pressed={activeStep === i}
-                      onClick={() => setActiveStep(i)}
+                      aria-label={`Step ${i + 1} of ${steps.length}: ${step.title}`}
+                      onClick={() => selectStep(i)}
                     >
-                      <span className="u-step-head">
-                        <span className="u-step-count">{i + 1} of {steps.length}</span>
-                        <strong>{step.title}</strong>
-                      </span>
-                      <p>{step.body}</p>
+                      {i + 1}
                     </button>
-                  ) : (
-                    <>
-                      <span className="u-step-head">
-                        <span className="u-step-count">{i + 1} of {steps.length}</span>
-                        <strong>{step.title}</strong>
-                      </span>
-                      <p>{step.body}</p>
-                    </>
-                  )}
-                </li>
-              ))}
-            </ol>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
           <figcaption>{caption ?? asset?.caption}</figcaption>
         </figure>

@@ -1,9 +1,9 @@
 /**
  * /api/seatrade/unsubscribe/?t=<lead id>
  *
- * GET  — from the footer link. Marks the lead unsubscribed, cancels every still-scheduled email
+ * GET , from the footer link. Marks the lead unsubscribed, cancels every still-scheduled email
  *        of the sequence, redirects to /seatrade/unsubscribed/.
- * POST — RFC 8058 one-click (List-Unsubscribe-Post header). Same effect, 200 with no body.
+ * POST, RFC 8058 one-click (List-Unsubscribe-Post header). Same effect, 200 with no body.
  *
  * The lead id is a random UUID v4 and is never shown anywhere but that lead's own emails, so it
  * doubles as the capability token. Unknown ids get the same redirect: nothing to enumerate.
@@ -21,7 +21,7 @@ async function unsubscribe(id: string | null): Promise<void> {
   if (!lead || lead.unsubscribedAt) return
 
   const resend = new Resend(process.env.RESEND_API_KEY)
-  for (const key of ['e2', 'e3', 'e4'] as const) {
+  for (const key of ['verify', 'e2', 'e3', 'e4'] as const) {
     const msgId = lead.resend[key]
     if (!msgId) continue
     try {

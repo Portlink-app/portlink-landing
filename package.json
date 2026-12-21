@@ -27,7 +27,7 @@
     "check:seatrade-security": "tsx scripts/check-seatrade-security.mjs",
     "check:security-headers": "tsx scripts/check-security-headers.mjs",
     "check:anchors": "node scripts/check-anchors.mjs",
-    "check:mail-routes": "node scripts/check-mail-routes.mjs",
+    "check:mail-routes": "node scripts/check-mail-routes.mjs && node --import tsx scripts/email-gallery.mjs",
     "check:viz-type": "node scripts/check-viz-type.mjs",
     "check:contact-intent": "node scripts/check-contact-intent.mjs",
     "check:scene-layouts": "node scripts/check-scene-layouts.mjs",

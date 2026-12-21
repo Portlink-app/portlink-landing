@@ -121,13 +121,13 @@ export default function UnifiedShell({ children, access = '#access', motion = tr
       <div className="u-progress" aria-hidden="true"><span /></div>
       <SiteHeader access={access} />
       <LanguageSuggestion />
+      {motion && <UnifiedMotion />}
       <main id="main" tabIndex={-1} lang={lang}>
         {children}
         {/* ConsentManager portals its banner here, in flow, so it never covers footer text. */}
         <div id="product-consent" className="unified-wrap" />
       </main>
       <UnifiedFooter note={footerNote} />
-      {motion && <UnifiedMotion />}
     </div>
   )
 }

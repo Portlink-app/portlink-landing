@@ -29,8 +29,8 @@
 [data-unified] .sr-slider-wrap { position: relative; z-index: 2; min-width: 0; }
 [data-unified] .sr-panel { display: flex; flex-direction: column; gap: 12px; }
 [data-unified] .sr-panel.sr-panel-turned { display: none; }
-[data-unified] .sr-chip { align-self: flex-start; padding: 4px 12px; border-radius: var(--ds-radius-md); background: var(--landing-brand-raised); color: var(--landing-on-brand); font-size: var(--type-small); font-weight: 600; }
-[data-unified] .sr-chip-soft { font-weight: 400; color: var(--landing-on-brand-muted); background: none; padding-inline: 0; }
+[data-unified] .sr-chip { align-self: flex-start; padding: 4px 12px; border-radius: var(--ds-radius-md); background: var(--landing-brand-raised); color: var(--landing-on-brand); font-size: var(--type-small); font-weight: 600; white-space: nowrap; }
+[data-unified] .sr-caption { margin: 0; font-size: var(--type-small); font-weight: 400; color: var(--landing-on-brand-muted); line-height: 1.4; }
 [data-unified] .sr-frame { min-width: 0; min-height: 0; overflow: hidden; border-radius: 12px; background: var(--ds-surface-1); }
 /* Readable surfaces (components/product/ProductSurface.tsx) in portrait boxes: 4:5 when the box has no height of its own. */
 [data-unified] .sr-frame-surface { aspect-ratio: 4 / 5; max-height: 72vh; }
@@ -48,7 +48,7 @@
 /* ---------- Showreel layout ---------- */
 html[data-showreel] [data-unified] .u-marquee { display: none; }
 html[data-showreel] [data-unified] .sr { width: auto; margin: 0; padding: 0; }
-html[data-showreel] [data-unified] .sr-track { height: 210vh; }
+html[data-showreel] [data-unified] .sr-track { height: 620vh; }
 html[data-showreel] [data-unified] .sr-stage {
   --sr-light: var(--ds-canvas); /* resolved here, outside the brand scope, for frames drawn inside it */
   --sr-top: 72px; --sr-cw: 37; --sr-ch: 54; --sr-r: 23; --sr-fb: 40;
@@ -57,7 +57,7 @@ html[data-showreel] [data-unified] .sr-stage {
 @media (max-width: 1023px) { html[data-showreel] [data-unified] .sr-stage { --sr-top: 64px; } }
 @media (orientation: portrait) and (max-width: 1024px) { html[data-showreel] [data-unified] .sr-stage { --sr-cw: 48; --sr-ch: 72; --sr-r: 31; --sr-fb: 48; } }
 @media (orientation: portrait) and (max-width: 639px) {
-  html[data-showreel] [data-unified] .sr-track { height: 190vh; }
+  html[data-showreel] [data-unified] .sr-track { height: 520vh; }
   html[data-showreel] [data-unified] .sr-stage { --sr-cw: 64; --sr-ch: 94; --sr-r: 41; --sr-fb: 60; }
 }
 

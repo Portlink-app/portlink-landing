@@ -300,8 +300,8 @@ export const VELA_NORDIC = {
     embark: {
       heading: 'Built to link with DMCs.',
       summary:
-        'DMCs like Vela already run more than 150 Greenland shore excursions on Portlink Platform, ready to link with local operators on Embark.',
-      fact: '150+ DMC excursions · 26 Greenland ports · Built for Embark',
+        'Vela runs Portlink Platform and Wheelhouse across 26 Greenland ports as a DMC; Embark connects local tour operators into that same cruise-trade workflow.',
+      fact: 'Vela uses Platform & Wheelhouse · Embark links local operators',
       cta: 'Read the Vela story',
     },
   } as const satisfies Record<ProductKey, ProductStripCopy>,

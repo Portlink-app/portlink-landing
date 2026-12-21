@@ -6,11 +6,11 @@ import { Fragment, type CSSProperties } from 'react'
 import { portlinkMark, markBoxTransform } from '@/lib/brand/portlink-mark'
 import ProductMark from '@/components/brand/ProductMark'
 import PortlinkWordmark from '@/components/brand/PortlinkWordmark'
-import { UNIFIED_MEDIA } from '@/lib/unified-media'
 import ProductSurface from '@/components/product/ProductSurface'
 import type { SurfaceKey } from '@/lib/product-surfaces'
 import { isShapedScriptLocale } from '@/lib/i18n/locales'
 import { getActiveLocale, getServerTranslator } from '@/lib/i18n/request-locale'
+import { localizeHref } from '@/lib/i18n/routing'
 import ShowreelDriver from './ShowreelDriver'
 import { V_MAX } from './timeline'
 import './showreel.css'
@@ -42,7 +42,6 @@ export default function Showreel() {
   const keepWordsWhole = isShapedScriptLocale(locale)
   const tHome = getServerTranslator('home', locale)
   const tCommon = getServerTranslator('common', locale)
-  const hero = UNIFIED_MEDIA.readiness
 
   const title = tHome('heroTitle')
   const lead = tHome('heroLead')
@@ -108,7 +107,8 @@ export default function Showreel() {
                       <p className="sr-lead">{lead}</p>
                       <div className="sr-actions">
                         <a href="#access" className="sr-primary" data-unified-primary>{tCommon('bookWalkthrough')}</a>
-                        <a href="#suite" className="sr-secondary">{tCommon('exploreProducts')}</a>
+                        <a href={localizeHref('/platform/', locale)} className="sr-secondary">{tHome('explorePlatform')}</a>
+                        <a href={localizeHref('/embark/', locale)} className="sr-secondary">{tHome('exploreEmbark')}</a>
                       </div>
                     </div>
                   </div>
@@ -118,13 +118,13 @@ export default function Showreel() {
                         <span className="sr-chip"><ProductMark product="platform" ground="navy" size={20} /></span>
                         {/* A portrait panel: the readiness record in live type, never the 16:10 screen shrunk (surface rule). */}
                         <div className="sr-frame sr-frame-surface"><ProductSurface surface="readiness" maxRows={3} /></div>
-                        <span className="sr-chip sr-chip-soft">{hero.caption}</span>
+                        <p className="sr-caption">Portlink Platform: shared port-call checklist where cruise line, port agent and vessel track readiness and costs on one record.</p>
                       </div>
                       <div className="sr-panel sr-panel-turned" data-sr="pan2">
                         <div className="sr-panel-upright">
                           <span className="sr-chip sr-label"><Letters text={label} kind="label" keepWordsWhole={keepWordsWhole} /></span>
                           <div className="sr-phone"><ProductSurface surface="gangway" phone maxRows={2} /></div>
-                          <span className="sr-chip sr-chip-soft">{tHome('showreelQuayChip')}</span>
+                          <p className="sr-caption">{tHome('showreelQuayChip')}</p>
                         </div>
                       </div>
                     </div>

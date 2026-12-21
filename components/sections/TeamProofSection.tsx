@@ -21,8 +21,8 @@ import { useReveal } from '@/hooks/useReveal'
 import { everyone } from './team-members'
 import styles from './TeamProofSection.module.css'
 
-/** The condensed team strip on the home page and /contact/ (no eyebrow label: a Reflex default). */
-export default function TeamProofSection() {
+/** Compact on Home, with larger portraits for visitors planning to meet the team. */
+export default function TeamProofSection({ layout = 'compact' }: { layout?: 'compact' | 'portraits' }) {
   const sectionRef = useReveal()
   const t = useTranslations('company')
 
@@ -40,7 +40,7 @@ export default function TeamProofSection() {
           <h2 className={`reveal ${styles.title}`}>{t('teamProofTitle')}</h2>
         </div>
 
-        <ul className={`${styles.grid} reveal`}>
+        <ul className={`${styles.grid} reveal`} data-layout={layout}>
           {everyone.map((m) => (
             <li key={m.name} className={styles.person}>
               <img src={m.photo} alt="" width={132} height={132} loading="lazy" decoding="async" className={styles.photo} />

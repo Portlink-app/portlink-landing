@@ -15,9 +15,11 @@ import './inline-brand-bar.css'
 export default function InlineBrandBar({
   placeholder,
   label,
+  collapsible = false,
 }: {
   placeholder?: string
   label?: string
+  collapsible?: boolean
 }) {
   const t = useTranslations('company')
   const { brand, stored } = useBrand()
@@ -28,11 +30,13 @@ export default function InlineBrandBar({
   const [hexDraft, setHexDraft] = useState<string | null>(null)
   const [error, setError] = useState('')
   const [colourError, setColourError] = useState('')
+  const [expanded, setExpanded] = useState(false)
 
   const activeColor = brand.brandColor
   const derived = activeColor ? customerBrand(activeColor) : null
   const custom = Boolean(activeColor && !BRAND_PRESETS.some(([, value]) => value === activeColor))
   const hasValue = Boolean(brand.companyName || brand.brandColor)
+  const isOpen = !collapsible || expanded || hasValue
 
   function onNameChange(value: string) {
     setDraft(value)
@@ -52,6 +56,27 @@ export default function InlineBrandBar({
     setHexDraft(null)
     setError('')
     setColourError('')
+  }
+
+  if (collapsible && !isOpen) {
+    return (
+      <div
+        className="ib-bar ib-bar--collapsed"
+        role="region"
+        aria-label={resolvedLabel}
+        data-testid="inline-brand-bar"
+      >
+        <span className="ib-collapsed-note">{resolvedLabel}</span>
+        <button
+          type="button"
+          className="ib-toggle-btn"
+          aria-expanded={false}
+          onClick={() => setExpanded(true)}
+        >
+          {t('brandSeeWithYourBrand')}
+        </button>
+      </div>
+    )
   }
 
   return (

@@ -11,6 +11,8 @@
  * before a yes. Advertising storage and signals stay denied even after it, because nothing on this
  * site advertises and the banner never asked for that.
  */
+import { isPreviewHost } from '@/lib/preview'
+
 export const GA_ID = 'G-41922W5K8H'
 export const GA_SRC = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`
 /** 13 months, the ceiling CNIL recommends for an audience-measurement cookie (GA's default is 24). */
@@ -31,7 +33,7 @@ function setDisabled(disabled: boolean) {
 }
 
 export function loadAnalytics() {
-  if (analyticsLoaded()) return
+  if (isPreviewHost() || analyticsLoaded()) return
   setDisabled(false)
   window.dataLayer = window.dataLayer ?? []
   // gtag must push the arguments object itself, not an array copy: gtag.js tells commands apart by it.

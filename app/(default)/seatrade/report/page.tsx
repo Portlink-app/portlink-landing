@@ -6,7 +6,7 @@ import { readPublicStats } from '@/lib/seatrade/store'
 import { robotsFor } from '@/lib/routes'
 
 /**
- * portlink.app/seatrade/report/ — the live Port Call Friction Benchmark.
+ * portlink.app/seatrade/report/, the live Port Call Friction Benchmark.
  * No names, no companies: counts and shares only. Rendered on every request so a booth screen
  * or a follow-up email always shows the current room. Test leads are excluded upstream.
  */

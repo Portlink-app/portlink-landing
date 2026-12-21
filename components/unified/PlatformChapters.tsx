@@ -164,13 +164,13 @@ export function MemoryChapter({ bar = true }: { bar?: boolean }) {
         </div>
         <figure className="u-phone">
           <PlatformGangwayMobileSurface />
-          <figcaption>On-board departure report and dual gangway sign-off. Live interactive preview.</figcaption>
+          <figcaption>Portlink Platform on mobile: port agent and ship master review actual services alongside and sign the departure report at the gangway.</figcaption>
         </figure>
       </div>
       <div className="u-figures-single">
         <figure className="unified-evidence">
           <PlatformDeploymentSurface />
-          <figcaption>Season deployment and multi-vessel readiness. Live interactive preview.</figcaption>
+          <figcaption>Portlink Platform season deployment: every vessel&apos;s upcoming port calls, berth confirmations and readiness status in one fleet schedule.</figcaption>
         </figure>
       </div>
       {bar && <ProductTopicBar topicId="coordination" title="Quayside coordination" summary="Follow the call into pilotage, tugs, quay services and the signed departure report." />}
@@ -231,6 +231,7 @@ export function CostPilotChapter() {
 export function PlatformContextChapter() {
   const locale = getActiveLocale()
   const t = getServerTranslator('platform', locale)
+  const tHome = getServerTranslator('home', locale)
 
   return (
     <ContextualGallery
@@ -248,6 +249,16 @@ export function PlatformContextChapter() {
           id: 'platform-bridge-env',
           role: t('contextItem2Role'),
           caption: t('contextItem2Caption'),
+        },
+        {
+          id: 'agent-gangway-ots',
+          role: tHome('galleryItem2Role'),
+          caption: tHome('galleryItem2Caption'),
+        },
+        {
+          id: 'agent-harbour-env',
+          role: tHome('galleryItem1Role'),
+          caption: tHome('galleryItem1Caption'),
         },
       ]}
     />

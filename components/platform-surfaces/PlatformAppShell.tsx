@@ -136,14 +136,13 @@ export default function PlatformAppShell({
   return (
     <div
       className="pl-shell"
-      data-ui=""
-      data-theme="light"
+      data-theme={product === 'wheelhouse' ? 'dark' : 'light'}
       data-compact={compact ? '' : undefined}
       data-active-region={activeRegion}
       data-testid={testId}
     >
       <div className="pl-layout">
-        <aside className="pl-sidebar" aria-label="Portlink Platform workspace navigation">
+        <aside className="pl-sidebar" data-ui="" aria-label="Portlink Platform workspace navigation">
           <div className="pl-sidebar-brand">
             <PortlinkWordmark height={18} ground="navy" className="pl-wordmark" />
             <span className="pl-workspace-name">
@@ -195,10 +194,10 @@ export default function PlatformAppShell({
         </aside>
 
         <div className="pl-main">
-          <div className="pl-topbar">
+          <div className="pl-topbar" data-ui="">
             <div className="pls-breadcrumb">
               <span className="pl-mobile-mark">
-                <ProductMark product={product} size={18} showName={false} />
+                <ProductMark product={product} ground={product === 'wheelhouse' ? 'navy' : 'light'} size={18} showName={false} />
               </span>
               <span className="pls-breadcrumb-company">
                 <VisitorName fallback="Nordkyst Cruise Line" />
@@ -220,7 +219,7 @@ export default function PlatformAppShell({
           </div>
 
           <div className="pl-body">
-            <div className="pl-page-header">
+            <div className="pl-page-header" data-ui="">
               <div className="pl-page-header-main">
                 <div className="pl-page-title-row">
                   <p className="pl-page-title">{pageTitle}</p>
@@ -232,7 +231,7 @@ export default function PlatformAppShell({
             </div>
 
             {tabs && tabs.length > 0 && onTabChange && (
-              <div className="pl-tabs" role="tablist" aria-label={pageTitle}>
+              <div className="pl-tabs" data-ui="" role="tablist" aria-label={pageTitle}>
                 {tabs.map((tab) => (
                   <button
                     key={tab.id}

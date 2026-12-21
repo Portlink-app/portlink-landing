@@ -59,7 +59,7 @@ export default function PlatformDeploymentSurface({
       }
     >
       {!compact && (
-        <div className="pl-kpi-grid pl-kpi-grid--4">
+        <div className="pl-kpi-grid pl-kpi-grid--4" data-ui="">
           <div className="pl-kpi-card">
             <span className="pl-kpi-label">Season calls assigned</span>
             <span className="pl-kpi-value">42 / 42</span>
@@ -83,7 +83,7 @@ export default function PlatformDeploymentSurface({
         </div>
       )}
 
-      <div className="pl-card">
+      <div className="pl-card" data-ui="">
         <div className="pl-card-head">
           <span className="pl-card-title">Upcoming August 2026 fleet calls</span>
           <span className="pl-card-meta">
@@ -104,15 +104,21 @@ export default function PlatformDeploymentSurface({
           {visibleRows.map((call) => {
             const isSelected = call.id === selected.id
             return (
-              <button
+              <div
                 key={call.id}
-                type="button"
                 className="pl-deploy-row"
                 data-selected={isSelected ? 'true' : undefined}
                 onClick={() => setSelectedId(call.id)}
               >
                 <div>
-                  <div className="pl-item-title">{call.vessel}</div>
+                  <button
+                    type="button"
+                    className="pl-row-select-btn"
+                    aria-pressed={isSelected}
+                    onClick={() => setSelectedId(call.id)}
+                  >
+                    {call.vessel}
+                  </button>
                   <div className="pl-item-sub pl-mono">
                     {call.date} · {call.window}
                   </div>
@@ -129,7 +135,7 @@ export default function PlatformDeploymentSurface({
                 <span className="pl-item-title pl-mono" style={{ textAlign: 'right' }}>
                   {call.pda}
                 </span>
-              </button>
+              </div>
             )
           })}
         </div>

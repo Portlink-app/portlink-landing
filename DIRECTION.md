@@ -13,6 +13,40 @@ Competitor test: a generic task app can show a board, but cannot supply Portlink
 
 Inventory: shared port-call record, cruise line, port agent, Shorex DMC, vessel, gangway, estimate versus final account, direct booking, quay check-in, departure, linked task, Norwegian team. No invented customer logos, proof statistics or commercial promises.
 
+## Information & Communication Architecture (13.12.2026 Rescore Direction)
+
+### Audience, Context & Goal Matrix
+
+| Primary audience | What they know on arrival | #1 question or objection | Single action the page must earn |
+|---|---|---|---|
+| Cruise line marine / shorex ops | Know port-call email chaos; do not know if Portlink covers agents, vessels and shorex together | Can all parties work on one port call without exposing private commercial terms? | Inspect the live Bergen port call and request a walkthrough |
+| Port agent / terminal ops | Live in email, spreadsheets and PDA/FDA updates | Will this show what is still open on a call and who owns the next step? | Switch role views on the Bergen checklist and request a walkthrough |
+| Tour & activity operator (maritime or land-based) | Need direct bookings, capacity and check-in; may not work with cruise ships | Does Embark fit my tour type (sauna, walking, kayak, RIB) and how is a season quoted? | Inspect a live departure, check tour-type fit and request a walkthrough |
+| Maritime operations lead evaluating task boards | Familiar with generic boards (Trello, Monday, Asana) | How is Wheelhouse different from a generic board, and can we use it standalone? | Open a berth task linked to MS Aster Brisa and request a walkthrough |
+
+### 3-Second Above-the-Fold Hero Contract
+
+Every route establishes Category, Audience, Core Differentiator and Next Action on screen 1 at 1440x900, 1280x800 and 390x844 before scrolling, with company branding controls collapsed behind "Preview with my brand":
+
+- `/` (Home): `Plan port calls and run tours` + supporting line naming cruise lines, port agents and tour operators + direct maritime/tour paths + live Bergen call, departure and task evidence.
+- `/platform/`: `One record for each port call` + supporting line naming confirmed vs open arrangements and ownership + working Bergen open-items switcher (Port agent vs Cruise line) beside the copy on desktop and immediately below actions on phone.
+- `/embark/`: `Tour bookings and check-in` + supporting line covering website bookings and arrival tracking + live departure board supporting both maritime (Fjord RIB Safari) and non-maritime (Floating Sauna) tours.
+- `/wheelhouse/`: `Track work by port call` + supporting line stating vessel, owner, deadline and standalone option + interactive linked berth task card (`Confirm berth allocation · Skolten North 3`) openable on screen 1.
+
+### Decision-Ordered IA & Stakeholder Visibility
+
+1. **Immediate value prop + working task proof** (Screen 1 hero + interactive task card; brand customizer collapsed on demand).
+2. **Audience or role routing + interactive product demonstration** (Home: maritime vs tour operator paths + linked call-change demo; Platform: Bergen workspace + roles; Embark: 20 tour types + bookings/dispatch/check-in; Wheelhouse: linked berth tasks + departure-date automation).
+3. **Substantiated customer proof near the first task** (Vela Nordic in Greenland: 150+ shore excursions, 26 ports, 250+ contacts on Platform and Wheelhouse; on Embark attributed strictly to Platform and the DMC relationship, never direct Embark adoption).
+4. **Practical details, pricing basis and roadmap separation** (Embark pricing inputs stated plainly; Wheelhouse standalone use and iPhone roadmap clearly separated from live web capabilities; Seatrade expired prize draw labelled closed in isolated preview).
+5. **Low-friction walkthrough request** (`Request a walkthrough`, carrying product and role context, optional qualification details, clear distinction between a request and a confirmed booking, preview-safe submission).
+
+### Copy & Voice Rules
+
+- Operational English, concrete nouns and verbs, zero marketing puffery, zero em dashes (U+2014) or en dashes (U+2013), always `Portlink` (Rule #36).
+- Every `h1`-`h6` stays at 2 lines or fewer at 1440, 1280, 768 and 390.
+- Updated 13.12.2026 catalog references (`design-catalog --org portlink`): Refero styles `cc4a63c8-2160-4006-8b5e-b70c9476b3da` (Asana, light-first enterprise coordination) and `5faa8caf-af3b-4cf9-a784-407a15c2347f` (Zendesk, compact interactive fragments); 21st.dev `14886` (Alqemist Interactive Demo) and `9679` (Spatial Product Showcase), adapted strictly into canonical `@portlink/tokens`.
+
 ## References
 
 Primary composition: https://linear.app/ . Secondary paired evidence fields: https://akercompanies.com/ . Secondary exploration/acquisition separation: https://lightshiprv.com/ . All captured with playwright-cli at 1440x900 and 390x844, at 0/25/50/75/100 percent scroll on 24.11.2026. Evidence: `/Users/nyx/Projects/_evidence/portlink-unified-landing-20261124/tiller/references/` (expires 24.12.2026).
@@ -833,3 +867,62 @@ Data-driven landing pages for 20 tour operator verticals, starting with 3 pilots
   - **Over:** 20 hand-coded pages (unmaintainable drift across copy, grid, and product truth) or thin SEO doorway pages with swapped headlines and static screenshots (weak conversion and indistinguishable from competitors).
   - **Because:** Operators arriving from high-intent search or ad campaigns immediately recognise their own resources, add-ons, and daily workflow in real interactive Embark surfaces while preserving one source of truth for routes, sitemap, copy voice, and grid compliance.
   - **Revisit-if:** Public pricing figures are approved for launch (flip one data flag in `lib/embark-verticals/`), or a vertical proves distinct operational geometry that outgrows the 7-band storyboard.
+
+## Contact, 17.12.2026
+
+Someone coming to meet Portlink needs to recognise the building from the bridge.
+The existing form stays first. A link under the introduction jumps to the office
+before the team biographies. The visitor can open directions or ask for a meeting
+without losing a half-written enquiry. The form does not confirm a booking.
+
+### References and decision
+
+At 1440 and 390 px, [Tollgaarden](https://tollgaarden.no/huset) uses street and
+aerial views to explain arrival. [Aker](https://akercompanies.com/) pairs a large
+landscape with compact, left-aligned facts. [Stykka](https://stykka.com/) keeps
+the setting visible behind the subject. Here the copy sits beside the image,
+the photograph keeps its full frame, and only the action opens a map.
+
+- Chose the aerial view with the approach from Bjørvika. The building, bridge and
+  street are all visible. The [photograph](https://www.arkitektur.no/media/c2ohgrfq/tollgaarden-foto-2.jpg)
+  is the full-resolution source of Tollgaarden's aerial view, credited to Magent.no
+  by [Arkitektur](https://www.arkitektur.no/notiser/bransje/direktoratet-for-byggkvalitet-inn-i-tollgaarden/).
+- Over a facade close-up that loses the bridge or an embedded map that calls a
+  third party before the visitor asks for directions.
+- Because [Portlink's address](https://virksomhet.brreg.no/en/oppslag/enheter/937347553)
+  and [Entra's building](https://www.entra.no/vare-eiendommer/alle-eiendommer/schweigaards-gate-15-tollgaarden)
+  agree on Schweigaards gate 15. Bjørvika is across the tracks.
+- Revisit if the office or visitor entrance changes. Check the street address and
+  the directions destination together.
+
+### Composition and checks
+
+The English and locale routes share ContactPage. UnifiedShell supplies the
+existing D14 light palette and grid. The 1440 × 900 capture leaves the form in
+the right column. The next chapter reverses the pair, giving the photograph six
+columns and the text five. At 390 × 844 the address and actions precede the full
+image. Use the existing Lenis and GSAP ScrollTrigger chapter reveal, with the
+static reading order intact for reduced motion and direct fragment visits.
+Retain local street and landmark names in every language. Generated bundles,
+tokens, form intent, delivery and other products stay unchanged. Check the form
+round trip, the map destination, image loading and both text directions. Revert
+the Contact change and its image files together. Visitor hours are unconfirmed.
+
+### Fragment navigation
+
+On the 1440 px first load a keyboard or pointer jump could stop above the office
+during the first layout refresh. The same links worked with reduced motion or
+after load. UnifiedShell owns UnifiedMotion for the marketing routes. Its startup
+refresh must defer measurement during active scrolling, preserving the browser's
+fragment destination. Resting pages still measure immediately. Recheck the office
+and form round trip, direct fragments and neighbouring product anchors when
+changing ScrollTrigger timing. No separate contact scroll handler is needed.
+
+### The people visitors will meet
+
+Contact and Home are the two consumers of TeamProofSection. Contact uses
+portrait mode so the building is followed by recognisable faces from the same
+team records. The original 640 px square portraits fit the desktop columns
+without cropping. On narrower screens they sit beside each bio. Home retains
+its compact introduction. A second gallery of lobby and street photos would
+repeat the location and push the team farther down the page.

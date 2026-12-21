@@ -3,7 +3,7 @@
 /**
  * The frame every feature scene sits in.
  *
- * Prose is authored once — it reads the same at any width. The composition
+ * Prose is authored once, it reads the same at any width. The composition
  * is authored twice, wide and narrow, because a dense product surface cannot
  * be made legible on a phone by scaling it down.
  */

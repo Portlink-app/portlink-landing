@@ -36,7 +36,7 @@
   "whMovedDays": "{days, plural, one {Départ décalé de # jour. Échéances liées ajustées à la nouvelle date.} many {Départ décalé de # jours. Échéances liées ajustées à la nouvelle date.} other {Départ décalé de # jours. Échéances liées ajustées à la nouvelle date.}}",
   "whTasksAria": "Tâches liées à ce départ",
   "whTask1": "Confirmer le bateau et le skipper",
-  "whTask2": "Envoyer la liste des participants au quai",
+  "whTask2": "Envoyer la liste des participants au ponton",
   "whTask3": "Briefer le guide",
   "whTask4": "Facturer le DMC croisière",
   "whOwnerOps": "Opérations",

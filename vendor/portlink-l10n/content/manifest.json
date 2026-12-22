@@ -46,7 +46,7 @@
           "indexable": true,
           "reason": "indexable at ai-verified",
           "keyword": "éviter le surbooking",
-          "judgeScore": 0.33
+          "judgeScore": 0.07
         },
         "es": {
           "state": "ai-verified",
@@ -128,7 +128,7 @@
           "indexable": true,
           "reason": "indexable at ai-verified",
           "keyword": "réservations directes sans commission OTA",
-          "judgeScore": 0.19
+          "judgeScore": 0
         },
         "es": {
           "state": "ai-verified",
@@ -292,7 +292,7 @@
           "indexable": true,
           "reason": "indexable at ai-verified",
           "keyword": "réduire les no-shows",
-          "judgeScore": 0.29
+          "judgeScore": 0.17
         },
         "es": {
           "state": "ai-verified",
@@ -374,7 +374,7 @@
           "indexable": true,
           "reason": "indexable at ai-verified",
           "keyword": "logiciel de réservation pour excursions en bateau",
-          "judgeScore": 0.93
+          "judgeScore": 0.12
         },
         "es": {
           "state": "ai-verified",

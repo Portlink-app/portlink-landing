@@ -1,5 +1,5 @@
 {
-  "explorerAria": "Portlink-Plattform erkunden",
+  "explorerAria": "Portlink Platform erkunden",
   "explorerTitle": "Einblick in Platform",
   "explorerInstruction": "Ansicht wählen. Vorschauen nutzen Beispieldaten.",
   "explorerTabsAria": "Plattform-Ansichten",
@@ -7,7 +7,7 @@
   "explorerBackToOverview": "Zurück zur Übersicht",
   "explorerExploreNext": "{surface} erkunden",
   "ch1Label": "Übersicht",
-  "ch1Title": "Ihr eigenes Dashboard bauen",
+  "ch1Title": "Ihr eigenes Dashboard zusammenstellen",
   "ch1Body": "Fügen Sie die Betriebs-Widgets Ihrer Rolle hinzu, blenden Sie Unnötiges aus und ordnen Sie Ihr Board frei an. Ankünfte, Bereitschaft, PDAs, Zertifikate und Aufgaben in einer Ansicht.",
   "ch2Label": "Hafenanläufe",
   "ch2Title": "Alle Anläufe in einer Liste",

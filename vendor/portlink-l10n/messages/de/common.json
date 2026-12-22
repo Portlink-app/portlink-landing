@@ -4,7 +4,7 @@
   "walkthroughShort": "Demo",
   "exploreProducts": "Produkte entdecken",
   "interactiveExample": "Interaktives Beispiel",
-  "illustrativeWorkflow": "Beispiel-Workflow",
+  "illustrativeWorkflow": "Beispielablauf",
   "illustrativeExample": "Rechenbeispiel",
   "sampleDataNotLive": "Beispieldaten, kein Live-Konto.",
   "sampleDeparturesNotLive": "Beispielabfahrten, kein Live-Konto.",
@@ -24,6 +24,6 @@
   "notFoundTitle": "Seite nicht gefunden",
   "notFoundBody": "Die angeforderte Seite wurde auf Portlink nicht gefunden.",
   "notFoundHome": "Zur Portlink-Startseite",
-  "orgJsonLdDescription": "Eine Plattform für Reedereien, Hafenagenten und Tourenanbieter zur Echtzeit-Koordination von Hafenanläufen.",
+  "orgJsonLdDescription": "Eine Plattform für Reedereien, Hafenagenten und Tourenanbieter zur Koordination von Hafenanläufen in Echtzeit.",
   "emailFooterTagline": "Vernetzte Software für den maritimen Betrieb."
 }

@@ -3,12 +3,13 @@ import type { VerticalConfig } from '../types'
 export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
   {
     slug: 'rib-boat-tours',
-    name: 'RIB & Speedboat Safaris',
+    name: 'RIB and speedboat safaris',
     shortLabel: 'RIB & Speedboat',
+    sampleLabel: 'RIB departures',
     cluster: 'maritime',
     template: 'basecamp',
     seo: {
-      title: 'Booking & Dispatch Software for RIB Boat Tours · Embark',
+      title: 'Booking and dispatch software for RIB boat tours · Embark',
       description:
         'Run direct RIB bookings, live 12-seat vessel capacity, skipper check-in, Vipps and Stripe payments, and cruise shorex allocations in Embark.',
       keywords: [
@@ -22,7 +23,7 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
       h1: 'Booking software for RIB boat tours.',
       lead: 'Lock 12-seat hull capacity at checkout, assign skippers and boats in one view, and check guests in on the pontoon.',
       primaryCtaLabel: 'Start with Embark',
-      secondaryCtaLabel: 'Try the live board',
+      secondaryCtaLabel: 'Try the sample board',
       photoKey: 'rib-boat-tours-hero',
       surface: {
         product: 'embark',
@@ -38,11 +39,11 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
         },
         listTitle: 'Live RIB schedule',
         rows: [
-          { lead: '08:30 Morning Fjord RIB', sub: 'RIB Havørn · 12 of 12 aboard', status: 'On water', tone: 'ok' },
-          { lead: '09:15 Glacier Edge Safari', sub: 'RIB Bremsnes · 12 of 12 aboard', status: 'On water', tone: 'ok' },
-          { lead: '10:00 Nærøyfjord RIB Safari', sub: 'RIB Havørn · 6 of 12 aboard', status: 'Boarding', tone: 'warn' },
-          { lead: '12:30 Eagle & Waterfall Run', sub: 'RIB Bremsnes · 12 of 12 booked', status: 'Full', tone: 'info' },
-          { lead: '15:00 Afternoon Fjord Blast', sub: 'RIB Sognefjord · 8 of 12 booked', status: '4 open', tone: 'neutral' },
+          { lead: '08.30 Morning Fjord RIB', sub: 'RIB Havørn · 12 of 12 aboard', status: 'On water', tone: 'ok' },
+          { lead: '09.15 Glacier Edge Safari', sub: 'RIB Bremsnes · 12 of 12 aboard', status: 'On water', tone: 'ok' },
+          { lead: '10.00 Nærøyfjord RIB Safari', sub: 'RIB Havørn · 6 of 12 aboard', status: 'Boarding', tone: 'warn' },
+          { lead: '12.30 Eagle & Waterfall Run', sub: 'RIB Bremsnes · 12 of 12 booked', status: 'Full', tone: 'info' },
+          { lead: '15.00 Afternoon Fjord Blast', sub: 'RIB Sognefjord · 8 of 12 booked', status: '4 open', tone: 'neutral' },
         ],
       },
     },
@@ -57,20 +58,20 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
         guideControlLabel: '2. Assign certified skipper',
         guideAriaLabel: 'Assign skipper',
         allocationControlLabel: '3. Incoming Portlink cruise DMC request',
-        allocationOffLabel: 'Accept MS Aster Brisa allocation (+12 cruise guests)',
-        allocationOnLabel: 'Accepted: MS Aster Brisa (+12 guests on Twin-Hull 24)',
-        dateTimeLabel: '06.08.2026 10:00',
+        allocationOffLabel: 'Accept MS Nordkyst Aurora allocation (+12 cruise guests)',
+        allocationOnLabel: 'Accepted: MS Nordkyst Aurora (+12 guests on Twin-Hull 24)',
+        dateTimeLabel: '06.08.2026 kl. 10.00',
         departureTitle: '10.00 Nærøyfjord & Eagle RIB Safari',
         phoneShortTitle: '10.00 Fjord RIB Safari',
-        phoneTimeLabel: '09:52 · Pontoon manifest',
+        phoneTimeLabel: 'kl. 09.52 · Pontoon manifest',
         boardingMeterLabel: 'Pontoon boarding',
         unitLabelPlural: 'seats',
         resourceKpiLabel: 'Assigned Hull',
         guideKpiLabel: 'Assigned Skipper',
         checkedInBadgeLabel: 'Aboard',
         allCheckedLabel: 'Ready to Cast Off',
-        phoneAllCheckedLabel: '100% Aboard · Ready to Cast Off',
-        footerNote: 'Pontoon check-ins update the departure manifest and partner record in real time.',
+        phoneAllCheckedLabel: '100 % Aboard · Ready to Cast Off',
+        footerNote: 'Pontoon check-ins update the departure manifest.',
         resources: {
           primary: {
             id: 'primary',
@@ -99,8 +100,8 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
           },
           backup: {
             id: 'backup',
-            name: 'Erik Solberg',
-            shortName: 'Erik S.',
+            name: 'Erik Vang',
+            shortName: 'Erik V.',
             langs: 'NO / EN',
             cert: 'D5L & Sea Rescue',
           },
@@ -124,7 +125,7 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
           },
           {
             id: 'cruisepax104',
-            label: 'Cruisepax #104 (MS Aster Brisa)',
+            label: 'Cruisepax #104 (MS Nordkyst Aurora)',
             pax: 4,
             channel: 'Fjordhaven Shorex DMC',
             payment: 'Trade Voucher #FLM-104',
@@ -141,7 +142,7 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
         ],
         extraAllocationRow: {
           id: 'dmc210',
-          label: 'Fjordhaven DMC Block #210 (MS Aster Brisa)',
+          label: 'Fjordhaven DMC Block #210 (MS Nordkyst Aurora)',
           pax: 12,
           channel: 'Portlink Trade Allocation',
           payment: 'Net Contract · 14 280,00 kr',
@@ -151,7 +152,7 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
     },
     widget: {
       heading: 'Fill every seat before launch.',
-      lead: 'Embed Embark on your current site or launch on the Basecamp template. Seats lock the second a guest starts checkout.',
+      lead: 'Embed Embark on your current site or launch on an Embark website template (website option). Seats lock when a guest starts checkout.',
       photoKey: 'rib-boat-tours-experience',
       scenario: {
         operatorFallback: 'Fjordland RIB AS',
@@ -164,18 +165,18 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
         meetingPoint: 'Pontoon B2, Flåm Harbour',
         currency: 'NOK',
         unitPrice: 1490,
-        vatLabel: 'Includes 12% passenger transport VAT',
+        vatLabel: 'Includes 12 % passenger transport VAT',
         defaultGuests: 2,
         maxGuests: 12,
         dates: [
-          { id: 'thu', label: 'Thu 06.08', iso: '2026-08-06' },
           { id: 'fri', label: 'Fri 07.08', iso: '2026-08-07' },
           { id: 'sat', label: 'Sat 08.08', iso: '2026-08-08' },
+          { id: 'sun', label: 'Sun 09.08', iso: '2026-08-09' },
         ],
         slots: [
-          { id: 's1000', time: '10:00', seatsLeft: 6, resourceLabel: 'RIB Havørn' },
-          { id: 's1230', time: '12:30', seatsLeft: 4, resourceLabel: 'RIB Bremsnes' },
-          { id: 's1500', time: '15:00', seatsLeft: 10, resourceLabel: 'RIB Sognefjord' },
+          { id: 's1000', time: '10.00', seatsLeft: 6, resourceLabel: 'RIB Havørn' },
+          { id: 's1230', time: '12.30', seatsLeft: 4, resourceLabel: 'RIB Bremsnes' },
+          { id: 's1500', time: '15.00', seatsLeft: 10, resourceLabel: 'RIB Sognefjord' },
         ],
         addons: [
           { id: 'thermal-gloves', label: 'Merino thermal liner & dry bag', price: 140, perGuest: true },
@@ -189,9 +190,9 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
       lead: 'Every workflow removes the last-minute scramble between your website, your skippers and the pier.',
       items: [
         {
-          title: 'Zero double-booked jockey seats.',
-          pain: 'Two families booking the final two seats on a 12-passenger RIB forces an awkward refund on the dock.',
-          fix: 'Embark locks capacity atomically when checkout starts, releasing seats automatically if a guest abandons payment.',
+          title: 'No double-booked seats.',
+          pain: 'Two families booking the final two seats on a 12-passenger RIB force an awkward refund on the dock.',
+          fix: 'Embark locks capacity as soon as checkout starts and releases the seats if the guest abandons payment.',
         },
         {
           title: 'Weather cancellations in minutes.',
@@ -238,18 +239,18 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
         sideATitle: 'Fjordhaven Shorex DMC · Flåm Call',
         sideASubtitle: 'Side A · Shorex DMC in Portlink',
         arrivalLabel: 'Vessel & Berth Arrival',
-        arrivalSub: 'MS Aster Brisa (IMO 9842114) · Flåm Cruise Pier',
-        arrivalTime: '06.08.2026 08:00',
+        arrivalSub: 'MS Nordkyst Aurora · Flåm Cruise Pier',
+        arrivalTime: '06.08.2026 kl. 08.00',
         excursions: [
           { title: '10.00 Nærøyfjord & Eagle RIB Safari', sub: 'RIB Havørn + Skipper Marte L.', seats: '12 seats' },
-          { title: '12.30 Glacier Edge RIB Safari', sub: 'RIB Bremsnes + Skipper Erik S.', seats: '12 seats' },
+          { title: '12.30 Glacier Edge RIB Safari', sub: 'RIB Bremsnes + Skipper Erik V.', seats: '12 seats' },
         ],
         sideBSubtitle: 'Side B · RIB Operator in Embark',
         portsBadge: 'Visible in Flåm · Bergen · Geiranger',
         requestTitle: 'Trade Request #TR-2026-806',
         requestSub: 'From Fjordhaven Shorex DMC · 24 RIB seats across 2 departures',
         requestAmount: '28 560,00 kr net',
-        allocationSub: 'RIB Havørn + RIB Bremsnes · Skippers Marte L. & Erik S.',
+        allocationSub: 'RIB Havørn + RIB Bremsnes · Skippers Marte L. & Erik V.',
         confirmedNote: 'Allocation confirmed for call FLM-2026-0806. These 24 seats leave public widget inventory.',
         pendingNote: 'Rates are shared only on request; confirming locks hull quota on your departure board.',
       },
@@ -266,11 +267,11 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
     pricing: {
       showPublicPrices: false,
       heading: 'Pricing built for seasonal fleets.',
-      summary: 'Transparent Nordic pricing with no per-seat guest booking surcharges eating your fuel margin. Tell us your boat count and season length.',
+      summary: 'Season pricing depends on your annual booking volume, the number of boats and tour products you run, and whether you connect cruise-trade allocations. Ask for a quote in the walkthrough request.',
       highlights: [
-        'No per-ticket booking fees charged to your guests',
         'Direct payouts to your own Stripe and Vipps accounts once configured',
-        'Unlimited skippers and dispatch staff on one workspace',
+        'Hull capacity, skipper roster and pontoon check-in on one departure board',
+        'Cruise-trade allocations and public departures on one board',
       ],
     },
     walkthrough: {
@@ -280,12 +281,13 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
   },
   {
     slug: 'boat-sightseeing',
-    name: 'Fjord & Sightseeing Boat Cruises',
+    name: 'Fjord and sightseeing boat cruises',
     shortLabel: 'Sightseeing Boats',
+    sampleLabel: 'sightseeing boat departures',
     cluster: 'maritime',
     template: 'atlas',
     seo: {
-      title: 'Booking System for Fjord & Sightseeing Boat Cruises · Embark',
+      title: 'Booking system for fjord sightseeing boats · Embark',
       description:
         'Sell direct sightseeing boat tickets, lock passenger deck capacity, run QR boarding on the quay and manage cruise shorex allocations in Embark.',
       keywords: [
@@ -299,7 +301,7 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
       h1: 'Booking software for sightseeing boats.',
       lead: 'Manage multi-deck vessel capacity, board 80 guests fast with QR tickets and keep direct web and cruise trade seats in sync.',
       primaryCtaLabel: 'Start with Embark',
-      secondaryCtaLabel: 'Try the live board',
+      secondaryCtaLabel: 'Try the sample board',
       photoKey: 'boat-sightseeing-hero',
       surface: {
         product: 'embark',
@@ -315,10 +317,10 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
         },
         listTitle: 'Live vessel schedule',
         rows: [
-          { lead: '09:00 Morning Fjord Panorama', sub: 'MS Eidfjord · 74 of 80 aboard', status: 'Sailing', tone: 'ok' },
-          { lead: '11:00 Fjord & Waterfall Cruise', sub: 'MS Folgefonna · 56 of 80 boarded', status: 'Boarding', tone: 'warn' },
-          { lead: '13:30 Afternoon Glacier Sightseeing', sub: 'MS Eidfjord · 68 of 80 booked', status: '12 open', tone: 'info' },
-          { lead: '16:30 Sunset Fjord Loop', sub: 'MS Folgefonna · 44 of 80 booked', status: '36 open', tone: 'neutral' },
+          { lead: '09.00 Morning Fjord Panorama', sub: 'MS Eidfjord · 74 of 80 aboard', status: 'Sailing', tone: 'ok' },
+          { lead: '11.00 Fjord & Waterfall Cruise', sub: 'MS Folgefonna · 56 of 80 boarded', status: 'Boarding', tone: 'warn' },
+          { lead: '13.30 Afternoon Glacier Sightseeing', sub: 'MS Eidfjord · 68 of 80 booked', status: '12 open', tone: 'info' },
+          { lead: '16.30 Sunset Fjord Loop', sub: 'MS Folgefonna · 44 of 80 booked', status: '36 open', tone: 'neutral' },
         ],
       },
     },
@@ -335,17 +337,17 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
         allocationControlLabel: '3. Incoming Portlink cruise DMC request',
         allocationOffLabel: 'Accept Nordic Shorex coach group (+40 cruise guests)',
         allocationOnLabel: 'Accepted: Nordic Shorex (+40 guests on MS Folgefonna 120)',
-        dateTimeLabel: '07.08.2026 11:00',
+        dateTimeLabel: '07.08.2026 kl. 11.00',
         departureTitle: '11.00 Fjord & Waterfall Sightseeing Cruise',
         phoneShortTitle: '11.00 Fjord Cruise',
-        phoneTimeLabel: '10:48 · Gangway manifest',
+        phoneTimeLabel: 'kl. 10.48 · Gangway manifest',
         boardingMeterLabel: 'Gangway boarding',
         unitLabelPlural: 'passengers',
         resourceKpiLabel: 'Assigned Vessel',
         guideKpiLabel: 'Lead Captain',
         checkedInBadgeLabel: 'Boarded',
         allCheckedLabel: 'Gangway Clear · Ready to Sail',
-        phoneAllCheckedLabel: '100% Boarded · Ready to Sail',
+        phoneAllCheckedLabel: '100 % Boarded · Ready to Sail',
         footerNote: 'Gangway QR scans update the manifest and final passenger count for your sailing log.',
         resources: {
           primary: {
@@ -417,7 +419,7 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
         ],
         extraAllocationRow: {
           id: 'dmc-640',
-          label: 'Nordic Shorex DMC #640 (MS Borealis)',
+          label: 'Nordic Shorex DMC #640 (MS Aster Solvind)',
           pax: 40,
           channel: 'Portlink Trade Allocation',
           payment: 'Net Contract · 21 600,00 kr',
@@ -427,7 +429,7 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
     },
     widget: {
       heading: 'Direct tickets with clear sailings.',
-      lead: 'Publish your daily timetable on the clean Atlas storefront or embed the Embark booking widget on your existing website.',
+      lead: 'Publish your daily timetable on an Embark website template (website option) or embed the Embark booking widget on your existing website.',
       photoKey: 'boat-sightseeing-experience',
       scenario: {
         operatorFallback: 'Hardanger Fjord Cruises AS',
@@ -440,18 +442,18 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
         meetingPoint: 'Pier 1, Ulvik Harbour',
         currency: 'NOK',
         unitPrice: 690,
-        vatLabel: 'Includes 12% passenger transport VAT',
+        vatLabel: 'Includes 12 % passenger transport VAT',
         defaultGuests: 2,
         maxGuests: 20,
         dates: [
-          { id: 'fri', label: 'Fri 07.08', iso: '2026-08-07' },
           { id: 'sat', label: 'Sat 08.08', iso: '2026-08-08' },
           { id: 'sun', label: 'Sun 09.08', iso: '2026-08-09' },
+          { id: 'mon', label: 'Mon 10.08', iso: '2026-08-10' },
         ],
         slots: [
-          { id: 's0900', time: '09:00', seatsLeft: 14, resourceLabel: 'MS Eidfjord' },
-          { id: 's1100', time: '11:00', seatsLeft: 24, resourceLabel: 'MS Folgefonna' },
-          { id: 's1330', time: '13:30', seatsLeft: 18, resourceLabel: 'MS Eidfjord' },
+          { id: 's0900', time: '09.00', seatsLeft: 14, resourceLabel: 'MS Eidfjord' },
+          { id: 's1100', time: '11.00', seatsLeft: 24, resourceLabel: 'MS Folgefonna' },
+          { id: 's1330', time: '13.30', seatsLeft: 18, resourceLabel: 'MS Eidfjord' },
         ],
         addons: [
           { id: 'upper-lounge', label: 'Reserved panorama upper-deck seat', price: 150, perGuest: true },
@@ -467,12 +469,12 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
         {
           title: 'Strict certificate headcount.',
           pain: 'Selling tickets across web, hotel desks and cruise groups makes it easy to miscount passengers against your vessel certificate.',
-          fix: 'Every booking draws from one atomic vessel capacity pool so your manifest matches your certified passenger limit at every sailing.',
+          fix: 'Every booking draws from one vessel capacity pool, so your manifest matches your certified passenger limit at every sailing.',
         },
         {
           title: 'Fast QR gangway boarding.',
           pain: 'Cross-checking printed voucher lists in wind and rain backs up the pier right before scheduled departure.',
-          fix: 'Crew scan mobile QR tickets on their phone browser, checking off families and partner blocks in seconds.',
+          fix: 'Crew scan mobile QR tickets on their phone browser, checking off families and partner blocks at the gangway.',
         },
         {
           title: 'Seasonal timetables in minutes.',
@@ -514,8 +516,8 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
         sideATitle: 'Nordic Shorex DMC · Ulvik Call',
         sideASubtitle: 'Side A · Shorex DMC in Portlink',
         arrivalLabel: 'Vessel & Berth Arrival',
-        arrivalSub: 'MS Borealis (IMO 9122552) · Ulvik Pier',
-        arrivalTime: '07.08.2026 09:00',
+        arrivalSub: 'MS Aster Solvind · Ulvik Pier',
+        arrivalTime: '07.08.2026 kl. 09.00',
         excursions: [
           { title: '11.00 Fjord & Waterfall Sightseeing', sub: 'MS Folgefonna + Capt. Torbjørn V.', seats: '40 seats' },
           { title: '13.30 Afternoon Glacier Sightseeing', sub: 'MS Eidfjord + Capt. Silje S.', seats: '30 seats' },
@@ -541,12 +543,12 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
     },
     pricing: {
       showPublicPrices: false,
-      heading: 'Built for high-volume fleets.',
-      summary: 'No per-ticket guest fees penalising busy summer sailings. Tell us how many vessels and daily departures you run.',
+      heading: 'Pricing for high-volume fleets.',
+      summary: 'Season pricing depends on your annual booking volume, the number of vessels and daily departures you run, and whether you connect cruise-trade allocations. Ask for a quote in the walkthrough request.',
       highlights: [
-        'Zero guest checkout surcharges on direct web tickets',
         'Direct payouts to your own Stripe and Vipps accounts once configured',
-        'Unlimited crew and gangway check-in logins',
+        'Deck capacity, QR gangway boarding and crew manifests on one board',
+        'Seasonal timetable generator for recurring sailings',
       ],
     },
     walkthrough: {
@@ -556,12 +558,13 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
   },
   {
     slug: 'whale-watching',
-    name: 'Whale Watching & Marine Wildlife',
+    name: 'Whale watching and marine wildlife',
     shortLabel: 'Whale Watching',
+    sampleLabel: 'whale safari departures',
     cluster: 'maritime',
     template: 'basecamp',
     seo: {
-      title: 'Booking Software for Whale Watching & Marine Tours · Embark',
+      title: 'Booking software for whale watching tours · Embark',
       description:
         'Manage whale watching departures, Arctic weather rebookings, naturalist guide rosters, direct Vipps or Stripe checkout and cruise requests in Embark.',
       keywords: [
@@ -573,9 +576,9 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
     },
     hero: {
       h1: 'Booking software for whale watching.',
-      lead: 'Lock vessel seats, rebook guests cleanly when offshore swells roll in and sync marine biologists on one departure board.',
+      lead: 'Lock vessel seats, rebook guests when offshore swells roll in and keep marine biologists on one departure board.',
       primaryCtaLabel: 'Start with Embark',
-      secondaryCtaLabel: 'Try the live board',
+      secondaryCtaLabel: 'Try the sample board',
       photoKey: 'whale-watching-hero',
       surface: {
         product: 'embark',
@@ -591,9 +594,9 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
         },
         listTitle: 'Live Arctic sailing board',
         rows: [
-          { lead: '08:30 Silent Hybrid Whale Safari', sub: 'MS Kvaløya · 36 of 36 aboard', status: 'At sea', tone: 'ok' },
-          { lead: '09:00 Orca & Humpback RIB', sub: 'RIB Nordlys · 10 of 16 boarded', status: 'Boarding', tone: 'warn' },
-          { lead: '12:15 Polar Twilight Marine Cruise', sub: 'MS Kvaløya · 28 of 36 booked', status: '8 open', tone: 'info' },
+          { lead: '08.30 Silent Hybrid Whale Safari', sub: 'MS Kvaløya · 36 of 36 aboard', status: 'At sea', tone: 'ok' },
+          { lead: '09.00 Orca & Humpback RIB', sub: 'RIB Nordlys · 10 of 16 boarded', status: 'Boarding', tone: 'warn' },
+          { lead: '12.15 Polar Twilight Marine Cruise', sub: 'MS Kvaløya · 28 of 36 booked', status: '8 open', tone: 'info' },
         ],
       },
     },
@@ -610,17 +613,17 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
         allocationControlLabel: '3. Incoming Portlink winter cruise DMC request',
         allocationOffLabel: 'Accept Arctic Shorex winter group (+20 guests, cabin vessel)',
         allocationOnLabel: 'Accepted: Arctic Shorex (+20 guests on MS Kvaløya 48)',
-        dateTimeLabel: '17.11.2026 09:00',
+        dateTimeLabel: '17.11.2026 kl. 09.00',
         departureTitle: '09.00 Orca & Humpback Marine Safari',
         phoneShortTitle: '09.00 Whale Safari',
-        phoneTimeLabel: '08:45 · Quay A suit room',
+        phoneTimeLabel: 'kl. 08.45 · Quay A suit room',
         boardingMeterLabel: 'Quay check-in',
         unitLabelPlural: 'guests',
         resourceKpiLabel: 'Assigned Vessel',
         guideKpiLabel: 'Marine Guide',
         checkedInBadgeLabel: 'Checked in',
         allCheckedLabel: 'All Suited & Aboard',
-        phoneAllCheckedLabel: '100% Aboard · Ready to Sail',
+        phoneAllCheckedLabel: '100 % Aboard · Ready to Sail',
         footerNote: 'Manifest check-ins and vessel changes update your skipper phone in real time.',
         resources: {
           primary: {
@@ -702,7 +705,7 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
     },
     widget: {
       heading: 'Book polar daylight slots direct.',
-      lead: 'Show live seat availability across tight winter daylight windows on the Basecamp template with thermal gear and transfer add-ons.',
+      lead: 'Show live seat availability across tight winter daylight windows on an Embark website template (website option) with thermal gear and transfer add-ons.',
       photoKey: 'whale-watching-experience',
       scenario: {
         operatorFallback: 'Skjervøy Marine Safaris',
@@ -715,18 +718,18 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
         meetingPoint: 'Quay A, Skjervøy Harbour',
         currency: 'NOK',
         unitPrice: 1890,
-        vatLabel: 'Includes 12% passenger transport VAT',
+        vatLabel: 'Includes 12 % passenger transport VAT',
         defaultGuests: 2,
         maxGuests: 16,
         dates: [
-          { id: 'tue', label: 'Tue 17.11', iso: '2026-11-17' },
           { id: 'wed', label: 'Wed 18.11', iso: '2026-11-18' },
           { id: 'thu', label: 'Thu 19.11', iso: '2026-11-19' },
+          { id: 'fri', label: 'Fri 20.11', iso: '2026-11-20' },
         ],
         slots: [
-          { id: 's0830', time: '08:30', seatsLeft: 8, resourceLabel: 'MS Kvaløya' },
-          { id: 's0900', time: '09:00', seatsLeft: 6, resourceLabel: 'RIB Nordlys' },
-          { id: 's1215', time: '12:15', seatsLeft: 12, resourceLabel: 'MS Kvaløya' },
+          { id: 's0830', time: '08.30', seatsLeft: 8, resourceLabel: 'MS Kvaløya' },
+          { id: 's0900', time: '09.00', seatsLeft: 6, resourceLabel: 'RIB Nordlys' },
+          { id: 's1215', time: '12.15', seatsLeft: 12, resourceLabel: 'MS Kvaløya' },
         ],
         addons: [
           { id: 'tromso-transfer', label: 'Return Tromsø bus transfer', price: 490, perGuest: true },
@@ -737,7 +740,7 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
     },
     proofs: {
       heading: 'Built for unpredictable Arctic seas.',
-      lead: 'Short winter daylight and fast-changing forecasts demand clean rebooking, not inbox panic at 06.00.',
+      lead: 'Short winter daylight and fast-changing forecasts demand quick rebooking, not inbox panic at kl. 06.00.',
       items: [
         {
           title: 'Fast weather rebooking and refunds.',
@@ -752,7 +755,7 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
         {
           title: 'Protect margin on peak winter dates.',
           pain: 'Paying steep marketplace commissions during a ten-week whale season drains cash you need for winter vessel upkeep.',
-          fix: 'Convert international and Nordic guests directly on your own website with live capacity and instant QR tickets.',
+          fix: 'Convert international and Nordic guests directly on your own website with live capacity and QR tickets on payment.',
         },
       ],
     },
@@ -789,8 +792,8 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
         sideATitle: 'Arctic Shorex DMC · Tromsø Call',
         sideASubtitle: 'Side A · Shorex DMC in Portlink',
         arrivalLabel: 'Vessel & Berth Arrival',
-        arrivalSub: 'MS Polar Star (IMO 9638820) · Breivika Pier',
-        arrivalTime: '17.11.2026 07:30',
+        arrivalSub: 'MS Nordkyst Aurora · Breivika Pier',
+        arrivalTime: '17.11.2026 kl. 07.30',
         excursions: [
           { title: '09.00 Orca & Humpback Safari', sub: 'MS Kvaløya + Nora H.', seats: '20 seats' },
           { title: '12.15 Polar Twilight Marine Cruise', sub: 'MS Kvaløya + Jørgen B.', seats: '16 seats' },
@@ -807,7 +810,7 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
     },
     resources: {
       heading: 'Guides for marine wildlife operators.',
-      lead: 'Playbooks on weather policies, calling off sailings cleanly and direct booking growth.',
+      lead: 'Playbooks on weather policies, calling off sailings and direct booking growth.',
       docHrefs: [
         '/embark/guides/weather-cancellation-policy-for-boat-tours/',
         '/embark/help/departures/call-off-a-tour-for-weather/',
@@ -817,11 +820,11 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
     pricing: {
       showPublicPrices: false,
       heading: 'Pricing built for seasonal marine runs.',
-      summary: 'Keep full direct-booking revenue across short peak wildlife windows without guest checkout surcharges.',
+      summary: 'Season pricing depends on your annual booking volume, the number of boats and winter departures you run, and whether you connect cruise-trade allocations. Ask for a quote in the walkthrough request.',
       highlights: [
-        'No guest booking fees added at checkout',
-        'Direct payouts to your Stripe and Vipps accounts once configured',
-        'Weather rescheduling and refund tools included',
+        'Direct payouts to your own Stripe and Vipps accounts once configured',
+        'Weather rescheduling and refunds from the departure record once configured',
+        'Cruise-trade allocations and public sailings on one board',
       ],
     },
     walkthrough: {
@@ -831,12 +834,13 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
   },
   {
     slug: 'kayak-tours',
-    name: 'Sea Kayaking & Canoe Tours',
+    name: 'Sea kayaking and canoe tours',
     shortLabel: 'Kayak & Canoe',
+    sampleLabel: 'sea kayak departures',
     cluster: 'maritime',
     template: 'basecamp',
     seo: {
-      title: 'Booking Software for Sea Kayaking & Canoe Tours · Embark',
+      title: 'Booking software for sea kayaking and canoe tours · Embark',
       description:
         'Match double kayaks, guide ratios, drysuit notes and direct Vipps or Stripe checkout for sea kayak and canoe operators in Embark.',
       keywords: [
@@ -848,9 +852,9 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
     },
     hero: {
       h1: 'Booking software for kayak tours.',
-      lead: 'Keep guide-to-paddler ratios tight, pair double kayaks cleanly and check guests in at the floating dock on mobile.',
+      lead: 'Keep guide-to-paddler ratios tight, pair double kayaks and check guests in at the floating dock on mobile.',
       primaryCtaLabel: 'Start with Embark',
-      secondaryCtaLabel: 'Try the live board',
+      secondaryCtaLabel: 'Try the sample board',
       photoKey: 'kayak-tours-hero',
       surface: {
         product: 'embark',
@@ -866,10 +870,10 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
         },
         listTitle: 'Live paddle schedule',
         rows: [
-          { lead: '08:00 Sunrise Mirror Fjord Paddle', sub: 'Guide Oda M. · 8 of 8 on water', status: 'On water', tone: 'ok' },
-          { lead: '09:30 Heritage Fjord Half-Day', sub: 'Guide Sondre H. · 6 of 8 checked in', status: 'Check-in', tone: 'warn' },
-          { lead: '13:00 Afternoon Waterfall Kayak', sub: 'Guide Oda M. · 8 of 8 booked', status: 'Full', tone: 'ok' },
-          { lead: '17:30 Evening Sunset Sea Kayak', sub: 'Guide Sondre H. · 4 of 8 booked', status: '4 open', tone: 'info' },
+          { lead: '08.00 Sunrise Mirror Fjord Paddle', sub: 'Guide Oda M. · 8 of 8 on water', status: 'On water', tone: 'ok' },
+          { lead: '09.30 Heritage Fjord Half-Day', sub: 'Guide Sondre H. · 6 of 8 checked in', status: 'Check-in', tone: 'warn' },
+          { lead: '13.00 Afternoon Waterfall Kayak', sub: 'Guide Oda M. · 8 of 8 booked', status: 'Full', tone: 'ok' },
+          { lead: '17.30 Evening Sunset Sea Kayak', sub: 'Guide Sondre H. · 4 of 8 booked', status: '4 open', tone: 'info' },
         ],
       },
     },
@@ -886,17 +890,17 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
         allocationControlLabel: '3. Incoming Portlink shorex request',
         allocationOffLabel: 'Accept Fjordhaven active shorex (+8 paddlers, 2nd guide)',
         allocationOnLabel: 'Accepted: Fjordhaven Shorex (+8 paddlers on 8 Double Kayaks)',
-        dateTimeLabel: '06.08.2026 09:30',
+        dateTimeLabel: '06.08.2026 kl. 09.30',
         departureTitle: '09.30 Nærøyfjord Guided Sea Kayak',
         phoneShortTitle: '09.30 Sea Kayak',
-        phoneTimeLabel: '09:18 · Base pontoon',
+        phoneTimeLabel: 'kl. 09.18 · Base pontoon',
         boardingMeterLabel: 'Pontoon check-in',
         unitLabelPlural: 'paddlers',
         resourceKpiLabel: 'Assigned Boats',
         guideKpiLabel: 'Lead Guide',
         checkedInBadgeLabel: 'Fitted & In',
         allCheckedLabel: 'All Fitted · Launch Boats',
-        phoneAllCheckedLabel: '100% Checked In · Ready to Launch',
+        phoneAllCheckedLabel: '100 % Checked In · Ready to Launch',
         footerNote: 'Pontoon check-ins keep your guide manifest and equipment count aligned in real time.',
         resources: {
           primary: {
@@ -977,8 +981,8 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
       },
     },
     widget: {
-      heading: 'Book calm fjord paddles online.',
-      lead: 'Show real open spots per departure on the Basecamp template with drysuit, waterproof pouch and lunch upgrades.',
+      heading: 'Book fjord paddles online.',
+      lead: 'Show real open spots per departure on an Embark website template (website option) with drysuit, waterproof pouch and lunch upgrades.',
       photoKey: 'kayak-tours-experience',
       scenario: {
         operatorFallback: 'Aurland Fjord Kayaking',
@@ -995,14 +999,14 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
         defaultGuests: 2,
         maxGuests: 8,
         dates: [
-          { id: 'thu', label: 'Thu 06.08', iso: '2026-08-06' },
           { id: 'fri', label: 'Fri 07.08', iso: '2026-08-07' },
           { id: 'sat', label: 'Sat 08.08', iso: '2026-08-08' },
+          { id: 'sun', label: 'Sun 09.08', iso: '2026-08-09' },
         ],
         slots: [
-          { id: 's0800', time: '08:00', seatsLeft: 4, resourceLabel: 'Morning Pod' },
-          { id: 's0930', time: '09:30', seatsLeft: 2, resourceLabel: 'Heritage Pod' },
-          { id: 's1730', time: '17:30', seatsLeft: 6, resourceLabel: 'Sunset Pod' },
+          { id: 's0800', time: '08.00', seatsLeft: 4, resourceLabel: 'Morning Pod' },
+          { id: 's0930', time: '09.30', seatsLeft: 2, resourceLabel: 'Heritage Pod' },
+          { id: 's1730', time: '17.30', seatsLeft: 6, resourceLabel: 'Sunset Pod' },
         ],
         addons: [
           { id: 'drysuit-upgrade', label: 'Breathable touring drysuit upgrade', price: 180, perGuest: true },
@@ -1065,8 +1069,8 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
         sideATitle: 'Fjordhaven Shorex DMC · Flåm Call',
         sideASubtitle: 'Side A · Shorex DMC in Portlink',
         arrivalLabel: 'Vessel & Berth Arrival',
-        arrivalSub: 'MS Silver Dawn (IMO 9857937) · Flåm Pier',
-        arrivalTime: '06.08.2026 08:00',
+        arrivalSub: 'MS Nordkyst Aurora · Flåm Cruise Pier',
+        arrivalTime: '06.08.2026 kl. 08.00',
         excursions: [
           { title: '09.30 Heritage Fjord Sea Kayak', sub: '4 Doubles + Guide Oda M.', seats: '8 paddlers' },
           { title: '13.00 Afternoon Waterfall Kayak', sub: '4 Doubles + Guide Sondre H.', seats: '8 paddlers' },
@@ -1092,12 +1096,12 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
     },
     pricing: {
       showPublicPrices: false,
-      heading: 'Fair pricing for small paddle fleets.',
-      summary: 'No guest booking surcharges eating into half-day paddle revenue. Tell us your season dates and fleet size.',
+      heading: 'Pricing for small paddle fleets.',
+      summary: 'Season pricing depends on your annual booking volume, the number of kayaks, guides and tour products you run, and whether you connect cruise-trade allocations. Ask for a quote in the walkthrough request.',
       highlights: [
-        'Keep 100% of direct bookings without guest checkout fees',
-        'Equipment, guide rosters and QR check-in in one workspace',
-        'Direct payouts to Stripe and Vipps once configured',
+        'Direct payouts to your own Stripe and Vipps accounts once configured',
+        'Guide ratios, equipment counts and pontoon check-in on one board',
+        'Cruise-trade allocations and public departures on one board',
       ],
     },
     walkthrough: {
@@ -1107,12 +1111,13 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
   },
   {
     slug: 'fishing-charters',
-    name: 'Fishing Charters & Sea Angling',
+    name: 'Fishing charters and sea angling',
     shortLabel: 'Fishing Charters',
+    sampleLabel: 'fishing charter departures',
     cluster: 'maritime',
     template: 'basecamp',
     seo: {
-      title: 'Booking Software for Fishing Charters & Sea Angling · Embark',
+      title: 'Booking software for fishing charters · Embark',
       description:
         'Sell shared fishing seats and private full-boat charters on the same hull, assign skippers and accept Vipps or Stripe payments in Embark.',
       keywords: [
@@ -1126,7 +1131,7 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
       h1: 'Booking software for fishing charters.',
       lead: 'Sell shared rod seats and full-boat private charters on the same hull without double-booking a single morning tide.',
       primaryCtaLabel: 'Start with Embark',
-      secondaryCtaLabel: 'Try the live board',
+      secondaryCtaLabel: 'Try the sample board',
       photoKey: 'fishing-charters-hero',
       surface: {
         product: 'embark',
@@ -1142,9 +1147,9 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
         },
         listTitle: 'Live charter schedule',
         rows: [
-          { lead: '07:00 Full-Day Private Halibut Charter', sub: 'MS Vestfjord · 8 of 8 private', status: 'At sea', tone: 'ok' },
-          { lead: '08:00 Lofoten Sea Angling (Shared)', sub: 'MS Henningsvær · 10 of 12 boarded', status: 'Boarding', tone: 'warn' },
-          { lead: '13:00 Afternoon Fjord Fishing', sub: 'MS Henningsvær · 7 of 12 booked', status: '5 open', tone: 'info' },
+          { lead: '07.00 Full-Day Private Halibut Charter', sub: 'MS Vestfjord · 8 of 8 private', status: 'At sea', tone: 'ok' },
+          { lead: '08.00 Lofoten Sea Angling (Shared)', sub: 'MS Henningsvær · 10 of 12 boarded', status: 'Boarding', tone: 'warn' },
+          { lead: '13.00 Afternoon Fjord Fishing', sub: 'MS Henningsvær · 7 of 12 booked', status: '5 open', tone: 'info' },
         ],
       },
     },
@@ -1161,17 +1166,17 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
         allocationControlLabel: '3. Incoming Portlink cruise shorex group',
         allocationOffLabel: 'Accept Lofoten Shorex angling group (+8 anglers, 2nd boat)',
         allocationOnLabel: 'Accepted: Lofoten Shorex (+8 anglers across Both Boats)',
-        dateTimeLabel: '12.08.2026 08:00',
+        dateTimeLabel: '12.08.2026 kl. 08.00',
         departureTitle: '08.00 Lofoten Cod & Sea Angling Trip',
         phoneShortTitle: '08.00 Sea Angling',
-        phoneTimeLabel: '07:48 · Svolvær fishing pier',
+        phoneTimeLabel: 'kl. 07.48 · Svolvær fishing pier',
         boardingMeterLabel: 'Pier boarding',
         unitLabelPlural: 'anglers',
         resourceKpiLabel: 'Assigned Boat',
         guideKpiLabel: 'Charter Skipper',
         checkedInBadgeLabel: 'Aboard',
         allCheckedLabel: 'All Anglers Aboard',
-        phoneAllCheckedLabel: '100% Aboard · Ready to Depart',
+        phoneAllCheckedLabel: '100 % Aboard · Ready to Depart',
         footerNote: 'Manifest check-ins keep guest gear notes and headcount synced on the skipper phone.',
         resources: {
           primary: {
@@ -1243,7 +1248,7 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
         ],
         extraAllocationRow: {
           id: 'dmc-518',
-          label: 'Lofoten Shorex DMC #518 (MS Nordnorge)',
+          label: 'Lofoten Shorex DMC #518 (MS Aster Solvind)',
           pax: 8,
           channel: 'Portlink Trade Allocation',
           payment: 'Net Contract · 10 800,00 kr',
@@ -1253,7 +1258,7 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
     },
     widget: {
       heading: 'Fill shared spots and private boats.',
-      lead: 'Take bookings online on the Basecamp template with rod upgrades, flotation suits and catch-filleting add-ons built into checkout.',
+      lead: 'Take bookings online on an Embark website template (website option) with rod upgrades, flotation suits and catch-filleting add-ons built into checkout.',
       photoKey: 'fishing-charters-experience',
       scenario: {
         operatorFallback: 'Lofoten Havfiske AS',
@@ -1270,14 +1275,14 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
         defaultGuests: 2,
         maxGuests: 12,
         dates: [
-          { id: 'wed', label: 'Wed 12.08', iso: '2026-08-12' },
           { id: 'thu', label: 'Thu 13.08', iso: '2026-08-13' },
           { id: 'fri', label: 'Fri 14.08', iso: '2026-08-14' },
+          { id: 'sat', label: 'Sat 15.08', iso: '2026-08-15' },
         ],
         slots: [
-          { id: 's0800', time: '08:00', seatsLeft: 4, resourceLabel: 'MS Henningsvær' },
-          { id: 's1300', time: '13:00', seatsLeft: 7, resourceLabel: 'MS Henningsvær' },
-          { id: 's1730', time: '17:30', seatsLeft: 10, resourceLabel: 'MS Vestfjord' },
+          { id: 's0800', time: '08.00', seatsLeft: 4, resourceLabel: 'MS Henningsvær' },
+          { id: 's1300', time: '13.00', seatsLeft: 7, resourceLabel: 'MS Henningsvær' },
+          { id: 's1730', time: '17.30', seatsLeft: 10, resourceLabel: 'MS Vestfjord' },
         ],
         addons: [
           { id: 'heavy-tackle', label: 'Deep-sea halibut rod & rig upgrade', price: 240, perGuest: true },
@@ -1288,7 +1293,7 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
     },
     proofs: {
       heading: 'Built for charter skippers at sea.',
-      lead: 'Stop juggling phone calls from the wheelhouse while shared spots and private charter inquiries collide.',
+      lead: 'Stop juggling phone calls from the wheelhouse while shared spots and private charter enquiries collide.',
       items: [
         {
           title: 'Shared and private share one hull.',
@@ -1340,8 +1345,8 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
         sideATitle: 'Lofoten Shorex DMC · Svolvær Call',
         sideASubtitle: 'Side A · Shorex DMC in Portlink',
         arrivalLabel: 'Vessel & Berth Arrival',
-        arrivalSub: 'MS Nordnorge (IMO 9107784) · Svolvær Pier',
-        arrivalTime: '12.08.2026 07:00',
+        arrivalSub: 'MS Aster Solvind · Svolvær Pier',
+        arrivalTime: '12.08.2026 kl. 07.00',
         excursions: [
           { title: '08.00 Lofoten Cod & Sea Angling', sub: 'MS Henningsvær + Knut-Erik J.', seats: '8 anglers' },
           { title: '13.00 Afternoon Fjord Fishing', sub: 'MS Vestfjord + Håkon L.', seats: '8 anglers' },
@@ -1367,12 +1372,12 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
     },
     pricing: {
       showPublicPrices: false,
-      heading: 'Transparent pricing for charter boats.',
-      summary: 'No percentage booking fees stacked onto guests for full-boat charters. Tell us how many boats you run.',
+      heading: 'Pricing for charter boats.',
+      summary: 'Season pricing depends on your annual booking volume, the number of boats and shared or private trips you run, and whether you connect cruise-trade allocations. Ask for a quote in the walkthrough request.',
       highlights: [
-        'Zero guest checkout surcharges on shared or private bookings',
         'Direct payouts to your own Stripe and Vipps accounts once configured',
-        'Mobile skipper manifests and weather tools included',
+        'Shared seats and private boat locks on one departure board',
+        'Skipper manifests and weather rebooking on mobile',
       ],
     },
     walkthrough: {
@@ -1382,12 +1387,13 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
   },
   {
     slug: 'sailing-charters',
-    name: 'Sailing Charters & Yacht Tours',
+    name: 'Sailing charters and yacht tours',
     shortLabel: 'Sailing Charters',
+    sampleLabel: 'sailing charter departures',
     cluster: 'maritime',
     template: 'lumen',
     seo: {
-      title: 'Booking Software for Sailing Charters & Yacht Tours · Embark',
+      title: 'Booking software for sailing and yacht charters · Embark',
       description:
         'Sell day sails, sunset yacht charters, private group quotes and digital gift cards with direct Stripe and Vipps payments in Embark.',
       keywords: [
@@ -1399,9 +1405,9 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
     },
     hero: {
       h1: 'Booking software for sailing charters.',
-      lead: 'Pair serene yacht presentation with instant sunset-sail bookings, structured private charter quotes and skipper check-in.',
+      lead: 'Pair your yacht presentation with online sunset-sail bookings, structured private charter quotes and skipper check-in.',
       primaryCtaLabel: 'Start with Embark',
-      secondaryCtaLabel: 'Try the live board',
+      secondaryCtaLabel: 'Try the sample board',
       photoKey: 'sailing-charters-hero',
       surface: {
         product: 'embark',
@@ -1417,9 +1423,9 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
         },
         listTitle: 'Live yacht schedule',
         rows: [
-          { lead: '10:00 Archipelago Day Sail', sub: 'S/Y Nordavind · 12 of 12 aboard', status: 'Under sail', tone: 'ok' },
-          { lead: '13:00 Private Executive Yacht Charter', sub: 'S/Y Lyngør · 10 of 10 private', status: 'Locked', tone: 'ok' },
-          { lead: '17:30 Golden-Hour Fjord Sail', sub: 'S/Y Nordavind · 8 of 12 boarded', status: 'Boarding', tone: 'warn' },
+          { lead: '10.00 Archipelago Day Sail', sub: 'S/Y Nordavind · 12 of 12 aboard', status: 'Under sail', tone: 'ok' },
+          { lead: '13.00 Private Executive Yacht Charter', sub: 'S/Y Lyngør · 10 of 10 private', status: 'Locked', tone: 'ok' },
+          { lead: '17.30 Golden-Hour Fjord Sail', sub: 'S/Y Nordavind · 8 of 12 boarded', status: 'Boarding', tone: 'warn' },
         ],
       },
     },
@@ -1436,17 +1442,17 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
         allocationControlLabel: '3. Incoming corporate private sail quote',
         allocationOffLabel: 'Accept Arendal Maritime Summit buyout (+12 guests, 2 yachts)',
         allocationOnLabel: 'Accepted: Maritime Summit (+12 guests on Twin Yachts 24)',
-        dateTimeLabel: '15.08.2026 17:30',
+        dateTimeLabel: '15.08.2026 kl. 17.30',
         departureTitle: '17.30 Golden-Hour Archipelago Sail',
         phoneShortTitle: '17.30 Sunset Sail',
-        phoneTimeLabel: '17:18 · Marina Pier C',
+        phoneTimeLabel: 'kl. 17.18 · Marina Pier C',
         boardingMeterLabel: 'Marina boarding',
         unitLabelPlural: 'guests',
         resourceKpiLabel: 'Assigned Yacht',
         guideKpiLabel: 'Lead Skipper',
         checkedInBadgeLabel: 'Aboard',
         allCheckedLabel: 'All Aboard · Slip Lines',
-        phoneAllCheckedLabel: '100% Aboard · Ready to Sail',
+        phoneAllCheckedLabel: '100 % Aboard · Ready to Sail',
         footerNote: 'Cockpit check-ins and catering add-ons stay synced between office and yacht.',
         resources: {
           primary: {
@@ -1527,8 +1533,8 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
       },
     },
     widget: {
-      heading: 'Boutique framing, instant checkout.',
-      lead: 'Showcase your yacht on the quiet Lumen template and let guests book sunset sails, catering platters and gift cards in seconds.',
+      heading: 'Yacht bookings online.',
+      lead: 'Present your yacht on an Embark website template (website option) and let guests book sunset sails, catering platters and gift cards from their phone.',
       photoKey: 'sailing-charters-experience',
       scenario: {
         operatorFallback: 'Skagerrak Yacht Charters',
@@ -1541,18 +1547,18 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
         meetingPoint: 'Pier C, Arendal Marina',
         currency: 'NOK',
         unitPrice: 1490,
-        vatLabel: 'Includes 12% passenger transport VAT',
+        vatLabel: 'Includes 12 % passenger transport VAT',
         defaultGuests: 2,
         maxGuests: 12,
         dates: [
-          { id: 'sat', label: 'Sat 15.08', iso: '2026-08-15' },
           { id: 'sun', label: 'Sun 16.08', iso: '2026-08-16' },
-          { id: 'wed', label: 'Wed 19.08', iso: '2026-08-19' },
+          { id: 'mon', label: 'Mon 17.08', iso: '2026-08-17' },
+          { id: 'thu', label: 'Thu 20.08', iso: '2026-08-20' },
         ],
         slots: [
-          { id: 's1000', time: '10:00', seatsLeft: 6, resourceLabel: 'S/Y Nordavind' },
-          { id: 's1400', time: '14:00', seatsLeft: 8, resourceLabel: 'S/Y Lyngør' },
-          { id: 's1730', time: '17:30', seatsLeft: 4, resourceLabel: 'S/Y Nordavind' },
+          { id: 's1000', time: '10.00', seatsLeft: 6, resourceLabel: 'S/Y Nordavind' },
+          { id: 's1400', time: '14.00', seatsLeft: 8, resourceLabel: 'S/Y Lyngør' },
+          { id: 's1730', time: '17.30', seatsLeft: 4, resourceLabel: 'S/Y Nordavind' },
         ],
         addons: [
           { id: 'seafood-platter', label: 'Coastal shrimp & sourdough platter', price: 320, perGuest: true },
@@ -1617,7 +1623,7 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
         inquiryClient: 'Arendal Maritime Summit (12 guests)',
         inquiryMeta: '4-hour private yacht charter + coastal seafood buffet + sparkling cider',
         sessionTitle: 'Private Cruising Yacht Charter (4 h)',
-        sessionSlot: 'Fri 21.08.2026 16:30',
+        sessionSlot: 'Fri 21.08.2026 kl. 16.30',
         resourceName: 'S/Y Nordavind (48 ft, Private)',
         guestCount: '12 guests',
         subtotal: '21 875,00 kr',
@@ -1625,7 +1631,7 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
         totalAmount: '24 500,00 kr',
         giftCardTitle: 'Sailing Gift Cards live on site',
         giftCardMeta: 'Sell 1 490 kr sunset tickets or custom private charter contributions',
-        giftCardValue: 'Instant digital code',
+        giftCardValue: 'Digital code',
         partnerPortalNote: 'Boutique coastal hotels can request private sails or refer day-sail guests directly.',
       },
     },
@@ -1640,27 +1646,28 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
     },
     pricing: {
       showPublicPrices: false,
-      heading: 'Pricing that respects charter value.',
-      summary: 'No percentage booking fees taking a cut of 25 000 kr private yacht charters. Tell us how many yachts you operate.',
+      heading: 'Pricing for yacht charters.',
+      summary: 'Season pricing depends on your annual booking volume, the number of yachts and tour products you run, and whether you connect cruise-trade allocations. Ask for a quote in the walkthrough request.',
       highlights: [
-        'Keep 100% of direct bookings and private charter quotes',
-        'Digital gift cards, discount codes and invoicing included',
         'Direct payouts to your own Stripe and Vipps accounts once configured',
+        'Group quotes, gift cards and discount codes from the same workspace',
+        'Skipper check-in and private charter locks on one board',
       ],
     },
     walkthrough: {
       heading: 'See Embark on your yachts.',
-      description: 'Walk through sunset sails, private charter quotes and the Lumen template with the Portlink team.',
+      description: 'Walk through sunset sails, private charter quotes and the website option with the Portlink team.',
     },
   },
   {
     slug: 'floating-saunas',
-    name: 'Floating Saunas & Wellness',
+    name: 'Floating saunas and wellness',
     shortLabel: 'Floating Saunas',
+    sampleLabel: 'sauna sessions',
     cluster: 'maritime',
     template: 'lumen',
     seo: {
-      title: 'Booking System for Floating Saunas & Fjord Wellness · Embark',
+      title: 'Booking system for floating saunas · Embark',
       description:
         'Sell drop-in sauna spots, private floating sauna sessions, gift cards and Vipps checkout with automated capacity and host check-in in Embark.',
       keywords: [
@@ -1674,7 +1681,7 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
       h1: 'Booking software for floating saunas.',
       lead: 'Run drop-in spots and private sauna sessions on the same floating deck without double-booking a single stove.',
       primaryCtaLabel: 'Start with Embark',
-      secondaryCtaLabel: 'Try the live board',
+      secondaryCtaLabel: 'Try the sample board',
       photoKey: 'floating-saunas-hero',
       surface: {
         product: 'embark',
@@ -1690,11 +1697,11 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
         },
         listTitle: 'Live stove & dock schedule',
         rows: [
-          { lead: '07:00 Sunrise Drop-In (90 min)', sub: 'Sauna Nord · 10 of 10 checked in', status: 'In session', tone: 'ok' },
-          { lead: '08:30 Morning Fjord Plunge', sub: 'Sauna Nord · 6 of 10 checked in', status: 'Check-in', tone: 'warn' },
-          { lead: '10:30 Private Sauna Charter', sub: 'Sauna Sør · 12 of 12 private group', status: 'Locked', tone: 'ok' },
-          { lead: '13:00 Afternoon Drop-In', sub: 'Sauna Nord · 8 of 10 booked', status: '2 open', tone: 'info' },
-          { lead: '17:00 Evening Aufguss Session', sub: 'Sauna Vest · 10 of 10 booked', status: 'Full', tone: 'ok' },
+          { lead: '07.00 Sunrise Drop-In (90 min)', sub: 'Sauna Nord · 10 of 10 checked in', status: 'In session', tone: 'ok' },
+          { lead: '08.30 Morning Fjord Plunge', sub: 'Sauna Nord · 6 of 10 checked in', status: 'Check-in', tone: 'warn' },
+          { lead: '10.30 Private Sauna Charter', sub: 'Sauna Sør · 12 of 12 private group', status: 'Locked', tone: 'ok' },
+          { lead: '13.00 Afternoon Drop-In', sub: 'Sauna Nord · 8 of 10 booked', status: '2 open', tone: 'info' },
+          { lead: '17.00 Evening Aufguss Session', sub: 'Sauna Vest · 10 of 10 booked', status: 'Full', tone: 'ok' },
         ],
       },
     },
@@ -1711,17 +1718,17 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
         allocationControlLabel: '3. Incoming corporate private buyout',
         allocationOffLabel: 'Accept Nordic Design Studio buyout (+8 guests, dual deck)',
         allocationOnLabel: 'Accepted: Nordic Design Studio (+8 guests across Nord & Sør)',
-        dateTimeLabel: '07.08.2026 08:30',
+        dateTimeLabel: '07.08.2026 kl. 08.30',
         departureTitle: '08.30 Morning Fjord Sauna & Cold Plunge',
         phoneShortTitle: '08.30 Morning Sauna',
-        phoneTimeLabel: '08:24 · Dock check-in',
+        phoneTimeLabel: 'kl. 08.24 · Dock check-in',
         boardingMeterLabel: 'Dock check-in',
         unitLabelPlural: 'spots',
         resourceKpiLabel: 'Assigned Sauna',
         guideKpiLabel: 'Sauna Host',
         checkedInBadgeLabel: 'Checked in',
         allCheckedLabel: 'Session Full & Active',
-        phoneAllCheckedLabel: '100% Checked In · Stove Ready',
+        phoneAllCheckedLabel: '100 % Checked In · Stove Ready',
         footerNote: 'Host check-ins sync with the session sheet and gift card balance in real time.',
         resources: {
           primary: {
@@ -1803,7 +1810,7 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
     },
     widget: {
       heading: 'Drop-in and private in one flow.',
-      lead: 'Pair the calm Lumen website template with a fast mobile booking flow built for Vipps, towel add-ons and gift card redemptions.',
+      lead: 'Pair an Embark website template (website option) with a mobile booking flow built for Vipps, towel add-ons and gift card redemptions.',
       photoKey: 'floating-saunas-experience',
       scenario: {
         operatorFallback: 'Fjordbad Sauna AS',
@@ -1820,14 +1827,14 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
         defaultGuests: 2,
         maxGuests: 10,
         dates: [
-          { id: 'fri', label: 'Fri 07.08', iso: '2026-08-07' },
           { id: 'sat', label: 'Sat 08.08', iso: '2026-08-08' },
           { id: 'sun', label: 'Sun 09.08', iso: '2026-08-09' },
+          { id: 'mon', label: 'Mon 10.08', iso: '2026-08-10' },
         ],
         slots: [
-          { id: 's0830', time: '08:30', seatsLeft: 4, resourceLabel: 'Sauna Nord' },
-          { id: 's1300', time: '13:00', seatsLeft: 6, resourceLabel: 'Sauna Nord' },
-          { id: 's1900', time: '19:00', seatsLeft: 3, resourceLabel: 'Sauna Vest' },
+          { id: 's0830', time: '08.30', seatsLeft: 4, resourceLabel: 'Sauna Nord' },
+          { id: 's1300', time: '13.00', seatsLeft: 6, resourceLabel: 'Sauna Nord' },
+          { id: 's1900', time: '19.00', seatsLeft: 3, resourceLabel: 'Sauna Vest' },
         ],
         addons: [
           { id: 'linen-towel', label: 'Warm linen sauna towel & robe', price: 95, perGuest: true },
@@ -1853,13 +1860,13 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
         {
           title: 'Fast mobile Vipps checkout.',
           pain: 'Local swimmers book ten minutes before a morning plunge on their phone; slow forms kill conversion.',
-          fix: 'Offer Vipps MobilePay and card checkout via Stripe once configured, with instant QR ticket delivery for dock check-in.',
+          fix: 'Offer Vipps MobilePay and card checkout via Stripe once configured, with QR ticket delivery for dock check-in.',
         },
       ],
     },
     payments: {
       heading: 'Vipps, gift cards and invoices.',
-      lead: 'Take instant mobile payments for morning drop-ins, invoice companies for Friday evening buyouts and export clean accounting rows once configured.',
+      lead: 'Take mobile payments for morning drop-ins, invoice companies for Friday evening buyouts and export clean accounting rows once configured.',
       surface: {
         product: 'embark',
         source: '/embark-verticals/responsive/floating-saunas-experience-1440.webp',
@@ -1883,7 +1890,7 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
     growthChannel: {
       kind: 'group-quotes',
       heading: 'Private buyouts and gift cards.',
-      lead: 'Turn corporate team-building inquiries into paid, locked sauna sessions alongside automated digital gift cards.',
+      lead: 'Turn corporate team-building enquiries into paid, locked sauna sessions alongside digital gift cards.',
       scenario: {
         operatorFallback: 'Fjordbad Sauna AS',
         defaultAccentHex: '#0f766e',
@@ -1892,7 +1899,7 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
         inquiryClient: 'Nordic Design Studio AS (12 guests)',
         inquiryMeta: 'Requested 2-hour private buyout + linen robes & birch aufguss',
         sessionTitle: 'Private Floating Sauna Buyout (2 h)',
-        sessionSlot: 'Fri 14.08.2026 18:00',
+        sessionSlot: 'Fri 14.08.2026 kl. 18.00',
         resourceName: 'Sauna Sør (Private Deck)',
         guestCount: '12 guests',
         subtotal: '4 400,00 kr',
@@ -1915,12 +1922,12 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
     },
     pricing: {
       showPublicPrices: false,
-      heading: 'Simple pricing per workspace.',
-      summary: 'No per-ticket booking fees slicing into 290 kr drop-in sessions. Tell us how many floating decks you run and we will show you the plan.',
+      heading: 'Pricing per workspace.',
+      summary: 'Season pricing depends on your annual booking volume, the number of floating decks and session types you run, and whether you connect cruise-trade allocations. Ask for a quote in the walkthrough request.',
       highlights: [
-        'Keep 100% of direct bookings without guest checkout surcharges',
-        'Digital gift cards and discount codes included in selling online',
-        'Self-service rescheduling cuts dock support messages',
+        'Direct payouts to your own Stripe and Vipps accounts once configured',
+        'Gift cards and discount codes sold from the booking widget',
+        'Self-service rescheduling for drop-in guests',
       ],
     },
     walkthrough: {

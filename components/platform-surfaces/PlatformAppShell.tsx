@@ -1,6 +1,6 @@
 'use client'
 
-import type { ReactNode } from 'react'
+import { useId, useRef, type KeyboardEvent, type ReactNode } from 'react'
 import {
   Anchor,
   Compass,
@@ -133,16 +133,38 @@ export default function PlatformAppShell({
   testId?: string
   children: ReactNode
 }) {
+  // APG tabs: one tab stop, arrows move and select, the panel names its tab.
+  const tabsId = useId()
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([])
+  const hasTabs = Boolean(tabs && tabs.length > 0 && onTabChange)
+  const selectedIndex = tabs ? Math.max(0, tabs.findIndex((tab) => tab.id === activeTab)) : 0
+  const panelId = `${tabsId}-panel`
+  const tabId = (id: string) => `${tabsId}-tab-${id}`
+
+  function onTabKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    if (!tabs || !onTabChange) return
+    let next: number
+    if (event.key === 'ArrowRight') next = (index + 1) % tabs.length
+    else if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length
+    else if (event.key === 'Home') next = 0
+    else if (event.key === 'End') next = tabs.length - 1
+    else return
+    event.preventDefault()
+    onTabChange(tabs[next].id)
+    tabRefs.current[next]?.focus()
+  }
+
   return (
     <div
       className="pl-shell"
+      dir="ltr"
       data-theme={product === 'wheelhouse' ? 'dark' : 'light'}
       data-compact={compact ? '' : undefined}
       data-active-region={activeRegion}
       data-testid={testId}
     >
       <div className="pl-layout">
-        <aside className="pl-sidebar" data-ui="" aria-label="Portlink Platform workspace navigation">
+        <div className="pl-sidebar" data-ui="">
           <div className="pl-sidebar-brand">
             <PortlinkWordmark height={18} ground="navy" className="pl-wordmark" />
             <span className="pl-workspace-name">
@@ -150,7 +172,7 @@ export default function PlatformAppShell({
             </span>
           </div>
 
-          <nav className="pl-nav-groups" aria-label="Workspace sections">
+          <div className="pl-nav-groups">
             <ul className="pl-nav-list">
               {TOP_NAV.map(({ key, label, badge, Icon }) => (
                 <li key={key} className="pl-nav-item" data-active={activeNav === key ? 'true' : undefined}>
@@ -182,7 +204,7 @@ export default function PlatformAppShell({
                 </ul>
               </div>
             ))}
-          </nav>
+          </div>
 
           <div className="pl-sidebar-user">
             <span className="pl-user-avatar" aria-hidden="true">HL</span>
@@ -191,7 +213,7 @@ export default function PlatformAppShell({
               <span>Fleet Operations · live</span>
             </div>
           </div>
-        </aside>
+        </div>
 
         <div className="pl-main">
           <div className="pl-topbar" data-ui="">
@@ -230,16 +252,21 @@ export default function PlatformAppShell({
               {headerAction && <div className="pl-page-header-actions">{headerAction}</div>}
             </div>
 
-            {tabs && tabs.length > 0 && onTabChange && (
+            {hasTabs && tabs && (
               <div className="pl-tabs" data-ui="" role="tablist" aria-label={pageTitle}>
-                {tabs.map((tab) => (
+                {tabs.map((tab, index) => (
                   <button
                     key={tab.id}
+                    ref={(node) => { tabRefs.current[index] = node }}
+                    id={tabId(tab.id)}
                     type="button"
                     role="tab"
                     className="pl-tab"
                     aria-selected={activeTab === tab.id}
-                    onClick={() => onTabChange(tab.id)}
+                    aria-controls={panelId}
+                    tabIndex={index === selectedIndex ? 0 : -1}
+                    onClick={() => onTabChange?.(tab.id)}
+                    onKeyDown={(event) => onTabKeyDown(event, index)}
                   >
                     <span>{tab.label}</span>
                     {tab.count !== undefined && <span className="pl-tab-count">{tab.count}</span>}
@@ -248,7 +275,18 @@ export default function PlatformAppShell({
               </div>
             )}
 
-            {children}
+            {hasTabs && tabs ? (
+              <div
+                role="tabpanel"
+                id={panelId}
+                aria-labelledby={tabId(tabs[selectedIndex].id)}
+                className="pl-tabpanel"
+              >
+                {children}
+              </div>
+            ) : (
+              children
+            )}
           </div>
         </div>
       </div>

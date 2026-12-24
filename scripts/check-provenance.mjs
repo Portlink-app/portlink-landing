@@ -30,6 +30,8 @@
  *      (`zagma_f56dd2b7-module__v7H3wa__className`), styled-components component ids
  *      (`index-style__HeaderMain-sc-d968d94e-3`) and next/font classes (`__className_8d5843`).
  *      Our source never writes them; a copied page or stylesheet always carries them.
+ *   8. a raster under public/ whose EXIF carries a GPS IFD: five customer photos shipped the
+ *      coordinates of where they were taken until 23.12.2026. Photos are stripped on export.
  *
  * WHEN IT REFUSES. Every build, preview and production alike (exit 1). From 05.11 to 06.11.2026 it
  * only warned on previews, so the product-page clones could be reviewed with their reference files
@@ -47,6 +49,7 @@ import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import sharp from 'sharp'
 
 const CLONE_DIR = 'public/clone/'
 const rootArg = process.argv.indexOf('--root')
@@ -85,6 +88,58 @@ const BUILD_IDS = /[A-Za-z0-9]_[0-9a-f]{8}-module__[A-Za-z0-9_-]{6}__|[A-Za-z]__
 function fail(message, code = 1) {
   console.error(`check:provenance: ${message}`)
   process.exit(code)
+}
+
+/* 8. Location metadata. Five customer photos shipped GPS coordinates, camera serials and the
+   photographer's device for weeks (audit TR, 23.12.2026): a public photo must not say where it was
+   taken. Any raster under public/ with a GPS IFD (EXIF tag 0x8825 in IFD0), XMP GPS fields
+   (exif:GPSLatitude / exif:GPSLongitude, which Lightroom and Photos write instead of an IFD) or an
+   IPTC place record (2:90 City, 2:92 Sublocation, 2:95 Province/State, 2:100 Country code,
+   2:101 Country) fails. */
+const GPS_FILE = /\.(jpe?g|tiff?|webp|png|avif|heic)$/i
+function exifHasGpsIfd(exif) {
+  let b = exif
+  if (b.subarray(0, 4).toString('latin1') === 'Exif') b = b.subarray(6)
+  if (b.length < 8) return false
+  const order = b.subarray(0, 2).toString('latin1')
+  if (order !== 'II' && order !== 'MM') return false
+  const le = order === 'II'
+  const r16 = (o) => (le ? b.readUInt16LE(o) : b.readUInt16BE(o))
+  const r32 = (o) => (le ? b.readUInt32LE(o) : b.readUInt32BE(o))
+  const ifd0 = r32(4)
+  if (ifd0 + 2 > b.length) return false
+  const n = r16(ifd0)
+  for (let i = 0; i < n; i++) {
+    const e = ifd0 + 2 + i * 12
+    if (e + 12 > b.length) break
+    if (r16(e) === 0x8825) return true
+  }
+  return false
+}
+const XMP_GPS = /exif:GPS(?:Latitude|Longitude)/
+const IPTC_PLACE = new Set([0x5a, 0x5c, 0x5f, 0x64, 0x65])
+function iptcHasPlace(iptc) {
+  for (let i = 0; i + 4 < iptc.length; i++) {
+    if (iptc[i] !== 0x1c || iptc[i + 1] !== 0x02) continue
+    if (IPTC_PLACE.has(iptc[i + 2])) return true
+    i += 4 + iptc.readUInt16BE(i + 3)
+  }
+  return false
+}
+/** Which location carrier a raster holds, or '' for none. */
+async function locationCarrier(bytes) {
+  try {
+    const { exif, xmp, iptc } = await sharp(bytes).metadata()
+    if (exif && exifHasGpsIfd(exif)) return 'EXIF GPS coordinates'
+    if (xmp && XMP_GPS.test(Buffer.isBuffer(xmp) ? xmp.toString('utf8') : String(xmp))) return 'XMP GPS coordinates'
+    if (iptc && iptcHasPlace(iptc)) return 'an IPTC place record'
+    return ''
+  } catch {
+    return ''
+  }
+}
+async function hasGps(bytes) {
+  return (await locationCarrier(bytes)) !== ''
 }
 
 /** Problems in one text file's content. Empty = clean. */
@@ -132,12 +187,40 @@ if (textHits('<div class="em-header-main em-header-main--1">').length) fail('sel
 if (!fontHits('public/x/5fb8d156cdd6d753-s.p.woff2').length) fail('self-test: a font outside app/_fonts was not seen.', 2)
 if (fontHits('app/_fonts/manrope-latin.woff2').length) fail('self-test: our own font was refused.', 2)
 
+{
+  // Known positive and known negative for the GPS rule, built here so the rule is proven armed.
+  const blank = { create: { width: 4, height: 4, channels: 3, background: '#ffffff' } }
+  const planted = await sharp(blank).jpeg().withExif({ IFD0: { Copyright: 'self-test' }, IFD3: { GPSLatitudeRef: 'N', GPSLatitude: '60/1 23/1 0/1', GPSLongitudeRef: 'E', GPSLongitude: '5/1 19/1 0/1' } }).toBuffer()
+  if (!(await hasGps(planted))) fail('self-test: a planted GPS IFD was not seen.', 2)
+  const clean = await sharp(blank).jpeg().withExif({ IFD0: { Copyright: 'self-test' } }).toBuffer()
+  if (await hasGps(clean)) fail('self-test: EXIF without GPS was refused.', 2)
+  const xmpPlanted = await sharp(blank).jpeg().withXmp('<?xpacket begin="" id="W5M0MpCehiHzreSzNTczkc9d"?><x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about="" xmlns:exif="http://ns.adobe.com/exif/1.0/" exif:GPSLatitude="60,23.000N" exif:GPSLongitude="5,19.000E"/></rdf:RDF></x:xmpmeta><?xpacket end="w"?>').toBuffer()
+  if ((await locationCarrier(xmpPlanted)) !== 'XMP GPS coordinates') fail('self-test: planted XMP GPS was not seen.', 2)
+  const xmpClean = await sharp(blank).jpeg().withXmp('<?xpacket begin="" id="W5M0MpCehiHzreSzNTczkc9d"?><x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about="" xmlns:dc="http://purl.org/dc/elements/1.1/" dc:creator="self-test"/></rdf:RDF></x:xmpmeta><?xpacket end="w"?>').toBuffer()
+  if (await hasGps(xmpClean)) fail('self-test: XMP without GPS was refused.', 2)
+  // IPTC rides in an APP13 Photoshop block (8BIM 0x0404); build one around a clean JPEG by hand.
+  const iptcJpeg = (datasets) => {
+    const base = sharp(blank).jpeg()
+    return base.toBuffer().then((jpg) => {
+      const irb = Buffer.concat([Buffer.from('8BIM'), Buffer.from([0x04, 0x04, 0x00, 0x00]), Buffer.alloc(4)])
+      const iptc = Buffer.concat(datasets.map(([id, text]) => Buffer.concat([Buffer.from([0x1c, 0x02, id, text.length >> 8, text.length & 0xff]), Buffer.from(text, 'latin1')])))
+      irb.writeUInt32BE(iptc.length, 8)
+      const body = Buffer.concat([Buffer.from('Photoshop 3.0\0', 'latin1'), irb, iptc, iptc.length % 2 ? Buffer.alloc(1) : Buffer.alloc(0)])
+      const seg = Buffer.concat([Buffer.from([0xff, 0xed, (body.length + 2) >> 8, (body.length + 2) & 0xff]), body])
+      return Buffer.concat([jpg.subarray(0, 2), seg, jpg.subarray(2)])
+    })
+  }
+  if ((await locationCarrier(await iptcJpeg([[0x5a, 'Bergen']]))) !== 'an IPTC place record') fail('self-test: a planted IPTC city was not seen.', 2)
+  if (await hasGps(await iptcJpeg([[0x50, 'self-test'], [0x78, 'A caption']]))) fail('self-test: IPTC without a place record was refused.', 2)
+}
+
 if (!fs.existsSync(path.join(ROOT, 'package.json'))) fail(`${ROOT} is not a checkout of this site.`, 2)
 const files = DIRS.flatMap((d) => walk(path.join(ROOT, d)))
 if (files.length < 20) fail(`only ${files.length} files found under ${ROOT}; the scan is not looking where the site lives.`, 2)
 
 const bad = []
 let fonts = 0
+let rasters = 0
 for (const file of files) {
   const rel = path.relative(ROOT, file).split(path.sep).join('/')
   const bytes = fs.readFileSync(file)
@@ -146,9 +229,11 @@ for (const file of files) {
   if (rel.startsWith(CLONE_DIR)) found.push('reference clone material (replace before production)')
   if (FONT_FILE.test(rel)) { fonts++; found.push(...fontHits(rel)) }
   else if (TEXT_FILE.test(rel)) found.push(...textHits(bytes.toString('utf8')))
+  else if (GPS_FILE.test(rel)) { rasters++; const carrier = await locationCarrier(bytes); if (carrier) found.push(`${carrier} (strip metadata before shipping a photo)`) }
   if (found.length) bad.push(`${rel}: ${found.join('; ')}`)
 }
+if (!rasters) fail('no raster files found under public/; the GPS rule measured nothing.', 2)
 // Known positive: our own fonts must be visible, or the font rules above measured nothing.
 if (!fonts) fail(`no font files found under ${FONT_DIR}/; the scan cannot see fonts.`, 2)
 if (bad.length) fail(`third-party material in shipped source:\n  ${bad.join('\n  ')}\nObserve reference sites; never ship their files. See the header of this script.`)
-console.log(`check:provenance: ${files.length} files clean (${fonts} fonts, all ours in ${FONT_DIR}/); self-test passed.`)
+console.log(`check:provenance: ${files.length} files clean (${fonts} fonts, all ours in ${FONT_DIR}/; ${rasters} rasters without location metadata); self-test passed.`)

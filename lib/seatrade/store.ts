@@ -278,6 +278,26 @@ export interface Stats {
   updatedAt: string
 }
 
+/**
+ * Aggregates (average, email share, band and per-answer tallies) are published only from this many
+ * scorecards: below it a single questionnaire can be read straight off the tallies (audit TR-7,
+ * 23.12.2026, live n was 1). Applied by /api/seatrade/stats/ and /seatrade/report/; the keys stay,
+ * the values are null. scripts/check-seatrade-security.mjs proves the floor can fail.
+ */
+export const MIN_PUBLIC_RESPONDENTS = 5
+
+export type PublicStats = Omit<Stats, 'avg' | 'emailShare' | 'bands' | 'answers'> & {
+  avg: number | null
+  emailShare: number | null
+  bands: Stats['bands'] | null
+  answers: Stats['answers'] | null
+}
+
+export function flooredPublicStats(stats: Stats): PublicStats {
+  if (stats.n >= MIN_PUBLIC_RESPONDENTS) return stats
+  return { ...stats, avg: null, emailShare: null, bands: null, answers: null }
+}
+
 let statsCache: { at: number; value: Stats } | null = null
 const STATS_TTL_MS = 30 * 1000
 

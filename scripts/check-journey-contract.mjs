@@ -229,7 +229,7 @@ assert.ok(!code('components/unified/SiteHeader.tsx').includes('<BrandPanel'), 'S
 for (const rel of ['components/scenes/PlatformExplorer.tsx', 'components/unified/PlatformChapters.tsx', 'components/unified/EmbarkChapters.tsx', 'components/unified/WheelhousePage.tsx', 'components/embark-verticals/VerticalLandingPage.tsx']) {
   assert.ok(code(rel).includes('<InlineBrandBar'), `${rel} must mount InlineBrandBar directly above its interactive demo`)
 }
-assert.ok(/<SiteHeader access=\{access\} \/>/.test(code('components/unified/UnifiedShell.tsx')), 'UnifiedShell must mount SiteHeader')
+assert.ok(/<SiteHeader access=\{access\}(?: [a-zA-Z]+=\{[^}]*\})* \/>/.test(code('components/unified/UnifiedShell.tsx')), 'UnifiedShell must mount SiteHeader with the page access target')
 const inlineBrandSrc = code('components/brand/InlineBrandBar.tsx')
 for (const token of ['autoComplete="organization"', 'type="color"', 'aria-pressed=', 'clearBrand()', 'role="status"']) {
   assert.ok(inlineBrandSrc.includes(token), `InlineBrandBar missing ${token}`)

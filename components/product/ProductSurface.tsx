@@ -135,6 +135,7 @@ function WheelhouseTimelineBody() {
               <span
                 className="whs-tl-bar"
                 data-tone={row.tone}
+                data-point={row.end - row.start === 1 ? '' : undefined}
                 style={{ gridColumn: `${row.start} / ${row.end}` }}
               >
                 {row.dates}
@@ -151,7 +152,7 @@ function WheelhouseCalendarBody() {
   return (
     <div className="whs-cal">
       <div className="whs-cal-meta">
-        <span className="whs-cal-period">Week 36 · Aug 31 to Sep 04, 2026</span>
+        <span className="whs-cal-period">Week 36 · 31.08 to 04.09.2026</span>
         <span className="whs-pill" data-tone="info">Today · Thu 03.09</span>
       </div>
       <div className="whs-cal-grid">
@@ -225,9 +226,9 @@ export default function ProductSurface({ surface, data, decorative = true, compa
   if (!data && isWheelhouseView(surface)) {
     const chip =
       surface === 'board' ? 'MS Aster Brisa · Active'
-        : surface === 'timeline' ? 'Aug 18 to Sep 08'
+        : surface === 'timeline' ? '17.08 to 13.09'
           : surface === 'calendar' ? 'Founding Pilots'
-            : '29 open deals'
+            : '20 open deals'
 
     return (
       <div

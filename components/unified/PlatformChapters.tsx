@@ -100,7 +100,7 @@ export function WorkspaceChapter() {
         <h2 id="workspace-title">{t('workspaceTitle')}</h2>
         <p>{t('workspaceLead')}</p>
       </div>
-      <InlineBrandBar placeholder="Nordkyst Cruise Line" />
+      <InlineBrandBar placeholder="Nordkyst Cruise Line" labelledBy="workspace-title" />
       <div className="u-sample pp pp--portlink">
         <p className="u-sample-label"><strong>{tCommon('interactiveExample')}</strong><span>{tCommon('sampleDataNotLive')}</span></p>
         <PortlinkLiveWorkspaceSample />
@@ -150,13 +150,13 @@ export function MemoryChapter({ bar = true }: { bar?: boolean }) {
         </div>
         <figure className="u-phone">
           <PlatformGangwayMobileSurface />
-          <figcaption>Portlink Platform on mobile: port agent and ship master review actual services alongside and sign the departure report at the gangway.</figcaption>
+          <figcaption lang="en" dir="ltr">Portlink Platform on mobile: port agent and ship master review actual services alongside and sign the departure report at the gangway.</figcaption>
         </figure>
       </div>
       <div className="u-figures-single">
         <figure className="unified-evidence">
           <PlatformDeploymentSurface />
-          <figcaption>Portlink Platform season deployment: every vessel&apos;s upcoming port calls, berth confirmations and readiness status in one fleet schedule.</figcaption>
+          <figcaption lang="en" dir="ltr">Portlink Platform season deployment: every vessel&apos;s upcoming port calls, berth confirmations and readiness status in one fleet schedule.</figcaption>
         </figure>
       </div>
       {bar && <ProductTopicBar topicId="coordination" title="Quayside coordination" summary="Follow the call into pilotage, tugs, quay services and the signed departure report." />}

@@ -22,6 +22,8 @@ export default function AuthorPageView() {
   const guides = authorGuideDocs(DEFAULT_AUTHOR, true).map((d) => docForLocale(d, locale))
   const pageHref = L(author.href)
   const feedHref = resolvedFeedPathForLocale(locale)
+  /* Author copy exists in English only; inside a translated page it is marked as English (WCAG 3.1.2). */
+  const en = locale === 'en' ? undefined : 'en'
 
   const jsonLd = [
     {
@@ -49,16 +51,23 @@ export default function AuthorPageView() {
     {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
+      /* Same root as /resources/: every Resources trail starts at the home page. */
       itemListElement: [
         {
           '@type': 'ListItem',
           position: 1,
+          name: 'Portlink',
+          item: `${siteUrl}${L('/')}`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
           name: 'Resources',
           item: `${siteUrl}${L('/resources/')}`,
         },
         {
           '@type': 'ListItem',
-          position: 2,
+          position: 3,
           name: author.name,
           item: `${siteUrl}${pageHref}`,
         },
@@ -70,10 +79,11 @@ export default function AuthorPageView() {
     <UnifiedShell motion={false} access="/contact/">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <section className="u-chapter u-chapter--first" aria-labelledby="author-title">
+      <section className="u-chapter u-chapter--first" aria-labelledby="author-title" lang={en}>
         <div className="unified-wrap">
-          <nav className="doc-crumbs" aria-label={t('docsBreadcrumb')}>
-            <ol>
+          <nav className="doc-crumbs" aria-label={t('docsBreadcrumb')} lang={en ? locale : undefined}>
+            <ol lang={en}>
+              <li><Link href={L('/')}>Portlink</Link></li>
               <li><Link href={L('/resources/')}>Resources</Link></li>
               <li aria-current="page">{author.name}</li>
             </ol>
@@ -90,7 +100,7 @@ export default function AuthorPageView() {
         </div>
       </section>
 
-      <section className="u-chapter" data-tone="surface" aria-labelledby="editorial-standards-title">
+      <section className="u-chapter" data-tone="surface" aria-labelledby="editorial-standards-title" lang={en}>
         <div className="unified-wrap">
           <h2 id="editorial-standards-title">Editorial standards</h2>
           <div className="res-editorial-grid">
@@ -112,11 +122,11 @@ export default function AuthorPageView() {
 
       <section className="u-chapter" aria-labelledby="author-guides-title">
         <div className="unified-wrap">
-          <h2 id="author-guides-title">Published guides ({guides.length})</h2>
+          <h2 id="author-guides-title" lang={en}>Published guides ({guides.length})</h2>
           {guides.length > 0 ? (
             <GuideCards guides={guides} showTaxonomy t={t} locale={locale} />
           ) : (
-            <div className="res-empty-state">
+            <div className="res-empty-state" lang={en}>
               <h3>No published guides yet</h3>
               <p>Published guides authored by the Portlink editorial team appear here.</p>
             </div>

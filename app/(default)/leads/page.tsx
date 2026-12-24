@@ -16,7 +16,14 @@ import styles from './leads.module.css'
 import { robotsFor } from '@/lib/routes'
 
 export const dynamic = 'force-dynamic'
-export const metadata: Metadata = { title: 'Leads · Portlink', robots: robotsFor('/leads/') }
+
+/* Without the admin cookie the page body is the 404, so the title must be the 404's as well (a
+   "Leads" title above "Page not found" fails WCAG 2.4.2). The route stays noindex either way. */
+export async function generateMetadata(): Promise<Metadata> {
+  const jar = await cookies()
+  const admin = isAdminCookie(jar.get(ADMIN_COOKIE)?.value)
+  return { title: admin ? 'Leads · Portlink' : 'Page not found · Portlink', robots: robotsFor('/leads/') }
+}
 
 const RANGES = [1, 7, 30, 90] as const
 

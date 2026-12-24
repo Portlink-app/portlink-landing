@@ -74,7 +74,7 @@ export default function PlatformGangwayMobileSurface() {
           <path
             d="M12,24 C24,6 34,26 48,18 C58,12 68,24 82,16 C96,8 108,22 128,15 C144,10 162,20 184,14"
             fill="none"
-            stroke="#1e3a5f"
+            stroke="var(--landing-brand-raised)"
             strokeWidth="2"
             strokeLinecap="round"
           />
@@ -100,7 +100,7 @@ export default function PlatformGangwayMobileSurface() {
             <path
               d="M14,22 C28,10 42,26 58,14 C72,6 84,25 104,17 C124,10 144,24 166,12 C180,6 196,19 216,15"
               fill="none"
-              stroke="#2a6332"
+              stroke="var(--ds-success)"
               strokeWidth="2"
               strokeLinecap="round"
             />

@@ -1,4 +1,5 @@
 import type { ProductKey } from '@/lib/brand/product-marks'
+import { WALKTHROUGH_CTA } from '@/lib/cta'
 
 export interface CustomerPhoto {
   id: 'karoline' | 'greenlandHero' | 'greenlandShore' | 'greenlandFjord' | 'velaTeam'
@@ -97,7 +98,7 @@ export const VELA_NORDIC = {
     },
   },
   meta: {
-    title: 'Vela Customer Story · Greenland Shorex on Portlink',
+    title: 'Vela customer story · Greenland shorex on Portlink',
     description:
       'How Vela runs more than 150 shore excursions across 26 Greenland ports, with live cruise-line proposals and Wheelhouse boards on Portlink.',
   },
@@ -105,7 +106,7 @@ export const VELA_NORDIC = {
     title: 'Vela in Greenland.',
     lead:
       'From Ilulissat to remote Arctic settlements, Vela runs more than 150 shore excursions across 26 Greenland ports on Portlink, from tour catalogue to live cruise-line proposals.',
-    primaryCta: 'Book a walkthrough',
+    primaryCta: WALKTHROUGH_CTA,
     secondaryCta: 'Visit velanordic.com',
   },
   testimonial: {
@@ -300,8 +301,8 @@ export const VELA_NORDIC = {
     embark: {
       heading: 'Built to link with DMCs.',
       summary:
-        'Vela runs Portlink Platform and Wheelhouse across 26 Greenland ports as a DMC; Embark connects local tour operators into that same cruise-trade workflow.',
-      fact: 'Vela uses Platform & Wheelhouse · Embark links local operators',
+        'Vela runs Portlink Platform and Wheelhouse as a DMC across 26 Greenland ports. Embark is built so local tour operators can take DMC requests from Portlink.',
+      fact: 'Vela uses Portlink Platform and Wheelhouse · Embark is ready for local operators',
       cta: 'Read the Vela story',
     },
   } as const satisfies Record<ProductKey, ProductStripCopy>,

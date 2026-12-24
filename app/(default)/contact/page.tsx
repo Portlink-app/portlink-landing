@@ -6,7 +6,6 @@ import TeamProofSection from '@/components/sections/TeamProofSection'
 import { robotsFor } from '@/lib/routes'
 import { buildCoreAlternates, ogLocaleFor } from '@/lib/i18n/alternates'
 import { getActiveLocale, getServerTranslator } from '@/lib/i18n/request-locale'
-import { localizeHref } from '@/lib/i18n/routing'
 
 const street = 'Schweigaards gate 15'
 const city = '0191 Oslo'
@@ -38,7 +37,7 @@ export default function ContactPage() {
   ]
 
   return (
-    <UnifiedShell access={localizeHref('/#access', locale)}>
+    <UnifiedShell access="#contact-form">
       <section id="contact" className="u-chapter u-chapter--first" aria-labelledby="contact-title">
         <div className="unified-wrap u-contact">
           <div className="u-contact-head">
@@ -51,7 +50,7 @@ export default function ContactPage() {
             </div>
           </div>
           <div className="u-contact-form" id="contact-form">
-            <MotionProvider><ContactForm intent="pilot" readProductQuery /></MotionProvider>
+            <MotionProvider><ContactForm intent="pilot" readProductQuery walkthrough headingLevel={2} /></MotionProvider>
           </div>
           <ol className="u-contact-promises">
             {promises.map((item, i) => (

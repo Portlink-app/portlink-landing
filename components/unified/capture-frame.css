@@ -15,7 +15,7 @@
 [data-unified] .cap .cap-surface { display: none; overflow: hidden; border-radius: var(--ds-radius-lg); }
 /* The window edge belongs to the product fragment (ProductSurface carries data-ui), so it is drawn on the surface itself. */
 [data-unified] .cap .cap-surface > .ps { height: auto; outline: 1px solid var(--ds-surface-3); outline-offset: -1px; }
-[data-unified] .cap .cap-surface > .ps[data-theme='dark'] { outline-color: rgba(148, 179, 214, 0.22); }
+[data-unified] .cap .cap-surface > .ps[data-theme='dark'] { outline-color: color-mix(in srgb, var(--landing-on-brand) 22%, transparent); }
 [data-unified] .cap .cap-surface > .ps .ps-in { height: auto; -webkit-mask-image: none; mask-image: none; }
 /* Too soft to show sharp at 2x: the coded surface at every width (open item: recapture at 2x). */
 [data-unified] .cap[data-soft] .cap-raster { display: none; }
@@ -41,7 +41,7 @@
   height: calc(var(--sh, 0) * var(--w) / var(--ar));
   border: 2px solid var(--ds-accent);
   border-radius: var(--ds-radius-md);
-  outline: 2000px solid rgba(10, 35, 66, 0.16);
+  outline: 2000px solid color-mix(in srgb, var(--landing-brand) 16%, transparent);
 }
 
 /* BrandedCapture name layer (brand contract, step 6): same box and pan as the image, fractions of the

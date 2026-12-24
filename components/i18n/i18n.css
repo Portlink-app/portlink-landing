@@ -1,5 +1,6 @@
 /* Portlink Language Hub: LanguagePicker & LanguageSuggestion.
-   Grid-contract compliant: spacing on --pl-space (0,4,8,12,16,20,24,32...), radii 4/8/12/16px, font >= 11px. */
+   Grid-contract compliant: spacing on --pl-space (0,4,8,12,16,20,24,32...), radii 4/8/12/16px, font >= 12px.
+   Colours are DS tokens; navy alpha edges are color-mix() of --landing-brand; the white overlays stay on the navy footer scope. */
 
 .pl-lang-picker {
   position: relative;
@@ -15,7 +16,7 @@
   min-height: 44px;
   padding: 8px 12px;
   border-radius: 8px;
-  border: 1px solid rgba(10, 35, 66, 0.16);
+  border: 1px solid color-mix(in srgb, var(--landing-brand) 16%, transparent);
   background: transparent;
   color: inherit;
   font-family: inherit;
@@ -30,8 +31,8 @@
 
 [data-unified] .pl-lang-picker .pl-lang-trigger:hover,
 .pl-lang-trigger:hover {
-  background: rgba(10, 35, 66, 0.06);
-  border-color: rgba(10, 35, 66, 0.28);
+  background: color-mix(in srgb, var(--landing-brand) 6%, transparent);
+  border-color: color-mix(in srgb, var(--landing-brand) 28%, transparent);
 }
 
 .pl-lang-trigger:focus-visible {
@@ -90,9 +91,9 @@
   top: calc(100% + 8px);
   width: 280px;
   max-width: calc(100vw - 32px);
-  background: #ffffff;
-  color: #111418;
-  border: 1px solid rgba(10, 35, 66, 0.24);
+  background: var(--ds-surface-1);
+  color: var(--ds-text-1);
+  border: 1px solid color-mix(in srgb, var(--landing-brand) 24%, transparent);
   border-radius: 12px;
   z-index: 120;
   overflow: hidden;
@@ -120,23 +121,23 @@
 .pl-lang-search {
   width: 100%;
   padding: 8px 12px;
-  border: 1px solid rgba(10, 35, 66, 0.18);
+  border: 1px solid color-mix(in srgb, var(--landing-brand) 18%, transparent);
   border-radius: 8px;
-  background: #f7f8fa;
-  color: #111418;
+  background: var(--ds-surface-2);
+  color: var(--ds-text-1);
   font-family: inherit;
   font-size: 13px;
   line-height: 1.4;
 }
 
 .pl-lang-search:focus {
-  background: var(--ds-surface-1, #ffffff);
+  background: var(--ds-surface-1);
 }
 
 .pl-lang-search:focus-visible {
   outline: 2px solid var(--ds-focus);
   outline-offset: -1px;
-  background: var(--ds-surface-1, #ffffff);
+  background: var(--ds-surface-1);
 }
 
 .pl-lang-list {
@@ -160,23 +161,30 @@
   border: 0;
   border-radius: 8px;
   background: transparent;
-  color: #111418;
+  color: var(--ds-text-1);
   font-family: inherit;
   text-align: start;
+  text-decoration: none;
   cursor: pointer;
+}
+
+/* The footer options are real links (crawlable, no-JS); keep them looking like the button options. */
+a.pl-lang-option:visited,
+[data-unified] .pl-lang-picker a.pl-lang-option:visited {
+  color: var(--ds-text-1);
 }
 
 [data-unified] .pl-lang-picker .pl-lang-option:hover,
 [data-unified] .pl-lang-picker .pl-lang-option[data-active='true'],
 .pl-lang-option:hover,
 .pl-lang-option[data-active='true'] {
-  background: #eef3f7;
+  background: var(--ds-surface-2);
 }
 
 [data-unified] .pl-lang-picker .pl-lang-option[aria-selected='true'],
 .pl-lang-option[aria-selected='true'] {
-  background: rgba(23, 109, 122, 0.1);
-  color: #0a2342;
+  background: var(--ds-accent-subtle);
+  color: var(--landing-brand);
 }
 
 .pl-lang-option-names {
@@ -193,27 +201,27 @@
 }
 
 .pl-lang-english {
-  font-size: 11px;
-  color: #5a5e65;
+  font-size: 12px;
+  color: var(--ds-text-2);
   line-height: 1.3;
 }
 
 .pl-lang-check {
-  color: #176d7a;
+  color: var(--ds-accent);
   flex-shrink: 0;
 }
 
 .pl-lang-empty {
   padding: 16px 12px;
   font-size: 13px;
-  color: #5a5e65;
+  color: var(--ds-text-2);
   text-align: center;
 }
 
 /* Client-only subtle suggestion bar */
 .pl-lang-suggest {
-  background: #f3f6f9;
-  color: #111418;
+  background: var(--ds-surface-2);
+  color: var(--ds-text-1);
   font-size: 13px;
   line-height: 1.4;
 }
@@ -239,9 +247,9 @@
 .pl-lang-suggest-btn {
   padding: 4px 12px;
   border-radius: 8px;
-  border: 1px solid #0a2342;
-  background: #0a2342;
-  color: #ffffff;
+  border: 1px solid var(--landing-brand);
+  background: var(--landing-brand);
+  color: var(--landing-on-brand);
   font-family: inherit;
   font-size: 12px;
   font-weight: 600;
@@ -251,9 +259,9 @@
 .pl-lang-suggest-dismiss {
   padding: 4px 12px;
   border-radius: 8px;
-  border: 1px solid rgba(10, 35, 66, 0.2);
+  border: 1px solid color-mix(in srgb, var(--landing-brand) 20%, transparent);
   background: transparent;
-  color: #111418;
+  color: var(--ds-text-1);
   font-family: inherit;
   font-size: 12px;
   font-weight: 500;
@@ -262,7 +270,7 @@
 
 .pl-lang-suggest-btn:focus-visible,
 .pl-lang-suggest-dismiss:focus-visible {
-  outline: 2px solid var(--ds-accent, #176d7a);
+  outline: 2px solid var(--ds-focus);
   outline-offset: 2px;
 }
 
@@ -271,21 +279,21 @@
   margin-bottom: 24px;
   padding: 16px 20px;
   border-radius: 12px;
-  border: 1px solid rgba(10, 35, 66, 0.14);
-  background: #f5f7fa;
-  color: #111418;
+  border: 1px solid color-mix(in srgb, var(--landing-brand) 14%, transparent);
+  background: var(--ds-surface-2);
+  color: var(--ds-text-1);
 }
 
 .pl-governing-notice-title {
   margin: 0 0 4px;
   font-size: 14px;
   font-weight: 600;
-  color: #0a2342;
+  color: var(--landing-brand);
 }
 
 .pl-governing-notice-body {
   margin: 0;
   font-size: 13px;
   line-height: 1.5;
-  color: #424852;
+  color: var(--ds-text-2);
 }

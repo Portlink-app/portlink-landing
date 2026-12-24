@@ -29,14 +29,16 @@
  *
  * ## SCOPE IS DECLARED AND PRINTED, BECAUSE A ZERO IS ONLY EVER A SCOPED ZERO
  *
- * INCLUDE is the code that renders portlink.app's own pages. EXCLUDE is printed on every run,
- * so "clean" can never be read as "clean everywhere":
+ * INCLUDE is the code that renders portlink.app's own pages, including lib/ (sample data, guide
+ * metadata and the Seatrade funnel's config all ship copy from there). EXCLUDE is printed on every
+ * run, so "clean" can never be read as "clean everywhere":
  *
  *   app/_ds/        vendored design system, replaced wholesale by a version bump
- *   app/seatrade/   ) the Seatrade Cruise Med 2026 funnel and its API, deliberately out of the
- *   app/api/        ) landing rebuild's scope. It carries the character today; that residue is
- *   lib/            ) reported, not silently covered, and closing it is its own scoped change.
- *   components/seatrade/
+ *   app/api/        mail and API routes; their strings reach inboxes, not pages
+ *
+ * The Seatrade funnel (app/(default)/seatrade/, components/seatrade/) and lib/ were excluded until
+ * 23.12.2026, when their last dash (the show dates in lib/seatrade/config.ts, live on /seatrade/)
+ * was removed and the scope widened to cover them.
  *
  * ## SCOPE IS CODE, NOT COMMENTS
  *
@@ -74,12 +76,10 @@ const DASH_RE = new RegExp(`[${EM}${EN}]`, "g");
 const ALLOW_DIRECTIVE = "lint-allow-style";
 const MARK = { [EM]: "[U+2014]", [EN]: "[U+2013]" };
 
-export const INCLUDE_DIRS = ["app", "components", "hooks", "content"];
+export const INCLUDE_DIRS = ["app", "components", "hooks", "content", "lib"];
 export const EXCLUDE_PREFIXES = [
   "app/_ds/",
-  "app/(default)/seatrade/",
   "app/api/",
-  "components/seatrade/",
 ];
 const EXTS = [".ts", ".tsx", ".css", ".mdx"];
 

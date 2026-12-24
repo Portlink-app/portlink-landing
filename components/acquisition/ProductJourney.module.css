@@ -854,6 +854,9 @@
   font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
   cursor: pointer;
 }
 

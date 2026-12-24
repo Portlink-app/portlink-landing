@@ -3,8 +3,9 @@
 import MotionProvider from '@/components/MotionProvider'
 
 /**
- * The one primary action on the homepage: "Book a 20-minute demo". Every demo link on the page
- * (header, hero) lands here, on one mount of the shared contact form.
+ * The one primary action on the homepage: "Request a walkthrough" (lib/cta.ts; the 01.11.2026 label
+ * was "Book a 20-minute demo"). Every walkthrough link on the page (header, hero, footer) lands
+ * here, on one mount of the shared contact form.
  *
  * ⛔ `id="access"` IS LOAD-BEARING OUTSIDE THIS REPOSITORY AND CANNOT BE RENAMED. `lib/seatrade/config.ts`
  * builds `PILOT_URL` as `${SITE_URL}/#access`, and that link is in Seatrade mail already delivered

@@ -54,7 +54,7 @@ export default function PlatformVoyageSurface({
   compact?: boolean
 }) {
   const [chartMode, setChartMode] = useState<ChartMode>('day')
-  const [progressNm, setProgressNm] = useState<number>(161.4)
+  const [progressNm, setProgressNm] = useState<number>(160.6)
   const [exportFormat, setExportFormat] = useState<ExportFormat | null>(null)
 
   const activeLeg = legForDistance(progressNm)
@@ -69,7 +69,7 @@ export default function PlatformVoyageSurface({
       contextLabel="Western Fjords & Møre"
       pageTitle="Western Fjords & Møre"
       pageSubtitle="MS Aster Brisa · 06.08 to 08.08.2026 · 3 legs · 257,0 NM total"
-      statusBadge={<span className="pls-chip pls-chip--info">In transit · 14,3 kn</span>}
+      statusBadge={<span className="pls-chip pls-chip--info">In transit · {activeLeg.speedKn}</span>}
       compact={compact}
       testId="platform-voyage-surface"
     >
@@ -142,13 +142,13 @@ export default function PlatformVoyageSurface({
                 <path
                   d="M76,184 Q96,154 118,122 T196,74 L274,52"
                   fill="none"
-                  stroke="#1e3a5f"
+                  stroke="var(--landing-brand-raised)"
                   strokeWidth="3"
                   strokeDasharray="6 4"
                 />
                 {PORT_POINTS.map((p) => (
                   <g key={p.code}>
-                    <circle cx={p.x} cy={p.y} r="5" fill="#ffffff" stroke="#1e3a5f" strokeWidth="2.5" />
+                    <circle cx={p.x} cy={p.y} r="5" fill="var(--ds-surface-1)" stroke="var(--landing-brand-raised)" strokeWidth="2.5" />
                     <text
                       x={p.x + 10}
                       y={p.y + 4}

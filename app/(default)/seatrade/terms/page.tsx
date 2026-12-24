@@ -1,13 +1,21 @@
 import Link from 'next/link'
 import SeatradeShell from '@/components/seatrade/Shell'
 import { DRAW, EVENT, PRIZE_NAME, REFERRAL_CAP, SAME_DOMAIN_CAP } from '@/lib/seatrade/config'
+import { ogDefaults, twitterDefaults } from '@/lib/metadata'
 import { robotsFor } from '@/lib/routes'
 
+const title = 'Draw terms · Seatrade Med · Portlink'
+const description = `Archived terms of the Portlink Seatrade Cruise Med 2026 draw for ${PRIZE_NAME}. The draw closed on ${DRAW.closesLabel}.`
+
+/* The draw closed 17.10.2026; the terms stay reachable for entrants (noindex via lib/routes.ts), with
+   their own share card rather than the inherited home card. */
 export const metadata = {
   robots: robotsFor('/seatrade/terms/'),
   alternates: { canonical: 'https://portlink.app/seatrade/terms/' },
-  title: 'Draw terms · Seatrade Med · Portlink',
-  description: `Terms of the Portlink Seatrade Cruise Med 2026 draw for ${PRIZE_NAME}.`,
+  title,
+  description,
+  openGraph: { ...ogDefaults, title, description, url: 'https://portlink.app/seatrade/terms/' },
+  twitter: { ...twitterDefaults, title, description },
 }
 
 const h: React.CSSProperties = { fontSize: '1.05rem', fontWeight: 700, margin: 'var(--pl-space-6) 0 6px' }
@@ -17,9 +25,12 @@ const p: React.CSSProperties = { margin: '0 0 10px', color: 'var(--text-secondar
 export default function TermsPage() {
   return (
     <SeatradeShell>
-      <p style={{ fontSize: 'var(--ds-text-xs)', color: 'var(--text-muted)', fontWeight: 600, margin: '0 0 8px' }}>Draw terms</p>
+      <p style={{ fontSize: 'var(--ds-text-xs)', color: 'var(--text-muted)', fontWeight: 600, margin: '0 0 8px' }}>Draw terms (archived)</p>
       <h1 style={{ fontSize: 'clamp(1.6rem, 6vw, 2.2rem)', fontWeight: 700, lineHeight: 1.15, margin: '0 0 var(--ds-gap-4)' }}>The Portlink draw at {EVENT.name}</h1>
-      <p style={p}>Short version: score your port calls, confirm your work email, invite colleagues, and you may win {PRIZE_NAME}. The details, in plain language:</p>
+      <p style={{ ...p, padding: '10px 12px', border: '1px solid var(--border)', borderRadius: 'var(--ds-radius-md)', background: 'var(--surface-plain)' }} role="note">
+        <strong style={{ color: 'var(--text-primary)' }}>Archived.</strong> Entries closed on {DRAW.closesLabel}; the draw was scheduled for {DRAW.drawLabel}. These terms are kept for the people who entered; the port call friction score itself stays open.
+      </p>
+      <p style={p}>Short version: entrants scored their port calls, confirmed their work email, invited colleagues, and could win {PRIZE_NAME}. The details, in plain language:</p>
 
       <h2 style={h}>Who runs it</h2>
       <p style={p}>Portlink AS, Oslo, Norway (&ldquo;Portlink&rdquo;). Questions: reply to any email from pilot@portlink.app.</p>
@@ -45,7 +56,7 @@ export default function TermsPage() {
       <h2 style={h}>The rest</h2>
       <p style={p}>The draw is not sponsored, endorsed or administered by the organisers of {EVENT.name}, by Apple, or by any other third party. Portlink may cancel or amend the draw if it cannot be run as planned. Norwegian law applies. By entering you accept these terms.</p>
 
-      <p style={{ ...p, marginTop: 'var(--pl-space-6)' }}><Link href="/seatrade/" style={{ color: 'var(--brand)', fontWeight: 600 }}>Score your port calls</Link></p>
+      <p style={{ ...p, marginTop: 'var(--pl-space-6)' }}><Link href="/seatrade/" className="interactive-link" style={{ fontWeight: 600 }}>Score your port calls</Link></p>
     </SeatradeShell>
   )
 }

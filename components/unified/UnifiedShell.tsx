@@ -12,6 +12,7 @@ import PortlinkWordmark from '@/components/brand/PortlinkWordmark'
 import { visitorScript } from '@/components/brand/visitor-script'
 import { getActiveLocale, getServerTranslator } from '@/lib/i18n/request-locale'
 import { localizeHref } from '@/lib/i18n/routing'
+import { approvedGuideDocs, GUIDE_PRODUCTS, PRODUCT_GUIDE_META, type GuideProduct } from '@/lib/guides'
 import '@/app/master-palette.css'
 import './unified.css'
 
@@ -28,6 +29,15 @@ const introScript = `(function(){try{var d=document.documentElement;if(d.dataset
 const scope = { 'data-unified': '', 'data-theme': 'light', className: `${display.variable} ${body.variable}` } as const
 
 /**
+ * The product guide hubs that have at least one approved guide. Only those are linked from the
+ * header, the mobile menu and the footer: a hub with nothing in it answers 200 noindex and says
+ * "in preparation", which is not a destination to send every visitor to (23.12.2026 assessment,
+ * CS-4). lib/routes.ts already derives indexing from the same predicate.
+ */
+export const linkedGuideProducts = (): GuideProduct[] =>
+  GUIDE_PRODUCTS.filter((product) => product !== 'embark' && approvedGuideDocs(product).length > 0)
+
+/**
  * The one footer of the new design. Four equal columns on the grid contract: the company, its
  * products, the home page's overview anchors and the company pages. `note` adds a page's own legal
  * line under it (the Grieg Connect trademark notice).
@@ -36,11 +46,12 @@ function FooterLink({ href, locale, children }: { href: string; locale: string; 
   return <Link href={localizeHref(href, locale)}>{children}</Link>
 }
 
-export function UnifiedFooter({ note }: { note?: ReactNode }) {
+export function UnifiedFooter({ note, access = '/#access' }: { note?: ReactNode; access?: string }) {
   const locale = getActiveLocale()
   const tNav = getServerTranslator('nav', locale)
   const tCommon = getServerTranslator('common', locale)
   const lHref = (href: string) => localizeHref(href, locale)
+  const guideProducts = linkedGuideProducts()
 
   return (
     <footer className="unified-footer" data-ds-scope="brand" data-theme="dark">
@@ -57,12 +68,12 @@ export function UnifiedFooter({ note }: { note?: ReactNode }) {
         </div>
         <nav aria-label={tNav('products')}>
           <p className="unified-footer-heading">{tNav('products')}</p>
-          <Link href={lHref('/platform/')}><ProductMark product="platform" ground="navy" size={18} label="Platform" /></Link>
-          <Link href={lHref('/platform/guides/')}>Platform guides</Link>
+          <Link href={lHref('/platform/')}><ProductMark product="platform" ground="navy" size={18} /></Link>
+          {guideProducts.includes('platform') && <Link href={lHref(PRODUCT_GUIDE_META.platform.guidesHref)}>Platform guides</Link>}
           <Link href={lHref('/embark/')}><ProductMark product="embark" ground="navy" size={18} /></Link>
           <Link href={lHref('/embark/for/')}>{tNav('embarkByTourType')}</Link>
           <Link href={lHref('/wheelhouse/')}><ProductMark product="wheelhouse" ground="navy" size={18} /></Link>
-          <Link href={lHref('/wheelhouse/guides/')}>Wheelhouse guides</Link>
+          {guideProducts.includes('wheelhouse') && <Link href={lHref(PRODUCT_GUIDE_META.wheelhouse.guidesHref)}>Wheelhouse guides</Link>}
         </nav>
         <nav aria-label={tNav('exploreGroup')}>
           <p className="unified-footer-heading">{tNav('exploreGroup')}</p>
@@ -73,7 +84,7 @@ export function UnifiedFooter({ note }: { note?: ReactNode }) {
           <Link href={lHref('/help/')}>{tNav('helpAndSupport')}</Link>
           <Link href={lHref('/embark/help/')}>{tNav('embarkHelpCenter')}</Link>
           <Link href={lHref('/embark/guides/')}>{tNav('operatorGuides')}</Link>
-          <Link href={lHref('/#access')}>{tCommon('bookWalkthrough')}</Link>
+          <Link href={lHref(access)}>{tCommon('bookWalkthrough')}</Link>
         </nav>
         <nav aria-label={tNav('companyGroup')}>
           <p className="unified-footer-heading">{tNav('companyGroup')}</p>
@@ -98,15 +109,15 @@ export function UnifiedFooter({ note }: { note?: ReactNode }) {
  * the sticky header sticky to the page, while every `[data-unified]` rule still applies.
  */
 export function UnifiedHeaderChrome({ access = '/#access' }: { access?: string }) {
-  return <div {...scope} className={`${scope.className} unified-chrome`}><script dangerouslySetInnerHTML={{ __html: visitorScript }} /><SiteHeader access={access} /></div>
+  return <div {...scope} className={`${scope.className} unified-chrome`}><script dangerouslySetInnerHTML={{ __html: visitorScript }} /><SiteHeader access={access} guideProducts={linkedGuideProducts()} /></div>
 }
-export function UnifiedFooterChrome() {
-  return <div {...scope} className={`${scope.className} unified-chrome`}><UnifiedFooter /></div>
+export function UnifiedFooterChrome({ access = '/#access' }: { access?: string }) {
+  return <div {...scope} className={`${scope.className} unified-chrome`}><UnifiedFooter access={access} /></div>
 }
 
 export default function UnifiedShell({ children, access = '#access', motion = true, footerNote, lang }: {
   children: ReactNode
-  /** Where "Book a walkthrough" goes: the page's own #access, or /#access on a page without one. */
+  /** Where "Request a walkthrough" goes, in the header and the footer alike: the page's own #access, or /#access (or its own form) on a page without one. */
   access?: string
   /** false leaves out Lenis and GSAP (the Seatrade pages stay a plain column). */
   motion?: boolean
@@ -119,7 +130,7 @@ export default function UnifiedShell({ children, access = '#access', motion = tr
       {/* Brand contract: the visitor's stored colours and name, before first paint (visitor-script.ts). */}
       <script dangerouslySetInnerHTML={{ __html: visitorScript }} />
       <div className="u-progress" aria-hidden="true"><span /></div>
-      <SiteHeader access={access} />
+      <SiteHeader access={access} guideProducts={linkedGuideProducts()} />
       <LanguageSuggestion />
       {motion && <UnifiedMotion />}
       <main id="main" tabIndex={-1} lang={lang}>
@@ -127,7 +138,7 @@ export default function UnifiedShell({ children, access = '#access', motion = tr
         {/* ConsentManager portals its banner here, in flow, so it never covers footer text. */}
         <div id="product-consent" className="unified-wrap" />
       </main>
-      <UnifiedFooter note={footerNote} />
+      <UnifiedFooter note={footerNote} access={access} />
     </div>
   )
 }

@@ -21,7 +21,9 @@ export const rootMetadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title,
   description,
-  alternates: { canonical: '/' },
+  /* No root canonical: Next inherits `alternates` into every page that declares none (the 404,
+     /harbour/, /start/), and a canonical pointing at "/" from another URL is wrong on each of them.
+     Every indexable page sets its own canonical (lib/routes.ts, buildCoreAlternates). */
   icons: {
     // app/favicon.ico is linked by Next itself. The SVG beside it is the company's bare P, cropped to
     // the letter, which turns light in a dark tab strip (lib/brand/product-marks.ts, COMPANY.favicon).

@@ -356,6 +356,13 @@
   min-width: 0;
 }
 
+/* The APG tab panel wraps what used to be direct .pl-body grid items; same rhythm. */
+.pl-tabpanel {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
 .pl-page-header {
   display: flex;
   flex-wrap: wrap;
@@ -1171,7 +1178,7 @@
 
 .pl-phone-kpi--ok {
   background: var(--ds-success-bg);
-  border-color: rgba(42, 99, 50, 0.25);
+  border-color: color-mix(in srgb, var(--ds-success) 25%, transparent);
 }
 
 .pl-phone-kpi span {
@@ -1239,7 +1246,7 @@
 }
 
 .pl-sig-card[data-signed="true"] {
-  border-color: rgba(42, 99, 50, 0.35);
+  border-color: color-mix(in srgb, var(--ds-success) 35%, transparent);
 }
 
 .pl-sig-label {
@@ -1516,6 +1523,22 @@
 .wh-tl-pill[data-selected="true"] {
   background: var(--ds-accent-subtle);
   border-color: var(--ds-accent);
+}
+
+/* Phones: the five-week matrix becomes a week-stacked list (week heading, then its pills in DOM order of
+   lane), so nothing scrolls sideways and every task is on screen (VM-4). The grid's display: contents lane
+   wrappers let the cells take flex order; nth-child counts inside each wrapper, where child 2 is week 1. */
+@container (max-width: 480px) {
+  .wh-timeline-grid { display: flex; flex-direction: column; min-width: 0; }
+  .wh-tl-head:first-child, .wh-tl-lane, .wh-tl-cell:empty { display: none; }
+  .wh-timeline-grid > :nth-child(2), .wh-timeline-grid > div > :nth-child(2) { --wk: 1; }
+  .wh-timeline-grid > :nth-child(3), .wh-timeline-grid > div > :nth-child(3) { --wk: 2; }
+  .wh-timeline-grid > :nth-child(4), .wh-timeline-grid > div > :nth-child(4) { --wk: 3; }
+  .wh-timeline-grid > :nth-child(5), .wh-timeline-grid > div > :nth-child(5) { --wk: 4; }
+  .wh-timeline-grid > :nth-child(6), .wh-timeline-grid > div > :nth-child(6) { --wk: 5; }
+  .wh-tl-head { order: calc(var(--wk) * 2); }
+  .wh-tl-cell { order: calc(var(--wk) * 2 + 1); padding: 4px 0; background: none; }
+  .wh-tl-pill { white-space: normal; }
 }
 
 .wh-undated-tray {

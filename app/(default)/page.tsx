@@ -144,12 +144,12 @@ export default function Home() {
               ) : product.product === 'platform' ? (
                 <figure className="unified-evidence">
                   <PlatformReadinessSurface compact />
-                  <figcaption>Portlink Platform: shared port-call workspace where cruise line, port agent and vessel track readiness, proforma costs and live updates on one record.</figcaption>
+                  <figcaption lang="en">Portlink Platform: shared port-call workspace where cruise line, port agent and vessel track readiness, proforma costs and live updates on one record.</figcaption>
                 </figure>
               ) : (
                 <figure className="unified-evidence">
                   <WheelhouseBoardSurface compact />
-                  <figcaption>Wheelhouse: maritime task board where every card links directly to its port call, voyage, vessel or commercial deal.</figcaption>
+                  <figcaption lang="en">Wheelhouse: maritime task board where every card links directly to its port call, voyage, vessel or commercial deal.</figcaption>
                 </figure>
               )}
             </article>
@@ -177,7 +177,7 @@ export default function Home() {
         <div className="u-figures-single">
           <figure className="unified-evidence">
             <PlatformDeploymentSurface compact />
-            <figcaption>Portlink Platform: season deployment matrix tracking berth readiness across every vessel and port call in one schedule.</figcaption>
+            <figcaption lang="en">Portlink Platform: season deployment matrix tracking berth readiness across every vessel and port call in one schedule.</figcaption>
           </figure>
         </div>
       </div>

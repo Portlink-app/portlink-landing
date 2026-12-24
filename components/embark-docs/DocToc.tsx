@@ -9,13 +9,17 @@ export default function DocToc({
   label,
   summary,
   locale,
+  contentLang,
 }: {
   headings: DocHeading[]
   variant: 'desktop' | 'mobile'
   label: string
   summary: string
   locale: string
+  /** Language of the headings themselves; marked when the article is English fallback inside another locale. */
+  contentLang?: string
 }) {
+  const headingsLang = contentLang && contentLang !== locale ? contentLang : undefined
   const [activeId, setActiveId] = useState<string>('')
   const detailsRef = useRef<HTMLDetailsElement>(null)
 
@@ -65,7 +69,7 @@ export default function DocToc({
     return (
       <details ref={detailsRef} className="doc-toc-mobile" lang={locale}>
         <summary>{summary}</summary>
-        <ol>
+        <ol lang={headingsLang}>
           {headings.map((h) => (
             <li key={h.id}>
               <a
@@ -86,7 +90,7 @@ export default function DocToc({
   return (
     <aside className="doc-toc" aria-label={label} lang={locale}>
       <p className="doc-toc-title">{label}</p>
-      <ol>
+      <ol lang={headingsLang}>
         {headings.map((h) => (
           <li key={h.id}>
             <a

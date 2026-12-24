@@ -124,7 +124,7 @@ export default function Leaderboard({ limit = 10, compact = false }: { limit?: n
       </table>
       <p style={{ color: 'var(--text-muted)', fontSize: '12px', marginTop: '12px', lineHeight: 1.6 }}>
         First name and company only. We never publish an email address. Ask us and we will take you off the
-        board while keeping your entries. <Link href="/seatrade/terms/" style={{ color: 'var(--text-muted)' }}>Terms</Link>
+        board while keeping your entries. <Link href="/seatrade/terms/" className="interactive-link">Terms</Link>
       </p>
     </div>
   )

@@ -12,9 +12,9 @@ import {
 } from './embark-data'
 
 const DATES = [
-  { id: 'thu', label: 'Thu 06.08' },
   { id: 'fri', label: 'Fri 07.08' },
   { id: 'sat', label: 'Sat 08.08' },
+  { id: 'sun', label: 'Sun 09.08' },
 ] as const
 
 const SLOTS = [
@@ -27,7 +27,7 @@ const UNIT_PRICE_NOK = 1490
 export default function EmbarkWidgetInvoicesSurface() {
   const { brand } = useBrand()
   const [view, setView] = useState<'split' | 'widget' | 'invoices'>('split')
-  const [dateId, setDateId] = useState<(typeof DATES)[number]['id']>('thu')
+  const [dateId, setDateId] = useState<(typeof DATES)[number]['id']>('fri')
   const [slotId, setSlotId] = useState<(typeof SLOTS)[number]['id']>('s10')
   const [guests, setGuests] = useState(2)
   const [held, setHeld] = useState(false)
@@ -69,7 +69,7 @@ export default function EmbarkWidgetInvoicesSurface() {
             <div className="es-url-bar">
               <Lock size={12} aria-hidden="true" />
               <span className="es-url-text" data-testid="embark-widget-url">
-                embark.portlink.app/w/{slug}
+                {slug}.no/book
               </span>
             </div>
 
@@ -200,7 +200,7 @@ export default function EmbarkWidgetInvoicesSurface() {
           <div className="es-invoices-pane" data-testid="embark-invoices-pane">
             <div className="es-card-head">
               <span className="es-card-title">Invoices &amp; settlement ledger</span>
-              <span className="es-card-meta">NOK · Bergen</span>
+              <span className="es-card-meta">kr · Bergen</span>
             </div>
 
             <div className="es-filter-row" role="group" aria-label="Filter invoices">

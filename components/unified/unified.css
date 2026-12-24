@@ -67,7 +67,7 @@ html[data-motion="off"] [data-unified] .unified-products[open] .unified-products
 [data-unified] .unified-hero-copy { max-width: 60ch; }
 [data-unified] .unified-hero-copy .lead { margin-top: 24px; color: var(--ds-text-1); }
 [data-unified] .unified-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 24px; }
-[data-unified] :is(.unified-actions, .u-router-links, .u-next, .htp-foot) .interactive-link { display: inline-flex; align-items: center; min-height: 44px; padding-block: 8px; }
+[data-unified] :is(.unified-actions, .u-router-links, .u-next, .htp-foot, .doc-cta-actions, .cs-actions) .interactive-link { display: inline-flex; align-items: center; min-height: 44px; padding-block: 8px; }
 [data-unified] .unified-hero-evidence { min-width: 0; margin-top: 40px; }
 [data-unified] .unified-hero-company { display: grid; grid-template-columns: var(--u-tracks); column-gap: var(--u-gap); row-gap: 40px; align-items: center; }
 [data-unified] .unified-hero-company > * { grid-column: 1 / -1; min-width: 0; }
@@ -107,6 +107,8 @@ html[data-motion="off"] [data-unified] .unified-products[open] .unified-products
 [data-unified] .u-intro--stack { align-items: start; }
 [data-unified] .u-pair { row-gap: 32px; align-items: center; }
 [data-unified] .u-pair--even { align-items: start; }
+/* Card pairs (home router, /help/) share the row height; their link band sits at the bottom (margin-top: auto). */
+[data-unified] .u-pair--even:has(> :is(.u-router-card, .u-help-card)) { align-items: stretch; }
 [data-unified] .u-copy > * + * { margin-top: 20px; }
 [data-unified] .u-copy h3 + p { margin-top: 12px; }
 [data-unified] .u-points { display: grid; gap: 24px; margin-top: 32px; list-style: none; padding: 0; }
@@ -136,6 +138,20 @@ html[data-motion="off"] [data-unified] .unified-products[open] .unified-products
 [data-unified] .u-sample-label { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; margin-bottom: 16px; font-size: var(--type-small); }
 [data-unified] .u-sample-label strong { font-weight: 700; }
 [data-unified] .pp, [data-unified] .u-sample .pp { background: transparent; }
+/* Horizontal-scroll help for sample tables: read by assistive tech always (aria-describedby target), seen only
+   when the table really overflows ([data-overflow="true"], set by the sample) or on touch screens. The sample marks the hint with data-scroll-help. */
+[data-unified] [data-scroll-help] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[data-unified] [data-scroll-help][data-overflow="true"] { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; }
+@media (pointer: coarse) {
+  [data-unified] [data-scroll-help] { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; }
+  [data-unified] [data-scroll-help] .pp-scroll-help-kbd { display: none; }
+}
+/* English sample surfaces stay LTR islands on RTL pages (I18N-06): numbers, times and punctuation keep their order.
+   Roots: ProductSurface (.ps), Platform shell and phone (.pl-shell, .pl-phone), Embark shell (.es-shell), the coded
+   samples (.pp-sample-shell), hero preview cards (.htp-card) and capture frames (.cap). Figcaptions follow their own
+   text (unicode-bidi: plaintext), since some are translated and some are English. */
+[dir="rtl"] [data-unified] :is(.ps, .pl-shell, .pl-phone, .es-shell, .pp-sample-shell, .htp-card, .cap) { direction: ltr; unicode-bidi: isolate; text-align: start; }
+[dir="rtl"] [data-unified] .unified-evidence figcaption { unicode-bidi: plaintext; text-align: start; }
 /* Phones start on a column line like every other block (grid contract); they are never centred in a gap. */
 [data-unified] .u-phone { width: min(100%, 390px); margin-inline: 0; }
 [data-unified] .u-phone img { display: block; width: 100%; height: auto; border-radius: var(--ds-radius-lg); }
@@ -476,7 +492,7 @@ html[data-motion="off"] [data-unified] * { animation: none !important; }
 [data-unified] .u-router-card { display: flex; flex-direction: column; gap: 12px; padding: 24px; border-radius: var(--ds-radius-lg); background: var(--ds-surface-1); }
 [data-unified] .u-router-card :is(h2, h3) { font-size: var(--type-h3); margin: 0; }
 [data-unified] .u-router-card p { margin: 0; color: var(--ds-text-1); }
-[data-unified] .u-router-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 8px; }
+[data-unified] .u-router-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: auto; }
 [data-unified] .u-quick-strip { padding-block: 32px; }
 [data-unified] .u-quick-strip-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
 [data-unified] .u-quick-strip-label { margin: 0; font-size: 14px; font-weight: 600; color: var(--ds-text-2); }
@@ -487,13 +503,13 @@ html[data-motion="off"] [data-unified] * { animation: none !important; }
 [data-unified] .u-suite-note { margin: 0 0 24px; padding: 12px 16px; border-radius: var(--ds-radius-md); background: var(--ds-surface-1); font-size: var(--type-small); color: var(--ds-text-2); }
 [data-unified] .u-suite-note a { color: var(--ds-accent); font-weight: 600; }
 [data-unified] .u-help-card { display: flex; flex-direction: column; gap: 16px; padding: 32px; border-radius: var(--ds-radius-lg); background: var(--ds-surface-1); }
-[data-unified] .u-help-card h3 { margin: 0; font-size: var(--type-h3); }
+[data-unified] .u-help-card :is(h2, h3) { margin: 0; font-size: var(--type-h3); }
 [data-unified] .u-help-card > p { margin: 0; color: var(--ds-text-2); }
 [data-unified] .u-help-marks { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
 [data-unified] .u-help-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
 [data-unified] .u-help-links li { display: grid; gap: 4px; }
 [data-unified] .u-help-links span { font-size: var(--type-small); color: var(--ds-text-2); }
-[data-unified] .u-help-quick { margin-top: 8px; padding: 16px; border-radius: var(--ds-radius-md); background: var(--ds-surface-2); display: grid; gap: 8px; }
+[data-unified] .u-help-quick { margin-top: auto; padding: 16px; border-radius: var(--ds-radius-md); background: var(--ds-surface-2); display: grid; gap: 8px; }
 [data-unified] .u-help-subhead { margin: 0; font-size: 13px; font-weight: 600; color: var(--ds-text-2); }
 [data-unified] .u-help-quick-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 14px; }
 @media (max-width: 767px) {

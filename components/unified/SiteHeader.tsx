@@ -8,6 +8,7 @@ import ProductMark from '@/components/brand/ProductMark'
 import PortlinkWordmark from '@/components/brand/PortlinkWordmark'
 import LanguagePicker from '@/components/i18n/LanguagePicker'
 import { PRODUCT_MARKS, type ProductKey } from '@/lib/brand/product-marks'
+import type { GuideProduct } from '@/lib/guides'
 import { localizeHref, stripLocalePrefix } from '@/lib/i18n/routing'
 
 type ProductEntry = {
@@ -46,7 +47,7 @@ const featuredVerticals = [
   { labelKey: 'featuredNorthernLights', href: '/embark/for/northern-lights-tours/' },
 ] as const
 
-export default function SiteHeader({ access = '#access' }: { access?: string }) {
+export default function SiteHeader({ access = '#access', guideProducts = [] }: { access?: string; guideProducts?: readonly GuideProduct[] }) {
   const pathname = usePathname() || '/'
   const locale = useLocale()
   const tNav = useTranslations('nav')
@@ -61,7 +62,8 @@ export default function SiteHeader({ access = '#access' }: { access?: string }) 
   const localizedAccess = lHref(access)
 
   // The Products menu is a native disclosure (works without JavaScript); close it on navigation,
-  // Escape and any click outside it.
+  // Escape, any click outside it, and when keyboard focus leaves it (a panel left open over the
+  // hero after tabbing through its last link was measured live 23.12.2026, NAV-13).
   useEffect(() => {
     const menu = productsMenu.current
     if (!menu) return
@@ -75,11 +77,17 @@ export default function SiteHeader({ access = '#access' }: { access?: string }) 
         menu.querySelector('summary')?.focus()
       }
     }
+    const focusLeft = (event: FocusEvent) => {
+      const next = event.relatedTarget as Node | null
+      if (menu.open && next && !menu.contains(next)) menu.open = false
+    }
     document.addEventListener('pointerdown', outside)
     document.addEventListener('keydown', escape)
+    menu.addEventListener('focusout', focusLeft)
     return () => {
       document.removeEventListener('pointerdown', outside)
       document.removeEventListener('keydown', escape)
+      menu.removeEventListener('focusout', focusLeft)
     }
   }, [pathname])
 
@@ -141,21 +149,27 @@ export default function SiteHeader({ access = '#access' }: { access?: string }) 
                     <span className="unified-products-line">{tNav(p.lineKey)}</span>
                   </Link>
                 ))}
-                <div className="unified-products-verticals">
-                  <p className="unified-products-subhead">Product guides</p>
-                  <ul className="unified-products-vlist">
-                    <li>
-                      <Link href={lHref('/platform/guides/')} aria-current={basePath.startsWith('/platform/guides') ? 'page' : undefined}>
-                        Platform guides
-                      </Link>
-                    </li>
-                    <li>
-                      <Link href={lHref('/wheelhouse/guides/')} aria-current={basePath.startsWith('/wheelhouse/guides') ? 'page' : undefined}>
-                        Wheelhouse guides
-                      </Link>
-                    </li>
-                  </ul>
-                </div>
+                {guideProducts.length > 0 && (
+                  <div className="unified-products-verticals">
+                    <p className="unified-products-subhead">Product guides</p>
+                    <ul className="unified-products-vlist">
+                      {guideProducts.includes('platform') && (
+                        <li>
+                          <Link href={lHref('/platform/guides/')} aria-current={basePath.startsWith('/platform/guides') ? 'page' : undefined}>
+                            Platform guides
+                          </Link>
+                        </li>
+                      )}
+                      {guideProducts.includes('wheelhouse') && (
+                        <li>
+                          <Link href={lHref('/wheelhouse/guides/')} aria-current={basePath.startsWith('/wheelhouse/guides') ? 'page' : undefined}>
+                            Wheelhouse guides
+                          </Link>
+                        </li>
+                      )}
+                    </ul>
+                  </div>
+                )}
               </div>
 
               <div className="unified-products-col">
@@ -265,10 +279,12 @@ export default function SiteHeader({ access = '#access' }: { access?: string }) 
                 <span className="unified-menu-product-line">{tNav(p.mobileLineKey)}</span>
               </Link>
             ))}
-            <div className="unified-menu-sublinks">
-              <Link href={lHref('/platform/guides/')}>Platform guides</Link>
-              <Link href={lHref('/wheelhouse/guides/')}>Wheelhouse guides</Link>
-            </div>
+            {guideProducts.length > 0 && (
+              <div className="unified-menu-sublinks">
+                {guideProducts.includes('platform') && <Link href={lHref('/platform/guides/')}>Platform guides</Link>}
+                {guideProducts.includes('wheelhouse') && <Link href={lHref('/wheelhouse/guides/')}>Wheelhouse guides</Link>}
+              </div>
+            )}
           </div>
 
           <div className="unified-menu-section">

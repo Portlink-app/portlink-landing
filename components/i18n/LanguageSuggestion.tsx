@@ -15,8 +15,6 @@ import { switchLocalePath } from '@/lib/i18n/routing'
 import { saveLocalePreference } from '@/lib/acquisition-preferences'
 import './i18n.css'
 
-const DISMISS_KEY = 'portlink:lang-suggestion:dismissed'
-
 export default function LanguageSuggestion() {
   const locale = useLocale()
   const t = useTranslations('common')
@@ -26,11 +24,6 @@ export default function LanguageSuggestion() {
   useEffect(() => {
     if (locale !== DEFAULT_LOCALE) return
     if (readLocaleCookieClient()) return
-    try {
-      if (window.sessionStorage.getItem(DISMISS_KEY) === '1') return
-    } catch {
-      return
-    }
     const candidates =
       Array.isArray(navigator.languages) && navigator.languages.length > 0
         ? navigator.languages
@@ -62,12 +55,10 @@ export default function LanguageSuggestion() {
     window.location.assign(`${target}${window.location.search}${window.location.hash}`)
   }
 
+  // "Stay in English" is a locale choice like any other: the same one-year cookie, with value en.
   function handleDismiss() {
-    try {
-      window.sessionStorage.setItem(DISMISS_KEY, '1')
-    } catch {
-      /* ignore */
-    }
+    setLocaleCookieClient(DEFAULT_LOCALE)
+    saveLocalePreference(DEFAULT_LOCALE, () => window.localStorage)
     setSuggested(null)
   }
 

@@ -5,7 +5,13 @@
 [[plugins]]
   package = "@netlify/plugin-nextjs"
 
-# Pages stay uncached, so a content change is live the moment it deploys.
+# Cache policy. These [[headers]] rules reach only the files Netlify serves from public/. Pages and
+# API routes are rendered by the Next runtime, which sets its own Cache-Control
+# (public, max-age=0, must-revalidate, purged on every deploy) and takes its security headers from
+# lib/security-headers.ts through next.config.ts. The blanket /* rule keeps every unlisted file
+# uncached, build-info.json included (the deploy checks read it live). The asset folders listed
+# below are cached for a day with a week of stale-while-revalidate; the dated media folders and
+# Next's hashed output are immutable for a year.
 #
 # Full security headers ride on the blanket rule for CDN-served static assets;
 # Next.js runtime HTML/API responses mirror the same set in next.config.ts.
@@ -17,10 +23,71 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     X-Frame-Options = "SAMEORIGIN"
-    Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
     Strict-Transport-Security = "max-age=63072000; includeSubDomains"
     Cross-Origin-Opener-Policy = "same-origin"
     Content-Security-Policy = "default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.googletagmanager.com https://www.google-analytics.com; font-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; frame-src 'self'; form-action 'self' https://embark-web.onrender.com https://embark.portlink.app; frame-ancestors 'self'; upgrade-insecure-requests"
+
+# Unversioned asset folders under public/ (and the manifest icons). Filenames are not hashed, so a
+# day's TTL plus a week of stale-while-revalidate: a replaced file is picked up within a day, and a
+# repeat view no longer re-downloads every photo (audit TR-1, 23.12.2026). Folders that share a
+# prefix with a page route (public/contact, public/seatrade, public/team, public/wheelhouse,
+# public/product) are deliberately not listed: a rule on /seatrade/* would name the personal
+# /seatrade/me/ page, and the few files in those folders can stay uncached.
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/brand/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/product-pages/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/contextual/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/acquisition/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/embark-help/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/embark-verticals/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/havn/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/apple-touch-icon.png"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/icon-192.png"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/icon-512.png"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
 
 # Media is cached hard, and the path carries the version that makes that safe:
 # a re-cut lands in a new dated directory rather than fighting a year-long

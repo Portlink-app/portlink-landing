@@ -1,6 +1,7 @@
 'use client'
 /* eslint-disable @next/next/no-img-element, @next/next/no-html-link-for-pages */
 import { useEffect, useState } from 'react'
+import { WALKTHROUGH_CTA } from '@/lib/cta'
 import { getImageProps } from 'next/image'
 import { display, body } from './fonts'
 import { portCallRoles, type PortCallRole } from '@/components/sections/portCallStory'
@@ -64,7 +65,7 @@ export default function AcquisitionOpening({ page }: { page: 'company' | Product
         <h1>{page === 'company' && !roleChosen ? 'Find your next workspace' : selected.headline}</h1>
         <div><p className={styles.lead}>{page === 'company' && !roleChosen ? 'Software for the people planning voyages, arranging port calls and running tours.' : role === 'operator' ? 'Plan bookings, capacity and guide preparation for your tour operation.' : selected.body}</p>
           <div className={styles.actions}>
-            <a className={styles.cta} href="/#access" data-cta={page === 'company' ? 'demo-hero' : `demo-${page === 'platform' ? 'portlink' : 'embark'}-hero`}>Book a walkthrough</a>
+            <a className={styles.cta} href="/#access" data-cta={page === 'company' ? 'demo-hero' : `demo-${page === 'platform' ? 'portlink' : 'embark'}-hero`}>{WALKTHROUGH_CTA}</a>
             <a href={`/start/?product=${product}&audience=${audience[role]}`} data-cta={`trial-${page}-hero`}>Explore trial options</a>
           </div>
         </div>

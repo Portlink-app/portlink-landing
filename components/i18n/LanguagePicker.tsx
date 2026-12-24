@@ -27,6 +27,9 @@ export default function LanguagePicker({ variant = 'header', onSelect }: Languag
   const inputRef = useRef<HTMLInputElement>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
   const listId = useId()
+  const optionId = (tag: string) => `${listId}-opt-${tag}`
+  // The footer list is real links in the server HTML, so crawlers and no-JS visitors reach every locale.
+  const staticList = variant === 'footer'
 
   const currentMeta = useMemo(() => getLocaleMeta(locale), [locale])
 
@@ -76,16 +79,26 @@ export default function LanguagePicker({ variant = 'header', onSelect }: Languag
     window.location.assign(`${target}${search}${hash}`)
   }
 
+  function moveActive(next: number) {
+    setActiveIndex(next)
+    const item = filtered[next]
+    if (item) document.getElementById(optionId(item.tag))?.scrollIntoView({ block: 'nearest' })
+  }
+
   function handleSearchKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
     if (isImeComposing(event)) return
     if (event.key === 'ArrowDown') {
       event.preventDefault()
-      setActiveIndex((prev) => (filtered.length === 0 ? 0 : (prev + 1) % filtered.length))
+      moveActive(filtered.length === 0 ? 0 : (activeIndex + 1) % filtered.length)
     } else if (event.key === 'ArrowUp') {
       event.preventDefault()
-      setActiveIndex((prev) =>
-        filtered.length === 0 ? 0 : (prev - 1 + filtered.length) % filtered.length,
-      )
+      moveActive(filtered.length === 0 ? 0 : (activeIndex - 1 + filtered.length) % filtered.length)
+    } else if (event.key === 'Home' && filtered.length > 0) {
+      event.preventDefault()
+      moveActive(0)
+    } else if (event.key === 'End' && filtered.length > 0) {
+      event.preventDefault()
+      moveActive(filtered.length - 1)
     } else if (event.key === 'Enter' && filtered[activeIndex]) {
       event.preventDefault()
       chooseLocale(filtered[activeIndex])
@@ -95,7 +108,18 @@ export default function LanguagePicker({ variant = 'header', onSelect }: Languag
   const labelText = variant === 'header' ? currentMeta.tag : currentMeta.nativeName
 
   return (
-    <div ref={rootRef} className={`pl-lang-picker pl-lang-picker--${variant}`}>
+    <div
+      ref={rootRef}
+      className={`pl-lang-picker pl-lang-picker--${variant}`}
+      onBlur={(event) => {
+        // Tabbing out closes the list; a null relatedTarget (a click on an option in Safari) must not.
+        const next = event.relatedTarget as Node | null
+        if (open && next && !rootRef.current?.contains(next)) {
+          setOpen(false)
+          setQuery('')
+        }
+      }}
+    >
       <button
         ref={triggerRef}
         type="button"
@@ -114,8 +138,13 @@ export default function LanguagePicker({ variant = 'header', onSelect }: Languag
         <ChevronDown size={14} className="pl-lang-chevron" aria-hidden="true" data-split-icon="" />
       </button>
 
-      {open && (
-        <div className="pl-lang-popover" data-lenis-prevent="">
+      {staticList && (
+        <noscript>
+          <style>{'.pl-lang-picker--footer .pl-lang-popover[hidden] { display: block; position: static; width: auto; max-width: none; margin-top: 8px; } .pl-lang-picker--footer .pl-lang-trigger, .pl-lang-picker--footer .pl-lang-search-wrap { display: none; }'}</style>
+        </noscript>
+      )}
+      {(open || staticList) && (
+        <div className="pl-lang-popover" data-lenis-prevent="" hidden={!open}>
           <div className="pl-lang-search-wrap">
             <input
               ref={inputRef}
@@ -124,6 +153,7 @@ export default function LanguagePicker({ variant = 'header', onSelect }: Languag
               aria-autocomplete="list"
               aria-expanded={open}
               aria-controls={listId}
+              aria-activedescendant={open && filtered[activeIndex] ? optionId(filtered[activeIndex].tag) : undefined}
               aria-label={t('languageSearchPlaceholder')}
               placeholder={t('languageSearchPlaceholder')}
               className="pl-lang-search"
@@ -135,31 +165,61 @@ export default function LanguagePicker({ variant = 'header', onSelect }: Languag
               onKeyDown={handleSearchKeyDown}
             />
           </div>
-          <ul id={listId} role="listbox" aria-label={t('languagePickerLabel')} className="pl-lang-list">
+          {/* The footer list is server-rendered for crawlers and no-JS visitors: plain links until the popover
+              opens (open is false on the server and on the first client render, so hydration matches). */}
+          <ul id={listId} role={staticList && !open ? undefined : 'listbox'} aria-label={t('languagePickerLabel')} className="pl-lang-list">
             {filtered.length === 0 ? (
               <li className="pl-lang-empty">{t('languageNoResults')}</li>
             ) : (
               filtered.map((item, idx) => {
                 const selected = item.tag === locale
+                const body = (
+                  <>
+                    <span className="pl-lang-option-names">
+                      <span className="pl-lang-native" lang={item.tag} dir={item.dir}>
+                        {item.nativeName}
+                      </span>
+                      <span className="pl-lang-english">{item.englishName}</span>
+                    </span>
+                    {selected && <Check size={14} className="pl-lang-check" aria-hidden="true" />}
+                  </>
+                )
                 return (
                   <li key={item.tag} role="presentation">
-                    <button
-                      type="button"
-                      role="option"
-                      aria-selected={selected}
-                      data-active={idx === activeIndex ? 'true' : undefined}
-                      className="pl-lang-option"
-                      onMouseEnter={() => setActiveIndex(idx)}
-                      onClick={() => chooseLocale(item)}
-                    >
-                      <span className="pl-lang-option-names">
-                        <span className="pl-lang-native" lang={item.tag} dir={item.dir}>
-                          {item.nativeName}
-                        </span>
-                        <span className="pl-lang-english">{item.englishName}</span>
-                      </span>
-                      {selected && <Check size={14} className="pl-lang-check" aria-hidden="true" />}
-                    </button>
+                    {staticList ? (
+                      <a
+                        id={optionId(item.tag)}
+                        href={switchLocalePath(pathname, item.tag)}
+                        hrefLang={item.tag}
+                        role={open ? 'option' : undefined}
+                        aria-selected={open ? selected : undefined}
+                        aria-current={selected ? 'true' : undefined}
+                        data-active={idx === activeIndex ? 'true' : undefined}
+                        className="pl-lang-option"
+                        tabIndex={open ? -1 : undefined}
+                        onMouseEnter={() => setActiveIndex(idx)}
+                        onClick={(event) => {
+                          event.preventDefault()
+                          chooseLocale(item)
+                        }}
+                      >
+                        {body}
+                      </a>
+                    ) : (
+                      <button
+                        id={optionId(item.tag)}
+                        type="button"
+                        role="option"
+                        aria-selected={selected}
+                        data-active={idx === activeIndex ? 'true' : undefined}
+                        className="pl-lang-option"
+                        tabIndex={-1}
+                        onMouseEnter={() => setActiveIndex(idx)}
+                        onClick={() => chooseLocale(item)}
+                      >
+                        {body}
+                      </button>
+                    )}
                   </li>
                 )
               })

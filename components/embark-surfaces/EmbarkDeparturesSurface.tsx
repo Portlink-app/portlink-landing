@@ -39,7 +39,8 @@ export default function EmbarkDeparturesSurface({
   const activeRegion = activeStep !== undefined ? REGION_BY_STEP[activeStep] : undefined
   const effectiveTab = tabOverride ?? (activeStep === 1 ? 'fleet' : 'departures')
   const boardingChecked = Math.min(12, 8 + extraCheckedIn)
-  const totalChecked = 118 + extraCheckedIn
+  const totalChecked = TODAY_SCHEDULE_ROWS.reduce((sum, r) => sum + r.checkedIn, 0) + extraCheckedIn
+  const totalBooked = TODAY_SCHEDULE_ROWS.reduce((sum, r) => sum + r.booked, 0)
 
   return (
     <LiveAppShell
@@ -50,7 +51,7 @@ export default function EmbarkDeparturesSurface({
       activeRegion={activeRegion}
       testId="embark-departures-surface"
       tabs={[
-        { id: 'departures', label: 'Departures', count: rows.length },
+        { id: 'departures', label: 'Departures', count: TODAY_SCHEDULE_ROWS.length },
         { id: 'fleet', label: 'Fleet & guides', count: VESSELS.length },
         { id: 'calls', label: 'Ship calls', count: SHIP_CALL_ROWS.length },
       ]}
@@ -75,14 +76,17 @@ export default function EmbarkDeparturesSurface({
             <span className="es-kpi-label">Guests checked in on quay</span>
             <span className="es-chip es-chip--warn">{boardingChecked === 12 ? 'Ready' : 'Boarding'}</span>
           </div>
-          <span className="es-kpi-value">{totalChecked} / 142</span>
+          <span className="es-kpi-value">{totalChecked} / {totalBooked}</span>
           <div className="es-seg-bar" aria-hidden="true">
-            <span data-tone="ok" />
-            <span data-tone="ok" />
-            <span data-tone="ok" />
-            <span data-tone="ok" />
-            <span data-tone="ok" />
-            <span data-tone={boardingChecked === 12 ? 'ok' : 'warn'} />
+            {TODAY_SCHEDULE_ROWS.map((r) => {
+              const checked = r.id === 'dep-1000' ? boardingChecked : r.checkedIn
+              return (
+                <span
+                  key={r.id}
+                  data-tone={checked >= r.booked ? 'ok' : checked > 0 ? 'warn' : undefined}
+                />
+              )
+            })}
           </div>
           <span className="es-kpi-note">Icefjord RIB Safari boarding at Pier 2 ({boardingChecked}/12 aboard)</span>
         </div>
@@ -92,7 +96,7 @@ export default function EmbarkDeparturesSurface({
             <span className="es-kpi-label">Boats &amp; guides today</span>
             <span className="es-chip es-chip--ok">0 conflicts</span>
           </div>
-          <span className="es-kpi-value">4 vessels · 5 guides</span>
+          <span className="es-kpi-value">{VESSELS.length} vessels · {GUIDES.length} guides</span>
           <span className="es-kpi-note">NO / EN / DE / FR coverage across all scheduled slots</span>
         </div>
       </div>
@@ -164,7 +168,7 @@ export default function EmbarkDeparturesSurface({
           <>
             <div className="es-card-head">
               <span className="es-card-title">Today · Thu 06.08.2026</span>
-              <span className="es-card-meta">MS Aster Brisa in port · {rows.length} departures</span>
+              <span className="es-card-meta">MS Aster Brisa in port · {TODAY_SCHEDULE_ROWS.length} departures</span>
             </div>
 
             <div className="es-table-head" aria-hidden="true">
@@ -186,6 +190,7 @@ export default function EmbarkDeparturesSurface({
                     type="button"
                     className="es-table-row"
                     data-selected={isSelected ? 'true' : undefined}
+                    aria-pressed={isSelected}
                     onClick={() => setSelectedId(row.id)}
                   >
                     <span className="es-mono es-time">{row.time}</span>

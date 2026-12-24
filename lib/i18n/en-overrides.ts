@@ -1,10 +1,23 @@
 import type { LocaleMessages } from './messages'
+import { WALKTHROUGH_CTA, WALKTHROUGH_CTA_EMBARK, WALKTHROUGH_CTA_PLATFORM } from '@/lib/cta'
 
 /**
- * English copy refinements for the 13.12.2026 landing rescore preview.
+ * English copy refinements for the 13.12.2026 landing rescore preview, extended 23.12.2026.
  * Keeps vendor/portlink-l10n untouched and checksum-verified while updating
  * the four main English routes around visitor decisions and plain operational language.
+ *
+ * Every key here diverges from the vendored English and from all 24 translations until the
+ * Language Hub takes these values as the new English source (docs/UNIFIED-LANDING-STATE.md,
+ * known item 5). Promises follow lib/contact/promises.ts: the reply time is 48 hours, because the
+ * confirmation mail (lib/email/access.ts) says so, and a quote carries no delivery time.
  */
+/** The /embark/for/ snippet, read by the English route directly and by /[locale]/ through the meta namespace. */
+export const EMBARK_FOR_META = {
+  title: 'Embark by tour type · Portlink',
+  description:
+    'See how Embark runs bookings, departures and guide check-in, with Nordic payments once configured, for RIB safaris, floating saunas, food tours and other tour types.',
+} as const
+
 export const EN_OVERRIDES: Partial<{ [K in keyof LocaleMessages]: Partial<LocaleMessages[K]> }> = {
   meta: {
     homeTitle: 'Portlink | Port call planning and tour booking software',
@@ -19,12 +32,36 @@ export const EN_OVERRIDES: Partial<{ [K in keyof LocaleMessages]: Partial<Locale
     wheelhouseTitle: 'Wheelhouse by Portlink | Track work by port call',
     wheelhouseDescription:
       'Open a task to see the vessel, the person responsible and the deadline. Use Wheelhouse on its own or inside Portlink Platform.',
+    embarkForTitle: EMBARK_FOR_META.title,
+    embarkForDescription: EMBARK_FOR_META.description,
+    embarkHelpTitle: 'Help center for tour operators · Embark',
+    contactTitle: 'Talk to Portlink',
+    contactDescription:
+      'Ask about Portlink Platform, Embark, Wheelhouse or custom software. Request a walkthrough or send a build enquiry and get a written reply within 48 hours.',
   },
   common: {
-    bookWalkthrough: 'Request a walkthrough',
+    bookWalkthrough: WALKTHROUGH_CTA,
     exploreProducts: 'Explore a port call',
+    orgJsonLdDescription:
+      'Port call planning and tour booking software for cruise lines, port agents and tour operators, built in Norway.',
+  },
+  company: {
+    accessDefaultHeading: WALKTHROUGH_CTA,
+    privacySec1Title: 'The contact and walkthrough form',
+    privacyLead:
+      'Three forms on this website collect personal data: the contact and walkthrough form, the Seatrade port call scorecard (its prize draw closed on 17 October 2026) and the Grieg Connect questionnaire. We also record which companies visit, without cookies, and two optional features run only if you allow them: Google Analytics and Remember me. This page says what each one takes, what happens to it, and how to have it removed.',
+    teamPeopleLead:
+      'Operating experience from cruise deployment, port operations and digital product delivery, advised by the owner and the CFO of Handberg Holding.',
+  },
+  nav: {
+    embarkLine: 'Direct bookings, Nordic payments when configured, and live quay check-in.',
+    embarkMobileLine: 'Direct bookings, payments when configured, and quay check-in.',
+    featuredRib: 'RIB & Speedboat',
+    helpAndSupport: 'Help',
+    contactTeam: 'Contact',
   },
   home: {
+    suitePlatformTitle: 'One record for each port call.',
     heroTitle: 'Plan port calls and run tours',
     heroLead:
       'Cruise lines, port agents and tour operators follow the same call, from berth planning to guest check-in.',
@@ -42,7 +79,7 @@ export const EN_OVERRIDES: Partial<{ [K in keyof LocaleMessages]: Partial<Locale
       'Portlink Platform on mobile: port agent and ship master review and sign the departure report at the gangway.',
     walkthroughHeading: 'Request a walkthrough',
     walkthroughDesc:
-      'Tell us which product and workflow you want to inspect. The Portlink team replies within one business day with proposed times.',
+      'Tell us which product and workflow you want to inspect. The Portlink team replies within 48 hours with proposed times.',
   },
   platform: {
     heroTitle: 'One record for each port call',
@@ -51,9 +88,9 @@ export const EN_OVERRIDES: Partial<{ [K in keyof LocaleMessages]: Partial<Locale
     heroExplore: 'Check the Bergen call',
     planningCaption:
       'Portlink Platform voyage planner: draw coastal routes on nautical planning charts, check seasonal conditions and export RTZ or GPX.',
-    walkthroughHeading: 'Request a Platform walkthrough',
+    walkthroughHeading: WALKTHROUGH_CTA_PLATFORM,
     walkthroughDesc:
-      'Share your role and a typical port call. The Portlink team replies within one business day to schedule a live walkthrough.',
+      'Share your role and a typical port call. The Portlink team replies within 48 hours to schedule a live walkthrough.',
   },
   embark: {
     heroTitle: 'Tour bookings and check-in',
@@ -63,16 +100,17 @@ export const EN_OVERRIDES: Partial<{ [K in keyof LocaleMessages]: Partial<Locale
     stageCaption:
       'Embark daily operations: track live guest check-in on the quay, boat and guide capacity, and every departure manifest in one screen.',
     bookingsCaption:
-      'Embark booking widget and payouts: guests book directly on your website while Vipps, card payments and group invoices settle automatically.',
+      'Embark booking widget and payouts: guests book directly on your website, and Vipps, card and invoice payments are recorded on the booking once configured.',
     dispatchCaption:
-      'Embark dispatch and crew roster: assign boats, vehicles and guides by language and capacity with automatic conflict checks.',
+      'Embark dispatch and crew roster: assign boats, vehicles and guides by language and capacity for every departure.',
     paymentsCaption:
-      'Embark payments and season overview: track direct web and cruise-trade revenue alongside Fiken, Tripletex and e-conomic exports.',
+      'Embark payments and season overview: track direct web and cruise-trade revenue alongside Fiken, Tripletex and e-conomic connections, once configured.',
     pricingBody:
-      'Season pricing depends on your annual booking volume, number of tour products or resources, and whether you connect cruise-trade allocations. Share those details in a walkthrough request to receive a written quote within one business day.',
-    walkthroughHeading: 'Request an Embark walkthrough',
+      'Season pricing depends on your annual booking volume, number of tour products or resources, and whether you connect cruise-trade allocations. Share those details in a walkthrough request and ask for a written quote.',
+    docsCtaBook: WALKTHROUGH_CTA,
+    walkthroughHeading: WALKTHROUGH_CTA_EMBARK,
     walkthroughDesc:
-      'Tell us your tour type and season setup. The Portlink team replies within one business day with a tailored walkthrough and pricing quote.',
+      'Tell us your tour type and season setup. The Portlink team replies within 48 hours with proposed times.',
   },
   wheelhouse: {
     heroTitle: 'Track work by port call',
@@ -81,6 +119,6 @@ export const EN_OVERRIDES: Partial<{ [K in keyof LocaleMessages]: Partial<Locale
     heroExplore: 'Open a sample task',
     walkthroughHeading: 'Request a Wheelhouse walkthrough',
     walkthroughDesc:
-      'See Wheelhouse standalone or linked to live port calls. The Portlink team replies within one business day to arrange a walkthrough.',
+      'See Wheelhouse standalone or linked to live port calls. The Portlink team replies within 48 hours to arrange a walkthrough.',
   },
 }

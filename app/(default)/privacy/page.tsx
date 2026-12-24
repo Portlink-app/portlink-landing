@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import UnifiedShell from '@/components/unified/UnifiedShell'
-import { ADMIN_EMAIL, TERMS_PATH } from '@/lib/seatrade/config'
+import { TERMS_PATH } from '@/lib/seatrade/config'
+import { CONTACT_EMAIL } from '@/lib/site'
 import IntelObjection from '@/components/intel/IntelObjection'
 import ConsentControls from '@/components/consent/ConsentControls'
 import { ogDefaults, twitterDefaults } from '@/lib/metadata'
@@ -42,13 +43,27 @@ export default function Privacy() {
 
           <h1 id="privacy-title">{t('privacyTitle')}</h1>
           <p className="lead">{t('privacyLead')}</p>
-
-          <h2>{t('privacySec1Title')}</h2>
           <p>
-            The access form takes your name, work email, company and role, plus the operational questions
-            shown for your role, such as fleet size, port calls per year, the tools you use today and the
-            ports you work. There is an optional message field. If you set a brand colour in the
-            Your brand panel, that colour is sent with the form too.
+            <strong>Who is responsible.</strong> Portlink AS, org.nr. 937 347 553, Schweigaards gate 15,
+            0191 Oslo, Norway, is the controller for everything described here. Write
+            to <a href={`mailto:${CONTACT_EMAIL}`} className="interactive-link">{CONTACT_EMAIL}</a> about
+            any of it. You can also complain to the Norwegian Data Protection Authority, Datatilsynet.
+          </p>
+
+          <h2 id="access-form">{t('privacySec1Title')}</h2>
+          <p>
+            The contact and walkthrough form takes your name, work email, company and role, plus the
+            operational questions shown for your role, such as fleet size, port calls per year, the tools
+            you use today and the ports you work. If you ask for software built for your own operation,
+            it asks instead what you need, your timeline and the systems it would have to talk to. There
+            is an optional message field. If you set a brand colour in the Your brand panel, that colour
+            is sent with the form too.
+          </p>
+          <p>
+            We process these details to answer your request, which is a step you take before any
+            agreement with us (GDPR Article 6(1)(b)), and we keep the conversation in our mailbox on the
+            basis of our legitimate interest in following up a business enquiry (Article 6(1)(f)). We
+            delete it when the conversation has run its course, or at once if you ask.
           </p>
           <p>
             <strong>Your brand panel.</strong> The company name and colour you enter there stay in this
@@ -64,26 +79,36 @@ export default function Privacy() {
 
           <h2>{t('privacySec2Title')}</h2>
           <p>
-            The draw takes your name, work email, company, your seven benchmark answers, anything you write
-            in the two optional open questions we show once your entry is in, and, if you arrived through a
-            colleague&rsquo;s link, who invited you. That record is stored on Netlify Blobs and is
-            what runs the draw, produces your scorecard and feeds the live benchmark in anonymous aggregate.
-            Confirming your work email is what activates an entry.
+            The Seatrade Cruise Med 2026 draw closed on 17 October 2026. While it ran, it took your name,
+            work email, company, your seven benchmark answers, anything you wrote in the two optional open
+            questions shown once your entry was in, and, if you arrived through a colleague&rsquo;s link,
+            who invited you. That record is stored on Netlify Blobs and is what ran the draw, produced
+            your scorecard and feeds the port call friction benchmark in anonymous aggregate. The
+            benchmark itself stays open: a scorecard completed today is stored the same way and, as the
+            box on the form says, adds your email to the Portlink newsletter and the follow-up emails;
+            there is no draw entry.
           </p>
           <p>
-            Agreeing to the Portlink newsletter is a condition of entering the draw, and it is stated before
-            the questions begin. Your email is added to our Resend audience so we can send it, together with
-            the emails described in the <Link href={TERMS_PATH} className="interactive-link">draw terms</Link>.
-            The newsletter has no end date, every message carries an unsubscribe link, and unsubscribing does
-            not withdraw your entry.
+            Agreeing to the Portlink newsletter was a condition of entering the draw, stated before the
+            questions began. Your email is added to our Resend audience so we can send it, together with
+            the emails described in the <Link href={TERMS_PATH} className="interactive-link">archived draw terms</Link>.
+            The newsletter has no end date and every message carries an unsubscribe link. We keep the
+            draw records until the prize has been delivered and any dispute window has passed, then
+            delete what the benchmark does not need.
           </p>
 
           <h2>{t('privacySec3Title')}</h2>
           <p>
-            The draw has a public leaderboard. It shows <strong>first name, company and number of
-            entries</strong>. It never shows an email address, an email domain or your benchmark score, and
-            people who have unsubscribed are not listed at all. Ask us and we will take you off the board
-            while keeping your entries.
+            The draw had a public leaderboard. It showed <strong>first name, company and number of
+            entries</strong>, never an email address, an email domain or a benchmark score, and people who
+            had unsubscribed were not listed at all. Ask us and we will take you off it.
+          </p>
+          <h2 id="questionnaire">The Grieg Connect questionnaire</h2>
+          <p>
+            The page we share with Grieg Connect has a
+            form with free-text answers and your name and role. Sending it emails the answers to Portlink
+            through Resend and keeps one copy in a Netlify Blobs store so that nothing is lost if the
+            email is. We use the answers only for that conversation and delete them when it is over.
           </p>
 
           <h2>{t('privacySec4Title')}</h2>
@@ -140,17 +165,20 @@ export default function Privacy() {
 
           <h2>{t('privacySec7Title')}</h2>
           <p>
-            Website hosting and the draw records are on Netlify. Email is sent through Resend in their EU
-            region. We do not sell anything to anyone, and we do not share your details with other
-            participants beyond the first name and company on the standings above.
+            Website hosting is on Netlify (EU/US), and so are the draw records, the company-level visit
+            records and the questionnaire copies, each in its own Netlify Blobs store. Email is sent
+            through Resend in their EU region. Every request to this site passes through Cloudflare, which
+            serves the pages, filters abusive traffic and, for that, sees your IP address and request
+            details for as long as it needs them to do so; we do not use its analytics. We do not sell
+            anything to anyone, and we do not share your details with other participants beyond the first
+            name and company on the standings described above.
           </p>
 
           <h2>{t('privacySec8Title')}</h2>
           <p>
-            Write to <a href={`mailto:${ADMIN_EMAIL}`} className="interactive-link">{ADMIN_EMAIL}</a> and
-            say what you want: off the mailing list, off the standings, out of the draw, or deleted entirely.
-            Deleting your record removes your entries too, which is the one trade-off worth knowing before
-            you ask. We will confirm when it is done.
+            Write to <a href={`mailto:${CONTACT_EMAIL}`} className="interactive-link">{CONTACT_EMAIL}</a> and
+            say what you want: off the mailing list, off the standings, your draw record deleted, or
+            everything we hold about you deleted. We will confirm when it is done.
           </p>
 
           <p className="u-prose-note">{t('privacyQuestionsNote')}</p>

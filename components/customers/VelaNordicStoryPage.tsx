@@ -12,11 +12,13 @@ import './customers.css'
 export default function VelaNordicStoryPage() {
   const locale = getActiveLocale()
   const lHref = (href: string) => localizeHref(href, locale)
+  /* The story ships in English only; under another locale the body says so to assistive tech. */
+  const bodyLang = locale === 'en' ? undefined : 'en'
   const { photos, logos } = VELA_NORDIC
 
   return (
     <UnifiedShell>
-      <section className="cs-hero" data-ds-scope="brand" data-theme="dark" aria-labelledby="vela-story-title">
+      <section lang={bodyLang} className="cs-hero" data-ds-scope="brand" data-theme="dark" aria-labelledby="vela-story-title">
         <div className="unified-wrap cs-hero-grid">
           <div className="cs-hero-copy">
             <div className="cs-brand-row">
@@ -75,7 +77,7 @@ export default function VelaNordicStoryPage() {
         </div>
       </section>
 
-      <section id="footprint" className="u-chapter" aria-labelledby="footprint-title">
+      <section lang={bodyLang} id="footprint" className="u-chapter" aria-labelledby="footprint-title">
         <div className="unified-wrap">
           <div className="u-intro">
             <h2 id="footprint-title">Live Greenland footprint.</h2>
@@ -88,7 +90,7 @@ export default function VelaNordicStoryPage() {
             {VELA_NORDIC.facts.map((fact) => (
               <li key={fact.label} className="cs-fact-card">
                 <span className="cs-fact-value">{fact.value}</span>
-                <h3 className="cs-fact-label">{fact.label}</h3>
+                <p className="cs-fact-label">{fact.label}</p>
                 <p className="cs-fact-detail">{fact.detail}</p>
               </li>
             ))}
@@ -103,12 +105,17 @@ export default function VelaNordicStoryPage() {
               {VELA_NORDIC.ports.map((port) => (
                 <li key={port}>{port}</li>
               ))}
+              {VELA_NORDIC.verifiedAgainst.liveCounts.greenlandPorts > VELA_NORDIC.ports.length && (
+                <li className="cs-ports-more">
+                  and {VELA_NORDIC.verifiedAgainst.liveCounts.greenlandPorts - VELA_NORDIC.ports.length} more coastal settlements
+                </li>
+              )}
             </ul>
           </div>
         </div>
       </section>
 
-      <section id="testimonial" className="u-chapter" data-tone="surface" aria-labelledby="quote-title">
+      <section lang={bodyLang} id="testimonial" className="u-chapter" data-tone="surface" aria-labelledby="quote-title">
         <div className="unified-wrap cs-quote-grid">
           <figure className="cs-media">
             <div
@@ -155,7 +162,7 @@ export default function VelaNordicStoryPage() {
         </div>
       </section>
 
-      <section id="operations" className="u-chapter" aria-labelledby="operations-title">
+      <section lang={bodyLang} id="operations" className="u-chapter" aria-labelledby="operations-title">
         <div className="unified-wrap">
           <div className="u-intro">
             <h2 id="operations-title">{VELA_NORDIC.operationalStory.heading}</h2>
@@ -264,7 +271,7 @@ export default function VelaNordicStoryPage() {
         </div>
       </section>
 
-      <section id="products" className="u-chapter" data-tone="surface" aria-labelledby="products-title">
+      <section lang={bodyLang} id="products" className="u-chapter" data-tone="surface" aria-labelledby="products-title">
         <div className="unified-wrap">
           <div className="u-intro">
             <h2 id="products-title">Three connected products.</h2>
@@ -281,7 +288,7 @@ export default function VelaNordicStoryPage() {
                 </div>
                 <p>{item.summary}</p>
                 <div className="cs-product-row-cta">
-                  <Link href={lHref(item.href)} className="interactive-link">
+                  <Link href={lHref(item.href)} className="interactive-link" prefetch={false}>
                     {item.cta}
                   </Link>
                 </div>

@@ -38,6 +38,7 @@ Stage & color specification: `/Users/nyx/.buzz/RESEARCH/PORTLINK_PRODUCT_LANDING
 - **Over:** `#C84B15` (`4,49:1` against `#F8FAFC`) with bare `.pp-cta-btn` specificity (`0,1,0`, overridden by `.pp a` `0,1,1`) and `tabular-nums` on `Schibsted Grotesk` display amounts.
 - **Because:** `.pp a { color: inherit; }` inherited `#14181D` on light chapters (`3,80:1` fail), and `Schibsted Grotesk`'s `tnum` table widens the comma glyph into `"412 380 , 00 kr"`.
 - **Revisit-if:** Never; WCAG AA `>= 4,5:1` contrast and Norwegian `412 380,00 kr` typography are permanent gates.
+- **Superseded 23.12.2026:** `--em-action-primary` now resolves to `var(--ds-accent)` (`#176d7a`, the Embark product colour used everywhere else on the site) and the sample's `defaultAccentHex` follows it; the orange `#BE4412` was the only place it appeared. White text on `#176d7a` is `5,9:1`. The contrast and typography gates stand.
 
 - **Chose:** Extending `useMotionAllowed()` in `components/film/useFilm.ts` with `setManualMotion()` and `html[data-motion="off"]`.
 - **Over:** A page-local state prop threaded only to a subset of components.

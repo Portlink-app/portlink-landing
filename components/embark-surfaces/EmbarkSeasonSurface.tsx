@@ -17,21 +17,21 @@ const KPI_BY_CHANNEL: Record<
   { loadFactor: string; onTime: string; guests: string; note: string }
 > = {
   all: {
-    loadFactor: '89,6 %',
-    onTime: '98,4 %',
-    guests: '8 420',
+    loadFactor: '90,7 %',
+    onTime: '98,3 %',
+    guests: '7 704',
     note: 'Direct website, Vipps, card and trade bookings combined',
   },
   direct: {
-    loadFactor: '88,7 %',
+    loadFactor: '89,8 %',
     onTime: '98,6 %',
-    guests: '4 780',
+    guests: '4 328',
     note: 'Direct widget checkout via Vipps MobilePay and Stripe Card',
   },
   dmc: {
     loadFactor: '91,9 %',
     onTime: '98,1 %',
-    guests: '3 640',
+    guests: '3 376',
     note: 'Cruise shorex and corporate invoice settlements',
   },
 }
@@ -107,8 +107,8 @@ export default function EmbarkSeasonSurface() {
 
       <div className="es-card">
         <div className="es-card-head">
-          <span className="es-card-title">Active tour catalog</span>
-          <span className="es-card-meta">5 sample tours · NOK</span>
+          <span className="es-card-title">Active tour catalogue</span>
+          <span className="es-card-meta">5 sample tours · kr</span>
         </div>
 
         <div className="es-season-head" aria-hidden="true">

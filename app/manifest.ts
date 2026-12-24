@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next'
+import { siteDescription } from '@/lib/metadata'
 
 /**
  * The web app manifest, served by Next at /manifest.webmanifest and linked from every page.
@@ -20,8 +21,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'Portlink',
     short_name: 'Portlink',
-    description:
-      'One platform for cruise lines, port agents, and tour operators to coordinate port calls in real time.',
+    description: siteDescription,
     start_url: '/',
     display: 'browser',
     theme_color: '#1e3a5f',

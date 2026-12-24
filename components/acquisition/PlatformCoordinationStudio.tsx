@@ -67,7 +67,7 @@ export default function PlatformCoordinationStudio({
         <div className={styles.dispatchCardHead}>
           <div>
             <div className={styles.dispatchMeta}>
-              <span className="pp-mono">Bergen · Call BGO-2026-0806</span>
+              <span className="pp-mono">Bergen · Call BGO-2026-104</span>
               <span aria-hidden="true">·</span>
               <span
                 className={styles.dispatchBrandChip}
@@ -189,7 +189,7 @@ export default function PlatformCoordinationStudio({
           <ClipboardCheck size={16} aria-hidden="true" />
           <span>
             <strong>Port Agent</strong>
-            <small className="pp-mono">{agentSigned ? 'Signed kl. 17.28' : 'Tap to sign'}</small>
+            <small className="pp-mono">{agentSigned ? 'Signed kl. 17.24' : 'Tap to sign'}</small>
           </span>
         </button>
 
@@ -202,7 +202,7 @@ export default function PlatformCoordinationStudio({
           <Ship size={16} aria-hidden="true" />
           <span>
             <strong>Ship Master</strong>
-            <small className="pp-mono">{masterSigned ? 'Signed kl. 17.31' : 'Tap to sign on board'}</small>
+            <small className="pp-mono">{masterSigned ? 'Signed kl. 17.30' : 'Tap to sign on board'}</small>
           </span>
         </button>
 

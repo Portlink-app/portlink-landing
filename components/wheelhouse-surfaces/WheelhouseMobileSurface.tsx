@@ -25,7 +25,7 @@ export default function WheelhouseMobileSurface() {
       data-testid="wheelhouse-mobile-surface"
     >
       <div className="wh-mobile-urlbar">
-        <span className="pl-mono">app.portlink.app/wheelhouse</span>
+        <span className="pl-mono">platform.portlink.app/wheelhouse</span>
         <span className="pls-chip pls-chip--neutral">Mobile web</span>
       </div>
 

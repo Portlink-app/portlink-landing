@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { WALKTHROUGH_CTA } from '@/lib/cta'
 import UnifiedShell from '@/components/unified/UnifiedShell'
 import ContextualGallery from '@/components/unified/ContextualGallery'
 import ProductMark from '@/components/brand/ProductMark'
@@ -9,12 +10,15 @@ import {
 } from '@/lib/embark-verticals/types'
 import { focusAttribute, focusObjectPosition, getVerticalPhoto, verticalPhotoSrcSet } from '@/lib/embark-verticals/media'
 import { getVertical, verticalHref } from '@/lib/embark-verticals/registry'
+import { getActiveLocale } from '@/lib/i18n/request-locale'
 import './verticals.css'
 
 export default function VerticalHubPage() {
+  /* The catalogue ships in English only; under another locale the body says so to assistive tech. */
+  const bodyLang = getActiveLocale() === 'en' ? undefined : 'en'
   return (
     <UnifiedShell>
-      <section className="ev-hero" aria-labelledby="hub-title">
+      <section lang={bodyLang} className="ev-hero" aria-labelledby="hub-title">
         <div className="unified-wrap">
           <nav aria-label="Breadcrumb">
             <ol className="ev-breadcrumb">
@@ -33,7 +37,7 @@ export default function VerticalHubPage() {
                 Explore Embark configured for maritime fleets, floating saunas, Arctic trips, culinary walks and adventure venues.
               </p>
               <div className="unified-actions">
-                <a href="#access" className="commit-action" data-unified-primary="">Book a walkthrough</a>
+                <a href="#access" className="commit-action" data-unified-primary="">{WALKTHROUGH_CTA}</a>
                 <Link href="/embark/" className="interactive-link">Back to Embark overview</Link>
               </div>
               <nav aria-label="Jump to tour category" className="ev-cluster-jumps">
@@ -75,6 +79,7 @@ export default function VerticalHubPage() {
         return (
           <section
             key={cluster.id}
+            lang={bodyLang}
             id={`cluster-${cluster.id}`}
             className="u-chapter"
             data-tone={(index + 1) % 2 === 0 ? 'surface' : undefined}

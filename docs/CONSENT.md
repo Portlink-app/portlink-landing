@@ -8,11 +8,16 @@ record of why no optional tag may ever be in server HTML (`scripts/check-consent
 
 ## How it works now
 
-- **Nothing of Ospry's is in any page until the visitor switches on "Company insight" (or Accept all).** `lib/consent.ts` is the only
-  code that inserts the tag. `scripts/check-consent-gate.mjs --built` (postbuild) fails the build if the tag
-  or any Ospry host reaches rendered HTML.
-- **The banner** (`components/consent/ConsentManager.tsx`, mounted in `app/layout.tsx`) asks once the
-  visitor has engaged: scrolled past 60 % of the first screen, opened a second page, or stayed 12 s.
+- **No optional tag is in any page until the visitor says yes.** Today the optional rows are Google
+  Analytics (gtag) and Remember me (our `pl_vid` cookie); `lib/consent.ts` is the only code that inserts
+  gtag, and `scripts/check-consent-gate.mjs --built` (postbuild) fails the build if gtag, a Google host
+  or any retired Ospry host reaches rendered HTML.
+- **The banner** (`components/consent/ConsentManager.tsx`, mounted in `components/HtmlDocument.tsx`) asks
+  once the visitor has engaged: scrolled past 60 % of the first screen (`ENGAGE_SCROLL`), opened a second
+  page, or stayed 12 s (`ENGAGE_MS`). Inside the unified shell it renders in flow at the end of `<main>`,
+  portalled into the `#product-consent` slot that `components/unified/UnifiedShell.tsx` reserves there
+  (`.banner.inline` in `Consent.module.css`, position relative, so it never covers footer text). A page
+  without the slot gets the fixed bottom-left card (`.banner`).
 - **Layered (since 28.09.2026; CONSENT_VERSION 3 since Google Analytics was added).** First layer: one
   general sentence ("We'd like to use optional cookies to see how the site is used and which companies
   visit, so we can improve it and follow up with the right teams. Nothing optional runs until you
@@ -38,17 +43,21 @@ record of why no optional tag may ever be in server HTML (`scripts/check-consent
   fonts.googleapis.com and fonts.gstatic.com before the banner could be answered, handing each
   visitor's IP to Google (LG München I, 20.01.2022, 3 O 17493/20). `check-consent-gate.mjs` never saw
   it: it reads `<script>`/`<link>` tags in HTML, and this lived in CSS.
-- Now `app/_fonts/` holds the woff2 files and a `fonts.css` with Google's own `@font-face` rules
-  verbatim, only `url()` changed. Same families, weights, subsets and `font-display` (Jakarta
-  `optional`, Inter and JetBrains Mono `swap`); 0 differing pixels in 16 before/after screenshots
-  (8 routes at 1440 px and 375 px). Regenerate with `npm run fonts:sync`, never by hand.
-- Why not `next/font/google`: it renames each family to a hashed name, so every DS font token would
-  need a local override (CONSUMERS.md allows none), and its size-adjusted fallbacks change the swap
-  rendering.
-- Guard: `scripts/check-font-hosts.mjs` in prebuild and verify (authored source), postbuild
-  (`--built`: server HTML plus every built CSS and JS file, and it requires the three self-hosted
-  faces to be present), and `npm run check:font-hosts:live` against portlink.app. There is no consent
-  category for fonts, so these hosts are refused outright, not gated.
+- History of the files: from 29.09.2026 the same three Google families were served from `app/_fonts/`
+  through a `fonts.css` kept in sync by a `fonts:sync` script; the D14 product pages brought Manrope
+  and Schibsted Grotesk on 05.11.2026 (3a99520), and the unused families and `fonts.css` went on
+  04.12.2026 (bd18a3b, #79). `package.json` has no `fonts:sync` script today.
+- Now `app/_fonts/` holds two woff2 files, `manrope-latin.woff2` (body) and
+  `schibsted-grotesk-latin.woff2` (display), with their OFL licences beside them. Both are loaded with
+  `next/font/local` in `components/acquisition/fonts.ts` (`display: 'optional'`, exposed as the CSS
+  variables `--acq-body` and `--acq-display`), so the browser never leaves portlink.app for a font.
+  There is no `fonts.css` and no sync script. Adding a face is a deliberate act: the file goes in
+  `app/_fonts/` and its family in `FAMILIES` in `scripts/check-provenance.mjs`, in the same commit.
+- Guard: `scripts/check-font-hosts.mjs` in prebuild and verify (authored source: app, components, lib,
+  hooks, public), postbuild (`--built`: server HTML plus every built CSS and JS file, and it requires at
+  least two self-hosted `@font-face` rules with a same-origin woff2 in the built CSS), and
+  `npm run check:font-hosts:live` against portlink.app. There is no consent category for fonts, so
+  these hosts are refused outright, not gated.
 
 ## Google Analytics (category `analytics`, added 28.09.2026)
 
@@ -62,11 +71,12 @@ record of why no optional tag may ever be in server HTML (`scripts/check-consent
   consent. `ad_storage`, `ad_user_data`, `ad_personalization` denied; Google signals and ad
   personalisation off; `_ga` cookies capped at 13 months (`cookie_expires`).
 - Switching Analytics off sets `ga-disable-G-41922W5K8H`, updates consent to denied, clears `_ga*`, reloads.
-- Verified locally 28.09.2026: Analytics only loads gtag and sends `g/collect` with Ospry absent;
-  Accept all adds Ospry; switching Analytics off reloads with no `_ga` cookie and no gtag.
+- Verified locally 28.09.2026 (historical, while Ospry was still a row): Analytics only loads gtag and
+  sends `g/collect` with Ospry absent; Accept all added Ospry; switching Analytics off reloads with no
+  `_ga` cookie and no gtag.
 - `check-consent-gate.mjs --built` refuses googletagmanager.com / google-analytics.com in server HTML too.
 
-## What the tag does, read from its served source 28.09.2026
+## What the Ospry tag did, read from its served source 28.09.2026 (historical; retired 29.09.2026)
 
 - `px.lspxl.com/c/<id>` is a 1,5 KB loader. For this account `wantLoader = false` (Ospry's own
   banner OFF) and `wantPixel = true`; it appends `px.lspxl.com/s/<id>` (47 KB, an RB2B-derived pixel).
@@ -113,7 +123,7 @@ Nouwens et al. CHI 2020; vendor benchmarks from Didomi, Usercentrics, Cookiebot)
 | First layer states the purpose and that a US partner does it; the vendor, what it records and US person-level identification are one click away in Settings (EDPB: layered information is allowed when the first layer carries the purpose) | LAW (informed), minimum text (David, 28.09.2026: "do what is required but not more") | banner lead + CATEGORIES descriptions |
 | Ask after engagement, not on arrival | Lawful because nothing loads before consent; a visitor who has read the page trusts us more than one who has just landed, and reflexive dismissal (Cookiebot: 1,4 s decision time in 2025) is what an arrival banner gets | `ENGAGE_*` in ConsentManager |
 | Honest value in the visitor's terms ("follow up only with teams who are really looking") | plain purpose framing, no false benefit | banner body |
-| Non-blocking card, bottom-left | lower friction and bounce than a modal; Utz 2019 bottom-left interaction | `.banner` |
+| Non-blocking card; inside the unified shell it sits in flow at the end of `<main>` (above the footer), elsewhere fixed bottom-left | lower friction and bounce than a modal; Utz 2019 bottom-left interaction; in flow it never covers footer text and the page stays fully usable | `.banner`, `.banner.inline`, `#product-consent` in `UnifiedShell.tsx` |
 | One switch per purpose category, none pre-ticked | granularity (GDPR art. 4(11), EDPB 05/2020) and room for future cookies | `CATEGORIES` |
 | Honour GPC | not mandated in the EEA; safer, and Ospry honours it too | `hasGpc()` |
 | AVOID: pre-ticked, scroll-as-consent, asymmetric buttons, "we value your privacy" boilerplate, re-asking after Decline within 6 months | LAW / dark pattern | |
@@ -132,14 +142,38 @@ opt-out link https://portlink.app/privacy/#choices. Keep **"Configure CMP banner
   Allow, `px.lspxl.com/c` and `/s` load and a beacon goes to `i.lspxl.com`; Cookie settings, Decline:
   page reloads, no `lgn_*` left.
 
-## CSP
+## CSP and the other security headers
 
-The site sends no Content-Security-Policy (see `netlify.toml`). If one is added, the tag needs
-scripts `https://px.lspxl.com`, connect `https://i.lspxl.com https://popup.lspxl.com https://sec.lspxl.com https://t.lspxl.com`
-(Ospry's list also names `cdn.lgncmp.com` and `lgncmp.com`, only needed if their banner is enabled).
+- The site sends an enforced Content-Security-Policy. `lib/security-headers.ts` builds it
+  (`buildContentSecurityPolicy`), `next.config.ts` sets it on every runtime response (pages and API
+  routes), and `netlify.toml` repeats the production string byte for byte for the static files Netlify
+  serves itself. `scripts/check-security-headers.mjs` (`npm run check:security-headers`, in verify)
+  fails if the two copies differ, if production admits `unsafe-eval`, or if HSTS gains `preload`.
+- Third-party hosts the policy admits: `https://www.googletagmanager.com` (script-src, img-src,
+  connect-src), `https://www.google-analytics.com` (img-src, connect-src),
+  `https://*.google-analytics.com` and `https://*.analytics.google.com` (connect-src), all for Google
+  Analytics; `https://embark-web.onrender.com` and `https://embark.portlink.app` as `form-action`
+  targets. Admitting a host is not loading it: gtag.js is still inserted only by `lib/consent.ts` after
+  a yes, and `check-consent-gate.mjs --built` still refuses it in server HTML.
+- Ospry's hosts (`px.lspxl.com`, `i.lspxl.com`, `popup.lspxl.com`, `sec.lspxl.com`, `t.lspxl.com`,
+  `cdn.lgncmp.com`) are not in the policy. The tag is retired; they must not come back with it.
+- `Permissions-Policy` is `camera=(), microphone=(), geolocation=()` in both files. `interest-cohort=()`
+  was removed on 23.12.2026: it opted out of FLoC, a trial Google ended, and current Chromium reports the
+  directive as an unrecognized feature in the console.
+- **Cloudflare Web Analytics (measured 23.12.2026).** The `portlink.app` zone injects
+  `https://static.cloudflareinsights.com/beacon.min.js` into every browser navigation at the edge. It is in
+  no file of this repo, `check-consent-gate.mjs` cannot see it (it reads built HTML), and the CSP blocks
+  it, so nothing runs and no third-party host is contacted before a choice; the cost is a console error
+  on every page. Widening `script-src` and `connect-src` for it would start a pre-consent third-party
+  beacon, which this document forbids, so that is not done. A founder decides whether to switch the
+  automatic injection off in the Cloudflare dashboard (Analytics and Logs, Web Analytics, site
+  portlink.app), which needs no repo change, or to keep the beacon and add a consent category for it
+  plus the two hosts. The outcome is recorded here either way.
 
 ## Files
 
-`lib/ospry.ts` (id, URLs) · `lib/consent.ts` (state, loading, withdrawal) ·
+`lib/consent.ts` (state, loading, withdrawal) · `lib/analytics.ts` (Google Analytics id and loader) ·
 `components/consent/*` (banner, privacy controls, footer button, styles) ·
-`app/privacy/page.tsx` · `scripts/check-consent-gate.mjs`.
+`components/unified/UnifiedShell.tsx` (the in-flow `#product-consent` slot) ·
+`components/HtmlDocument.tsx` (mount) · `lib/security-headers.ts` and `netlify.toml` (CSP) ·
+`app/(default)/privacy/page.tsx` (and its `app/[locale]/` copy) · `scripts/check-consent-gate.mjs`.

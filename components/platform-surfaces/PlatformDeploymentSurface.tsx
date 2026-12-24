@@ -77,8 +77,8 @@ export default function PlatformDeploymentSurface({
           </div>
           <div className="pl-kpi-card">
             <span className="pl-kpi-label">August proforma sum</span>
-            <span className="pl-kpi-value">2 338 580 kr</span>
-            <span className="pl-kpi-note">6 upcoming calls · Approved PDAs</span>
+            <span className="pl-kpi-value">2 703 280 kr</span>
+            <span className="pl-kpi-note">8 upcoming calls · Approved PDAs</span>
           </div>
         </div>
       )}

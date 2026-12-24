@@ -301,7 +301,7 @@ The shared page components are server components. Role selection, demonstrations
 
 | Section | Headline | Supporting copy | Proof and destination |
 |---|---|---|---|
-| Hero | **Maritime work, connected.** | Portlink connects port calls, excursion operations and the work around them. Built in Norway for teams on shore and at sea. | Symbol sculpture. Primary: “Book a walkthrough” to `/#access`. Secondary: “Explore the products” to `/#suite`. |
+| Hero | **Maritime work, connected.** | Portlink connects port calls, excursion operations and the work around them. Built in Norway for teams on shore and at sea. | Symbol sculpture. Primary: “Request a walkthrough” to `/#access`. Secondary: “Explore the products” to `/#suite`. |
 | Suite | **Three products. One operation.** | Plan the call, run the departure and keep the work moving. | Three substantial product rows, each with a real screen and a product link. |
 | Roles | **Start with your role.** | Find the part of Portlink that fits your day. | Four Platform role links plus Tour Operator to `/embark/`. |
 | Shared record proof | **See one port call.** | Explore how the same call connects planning, readiness and the work on the quay. | Retain the literal `<PlatformExplorer />` mount, its existing chapter registry, Wide/Narrow layouts, and working chapter controls. |
@@ -443,7 +443,7 @@ Desktop header:
 4. Wheelhouse, `/wheelhouse/`.
 5. Team, `/team/`.
 6. Motion control.
-7. “Book a walkthrough”, current route's `#access`.
+7. “Request a walkthrough” (`lib/cta.ts` WALKTHROUGH_CTA), current route's `#access`.
 
 Use a `72px` header slot on desktop and `64px` below `1024px`. Prefer solid surfaces. Segmentation comes from spacing and borders, not glass effects.
 

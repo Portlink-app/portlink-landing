@@ -34,9 +34,9 @@ function LifecycleStrip() {
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 12 }}>
       <Pill tone="neutral">1. PDA approved</Pill>
-      <span aria-hidden="true" style={{ color: 'var(--ds-text-3)', fontSize: 13 }}>→</span>
+      <span aria-hidden="true" style={{ color: 'var(--ds-text-3)', fontSize: 13 }}>·</span>
       <Pill tone="success">2. Departure report dual-signed</Pill>
-      <span aria-hidden="true" style={{ color: 'var(--ds-text-3)', fontSize: 13 }}>→</span>
+      <span aria-hidden="true" style={{ color: 'var(--ds-text-3)', fontSize: 13 }}>·</span>
       <Pill tone="primary">3. Draft FDA reconciliation</Pill>
     </div>
   )
@@ -68,7 +68,7 @@ export default function S4Finance() {
   return (
     <>
       <Wide>
-        <AppFrame title="Nordvik Aurora · Oslo · 19 Sep" meta={<Caps>PDA → FDA</Caps>}>
+        <AppFrame title="Nordvik Aurora · Oslo · 19.09" meta={<Caps>PDA to FDA</Caps>}>
           <LifecycleStrip />
           <div style={{ border: '1px solid var(--ds-border-1)', background: 'var(--ds-surface-2)', borderRadius: 'var(--ds-radius-md)', overflow: 'hidden' }}>
             <div style={{ display: 'grid', gridTemplateColumns: '1.8fr 1fr 1fr 1fr', padding: '9px 14px', background: 'var(--ds-surface-2)', borderBottom: '1px solid var(--ds-border-1)' }}>
@@ -109,7 +109,7 @@ export default function S4Finance() {
       </Wide>
 
       <Narrow>
-        <AppFrame title="Nordvik Aurora · Oslo" meta={<Caps>PDA → FDA</Caps>}>
+        <AppFrame title="Nordvik Aurora · Oslo" meta={<Caps>PDA to FDA</Caps>}>
           <LifecycleStrip />
           <TotalBar />
           <div style={{ marginTop: 14 }}>

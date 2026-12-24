@@ -16,24 +16,24 @@ export function renderConfirmation(data: AccessRequest) {
   const build = data.intent === 'build'
   const steps = build ? CONTACT_PROMISES.map(p => `${p.lead} ${p.body}`) : [
     'Within 48 hours we’ll send you a choice of times.',
-    'During the 20-minute demo, we’ll work through an example from your operation.',
+    'During the walkthrough, we’ll work through an example from your operation.',
     'If you decide to run a pilot, we’ll agree the scope and commercial terms before we start and help your team get set up.',
   ]
   return renderMessage({
-    subject: build ? `We got your message, ${name}` : `We received your demo request, ${name}`,
-    heading: build ? 'We received your enquiry' : 'We received your demo request',
-    preheader: build ? 'A member of our team will reply within 48 hours.' : 'We’ll send you times for a 20-minute demo within 48 hours.',
+    subject: build ? `We got your message, ${name}` : `We received your walkthrough request, ${name}`,
+    heading: build ? 'We received your enquiry' : 'We received your walkthrough request',
+    preheader: build ? 'A member of our team will reply within 48 hours.' : 'We’ll send you times for a walkthrough within 48 hours.',
     content: [
       paragraph(`Hello ${name},`),
       paragraph(build
         ? `Thank you for telling us what ${data.company} needs. We’ll reply within 48 hours.`
-        : `Thanks for requesting a 20-minute demo for ${data.company}. ${context[data.role]}`),
+        : `Thanks for requesting a walkthrough for ${data.company}. ${context[data.role]}`),
       section('What happens next'),
       ...steps.map((step, i) => paragraph(`${i + 1}. ${step}`)),
       paragraph('Reply to this email to reach your contact directly.'),
       paragraph('Kind regards,\nPortlink AS, product and operations'),
     ],
-    reason: build ? 'You contacted Portlink about a software project.' : 'You requested a demo on portlink.app.',
+    reason: build ? 'You contacted Portlink about a software project.' : 'You requested a walkthrough on portlink.app.',
   })
 }
 
@@ -58,7 +58,7 @@ export function renderAccessAdmin(data: AccessRequest) {
   return renderMessage({
     subject: `${build ? 'Build enquiry' : 'Pilot request'}: ${data.name}, ${data.company} (${data.role})`,
     heading: build ? 'New build enquiry' : 'New pilot access request',
-    preheader: build ? 'A visitor has asked about a software project.' : 'A visitor has requested a 20-minute product demo.',
+    preheader: build ? 'A visitor has asked about a software project.' : 'A visitor has requested a product walkthrough.',
     content: [
       paragraph(`${build ? 'Wants us to build something' : 'Wants the pilot'} · ${data.role}`),
       fields([

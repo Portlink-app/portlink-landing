@@ -4,6 +4,7 @@ import { useBrand } from '@/components/brand/useBrand'
 import { resolveAcquisitionEntry, resolveBrandHandoffForm } from '@/lib/acquisition'
 import type { ApprovedVerticalSlug, EmbarkTemplateId } from '@/lib/embark-verticals/types'
 import { embarkSelfServeUrl } from '@/lib/site'
+import { WALKTHROUGH_CTA } from '@/lib/cta'
 
 /**
  * Embark CTA: renders the assisted /start/?product=embark&audience=operator (or `fallbackHref`) link
@@ -62,7 +63,7 @@ export default function EmbarkStartLink({
 
   return (
     <a href={href} className={className} data-unified-primary={primary ? '' : undefined}>
-      {entry.kind === 'trial' ? (label ?? 'Start with Embark') : (fallbackHref === '#access' ? 'Book a walkthrough' : 'Talk to the team')}
+      {entry.kind === 'trial' ? (label ?? 'Start with Embark') : (fallbackHref === '#access' ? WALKTHROUGH_CTA : 'Talk to the team')}
     </a>
   )
 }

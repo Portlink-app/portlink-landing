@@ -46,10 +46,13 @@ export function buildContentAlternates(
   locale: AppLocale = DEFAULT_LOCALE,
 ): NonNullable<Metadata['alternates']> {
   const cleanBase = ensureTrailingSlash(basePath)
-  return {
-    canonical: isPseudoLocale(locale) ? cleanBase : localizePath(cleanBase, locale),
-    languages: contentLanguages(cleanBase),
+  const canonical = isPseudoLocale(locale) ? cleanBase : localizePath(cleanBase, locale)
+  /* A locale copy the Hub has not verified renders English with noindex, and the English page does
+     not list it, so hreflang from it would be one-way: it carries its canonical and nothing else. */
+  if (locale !== DEFAULT_LOCALE && !isPseudoLocale(locale) && !indexableArticleLocales(cleanBase).includes(locale)) {
+    return { canonical }
   }
+  return { canonical, languages: contentLanguages(cleanBase) }
 }
 
 export function ogLocaleFor(locale: AppLocale = DEFAULT_LOCALE): string {

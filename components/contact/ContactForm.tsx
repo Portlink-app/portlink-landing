@@ -3,17 +3,18 @@
 /**
  * The one contact form. One implementation, two mounts, one endpoint.
  *
- * `/contact/` mounts it with the intent question asked and `build` selected on arrival, matching
- * its own H1 and the homepage link that sends people there. `AccessSection` mounts it with the
- * intent fixed to `pilot` and the question hidden, because a reader who has just read the pilot
- * terms has already answered it. Both post to `/api/access`.
+ * `/contact/` mounts it with the intent question asked and `pilot` selected on arrival, under the
+ * H1 "Talk to Portlink." (scripts/check-contact-intent.mjs is the source of truth for the mounts;
+ * `?intent=build` from the access sections' build link pre-selects the build option).
+ * `AccessSection` mounts it with the intent fixed to `pilot` and the question hidden, because a
+ * reader who has just read the pilot terms has already answered it. Both post to `/api/access`.
  *
  * ⛔ `intent` IS REQUIRED, AND IT IS A SEPARATE QUESTION FROM `lockIntent`. `intent` is which
  * option is selected when the form opens. `lockIntent` is whether the reader is asked at all.
  * They used to be one optional `presetIntent` that meant both at once, so a mount wanting a
  * starting selection without hiding the question had no way to say so and fell through to a
  * `?? 'pilot'` tail nobody chose. Measured on the live page 17.09.2026: `/contact/` served the
- * `pilot` radio checked and `build` unchecked, under an H1 reading "Tell us what you need built."
+ * `pilot` radio checked and `build` unchecked, under an H1 that then read "Tell us what you need built."
  * A visitor who skimmed sent a pilot request meaning a build request, the submission looked valid,
  * the confirmation was plausible, and nothing anywhere recorded that the intent was wrong.
  * Requiring `intent` is the actual repair: `<ContactForm />` no longer compiles, so no future
@@ -43,6 +44,7 @@ import { useSearchParams } from 'next/navigation'
 import { useLocale, useTranslations } from 'next-intl'
 import { motion, AnimatePresence } from 'framer-motion'
 import { isRtlLocale } from '@/lib/i18n/locales'
+import { localizeHref } from '@/lib/i18n/routing'
 import { reportIdentity, send } from '@/lib/intel/client'
 import { isPreviewHost } from '@/lib/preview'
 import { useBrand } from '@/components/brand/useBrand'
@@ -350,6 +352,11 @@ type ContactFormProps = {
   defaultProduct?: ContactProduct
   /** Optional organisation role pre-selection (e.g. from the interactive demo role switcher). */
   defaultRole?: PilotRole
+  /**
+   * The step headings' level. 3 under a section h2 (AccessSection, /harbour/), 2 directly under a
+   * page h1 (/contact/), so the document outline never skips a level (WCAG 1.3.1).
+   */
+  headingLevel?: 2 | 3
 }
 
 function readFirstPartyUtms(): Record<string, string> {
@@ -376,9 +383,11 @@ export default function ContactForm({
   vertical,
   defaultProduct,
   defaultRole,
+  headingLevel = 3,
 }: ContactFormProps) {
   const locale = useLocale()
   const t = useTranslations('company')
+  const Heading: 'h2' | 'h3' = headingLevel === 2 ? 'h2' : 'h3'
   const rtlSign = isRtlLocale(locale) ? -1 : 1
   /* Unique per mount, so two mounts on one document cannot collide on an input id. The homepage has
      one today, but a duplicate id silently breaks every `label for=`, which is the kind of defect
@@ -517,9 +526,9 @@ export default function ContactForm({
             style={{ textAlign: 'center', padding: '48px 24px' }}
           >
             <CheckCircle size={52} color="var(--brand)" style={{ display: 'block', margin: '0 auto 20px' }} />
-            <h3 ref={headingRef} tabIndex={-1} style={{ scrollMarginTop: 88, fontSize: 26, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 12 }}>
+            <Heading ref={headingRef} tabIndex={-1} style={{ scrollMarginTop: 88, fontSize: 26, fontWeight: 700, color: 'var(--text-primary)', marginBottom: 12 }}>
               {previewSimulated ? 'Preview submission simulated.' : buildIntent ? 'We got it.' : 'We got your request.'}
-            </h3>
+            </Heading>
             {previewSimulated ? (
               <p data-testid="preview-simulated-notice" style={{ fontSize: 16, color: 'var(--text-secondary)', lineHeight: 1.65, marginBottom: 8 }}>
                 Preview mode: simulated submission only for{' '}
@@ -528,11 +537,13 @@ export default function ContactForm({
             ) : (
               <>
                 <p style={{ fontSize: 16, color: 'var(--text-secondary)', lineHeight: 1.65, marginBottom: 8 }}>
-                  Your walkthrough request has been recorded for{' '}
+                  {buildIntent ? 'Your enquiry has been recorded for' : 'Your walkthrough request has been recorded for'}{' '}
                   <strong style={{ color: 'var(--text-primary)' }}>{data.email}</strong>.{' '}
-                  {walkthrough ? 'This is a request, not an automatic calendar booking. The Portlink team will reply within one business day with proposed times.' : buildIntent
+                  {buildIntent
                     ? 'You will get a written reply within 48 hours from the person who will be your contact.'
-                    : 'Within one business day you get proposed times for a walkthrough on your own operation.'}
+                    : walkthrough
+                      ? 'This is a request, not an automatic calendar booking. The Portlink team will reply within 48 hours with proposed times.'
+                      : 'Within 48 hours you get proposed times for a walkthrough on your own operation.'}
                 </p>
                 <p style={{ fontSize: 14, color: 'var(--text-muted)', lineHeight: 1.55 }}>
                   Check your spam folder if you do not see it.
@@ -576,7 +587,7 @@ export default function ContactForm({
                   transition={stepTransition}
                   onSubmit={submitWho}
                 >
-                  <h3 ref={headingRef} tabIndex={-1} style={stepHeading}>{lockIntent ? 'About you' : 'What can we help with?'}</h3>
+                  <Heading ref={headingRef} tabIndex={-1} style={stepHeading}>{lockIntent ? 'About you' : 'What can we help with?'}</Heading>
                   <p style={stepLede}>
                     {lockIntent
                       ? 'How should we reach you?'
@@ -701,8 +712,8 @@ export default function ContactForm({
                       onChange={(v) => { setCompanyEdited(true); set('company', v) }} placeholder={t('brandYourCompany')}
                       autoComplete="organization" required />
                     {brand.brandColor && (
-                      <p data-testid="access-brand-colour" style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, margin: '-4px 0 0', lineHeight: 1.5, color: 'var(--ink-2, #4a5260)' }}>
-                        <span aria-hidden="true" style={{ width: 14, height: 14, borderRadius: 4, background: brand.brandColor, boxShadow: 'inset 0 0 0 1px rgb(0 0 0 / 0.16)' }} />
+                      <p data-testid="access-brand-colour" style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, margin: '-4px 0 0', lineHeight: 1.5, color: 'var(--ds-text-2)' }}>
+                        <span aria-hidden="true" style={{ width: 14, height: 14, borderRadius: 4, background: brand.brandColor, boxShadow: 'inset 0 0 0 1px var(--ds-border-1)' }} />
                         Your brand colour, {brand.brandColor}, is sent with this request.
                       </p>
                     )}
@@ -729,6 +740,11 @@ export default function ContactForm({
                       {t('formContinue')} {rtlSign < 0 ? <ChevronLeft size={15} /> : <ChevronRight size={15} />}
                     </button>
                   </div>
+                  {/* Privacy notice at the point of collection (GDPR Article 13): the one sentence that applies. */}
+                  <p data-testid="contact-privacy-note" style={{ fontSize: 13, color: 'var(--text-muted)', lineHeight: 1.5, margin: '12px 0 0' }}>
+                    We use these details to answer your request and, with Remember me on, to link them to your visits.{' '}
+                    <a href={localizeHref('/privacy/#access-form', locale)} className="interactive-link">Privacy</a>
+                  </p>
                 </motion.form>
               )}
 
@@ -745,11 +761,13 @@ export default function ContactForm({
                   transition={stepTransition}
                   onSubmit={handleSubmit}
                 >
-                  <h3 ref={headingRef} tabIndex={-1} style={stepHeading}>{buildIntent ? 'What do you need built?' : 'Optional context for your walkthrough'}</h3>
+                  <Heading ref={headingRef} tabIndex={-1} style={stepHeading}>{buildIntent ? 'What do you need built?' : 'Optional context for your walkthrough'}</Heading>
                   <p style={stepLede}>
-                    {walkthrough ? 'Every field below is optional. Add what helps us prepare, or send your request directly.' : buildIntent
+                    {buildIntent
                       ? 'The more concrete this is, the more useful our first reply will be.'
-                      : 'Every field below is optional so you can send your request immediately.'}
+                      : walkthrough
+                        ? 'Every field below is optional. Add what helps us prepare, or send your request directly.'
+                        : 'Every field below is optional so you can send your request immediately.'}
                   </p>
 
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
@@ -874,10 +892,10 @@ export default function ContactForm({
                     >
                       {submitting
                         ? t('formSending')
-                        : walkthrough
-                          ? t('formSubmitWalkthrough')
-                          : buildIntent
-                            ? t('formSubmitBuild')
+                        : buildIntent
+                          ? t('formSubmitBuild')
+                          : walkthrough
+                            ? t('formSubmitWalkthrough')
                             : t('formSubmitPilot')}
                       {!submitting && (rtlSign < 0 ? <ChevronLeft size={15} /> : <ChevronRight size={15} />)}
                     </button>

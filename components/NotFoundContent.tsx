@@ -11,6 +11,7 @@ export default function NotFoundContent() {
   const tCommon = getServerTranslator('common', locale)
   const tHome = getServerTranslator('home', locale)
   const tNav = getServerTranslator('nav', locale)
+  const tCompany = getServerTranslator('company', locale)
   const lHref = (href: string) => localizeHref(href, locale)
 
   return (
@@ -25,10 +26,10 @@ export default function NotFoundContent() {
         <div className="unified-wrap">
           <div className="u-intro"><h2 id="lost-title">{tNav('exploreGroup')}</h2></div>
           <ul className="u-topic-index">
-            <li><Link href={lHref('/platform/')}><strong><ProductMark product="platform" size={20} label="Platform" /></strong><span>{tHome('suitePlatformTitle')}</span></Link></li>
+            <li><Link href={lHref('/platform/')}><strong><ProductMark product="platform" size={20} /></strong><span>{tHome('suitePlatformTitle')}</span></Link></li>
             <li><Link href={lHref('/embark/')}><strong><ProductMark product="embark" size={20} /></strong><span>{tHome('suiteEmbarkTitle')}</span></Link></li>
             <li><Link href={lHref('/wheelhouse/')}><strong><ProductMark product="wheelhouse" size={20} /></strong><span>{tHome('suiteWheelhouseTitle')}</span></Link></li>
-            <li><Link href={lHref('/contact/')}><strong>{tNav('contact')}</strong><span>{tNav('contactTeam')}</span></Link></li>
+            <li><Link href={lHref('/contact/')}><strong>{tNav('contact')}</strong><span>{tCompany('helpTalkCta')}</span></Link></li>
           </ul>
         </div>
       </section>

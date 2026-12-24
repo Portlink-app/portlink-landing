@@ -23,27 +23,27 @@ const threadFor = (OWN_ORG: string): Message[] => [
   {
     org: 'Havnegata Agency',
     who: 'Agent desk',
-    when: '18 Sep 09:14',
-    body: 'Berth 4 is held for 08:00. Pilot boards at the pilot station, 06:40.',
+    when: '18.09 kl. 09.14',
+    body: 'Berth 4 is held for kl. 08.00. Pilot boards at the pilot station, kl. 06.40.',
   },
   {
     org: OWN_ORG,
     who: 'Marine Ops',
-    when: '18 Sep 09:31',
+    when: '18.09 kl. 09.31',
     body: 'Understood. Passenger count is up 140 on the last manifest. Does that change the gangway plan?',
     own: true,
   },
   {
     org: 'Havnegata Agency',
     who: 'Agent desk',
-    when: '18 Sep 10:02',
+    when: '18.09 kl. 10.02',
     body: 'Second gangway ordered. Updated port call sheet attached.',
     attachment: 'port-call-sheet-oslo-19sep.pdf',
   },
   {
     org: OWN_ORG,
     who: 'Port Ops',
-    when: '18 Sep 10:11',
+    when: '18.09 kl. 10.11',
     body: 'Internal note: hold final gangway check until revised manifest is signed.',
     own: true,
     internal: true,
@@ -52,7 +52,7 @@ const threadFor = (OWN_ORG: string): Message[] => [
 
 const facts = [
   ['Berth', 'Pier 4, Oslo'],
-  ['ETA / ETD', '19 Sep 08:00 - 18:00'],
+  ['ETA / ETD', '19.09 kl. 08.00 to 18.00'],
   ['Guests', '1 240 pax'],
 ]
 
@@ -72,7 +72,7 @@ function ContextCard({ compact = false }: { compact?: boolean }) {
       <Caps>Call facts</Caps>
       <div style={{ fontSize: 14, fontWeight: 700, color: 'var(--ds-text-1)', marginTop: 6 }}>Nordvik Aurora</div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginTop: 4, flexWrap: 'wrap' }}>
-        <Num style={{ color: 'var(--ds-text-2)' }}>Oslo · 19 Sep 08:00</Num>
+        <Num style={{ color: 'var(--ds-text-2)' }}>Oslo · 19.09 kl. 08.00</Num>
         <Pill tone="success">In port</Pill>
       </div>
 

@@ -104,11 +104,11 @@ export default async function MePage({ searchParams }: { searchParams: Promise<{
       {open ? (
         <ShareBox url={url} code={lead.referralCode} prize={PRIZE_NAME} />
       ) : (
-        <div style={card}><p style={{ margin: 0, color: 'var(--text-secondary)' }}>Entries closed on {DRAW.closesLabel}. The draw is on {DRAW.drawLabel}; the winner is notified by email.</p></div>
+        <div style={card}><p style={{ margin: 0, color: 'var(--text-secondary)' }}>Entries closed on {DRAW.closesLabel}. The draw was scheduled for {DRAW.drawLabel}; the winner is notified by email.</p></div>
       )}
 
       <p style={{ margin: 'var(--pl-space-5) 0 0', fontSize: 'var(--ds-text-xs)', color: 'var(--text-muted)', lineHeight: 1.6 }}>
-        The draw for {PRIZE_NAME}: entries close {DRAW.closesLabel}, drawn {DRAW.drawLabel}. <Link href={TERMS_PATH} style={{ color: 'var(--text-muted)' }}>Terms</Link> · <Link href="/seatrade/report/" style={{ color: 'var(--text-muted)' }}>Live benchmark</Link>
+        The draw for {PRIZE_NAME}: entries closed {DRAW.closesLabel}, draw {DRAW.drawLabel}. <Link href={TERMS_PATH} style={{ color: 'var(--text-muted)' }}>Terms</Link> · <Link href="/seatrade/report/" style={{ color: 'var(--text-muted)' }}>Live benchmark</Link>
       </p>
     </SeatradeShell>
   )

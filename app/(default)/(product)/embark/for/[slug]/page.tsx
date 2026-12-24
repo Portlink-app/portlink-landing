@@ -20,7 +20,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!vertical) return {}
   const href = verticalHref(vertical.slug)
   const heroPhoto = getVerticalPhoto(vertical.hero.photoKey)
-  const images = [{ url: heroPhoto.src, width: heroPhoto.width, height: heroPhoto.height, alt: heroPhoto.alt }]
+  // The card points at the served derivative, so it must declare that file's size, not the original's.
+  const served = heroPhoto.derivatives.find((d) => d.src === heroPhoto.src) ?? heroPhoto
+  const images = [{ url: heroPhoto.src, width: served.width, height: served.height, alt: heroPhoto.alt }]
   return {
     title: vertical.seo.title,
     description: vertical.seo.description,

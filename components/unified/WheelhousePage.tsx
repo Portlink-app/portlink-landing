@@ -58,7 +58,7 @@ export default function WheelhousePage() {
           <h2 id="automation-title">{t('automationTitle')}</h2>
           <p>{t('automationLead')}</p>
         </div>
-        <InlineBrandBar placeholder="Vestkyst Maritime Agency" />
+        <InlineBrandBar placeholder="Vestkyst Maritime Agency" labelledBy="automation-title" />
         <WheelhouseAutomationSample />
       </div>
     </section>
@@ -121,7 +121,7 @@ export default function WheelhousePage() {
         <div className="u-figures">
           <figure className="unified-evidence">
             <WheelhouseTimelineSurface compact />
-            <figcaption>Wheelhouse timeline: see every task placed on the week its linked port call arrives so deadlines shift automatically with the vessel.</figcaption>
+            <figcaption>Wheelhouse timeline: every task placed on the week its linked port call arrives, with the vessel and the owner beside the due date.</figcaption>
           </figure>
           <figure className="unified-evidence">
             <WheelhouseCalendarSurface compact />

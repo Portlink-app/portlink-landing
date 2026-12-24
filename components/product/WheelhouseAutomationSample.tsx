@@ -45,7 +45,7 @@ export function WheelhouseAutomationSample() {
         <p>{tDemos('whDepartureLabel')}</p>
         {/* A8: the visitor's name, as on every other product; the sample operator until one is set. */}
         <p className="wh-departure">
-          <VisitorName fallback="Fjordland Adventures AS" />: RIB safari,{' '}
+          <VisitorName fallback="Vestkyst Maritime Agency" />: RIB safari,{' '}
           <time dateTime={iso(departure)}>{date(departure)}</time>
         </p>
         <div className="wh-buttons" role="group" aria-label={tDemos('whMoveDepartureAria')}>

@@ -152,7 +152,7 @@ export const SITE_ROUTES: readonly SiteRoute[] = [
   ...LOCALIZED_CORE_ROUTES,
   page('/innovasjon-norge/', 'monthly', 0.6),
   page('/seatrade/', 'weekly', 0.6),
-  page('/seatrade/terms/', 'yearly', 0.2),
+  hidden('/seatrade/terms/', true),
   hidden('/portlink/', true),
   hidden('/seatrade/report/', true),
   hidden('/seatrade/me/', false),

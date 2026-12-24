@@ -12,6 +12,7 @@ import { findDoc } from '@/lib/embark-docs'
 import { focusAttribute, focusObjectPosition, getVerticalPhoto, verticalPhotoSrcSet } from '@/lib/embark-verticals/media'
 import type { VerticalConfig } from '@/lib/embark-verticals/types'
 import { siteUrl } from '@/lib/site'
+import { getActiveLocale } from '@/lib/i18n/request-locale'
 import './verticals.css'
 
 function VerticalPhoto({ photoKey }: { photoKey: string }) {
@@ -45,6 +46,8 @@ export default function VerticalLandingPage({ vertical }: { vertical: VerticalCo
     .map((href) => findDoc(href))
     .filter((d): d is NonNullable<typeof d> => Boolean(d))
 
+  /* Vertical copy ships in English only; under another locale the body says so to assistive tech. */
+  const bodyLang = getActiveLocale() === 'en' ? undefined : 'en'
   const jsonLd = [
     {
       '@context': 'https://schema.org',
@@ -64,9 +67,10 @@ export default function VerticalLandingPage({ vertical }: { vertical: VerticalCo
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Embark', item: `${siteUrl}/embark/` },
-        { '@type': 'ListItem', position: 2, name: 'By tour type', item: `${siteUrl}/embark/for/` },
-        { '@type': 'ListItem', position: 3, name: vertical.name, item: `${siteUrl}/embark/for/${vertical.slug}/` },
+        { '@type': 'ListItem', position: 1, name: 'Portlink', item: `${siteUrl}/` },
+        { '@type': 'ListItem', position: 2, name: 'Embark', item: `${siteUrl}/embark/` },
+        { '@type': 'ListItem', position: 3, name: 'By tour type', item: `${siteUrl}/embark/for/` },
+        { '@type': 'ListItem', position: 4, name: vertical.name, item: `${siteUrl}/embark/for/${vertical.slug}/` },
       ],
     },
   ]
@@ -79,7 +83,7 @@ export default function VerticalLandingPage({ vertical }: { vertical: VerticalCo
       />
 
       {/* Band 1: Mirrored Hero */}
-      <section id="overview" className="ev-hero" aria-labelledby="hero-title">
+      <section lang={bodyLang} id="overview" className="ev-hero" aria-labelledby="hero-title">
         <div className="unified-wrap">
           <nav aria-label="Breadcrumb">
             <ol className="ev-breadcrumb">
@@ -126,17 +130,18 @@ export default function VerticalLandingPage({ vertical }: { vertical: VerticalCo
       {/* Band 2: Inline brand bar + Parameterized Live Operations Console */}
       <section id="live-board" className="u-chapter" data-tone="surface" aria-labelledby="live-board-title">
         <div className="unified-wrap">
-          <div className="u-intro">
+          <div className="u-intro" lang={bodyLang}>
             <h2 id="live-board-title">{vertical.operations.heading}</h2>
             <p>{vertical.operations.lead}</p>
           </div>
 
+          {/* The brand bar is translated, so it keeps the page language; the English blocks around it are marked. */}
           <InlineBrandBar placeholder={vertical.operations.scenario.operatorFallback} />
 
-          <div className="u-sample pp pp--embark">
+          <div className="u-sample pp pp--embark" lang={bodyLang}>
             <p className="u-sample-label">
               <strong>Interactive example</strong>
-              <span>Sample {vertical.shortLabel.toLowerCase()} departures, not a live account.</span>
+              <span>Sample {vertical.sampleLabel}, not a live account.</span>
             </p>
             <EmbarkQuayCheckInSample key={vertical.slug} scenario={vertical.operations.scenario} />
           </div>
@@ -144,7 +149,7 @@ export default function VerticalLandingPage({ vertical }: { vertical: VerticalCo
       </section>
 
       {/* Band 3: Interactive Direct-Booking Widget + Experience Photo */}
-      <section id="booking-widget" className="u-chapter" aria-labelledby="widget-title">
+      <section lang={bodyLang} id="booking-widget" className="u-chapter" aria-labelledby="widget-title">
         <div className="unified-wrap">
           <div className="u-intro">
             <h2 id="widget-title">{vertical.widget.heading}</h2>
@@ -165,7 +170,7 @@ export default function VerticalLandingPage({ vertical }: { vertical: VerticalCo
       </section>
 
       {/* Band 4: Vertical Pain -> Embark Fix (3 editorial proofs) */}
-      <section id="operations-proof" className="u-chapter" data-tone="surface" aria-labelledby="proofs-title">
+      <section lang={bodyLang} id="operations-proof" className="u-chapter" data-tone="surface" aria-labelledby="proofs-title">
         <div className="unified-wrap">
           <div className="u-intro">
             <h2 id="proofs-title">{vertical.proofs.heading}</h2>
@@ -185,7 +190,7 @@ export default function VerticalLandingPage({ vertical }: { vertical: VerticalCo
       </section>
 
       {/* Band 5: Nordic Payments, Accounting & Invoicing (navy chapter) */}
-      <section id="payments" className="u-chapter" data-ds-scope="brand" data-theme="dark" aria-labelledby="payments-title">
+      <section lang={bodyLang} id="payments" className="u-chapter" data-ds-scope="brand" data-theme="dark" aria-labelledby="payments-title">
         <div className="unified-wrap u-pair u-pair--flip">
           <div className="u-copy">
             <h2 id="payments-title">{vertical.payments.heading}</h2>
@@ -213,7 +218,7 @@ export default function VerticalLandingPage({ vertical }: { vertical: VerticalCo
       </section>
 
       {/* Band 6: Dynamic Growth Channel */}
-      <section id="growth-channel" className="u-chapter" aria-labelledby="growth-title">
+      <section lang={bodyLang} id="growth-channel" className="u-chapter" aria-labelledby="growth-title">
         <div className="unified-wrap">
           <div className="u-intro">
             <h2 id="growth-title">{vertical.growthChannel.heading}</h2>
@@ -241,7 +246,7 @@ export default function VerticalLandingPage({ vertical }: { vertical: VerticalCo
       </section>
 
       {/* Band 7: Relevant Guides + Qualitative Pricing */}
-      <section id="guides-and-pricing" className="u-chapter" data-tone="surface" aria-labelledby="resources-title">
+      <section lang={bodyLang} id="guides-and-pricing" className="u-chapter" data-tone="surface" aria-labelledby="resources-title">
         <div className="unified-wrap">
           <div className="u-intro">
             <h2 id="resources-title">{vertical.resources.heading}</h2>
@@ -265,7 +270,7 @@ export default function VerticalLandingPage({ vertical }: { vertical: VerticalCo
               <h2>{vertical.pricing.heading}</h2>
               <p>{vertical.pricing.summary}</p>
               <div className="u-next">
-                <Link href="/contact/?product=embark" className="interactive-link">Ask for pricing</Link>
+                <a href="#access" className="interactive-link">Ask for pricing in the walkthrough request</a>
                 <EmbarkStartLink
                   templateId={vertical.template}
                   vertical={vertical.slug}

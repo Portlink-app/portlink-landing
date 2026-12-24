@@ -111,7 +111,7 @@ export default function TopicPage({ product, topicId }: { product: AcquisitionPr
           <h2 id="task-title">Try one task.</h2>
           <p>Review the sample record, then see what the action changes and what it leaves for a person to decide.</p>
         </div>
-        <InlineBrandBar placeholder={p.placeholder} label="Preview with your company name" />
+        <InlineBrandBar placeholder={p.placeholder} />
         <TopicTask topicId={topic.id} outcome={topic.outcome} />
       </div>
     </section>

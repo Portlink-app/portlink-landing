@@ -6,12 +6,12 @@
  * colours only; 13px minimum text.
  */
 .bp {
-  --bp-surface: var(--ds-text-1, #14181d);
-  --bp-on: #ffffff;
+  --bp-surface: var(--ds-text-1);
+  --bp-on: var(--landing-on-brand);
   --bp-on-2: rgb(255 255 255 / 0.74);
   --bp-line: rgb(255 255 255 / 0.32);
-  --bp-field: #ffffff;
-  --bp-field-text: #14181d;
+  --bp-field: var(--ds-surface-1);
+  --bp-field-text: var(--ds-text-1);
   --bp-focus: #8cc4ff;
   --bp-danger: #ffb4a8;
   position: relative;
@@ -38,7 +38,7 @@
 }
 .bp summary::-webkit-details-marker { display: none; }
 .bp summary:hover { border-color: currentColor; }
-.bp summary:focus-visible { outline: 2px solid var(--ds-focus, #1d4ed8); outline-offset: 2px; }
+.bp summary:focus-visible { outline: 2px solid var(--ds-focus); outline-offset: 2px; }
 .bp-summary-text { overflow: hidden; text-overflow: ellipsis; }
 .bp-dot { flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--visitor-fill); outline: 1px solid rgb(0 0 0 / 0.16); outline-offset: -1px; }
 /* No colour chosen yet (no html[data-visitor-brand]): an empty round chip, so the tab never pretends a colour is set. */
@@ -82,7 +82,7 @@ html[data-motion="off"] .bp[open] .bp-body { animation: none; }
   font: inherit;
   font-size: 16px; /* 16px stops iOS zooming into the field */
 }
-.bp input[type="text"]::placeholder { color: #5b6472; }
+.bp input[type="text"]::placeholder { color: var(--ds-text-2); }
 .bp input[type="text"]:focus-visible { outline: 2px solid var(--bp-focus); outline-offset: 2px; }
 .bp input[aria-invalid="true"] { outline: 2px solid var(--bp-danger); outline-offset: 2px; }
 .bp-swatches { display: flex; flex-wrap: wrap; gap: 4px; }

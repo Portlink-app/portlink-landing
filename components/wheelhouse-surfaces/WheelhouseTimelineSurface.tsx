@@ -28,7 +28,7 @@ export default function WheelhouseTimelineSurface({
       contextLabel="Timeline"
       pageTitle="Point-scheduled timeline"
       pageSubtitle="Cards sit on their linked port call's target week"
-      statusBadge={<span className="pls-chip pls-chip--neutral">10 Aug to 7 Sep</span>}
+      statusBadge={<span className="pls-chip pls-chip--neutral">24.08 to 27.09</span>}
       compact={compact}
       testId="wheelhouse-timeline-surface"
     >
@@ -57,7 +57,7 @@ export default function WheelhouseTimelineSurface({
               <div
                 key={week}
                 className="wh-tl-head"
-                data-current={week === '17 Aug' ? 'true' : undefined}
+                data-current={week === '31.08' ? 'true' : undefined}
               >
                 {week}
               </div>

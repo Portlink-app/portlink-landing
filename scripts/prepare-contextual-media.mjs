@@ -21,7 +21,7 @@ const SOURCES = [
     kind: 'ots',
     persona: 'Cruise line operations',
     originalFile: 'platform-ops-ots.jpg',
-    alt: 'Modern Space Gray MacBook Pro on a minimalist oak office desk displaying the MS Aster Brisa Bergen port-call readiness record and approved proforma account in Portlink',
+    alt: 'Portlink Platform readiness record for the MS Aster Brisa Bergen call with its approved proforma account, on a laptop screen',
     caption: 'Fleet planner reviewing the 7-step Bergen port-call readiness checklist and approved proforma account.',
     focus: { x: 0.48, y: 0.44 },
     provenance: {
@@ -39,7 +39,7 @@ const SOURCES = [
     kind: 'environment',
     persona: 'Cruise vessel & fjord approach',
     originalFile: 'platform-bridge-env.jpg',
-    alt: 'Cruise ship approaching through a calm Norwegian fjord beneath snow-dusted coastal peaks and overcast maritime skies',
+    alt: 'Cruise ship on a calm Norwegian fjord approach below snow-dusted coastal peaks under an overcast sky',
     caption: 'Cruise vessel on a Norwegian fjord approach where berth timing, pilotage and shore services meet.',
     focus: { x: 0.38, y: 0.6 },
     provenance: {
@@ -56,7 +56,7 @@ const SOURCES = [
     kind: 'ots',
     persona: 'Port agent on the quay',
     originalFile: 'agent-gangway-ots.jpg',
-    alt: 'Close-up of a hand holding a titanium iPhone 16 Pro displaying the signed Portlink On-Board Departure Report with agent and ship master signatures',
+    alt: 'Signed Portlink departure report with port agent and ship master signatures, on a phone held in one hand',
     caption: 'Port agent confirming pilotage, towage and dual gangway signatures alongside before departure.',
     focus: { x: 0.47, y: 0.52 },
     provenance: {
@@ -74,7 +74,7 @@ const SOURCES = [
     kind: 'environment',
     persona: 'Commercial harbour berth',
     originalFile: 'agent-harbour-env.jpg',
-    alt: 'Overhead documentary view of a working commercial harbour quay with berth cranes, service craft and cargo staging beside deep teal water',
+    alt: 'Working commercial harbour quay seen from above, with berth cranes, service craft and cargo staging beside the water',
     caption: 'Working commercial berth where agency requests, mooring schedules and terminal handovers converge.',
     focus: { x: 0.52, y: 0.56 },
     provenance: {
@@ -91,7 +91,7 @@ const SOURCES = [
     kind: 'ots',
     persona: 'Maritime operations coordinator',
     originalFile: 'wheelhouse-desk-ots.jpg',
-    alt: 'Space Gray MacBook Pro on a matte charcoal architectural steel table displaying the dark-mode Portlink Wheelhouse board with linked maritime tasks across lanes',
+    alt: 'Portlink Wheelhouse board in dark mode with linked maritime tasks across lanes, on a laptop screen',
     caption: 'Coordinator sorting berth confirmations, pilotage renewals and agency follow-ups on Wheelhouse.',
     focus: { x: 0.46, y: 0.46 },
     provenance: {
@@ -109,7 +109,7 @@ const SOURCES = [
     kind: 'ots',
     persona: 'Tour operator office',
     originalFile: 'embark-office-ots.jpg',
-    alt: 'Silver MacBook Pro on a sunlit Nordic minimalist studio desk running Embark daily departures, boat capacity and live quay manifests',
+    alt: 'Embark daily departures with boat capacity and live quay manifests, on a laptop screen',
     caption: 'Operations manager balancing daily departures, boat capacity and direct bookings in Embark.',
     focus: { x: 0.5, y: 0.52 },
     provenance: {
@@ -127,7 +127,7 @@ const SOURCES = [
     kind: 'ots',
     persona: 'Guide on the pier',
     originalFile: 'embark-pier-ots.jpg',
-    alt: 'Black Titanium iPhone 16 Pro resting upright on dark Nordic coastal basalt rock displaying the Embark On Tour guest check-in list and tour log for Fjord Cruise',
+    alt: 'Embark On Tour guest check-in list and tour log for a fjord cruise, on a phone standing on coastal rock',
     caption: 'Guide checking guests in on the pier with live seat counts and an on-tour log on mobile.',
     focus: { x: 0.5, y: 0.46 },
     provenance: {

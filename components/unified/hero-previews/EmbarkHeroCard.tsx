@@ -10,15 +10,15 @@ export default function EmbarkHeroCard({ href }: { href: (p: string) => string }
   const active = mode === 'rib'
     ? {
         label: 'Maritime departure · Pier 2',
-        title: '10.00 Fjord RIB Safari',
-        booked: 10,
+        title: '10.00 Icefjord & Fjord RIB Safari',
+        booked: 12,
         capacity: 12,
         checkedIn: 8 + checkedDelta.rib,
         resource: 'RIB Havørn · Marte L.',
       }
     : {
         label: 'Land & shore operator · Dock A',
-        title: '11.00 Floating Sauna Session',
+        title: '11.00 Floating sauna session',
         booked: 6,
         capacity: 8,
         checkedIn: 4 + checkedDelta.sauna,

@@ -45,7 +45,7 @@ const DEMO_BOOKING_SCENARIO: VerticalWidgetScenario = {
   ],
   slots: [
     { id: 's10', time: '10.00', seatsLeft: 8, resourceLabel: 'Coastal Kayaks · Guide Marte L.' },
-    { id: 's13', time: '13.30', seatsLeft: 6, resourceLabel: 'RIB Havørn · Guide Erik S.' },
+    { id: 's13', time: '13.30', seatsLeft: 6, resourceLabel: 'RIB Havørn · Guide Erik V.' },
     { id: 's16', time: '16.00', seatsLeft: 12, resourceLabel: 'MS Fjordsyn · Guide Sindre H.' },
   ],
   addons: [

@@ -90,7 +90,7 @@ function VoyageHead() {
         <span style={{ fontSize: 15, fontWeight: 700, color: 'var(--ds-text-1)' }}>Norwegian Fjords</span>
         <Pill tone="warning">Shorex review · your turn</Pill>
       </div>
-      <Num style={{ color: 'var(--ds-text-2)' }}>6 ports · 19-24 Sep 2026</Num>
+      <Num style={{ color: 'var(--ds-text-2)' }}>6 ports · 19.09 to 24.09.2026</Num>
     </div>
   )
 }

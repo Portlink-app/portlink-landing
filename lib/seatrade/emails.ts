@@ -103,7 +103,7 @@ export function renderE2(lead: LeadEmailInput, when = new Date()) {
       link('Your entries and invitation link', meUrl(lead.id)),
     ] : []),
     paragraph(ROLE_LINES[lead.answers.role] ?? ROLE_LINES.other),
-    paragraph('Reply to arrange a 20-minute walkthrough using one of your port calls.'),
+    paragraph('Reply to arrange a walkthrough using one of your port calls.'),
   ])
 }
 
@@ -129,7 +129,7 @@ export function renderE4(lead: LeadEmailInput) {
     section('How a pilot works'),
     paragraph('You work directly with us to decide what to test. We agree commercial terms before work starts.'),
     paragraph('We help your team get set up and bring in your existing data.'),
-    ctaButton(PILOT_URL, 'Request a demo'),
+    ctaButton(PILOT_URL, 'Request a walkthrough'),
     paragraph('You can also reply to this email. We’ll get back to you within 48 hours.'),
   ])
 }

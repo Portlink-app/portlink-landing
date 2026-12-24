@@ -29,26 +29,26 @@ export const VERTICAL_CLUSTERS = [
 export type VerticalClusterId = (typeof VERTICAL_CLUSTERS)[number]['id']
 
 export const APPROVED_VERTICAL_CATALOG = [
-  { slug: 'rib-boat-tours', name: 'RIB & Speedboat Safaris', cluster: 'maritime', template: 'basecamp' },
-  { slug: 'boat-sightseeing', name: 'Fjord & Sightseeing Boat Cruises', cluster: 'maritime', template: 'atlas' },
-  { slug: 'whale-watching', name: 'Whale Watching & Marine Wildlife', cluster: 'maritime', template: 'basecamp' },
-  { slug: 'kayak-tours', name: 'Sea Kayaking & Canoe Tours', cluster: 'maritime', template: 'basecamp' },
-  { slug: 'fishing-charters', name: 'Fishing Charters & Sea Angling', cluster: 'maritime', template: 'basecamp' },
-  { slug: 'sailing-charters', name: 'Sailing Charters & Yacht Tours', cluster: 'maritime', template: 'lumen' },
-  { slug: 'floating-saunas', name: 'Floating Saunas & Wellness', cluster: 'maritime', template: 'lumen' },
-  { slug: 'northern-lights-tours', name: 'Northern Lights & Aurora Chasing', cluster: 'arctic', template: 'terminal' },
-  { slug: 'dog-sledding', name: 'Dog Sledding & Husky Safaris', cluster: 'arctic', template: 'basecamp' },
-  { slug: 'snowmobile-tours', name: 'Snowmobile & Arctic Expeditions', cluster: 'arctic', template: 'basecamp' },
-  { slug: 'glacier-hiking-tours', name: 'Guided Hiking & Glacier Walks', cluster: 'arctic', template: 'basecamp' },
-  { slug: 'rafting-tours', name: 'Rafting, Canyoning & River Trips', cluster: 'arctic', template: 'basecamp' },
-  { slug: 'ski-touring', name: 'Ski Guiding & Backcountry Tours', cluster: 'arctic', template: 'lumen' },
-  { slug: 'walking-tours', name: 'Guided Walking & Heritage Tours', cluster: 'city-land', template: 'atlas' },
-  { slug: 'food-tours', name: 'Food, Drink & Tasting Tours', cluster: 'city-land', template: 'mercado' },
-  { slug: 'bike-tours', name: 'E-Bike & Guided Cycling Tours', cluster: 'city-land', template: 'terminal' },
-  { slug: 'bus-day-tours', name: 'Bus, Coach & Day-Trip Operators', cluster: 'city-land', template: 'atlas' },
-  { slug: 'wildlife-photography-tours', name: 'Wildlife & Photography Safaris', cluster: 'city-land', template: 'atlas' },
-  { slug: 'brewery-winery-tours', name: 'Winery, Brewery & Distillery Tours', cluster: 'experiences', template: 'mercado' },
-  { slug: 'zipline-adventure-parks', name: 'Adventure Parks, Zipline & Via Ferrata', cluster: 'experiences', template: 'terminal' },
+  { slug: 'rib-boat-tours', name: 'RIB and speedboat safaris', cluster: 'maritime', template: 'basecamp' },
+  { slug: 'boat-sightseeing', name: 'Fjord and sightseeing boat cruises', cluster: 'maritime', template: 'atlas' },
+  { slug: 'whale-watching', name: 'Whale watching and marine wildlife', cluster: 'maritime', template: 'basecamp' },
+  { slug: 'kayak-tours', name: 'Sea kayaking and canoe tours', cluster: 'maritime', template: 'basecamp' },
+  { slug: 'fishing-charters', name: 'Fishing charters and sea angling', cluster: 'maritime', template: 'basecamp' },
+  { slug: 'sailing-charters', name: 'Sailing charters and yacht tours', cluster: 'maritime', template: 'lumen' },
+  { slug: 'floating-saunas', name: 'Floating saunas and wellness', cluster: 'maritime', template: 'lumen' },
+  { slug: 'northern-lights-tours', name: 'Northern lights and aurora chasing', cluster: 'arctic', template: 'terminal' },
+  { slug: 'dog-sledding', name: 'Dog sledding and husky safaris', cluster: 'arctic', template: 'basecamp' },
+  { slug: 'snowmobile-tours', name: 'Snowmobile and Arctic expeditions', cluster: 'arctic', template: 'basecamp' },
+  { slug: 'glacier-hiking-tours', name: 'Guided hiking and glacier walks', cluster: 'arctic', template: 'basecamp' },
+  { slug: 'rafting-tours', name: 'Rafting, canyoning and river trips', cluster: 'arctic', template: 'basecamp' },
+  { slug: 'ski-touring', name: 'Ski guiding and backcountry tours', cluster: 'arctic', template: 'lumen' },
+  { slug: 'walking-tours', name: 'Guided walking and heritage tours', cluster: 'city-land', template: 'atlas' },
+  { slug: 'food-tours', name: 'Food, drink and tasting tours', cluster: 'city-land', template: 'mercado' },
+  { slug: 'bike-tours', name: 'E-bike and guided cycling tours', cluster: 'city-land', template: 'terminal' },
+  { slug: 'bus-day-tours', name: 'Bus, coach and day trips', cluster: 'city-land', template: 'atlas' },
+  { slug: 'wildlife-photography-tours', name: 'Wildlife and photography safaris', cluster: 'city-land', template: 'atlas' },
+  { slug: 'brewery-winery-tours', name: 'Winery, brewery and distillery tours', cluster: 'experiences', template: 'mercado' },
+  { slug: 'zipline-adventure-parks', name: 'Adventure parks, zipline and via ferrata', cluster: 'experiences', template: 'terminal' },
 ] as const satisfies readonly {
   slug: string
   name: string
@@ -229,6 +229,8 @@ export interface VerticalConfig {
   slug: ApprovedVerticalSlug
   name: string
   shortLabel: string
+  /** Lower-case noun phrase for the operations sample caption: "Sample {sampleLabel}, not a live account." Keeps RIB and proper nouns as written. */
+  sampleLabel: string
   cluster: VerticalClusterId
   template: EmbarkTemplateId
   seo: {

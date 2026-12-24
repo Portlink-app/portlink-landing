@@ -23,11 +23,11 @@ type CertRow = {
 }
 
 const certs: CertRow[] = [
-  { name: 'P&I Certificate of Entry',                 vessel: 'Nordvik Aurora',  issuer: 'Gard P&I',     expires: '15 Sep 2026', status: 'Expired 4d ago', tone: 'danger',  isPandI: true },
-  { name: 'Safety Management Certificate (SMC)',      vessel: 'Nordvik Aurora',  issuer: 'DNV',          expires: '07 Oct 2026', status: 'Expires in 18d', tone: 'warning' },
-  { name: 'International Ship Security Cert (ISSC)',  vessel: 'Nordvik Polaris', issuer: 'DNV',          expires: '14 Mar 2027', status: 'Valid',          tone: 'success' },
-  { name: 'Passenger Ship Safety Cert (PSSC)',        vessel: 'Nordvik Aurora',  issuer: 'NMA',          expires: '19 May 2027', status: 'Valid',          tone: 'success' },
-  { name: 'IOPP Certificate (MARPOL Annex I)',        vessel: 'Nordvik Aurora',  issuer: 'DNV',          expires: '12 Aug 2026', status: 'Replaced',       tone: 'neutral' },
+  { name: 'P&I Certificate of Entry',                 vessel: 'Nordvik Aurora',  issuer: 'Gard P&I',     expires: '15.09.2026', status: 'Expired 4d ago', tone: 'danger',  isPandI: true },
+  { name: 'Safety Management Certificate (SMC)',      vessel: 'Nordvik Aurora',  issuer: 'DNV',          expires: '07.10.2026', status: 'Expires in 18d', tone: 'warning' },
+  { name: 'International Ship Security Cert (ISSC)',  vessel: 'Nordvik Polaris', issuer: 'DNV',          expires: '14.03.2027', status: 'Valid',          tone: 'success' },
+  { name: 'Passenger Ship Safety Cert (PSSC)',        vessel: 'Nordvik Aurora',  issuer: 'NMA',          expires: '19.05.2027', status: 'Valid',          tone: 'success' },
+  { name: 'IOPP Certificate (MARPOL Annex I)',        vessel: 'Nordvik Aurora',  issuer: 'DNV',          expires: '12.08.2026', status: 'Replaced',       tone: 'neutral' },
 ]
 
 const counts = [

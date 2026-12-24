@@ -35,7 +35,9 @@
   color: var(--ds-text-1);
 }
 
-/* Paired index editorial hero (12-column split: copy 1-7, visual pair 8-12) */
+/* Paired index editorial hero (12-column split: copy and sample card 1-7, photo 8-12). The sample
+   card sits under the copy, not under the photo, so neither column ends 550px before the other
+   (measured live 23.12.2026). */
 [data-unified] .doc-index-hero {
   row-gap: var(--pl-space-7);
   align-items: start;
@@ -70,6 +72,13 @@
 
   [data-unified] .doc-index-visual {
     grid-column: 8 / -1;
+    grid-row: 1 / span 2;
+  }
+
+  [data-unified] .doc-index-surface {
+    grid-column: 1 / span 7;
+    grid-row: 2;
+    max-width: 34rem; /* keeps the compact sample in its one-column form, as wide as the photo column */
   }
 }
 
@@ -449,6 +458,9 @@
   font-size: var(--type-small);
   color: var(--ds-text-2);
 }
+
+/* The published date never orphans its year on a 390px card. */
+[data-unified] .doc-guide-date { white-space: nowrap; }
 
 [data-unified] .doc-guide-meta {
   margin-top: auto;

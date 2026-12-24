@@ -27,12 +27,12 @@ type Call = {
 }
 
 const calls: Call[] = [
-  { vessel: 'Nordvik Aurora',  line: 'Nordvik Line',    port: 'Oslo',      eta: '19 Sep 08:00', berth: 'Confirmed',     berthTone: 'success', readiness: '5/5', status: 'In port',   statusTone: 'success', agent: 'Havnegata Agency' },
-  { vessel: 'Saltvik Serena',  line: 'Saltvik Cruises', port: 'Arendal',   eta: '20 Sep 08:00', berth: 'Confirmed',     berthTone: 'success', readiness: '5/5', status: 'Confirmed', statusTone: 'primary', agent: 'Sørlandet Shipping' },
-  { vessel: 'Fjordway Maris',  line: 'Fjordway',        port: 'Bergen',    eta: '21 Sep 12:00', berth: 'Tentative',     berthTone: 'warning', readiness: '4/5', status: 'Confirmed', statusTone: 'primary', agent: 'Vestkyst Agency' },
-  { vessel: 'Nordvik Polaris', line: 'Nordvik Line',    port: 'Ålesund',   eta: '22 Sep 07:30', berth: 'Confirmed',     berthTone: 'success', readiness: '4/5', status: 'Confirmed', statusTone: 'primary', agent: 'Nordvest Agency' },
-  { vessel: 'Saltvik Vela',    line: 'Saltvik Cruises', port: 'Trondheim', eta: '23 Sep 09:00', berth: 'Requested',     berthTone: 'warning', readiness: '2/5', status: 'Confirmed', statusTone: 'primary', agent: 'Needs agent' },
-  { vessel: 'Fjordway Lyra',   line: 'Fjordway',        port: 'Stavanger', eta: '24 Sep 06:45', berth: 'Not requested', berthTone: 'neutral', readiness: '1/5', status: 'Planned',   statusTone: 'neutral', agent: 'Rogaland Port Services' },
+  { vessel: 'Nordvik Aurora',  line: 'Nordvik Line',    port: 'Oslo',      eta: '19.09 kl. 08.00', berth: 'Confirmed',     berthTone: 'success', readiness: '5/5', status: 'In port',   statusTone: 'success', agent: 'Havnegata Agency' },
+  { vessel: 'Saltvik Serena',  line: 'Saltvik Cruises', port: 'Arendal',   eta: '20.09 kl. 08.00', berth: 'Confirmed',     berthTone: 'success', readiness: '5/5', status: 'Confirmed', statusTone: 'primary', agent: 'Sørlandet Shipping' },
+  { vessel: 'Fjordway Maris',  line: 'Fjordway',        port: 'Bergen',    eta: '21.09 kl. 12.00', berth: 'Tentative',     berthTone: 'warning', readiness: '4/5', status: 'Confirmed', statusTone: 'primary', agent: 'Vestkyst Agency' },
+  { vessel: 'Nordvik Polaris', line: 'Nordvik Line',    port: 'Ålesund',   eta: '22.09 kl. 07.30', berth: 'Confirmed',     berthTone: 'success', readiness: '4/5', status: 'Confirmed', statusTone: 'primary', agent: 'Nordvest Agency' },
+  { vessel: 'Saltvik Polaris',    line: 'Saltvik Cruises', port: 'Trondheim', eta: '23.09 kl. 09.00', berth: 'Requested',     berthTone: 'warning', readiness: '2/5', status: 'Confirmed', statusTone: 'primary', agent: 'Needs agent' },
+  { vessel: 'Fjordway Lyra',   line: 'Fjordway',        port: 'Stavanger', eta: '24.09 kl. 06.45', berth: 'Not requested', berthTone: 'neutral', readiness: '1/5', status: 'Planned',   statusTone: 'neutral', agent: 'Rogaland Port Services' },
 ]
 
 const filters = [

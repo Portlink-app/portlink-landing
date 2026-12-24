@@ -3,12 +3,13 @@ import type { VerticalConfig } from '../types'
 export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
   {
     slug: 'northern-lights-tours',
-    name: 'Northern Lights & Aurora Chasing',
+    name: 'Northern lights and aurora chasing',
     shortLabel: 'Northern Lights',
+    sampleLabel: 'northern lights departures',
     cluster: 'arctic',
     template: 'terminal',
     seo: {
-      title: 'Booking Software for Northern Lights & Aurora Tours · Embark',
+      title: 'Booking software for northern lights tours · Embark',
       description:
         'Run aurora chasing departures, minibus seat locks, guide mobile check-in, hotel pickup notes, Vipps or Stripe checkout and winter cruise shorex in Embark.',
       keywords: [
@@ -22,7 +23,7 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
       h1: 'Booking software for aurora tours.',
       lead: 'Lock 16-seat expedition vans, capture hotel pickup notes at checkout and keep winter guides aligned on one mobile manifest.',
       primaryCtaLabel: 'Start with Embark',
-      secondaryCtaLabel: 'Try the live board',
+      secondaryCtaLabel: 'Try the sample board',
       photoKey: 'northern-lights-tours-hero',
       surface: {
         product: 'embark',
@@ -38,10 +39,10 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
         },
         listTitle: 'Live evening departures',
         rows: [
-          { lead: '18:00 Aurora Basecamp & Campfire', sub: 'Van 1 Sprinter · 16 of 16 aboard', status: 'Departed', tone: 'ok' },
-          { lead: '18:30 Small-Group Aurora Chase', sub: 'Van 2 Sprinter · 10 of 14 boarded', status: 'Boarding', tone: 'warn' },
-          { lead: '19:30 Private Photographer Chase', sub: 'Defender 110 · 6 of 6 private', status: 'Locked', tone: 'ok' },
-          { lead: '20:00 Late Clear-Sky Express', sub: 'Van 3 Sprinter · 6 of 14 booked', status: '8 open', tone: 'info' },
+          { lead: '18.00 Aurora Basecamp & Campfire', sub: 'Van 1 Sprinter · 16 of 16 aboard', status: 'Departed', tone: 'ok' },
+          { lead: '18.30 Small-Group Aurora Chase', sub: 'Van 2 Sprinter · 10 of 14 boarded', status: 'Boarding', tone: 'warn' },
+          { lead: '19.30 Private Photographer Chase', sub: 'Defender 110 · 6 of 6 private', status: 'Locked', tone: 'ok' },
+          { lead: '20.00 Late Clear-Sky Express', sub: 'Van 3 Sprinter · 6 of 14 booked', status: '8 open', tone: 'info' },
         ],
       },
     },
@@ -58,17 +59,17 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
         allocationControlLabel: '3. Incoming Portlink winter cruise DMC request',
         allocationOffLabel: 'Accept Arctic Shorex aurora group (+14 guests, 2nd van)',
         allocationOnLabel: 'Accepted: Arctic Shorex (+14 guests on Dual Van 28)',
-        dateTimeLabel: '19.11.2026 18:30',
+        dateTimeLabel: '19.11.2026 kl. 18.30',
         departureTitle: '18.30 Small-Group Northern Lights Chase',
         phoneShortTitle: '18.30 Aurora Chase',
-        phoneTimeLabel: '18:15 · Prostneset bay',
+        phoneTimeLabel: 'kl. 18.15 · Prostneset bay',
         boardingMeterLabel: 'Departure boarding',
         unitLabelPlural: 'guests',
         resourceKpiLabel: 'Assigned Van',
         guideKpiLabel: 'Lead Guide',
         checkedInBadgeLabel: 'Aboard',
         allCheckedLabel: 'All Aboard · Roll Out',
-        phoneAllCheckedLabel: '100% Aboard · Ready to Roll',
+        phoneAllCheckedLabel: '100 % Aboard · Ready to Roll',
         footerNote: 'Guide check-ins update van headcount and hotel drop-off notes in real time.',
         resources: {
           primary: {
@@ -150,7 +151,7 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
     },
     widget: {
       heading: 'Sell tonight’s last seats fast.',
-      lead: 'Publish crisp live seat counts on the Terminal storefront so guests checking the aurora forecast at 16.00 can book and pay in under a minute.',
+      lead: 'Publish live seat counts on an Embark website template (website option) so guests checking the aurora forecast at kl. 16.00 can book and pay from their phone.',
       photoKey: 'northern-lights-tours-experience',
       scenario: {
         operatorFallback: 'Ishav Aurora Expeditions',
@@ -167,14 +168,14 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
         defaultGuests: 2,
         maxGuests: 14,
         dates: [
-          { id: 'thu', label: 'Thu 19.11', iso: '2026-11-19' },
           { id: 'fri', label: 'Fri 20.11', iso: '2026-11-20' },
           { id: 'sat', label: 'Sat 21.11', iso: '2026-11-21' },
+          { id: 'sun', label: 'Sun 22.11', iso: '2026-11-22' },
         ],
         slots: [
-          { id: 's1800', time: '18:00', seatsLeft: 3, resourceLabel: 'Van 1 Basecamp' },
-          { id: 's1830', time: '18:30', seatsLeft: 4, resourceLabel: 'Van 2 Chase' },
-          { id: 's2000', time: '20:00', seatsLeft: 8, resourceLabel: 'Van 3 Express' },
+          { id: 's1800', time: '18.00', seatsLeft: 3, resourceLabel: 'Van 1 Basecamp' },
+          { id: 's1830', time: '18.30', seatsLeft: 4, resourceLabel: 'Van 2 Chase' },
+          { id: 's2000', time: '20.00', seatsLeft: 8, resourceLabel: 'Van 3 Express' },
         ],
         addons: [
           { id: 'thermal-boots', label: 'Arctic Sorel winter boots & suit', price: 220, perGuest: true },
@@ -189,8 +190,8 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
       items: [
         {
           title: 'Capture last-minute clear-sky rush.',
-          pain: 'When cloud cover breaks at 16.00, manual messaging and slow forms lose direct bookings to high-fee marketplaces.',
-          fix: 'Sell straight from your site with live atomic seat locks so the final two van seats never double-book during a surge.',
+          pain: 'When cloud cover breaks at kl. 16.00, manual messaging and slow forms lose direct bookings to high-fee marketplaces.',
+          fix: 'Sell straight from your site with seat locks at checkout, so the final two van seats are not sold twice during a surge.',
         },
         {
           title: 'Hotel pickups and suit sizes upfront.',
@@ -199,7 +200,7 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
         },
         {
           title: 'Shift blizzard nights without chaos.',
-          pain: 'Severe Arctic storms require moving guests to the next clear night or refunding cleanly before midnight.',
+          pain: 'Severe Arctic storms require moving guests to the next clear night or refunding before midnight.',
           fix: 'Rebook an entire van to tomorrow’s slot or trigger Stripe and Vipps refunds right from the departure sheet.',
         },
       ],
@@ -237,8 +238,8 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
         sideATitle: 'Arctic Shorex DMC · Tromsø Evening Call',
         sideASubtitle: 'Side A · Shorex DMC in Portlink',
         arrivalLabel: 'Vessel & Berth Arrival',
-        arrivalSub: 'MS Havila Capella (IMO 9865825) · Prostneset',
-        arrivalTime: '19.11.2026 14:30',
+        arrivalSub: 'MS Aster Brisa · Prostneset',
+        arrivalTime: '19.11.2026 kl. 14.30',
         excursions: [
           { title: '18.30 Small-Group Aurora Chase', sub: 'Sprinter #3 + Linnea H.', seats: '14 seats' },
           { title: '18.00 Aurora Basecamp & Campfire', sub: 'Sprinter #1 + Marius E.', seats: '14 seats' },
@@ -264,12 +265,12 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
     },
     pricing: {
       showPublicPrices: false,
-      heading: 'Built for winter peak margins.',
-      summary: 'Keep direct aurora bookings on your own website without marketplace commissions or guest booking surcharges.',
+      heading: 'Pricing for winter aurora fleets.',
+      summary: 'Season pricing depends on your annual booking volume, the number of vans, guides and tour products you run, and whether you connect cruise-trade allocations. Ask for a quote in the walkthrough request.',
       highlights: [
-        'No guest booking surcharges at checkout',
-        'Direct payouts to your Stripe and Vipps accounts once configured',
-        'Unlimited drivers, guides and reception partner logins',
+        'Direct payouts to your own Stripe and Vipps accounts once configured',
+        'Van capacity, pickup notes and driver manifests on one board',
+        'Cruise-trade allocations and public departures on one board',
       ],
     },
     walkthrough: {
@@ -279,12 +280,13 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
   },
   {
     slug: 'dog-sledding',
-    name: 'Dog Sledding & Husky Safaris',
+    name: 'Dog sledding and husky safaris',
     shortLabel: 'Dog Sledding',
+    sampleLabel: 'dog sledding departures',
     cluster: 'arctic',
     template: 'basecamp',
     seo: {
-      title: 'Booking Software for Dog Sledding & Husky Safaris · Embark',
+      title: 'Booking software for dog sledding and husky safaris · Embark',
       description:
         'Match sled teams, musher ratios, transfer pickups, direct Vipps or Stripe checkout and winter cruise shorex for husky kennels in Embark.',
       keywords: [
@@ -298,7 +300,7 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
       h1: 'Booking software for dog sledding.',
       lead: 'Cap every run to your sled teams, coordinate city shuttle pickups and check bundled-up guests in at the kennel.',
       primaryCtaLabel: 'Start with Embark',
-      secondaryCtaLabel: 'Try the live board',
+      secondaryCtaLabel: 'Try the sample board',
       photoKey: 'dog-sledding-hero',
       surface: {
         product: 'embark',
@@ -314,10 +316,10 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
         },
         listTitle: 'Live kennel schedule',
         rows: [
-          { lead: '09:00 Early Morning Self-Drive Sled', sub: '6 Sleds · 12 of 12 on trail', status: 'On trail', tone: 'ok' },
-          { lead: '10:00 Pine Forest Husky Safari', sub: '8 Sleds · 12 of 16 checked in', status: 'Check-in', tone: 'warn' },
-          { lead: '13:00 Afternoon Twilight Musher Run', sub: '8 Sleds · 14 of 16 booked', status: '2 open', tone: 'info' },
-          { lead: '17:30 Headlamp Aurora Dog Sledding', sub: '6 Sleds · 12 of 12 booked', status: 'Full', tone: 'ok' },
+          { lead: '09.00 Early Morning Self-Drive Sled', sub: '6 Sleds · 12 of 12 on trail', status: 'On trail', tone: 'ok' },
+          { lead: '10.00 Pine Forest Husky Safari', sub: '8 Sleds · 12 of 16 checked in', status: 'Check-in', tone: 'warn' },
+          { lead: '13.00 Afternoon Twilight Musher Run', sub: '8 Sleds · 14 of 16 booked', status: '2 open', tone: 'info' },
+          { lead: '17.30 Headlamp Aurora Dog Sledding', sub: '6 Sleds · 12 of 12 booked', status: 'Full', tone: 'ok' },
         ],
       },
     },
@@ -334,17 +336,17 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
         allocationControlLabel: '3. Incoming Portlink winter cruise DMC request',
         allocationOffLabel: 'Accept Finnmark Shorex group (+12 guests, 6 extra sleds)',
         allocationOnLabel: 'Accepted: Finnmark Shorex (+12 guests on 14 Sleds / 28 pax)',
-        dateTimeLabel: '20.11.2026 10:00',
+        dateTimeLabel: '20.11.2026 kl. 10.00',
         departureTitle: '10.00 Pine Forest Self-Drive Husky Safari',
         phoneShortTitle: '10.00 Husky Safari',
-        phoneTimeLabel: '09:42 · Kennel lavvu',
+        phoneTimeLabel: 'kl. 09.42 · Kennel lavvu',
         boardingMeterLabel: 'Kennel check-in',
         unitLabelPlural: 'guests',
         resourceKpiLabel: 'Assigned Sleds',
         guideKpiLabel: 'Lead Musher',
         checkedInBadgeLabel: 'Checked in',
         allCheckedLabel: 'All Suited · Ready on Line',
-        phoneAllCheckedLabel: '100% Checked In · Ready on Trail',
+        phoneAllCheckedLabel: '100 % Checked In · Ready on Trail',
         footerNote: 'Kennel check-ins sync with your shuttle driver list and thermal suit room.',
         resources: {
           primary: {
@@ -426,7 +428,7 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
     },
     widget: {
       heading: 'Sell self-drive and guided sleds.',
-      lead: 'Show exact open sled spots on the Basecamp template with transfer shuttle, private sled and lavvu lunch upgrades built in.',
+      lead: 'Show exact open sled spots on an Embark website template (website option) with transfer shuttle, private sled and lavvu lunch upgrades built in.',
       photoKey: 'dog-sledding-experience',
       scenario: {
         operatorFallback: 'Alta Valley Huskies',
@@ -443,14 +445,14 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
         defaultGuests: 2,
         maxGuests: 16,
         dates: [
-          { id: 'fri', label: 'Fri 20.11', iso: '2026-11-20' },
           { id: 'sat', label: 'Sat 21.11', iso: '2026-11-21' },
           { id: 'sun', label: 'Sun 22.11', iso: '2026-11-22' },
+          { id: 'mon', label: 'Mon 23.11', iso: '2026-11-23' },
         ],
         slots: [
-          { id: 's0900', time: '09:00', seatsLeft: 4, resourceLabel: 'Morning A-Line' },
-          { id: 's1000', time: '10:00', seatsLeft: 6, resourceLabel: 'Forest Run' },
-          { id: 's1730', time: '17:30', seatsLeft: 4, resourceLabel: 'Headlamp Run' },
+          { id: 's0900', time: '09.00', seatsLeft: 4, resourceLabel: 'Morning A-Line' },
+          { id: 's1000', time: '10.00', seatsLeft: 6, resourceLabel: 'Forest Run' },
+          { id: 's1730', time: '17.30', seatsLeft: 4, resourceLabel: 'Headlamp Run' },
         ],
         addons: [
           { id: 'solo-sled', label: 'Drive your own solo sled upgrade', price: 690, perGuest: true },
@@ -466,7 +468,7 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
         {
           title: 'Strict sled-team capacity locks.',
           pain: 'An unexpected extra couple on a full 8-sled run forces handlers to scramble spare dogs or split families apart.',
-          fix: 'Bind departures to exact sled capacity so checkout locks seats atomically and protects kennel rest schedules.',
+          fix: 'Bind departures to exact sled capacity so checkout locks seats as soon as it starts and protects kennel rest schedules.',
         },
         {
           title: 'Shuttle pickups and notes in one list.',
@@ -513,8 +515,8 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
         sideATitle: 'Finnmark Shorex DMC · Alta Call',
         sideASubtitle: 'Side A · Shorex DMC in Portlink',
         arrivalLabel: 'Vessel & Berth Arrival',
-        arrivalSub: 'MS Otto Sverdrup (IMO 9231951) · Alta Quay',
-        arrivalTime: '20.11.2026 08:00',
+        arrivalSub: 'MS Aster Brisa · Alta Quay',
+        arrivalTime: '20.11.2026 kl. 08.00',
         excursions: [
           { title: '10.00 Pine Forest Husky Safari', sub: '6 Sleds + Sander K.', seats: '12 guests' },
           { title: '13.00 Twilight Musher Run', sub: '6 Sleds + Astrid M.', seats: '12 guests' },
@@ -541,11 +543,11 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
     pricing: {
       showPublicPrices: false,
       heading: 'Pricing built for winter kennels.',
-      summary: 'No per-ticket booking fees eating into winter operating costs. Tell us how many sled runs you operate each week.',
+      summary: 'Season pricing depends on your annual booking volume, the number of sleds and weekly runs you operate, and whether you connect cruise-trade allocations. Ask for a quote in the walkthrough request.',
       highlights: [
-        'Zero guest checkout surcharges on direct web sales',
         'Direct payouts to your own Stripe and Vipps accounts once configured',
-        'Seasonal departure generator and QR check-in included',
+        'Seasonal departure generator and QR check-in at the kennel',
+        'Cruise-trade allocations and public runs on one board',
       ],
     },
     walkthrough: {
@@ -555,12 +557,13 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
   },
   {
     slug: 'snowmobile-tours',
-    name: 'Snowmobile & Arctic Expeditions',
+    name: 'Snowmobile and Arctic expeditions',
     shortLabel: 'Snowmobile Tours',
+    sampleLabel: 'snowmobile departures',
     cluster: 'arctic',
     template: 'basecamp',
     seo: {
-      title: 'Booking Software for Snowmobile & Arctic Expeditions · Embark',
+      title: 'Booking software for snowmobile safaris · Embark',
       description:
         'Manage twin-rider and single-rider snowmobile fleets, guide ratios, winter gear add-ons, Vipps or Stripe checkout and cruise shorex in Embark.',
       keywords: [
@@ -572,9 +575,9 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
     },
     hero: {
       h1: 'Booking software for snowmobile tours.',
-      lead: 'Track shared and solo sleds on one fleet board, assign licensed guides and check riders in cleanly before trail briefing.',
+      lead: 'Track shared and solo sleds on one fleet board, assign licensed guides and check riders in before trail briefing.',
       primaryCtaLabel: 'Start with Embark',
-      secondaryCtaLabel: 'Try the live board',
+      secondaryCtaLabel: 'Try the sample board',
       photoKey: 'snowmobile-tours-hero',
       surface: {
         product: 'embark',
@@ -590,9 +593,9 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
         },
         listTitle: 'Live fleet schedule',
         rows: [
-          { lead: '09:00 Polar Horizon Half-Day', sub: '6 Sleds · 12 of 12 on plateau', status: 'On trail', tone: 'ok' },
-          { lead: '10:30 Finnmark Plateau Safari', sub: '6 Sleds · 8 of 12 checked in', status: 'Check-in', tone: 'warn' },
-          { lead: '14:00 Twilight Ridge Expedition', sub: '6 Sleds · 10 of 12 booked', status: '2 open', tone: 'info' },
+          { lead: '09.00 Polar Horizon Half-Day', sub: '6 Sleds · 12 of 12 on plateau', status: 'On trail', tone: 'ok' },
+          { lead: '10.30 Finnmark Plateau Safari', sub: '6 Sleds · 8 of 12 checked in', status: 'Check-in', tone: 'warn' },
+          { lead: '14.00 Twilight Ridge Expedition', sub: '6 Sleds · 10 of 12 booked', status: '2 open', tone: 'info' },
         ],
       },
     },
@@ -609,17 +612,17 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
         allocationControlLabel: '3. Incoming Portlink winter cruise DMC request',
         allocationOffLabel: 'Accept Arctic Shorex convoy (+12 riders, 6 extra sleds)',
         allocationOnLabel: 'Accepted: Arctic Shorex (+12 riders on 12-Sled Convoy)',
-        dateTimeLabel: '21.11.2026 10:30',
+        dateTimeLabel: '21.11.2026 kl. 10.30',
         departureTitle: '10.30 Finnmark Plateau Snowmobile Safari',
         phoneShortTitle: '10.30 Plateau Run',
-        phoneTimeLabel: '10:12 · Depot gear room',
+        phoneTimeLabel: 'kl. 10.12 · Depot gear room',
         boardingMeterLabel: 'Depot check-in',
         unitLabelPlural: 'riders',
         resourceKpiLabel: 'Assigned Fleet',
         guideKpiLabel: 'Trail Guide',
         checkedInBadgeLabel: 'Checked in',
         allCheckedLabel: 'All Geared · Start Engines',
-        phoneAllCheckedLabel: '100% Geared · Ready to Ride',
+        phoneAllCheckedLabel: '100 % Geared · Ready to Ride',
         footerNote: 'Depot check-ins verify driver notes and solo-sled counts for your trail lead.',
         resources: {
           primary: {
@@ -700,8 +703,8 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
       },
     },
     widget: {
-      heading: 'Sell shared and solo sleds cleanly.',
-      lead: 'Let riders choose shared or solo-driver options right inside the Basecamp widget with transparent NOK totals and instant confirmation.',
+      heading: 'Sell shared and solo sleds online.',
+      lead: 'Let riders choose shared or solo-driver options inside the booking widget, with the total in kr shown before payment.',
       photoKey: 'snowmobile-tours-experience',
       scenario: {
         operatorFallback: 'Vidda Snowmobile AS',
@@ -718,14 +721,14 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
         defaultGuests: 2,
         maxGuests: 12,
         dates: [
-          { id: 'sat', label: 'Sat 21.11', iso: '2026-11-21' },
           { id: 'sun', label: 'Sun 22.11', iso: '2026-11-22' },
           { id: 'mon', label: 'Mon 23.11', iso: '2026-11-23' },
+          { id: 'tue', label: 'Tue 24.11', iso: '2026-11-24' },
         ],
         slots: [
-          { id: 's0900', time: '09:00', seatsLeft: 4, resourceLabel: 'Morning Convoy' },
-          { id: 's1030', time: '10:30', seatsLeft: 4, resourceLabel: 'Plateau Convoy' },
-          { id: 's1400', time: '14:00', seatsLeft: 6, resourceLabel: 'Twilight Convoy' },
+          { id: 's0900', time: '09.00', seatsLeft: 4, resourceLabel: 'Morning Convoy' },
+          { id: 's1030', time: '10.30', seatsLeft: 4, resourceLabel: 'Plateau Convoy' },
+          { id: 's1400', time: '14.00', seatsLeft: 6, resourceLabel: 'Twilight Convoy' },
         ],
         addons: [
           { id: 'solo-machine', label: 'Single-rider own snowmobile upgrade', price: 900, perGuest: true },
@@ -741,10 +744,10 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
         {
           title: 'Zero double-booked machines.',
           pain: 'When three solo drivers book the same slot as four couples, you suddenly run two snowmobiles short at the trailhead.',
-          fix: 'Tie departures to real machine inventory and lock capacity atomically as soon as checkout begins.',
+          fix: 'Tie departures to real machine inventory and lock capacity as soon as checkout begins.',
         },
         {
-          title: 'Handle whiteout delays cleanly.',
+          title: 'Handle whiteout delays.',
           pain: 'Mountain plateau wind gusts close trails fast, forcing hours of phone calls to move bookings to the afternoon.',
           fix: 'Reschedule the whole convoy or trigger Stripe and Vipps refunds straight from the departure record.',
         },
@@ -788,8 +791,8 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
         sideATitle: 'Arctic Shorex DMC · Honningsvåg Call',
         sideASubtitle: 'Side A · Shorex DMC in Portlink',
         arrivalLabel: 'Vessel & Berth Arrival',
-        arrivalSub: 'MS Trollfjord (IMO 9233258) · Pier 2',
-        arrivalTime: '21.11.2026 08:30',
+        arrivalSub: 'MS Aster Brisa · Pier 2',
+        arrivalTime: '21.11.2026 kl. 08.30',
         excursions: [
           { title: '10.30 Finnmark Plateau Safari', sub: '6 Sleds + Mikkel S.', seats: '12 riders' },
           { title: '14.00 Twilight Ridge Expedition', sub: '6 Sleds + Tine S.', seats: '12 riders' },
@@ -816,11 +819,11 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
     pricing: {
       showPublicPrices: false,
       heading: 'Pricing built for winter fleets.',
-      summary: 'Keep full fuel and maintenance margins with zero per-ticket guest fees. Tell us how many machines you run.',
+      summary: 'Season pricing depends on your annual booking volume, the number of machines and daily convoys you run, and whether you connect cruise-trade allocations. Ask for a quote in the walkthrough request.',
       highlights: [
-        'No guest checkout surcharges on high-ticket safaris',
         'Direct payouts to your own Stripe and Vipps accounts once configured',
-        'Equipment locks, weather moves and partner invoicing included',
+        'Machine inventory locks and weather moves from the departure record',
+        'Partner invoicing for cruise and hotel groups from the same workspace',
       ],
     },
     walkthrough: {
@@ -830,12 +833,13 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
   },
   {
     slug: 'glacier-hiking-tours',
-    name: 'Guided Hiking & Glacier Walks',
+    name: 'Guided hiking and glacier walks',
     shortLabel: 'Glacier & Hiking',
+    sampleLabel: 'glacier walk departures',
     cluster: 'arctic',
     template: 'basecamp',
     seo: {
-      title: 'Booking Software for Glacier Walks & Guided Hikes · Embark',
+      title: 'Booking software for glacier walks and guided hikes · Embark',
       description:
         'Manage strict rope-team ratios, boot and crampon gear notes, certified glacier guides, Vipps or Stripe checkout and cruise shorex in Embark.',
       keywords: [
@@ -849,7 +853,7 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
       h1: 'Booking software for glacier hikes.',
       lead: 'Enforce strict rope-team ratios, collect boot sizes at checkout and hand every mountain guide a live manifest at the base.',
       primaryCtaLabel: 'Start with Embark',
-      secondaryCtaLabel: 'Try the live board',
+      secondaryCtaLabel: 'Try the sample board',
       photoKey: 'glacier-hiking-tours-hero',
       surface: {
         product: 'embark',
@@ -865,9 +869,9 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
         },
         listTitle: 'Live ice & trail schedule',
         rows: [
-          { lead: '08:30 Full-Day Glacier Traverse', sub: 'Team A · Guide Vegard T. · 8 of 8 on ice', status: 'On ice', tone: 'ok' },
-          { lead: '09:30 Blue-Ice Family Walk', sub: 'Team B · Guide Maja R. · 5 of 8 checked in', status: 'Gear fit', tone: 'warn' },
-          { lead: '13:00 Afternoon Icefall Hike', sub: 'Team C · Guide Vegard T. · 8 of 8 booked', status: 'Full', tone: 'ok' },
+          { lead: '08.30 Full-Day Glacier Traverse', sub: 'Team A · Guide Vegard T. · 8 of 8 on ice', status: 'On ice', tone: 'ok' },
+          { lead: '09.30 Blue-Ice Family Walk', sub: 'Team B · Guide Maja R. · 5 of 8 checked in', status: 'Gear fit', tone: 'warn' },
+          { lead: '13.00 Afternoon Icefall Hike', sub: 'Team C · Guide Vegard T. · 8 of 8 booked', status: 'Full', tone: 'ok' },
         ],
       },
     },
@@ -884,17 +888,17 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
         allocationControlLabel: '3. Incoming Portlink active shorex request',
         allocationOffLabel: 'Accept Fjordhaven glacier shorex (+8 hikers, Team B2)',
         allocationOnLabel: 'Accepted: Fjordhaven (+8 hikers on Dual Rope Team 16)',
-        dateTimeLabel: '13.08.2026 09:30',
+        dateTimeLabel: '13.08.2026 kl. 09.30',
         departureTitle: '09.30 Blue-Ice Guided Glacier Walk',
         phoneShortTitle: '09.30 Glacier Walk',
-        phoneTimeLabel: '09:15 · Basecamp gear shed',
+        phoneTimeLabel: 'kl. 09.15 · Basecamp gear shed',
         boardingMeterLabel: 'Basecamp check-in',
         unitLabelPlural: 'hikers',
         resourceKpiLabel: 'Rope Team',
         guideKpiLabel: 'Glacier Guide',
         checkedInBadgeLabel: 'Geared & In',
         allCheckedLabel: 'All Roped · Step on Ice',
-        phoneAllCheckedLabel: '100% Checked In · Ready for Ice',
+        phoneAllCheckedLabel: '100 % Checked In · Ready for Ice',
         footerNote: 'Gear shed check-ins confirm boot rentals and rope-team headcounts in real time.',
         resources: {
           primary: {
@@ -976,7 +980,7 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
     },
     widget: {
       heading: 'Book ice walks with gear sizes ready.',
-      lead: 'Publish daily glacier departures on the Basecamp template with boot rentals, shell jackets and shuttle boat tickets bundled cleanly.',
+      lead: 'Publish daily glacier departures on an Embark website template (website option) with boot rentals, shell jackets and shuttle boat tickets as add-ons.',
       photoKey: 'glacier-hiking-tours-experience',
       scenario: {
         operatorFallback: 'Jostedal Glacier Guides',
@@ -993,14 +997,14 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
         defaultGuests: 2,
         maxGuests: 8,
         dates: [
-          { id: 'thu', label: 'Thu 13.08', iso: '2026-08-13' },
           { id: 'fri', label: 'Fri 14.08', iso: '2026-08-14' },
           { id: 'sat', label: 'Sat 15.08', iso: '2026-08-15' },
+          { id: 'sun', label: 'Sun 16.08', iso: '2026-08-16' },
         ],
         slots: [
-          { id: 's0830', time: '08:30', seatsLeft: 2, resourceLabel: 'Team A Traverse' },
-          { id: 's0930', time: '09:30', seatsLeft: 3, resourceLabel: 'Team B Blue-Ice' },
-          { id: 's1300', time: '13:00', seatsLeft: 6, resourceLabel: 'Team C Icefall' },
+          { id: 's0830', time: '08.30', seatsLeft: 2, resourceLabel: 'Team A Traverse' },
+          { id: 's0930', time: '09.30', seatsLeft: 3, resourceLabel: 'Team B Blue-Ice' },
+          { id: 's1300', time: '13.00', seatsLeft: 6, resourceLabel: 'Team C Icefall' },
         ],
         addons: [
           { id: 'mountain-boots', label: 'Stiff crampon-ready hiking boots', price: 150, perGuest: true },
@@ -1016,7 +1020,7 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
         {
           title: 'Never exceed rope-team limits.',
           pain: 'One extra hiker sneaking into an 8-person glacier departure violates your safety ratio and stalls launch at the gear shed.',
-          fix: 'Lock capacity atomically per rope team so checkout stops cleanly at eight hikers until you open a second guide.',
+          fix: 'Lock capacity per rope team so checkout stops at eight hikers until you open a second guide.',
         },
         {
           title: 'Boot and jacket counts before arrival.',
@@ -1063,8 +1067,8 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
         sideATitle: 'Fjordhaven Shorex DMC · Skjolden Call',
         sideASubtitle: 'Side A · Shorex DMC in Portlink',
         arrivalLabel: 'Vessel & Berth Arrival',
-        arrivalSub: 'MS Rotterdam (IMO 9837470) · Skjolden Pier',
-        arrivalTime: '13.08.2026 07:30',
+        arrivalSub: 'MS Nordkyst Aurora · Skjolden Pier',
+        arrivalTime: '13.08.2026 kl. 07.30',
         excursions: [
           { title: '09.30 Blue-Ice Glacier Walk', sub: 'Team B2 + Maja R.', seats: '8 hikers' },
           { title: '13.00 Afternoon Icefall Hike', sub: 'Team C + Vegard T.', seats: '8 hikers' },
@@ -1090,12 +1094,12 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
     },
     pricing: {
       showPublicPrices: false,
-      heading: 'Fair pricing for mountain guiding teams.',
-      summary: 'No per-ticket booking surcharges charged to hikers. Tell us how many guides and summer departures you run.',
+      heading: 'Pricing for mountain guiding teams.',
+      summary: 'Season pricing depends on your annual booking volume, the number of guides and summer departures you run, and whether you connect cruise-trade allocations. Ask for a quote in the walkthrough request.',
       highlights: [
-        'Keep 100% of direct bookings and boot-rental upgrades',
-        'Direct payouts to Stripe and Vipps once configured',
-        'Unlimited seasonal guides on one shared workspace',
+        'Direct payouts to your own Stripe and Vipps accounts once configured',
+        'Rope-team ratios, gear add-ons and guide manifests on one board',
+        'Cruise-trade allocations and public departures on one board',
       ],
     },
     walkthrough: {
@@ -1105,12 +1109,13 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
   },
   {
     slug: 'rafting-tours',
-    name: 'Rafting, Canyoning & River Trips',
+    name: 'Rafting, canyoning and river trips',
     shortLabel: 'Rafting & River',
+    sampleLabel: 'rafting departures',
     cluster: 'arctic',
     template: 'basecamp',
     seo: {
-      title: 'Booking Software for Rafting & Canyoning Operators · Embark',
+      title: 'Booking software for rafting and canyoning · Embark',
       description:
         'Manage raft boat capacities, certified river guides, wetsuit add-ons, corporate group quotes, gift cards and Vipps or Stripe checkout in Embark.',
       keywords: [
@@ -1122,9 +1127,9 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
     },
     hero: {
       h1: 'Booking software for rafting tours.',
-      lead: 'Balance six-seat rafts, assign certified river guides and turn stag, school and corporate inquiries into paid trips.',
+      lead: 'Balance six-seat rafts, assign certified river guides and turn stag, school and corporate enquiries into paid trips.',
       primaryCtaLabel: 'Start with Embark',
-      secondaryCtaLabel: 'Try the live board',
+      secondaryCtaLabel: 'Try the sample board',
       photoKey: 'rafting-tours-hero',
       surface: {
         product: 'embark',
@@ -1140,10 +1145,10 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
         },
         listTitle: 'Live river schedule',
         rows: [
-          { lead: '09:30 Family River Float (Grade II)', sub: '2 Rafts · 12 of 12 on water', status: 'On river', tone: 'ok' },
-          { lead: '10:00 Classic Sjoa Whitewater', sub: '3 Rafts · 12 of 18 checked in', status: 'Check-in', tone: 'warn' },
-          { lead: '13:30 Gorge Canyoning & Rappels', sub: 'Guide Emil K. · 10 of 10 booked', status: 'Full', tone: 'ok' },
-          { lead: '15:00 Afternoon Rapids Express', sub: '2 Rafts · 8 of 12 booked', status: '4 open', tone: 'info' },
+          { lead: '09.30 Family River Float (Grade II)', sub: '2 Rafts · 12 of 12 on water', status: 'On river', tone: 'ok' },
+          { lead: '10.00 Classic Sjoa Whitewater', sub: '3 Rafts · 12 of 18 checked in', status: 'Check-in', tone: 'warn' },
+          { lead: '13.30 Gorge Canyoning & Rappels', sub: 'Guide Emil K. · 10 of 10 booked', status: 'Full', tone: 'ok' },
+          { lead: '15.00 Afternoon Rapids Express', sub: '2 Rafts · 8 of 12 booked', status: '4 open', tone: 'info' },
         ],
       },
     },
@@ -1160,17 +1165,17 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
         allocationControlLabel: '3. Incoming corporate team-building quote',
         allocationOffLabel: 'Accept Lillehammer Tech team (+12 paddlers, 2 extra rafts)',
         allocationOnLabel: 'Accepted: Lillehammer Tech (+12 paddlers on 5 Rafts / 30)',
-        dateTimeLabel: '15.08.2026 10:00',
+        dateTimeLabel: '15.08.2026 kl. 10.00',
         departureTitle: '10.00 Classic Sjoa Grade III-IV Rafting',
         phoneShortTitle: '10.00 Sjoa Rafting',
-        phoneTimeLabel: '09:45 · Wetsuit deck',
+        phoneTimeLabel: 'kl. 09.45 · Wetsuit deck',
         boardingMeterLabel: 'Base check-in',
         unitLabelPlural: 'paddlers',
         resourceKpiLabel: 'Assigned Rafts',
         guideKpiLabel: 'Trip Leader',
         checkedInBadgeLabel: 'Checked in',
         allCheckedLabel: 'All Suited · Board Bus',
-        phoneAllCheckedLabel: '100% Checked In · Ready for Put-In',
+        phoneAllCheckedLabel: '100 % Checked In · Ready for Put-In',
         footerNote: 'Riverside check-ins sync wetsuit counts and shuttle seats across your base.',
         resources: {
           primary: {
@@ -1252,7 +1257,7 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
     },
     widget: {
       heading: 'Fill rafts with gear and lunch add-ons.',
-      lead: 'Sell rafting and canyoning slots on the Basecamp template with photo packs, post-river sauna and hot BBQ upgrades built in.',
+      lead: 'Sell rafting and canyoning slots on an Embark website template (website option) with photo packs, post-river sauna and hot BBQ upgrades built in.',
       photoKey: 'rafting-tours-experience',
       scenario: {
         operatorFallback: 'Sjoa River Rafting AS',
@@ -1269,14 +1274,14 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
         defaultGuests: 4,
         maxGuests: 18,
         dates: [
-          { id: 'sat', label: 'Sat 15.08', iso: '2026-08-15' },
           { id: 'sun', label: 'Sun 16.08', iso: '2026-08-16' },
-          { id: 'tue', label: 'Tue 18.08', iso: '2026-08-18' },
+          { id: 'mon', label: 'Mon 17.08', iso: '2026-08-17' },
+          { id: 'wed', label: 'Wed 19.08', iso: '2026-08-19' },
         ],
         slots: [
-          { id: 's0930', time: '09:30', seatsLeft: 6, resourceLabel: 'Family Float' },
-          { id: 's1000', time: '10:00', seatsLeft: 6, resourceLabel: 'Classic Grade IV' },
-          { id: 's1500', time: '15:00', seatsLeft: 8, resourceLabel: 'Afternoon Express' },
+          { id: 's0930', time: '09.30', seatsLeft: 6, resourceLabel: 'Family Float' },
+          { id: 's1000', time: '10.00', seatsLeft: 6, resourceLabel: 'Classic Grade IV' },
+          { id: 's1500', time: '15.00', seatsLeft: 8, resourceLabel: 'Afternoon Express' },
         ],
         addons: [
           { id: 'action-photos', label: 'Riverbank photographer gallery (per raft)', price: 500, perGuest: false },
@@ -1297,7 +1302,7 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
         {
           title: 'Balanced 6-paddler boat capacity.',
           pain: 'Overbooking a launch by two paddlers forces an entire extra raft and guide onto the river at short notice.',
-          fix: 'Lock capacity per raft atomically at checkout so your flotilla stays matched to your certified guide roster.',
+          fix: 'Lock capacity per raft at checkout so your flotilla stays matched to your certified guide roster.',
         },
         {
           title: 'Gift cards for high-season cashflow.',
@@ -1341,7 +1346,7 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
         inquiryClient: 'Lillehammer Tech AS (12 paddlers)',
         inquiryMeta: '2 dedicated Grade IV rafts + riverside sauna + hot grill buffet',
         sessionTitle: 'Private 2-Raft Whitewater Launch + BBQ',
-        sessionSlot: 'Sat 15.08.2026 10:00',
+        sessionSlot: 'Sat 15.08.2026 kl. 10.00',
         resourceName: '2 Dedicated Rafts + Lead Emil K.',
         guestCount: '12 paddlers',
         subtotal: '15 000,00 kr',
@@ -1365,11 +1370,11 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
     pricing: {
       showPublicPrices: false,
       heading: 'Pricing built for seasonal river bases.',
-      summary: 'No guest checkout fees eating into summer margins. Tell us how many rafts and daily trips you run.',
+      summary: 'Season pricing depends on your annual booking volume, the number of rafts and daily trips you run, and whether you connect cruise-trade allocations. Ask for a quote in the walkthrough request.',
       highlights: [
-        'Zero guest booking surcharges on direct website trips',
-        'Group quotes, corporate invoicing and gift cards included',
-        'Direct payouts to your own Vipps and Stripe accounts once configured',
+        'Direct payouts to your own Stripe and Vipps accounts once configured',
+        'Group quotes, corporate invoicing and gift cards from the same workspace',
+        'Raft allocation and river-level rescheduling notes on one board',
       ],
     },
     walkthrough: {
@@ -1379,12 +1384,13 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
   },
   {
     slug: 'ski-touring',
-    name: 'Ski Guiding & Backcountry Tours',
+    name: 'Ski guiding and backcountry tours',
     shortLabel: 'Ski Guiding',
+    sampleLabel: 'ski touring departures',
     cluster: 'arctic',
     template: 'lumen',
     seo: {
-      title: 'Booking Software for Ski Guiding & Backcountry Tours · Embark',
+      title: 'Booking software for backcountry ski guiding · Embark',
       description:
         'Manage IFMGA ski guide ratios, private ski-and-sail quotes, avalanche kit add-ons and direct Stripe or Vipps bookings in Embark.',
       keywords: [
@@ -1396,9 +1402,9 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
     },
     hero: {
       h1: 'Booking software for ski guiding.',
-      lead: 'Enforce strict 1:6 alpine guide ratios, quote multi-day private ski weeks cleanly and collect avalanche gear notes upfront.',
+      lead: 'Enforce strict 1:6 alpine guide ratios, quote multi-day private ski weeks and collect avalanche gear notes upfront.',
       primaryCtaLabel: 'Start with Embark',
-      secondaryCtaLabel: 'Try the live board',
+      secondaryCtaLabel: 'Try the sample board',
       photoKey: 'ski-touring-hero',
       surface: {
         product: 'embark',
@@ -1414,9 +1420,9 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
         },
         listTitle: 'Live backcountry schedule',
         rows: [
-          { lead: '07:30 Private Couloir Objective', sub: 'Guide Anders K. · 4 of 4 private', status: 'Skinning', tone: 'ok' },
-          { lead: '08:00 Summit-to-Fjord Day Tour', sub: 'Guide Silje B. · 4 of 6 checked in', status: 'Beacon check', tone: 'warn' },
-          { lead: '08:30 Lyngen Powder Intro Group', sub: 'Guide Jonas H. · 6 of 6 booked', status: 'Full', tone: 'ok' },
+          { lead: '07.30 Private Couloir Objective', sub: 'Guide Anders K. · 4 of 4 private', status: 'Skinning', tone: 'ok' },
+          { lead: '08.00 Summit-to-Fjord Day Tour', sub: 'Guide Silje B. · 4 of 6 checked in', status: 'Beacon check', tone: 'warn' },
+          { lead: '08.30 Lyngen Powder Intro Group', sub: 'Guide Jonas H. · 6 of 6 booked', status: 'Full', tone: 'ok' },
         ],
       },
     },
@@ -1433,17 +1439,17 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
         allocationControlLabel: '3. Incoming private lodge ski-week quote',
         allocationOffLabel: 'Accept Zürich Freeride Club (+6 skiers, 2nd guide)',
         allocationOnLabel: 'Accepted: Zürich Freeride (+6 skiers on Dual Guide 12)',
-        dateTimeLabel: '02.04.2026 08:00',
+        dateTimeLabel: '02.04.2026 kl. 08.00',
         departureTitle: '08.00 Lyngen Summit-to-Fjord Ski Tour',
         phoneShortTitle: '08.00 Ski Tour',
-        phoneTimeLabel: '07:48 · Trailhead beacon check',
+        phoneTimeLabel: 'kl. 07.48 · Trailhead beacon check',
         boardingMeterLabel: 'Trailhead check-in',
         unitLabelPlural: 'skiers',
         resourceKpiLabel: 'Guide Group',
         guideKpiLabel: 'Lead Guide',
         checkedInBadgeLabel: 'Checked in',
         allCheckedLabel: 'Beacons Verified · Skin Up',
-        phoneAllCheckedLabel: '100% Checked In · Ready to Skin',
+        phoneAllCheckedLabel: '100 % Checked In · Ready to Skin',
         footerNote: 'Trailhead check-ins verify beacon rentals and group experience notes.',
         resources: {
           primary: {
@@ -1524,8 +1530,8 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
       },
     },
     widget: {
-      heading: 'Editorial calm for alpine trips.',
-      lead: 'Present spring ski-touring weeks and daily guided summits on the quiet Lumen template with avalanche pack and transfer add-ons.',
+      heading: 'Online booking for alpine trips.',
+      lead: 'Present spring ski-touring weeks and daily guided summits on an Embark website template (website option) with avalanche pack and transfer add-ons.',
       photoKey: 'ski-touring-experience',
       scenario: {
         operatorFallback: 'Lyngen Alpine Guiding',
@@ -1542,14 +1548,14 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
         defaultGuests: 2,
         maxGuests: 6,
         dates: [
-          { id: 'thu', label: 'Thu 02.04', iso: '2026-04-02' },
           { id: 'fri', label: 'Fri 03.04', iso: '2026-04-03' },
           { id: 'sat', label: 'Sat 04.04', iso: '2026-04-04' },
+          { id: 'sun', label: 'Sun 05.04', iso: '2026-04-05' },
         ],
         slots: [
-          { id: 's0730', time: '07:30', seatsLeft: 2, resourceLabel: 'Summit Group A' },
-          { id: 's0800', time: '08:00', seatsLeft: 2, resourceLabel: 'Fjord Ridge Group' },
-          { id: 's0830', time: '08:30', seatsLeft: 4, resourceLabel: 'Powder Intro Group' },
+          { id: 's0730', time: '07.30', seatsLeft: 2, resourceLabel: 'Summit Group A' },
+          { id: 's0800', time: '08.00', seatsLeft: 2, resourceLabel: 'Fjord Ridge Group' },
+          { id: 's0830', time: '08.30', seatsLeft: 4, resourceLabel: 'Powder Intro Group' },
         ],
         addons: [
           { id: 'avy-kit', label: 'Transceiver, shovel & probe safety kit', price: 290, perGuest: true },
@@ -1560,21 +1566,21 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
     },
     proofs: {
       heading: 'Built for high-trust alpine guides.',
-      lead: 'Replace sprawling email threads and PDF invoices with crisp group quotes, strict ratios and direct payment links.',
+      lead: 'Replace email threads and PDF invoices with group quotes, strict ratios and direct payment links.',
       items: [
         {
           title: 'Strict 1:6 alpine guide ratios.',
           pain: 'Overbooking a backcountry ski day by one person puts guide safety and snowpack decision-making under pressure.',
-          fix: 'Enforce exact guide-group limits atomically at checkout so every mountain team stays inside certified ratios.',
+          fix: 'Enforce exact guide-group limits at checkout so every mountain team stays inside certified ratios.',
         },
         {
-          title: 'Quote private ski weeks cleanly.',
+          title: 'Quote private ski weeks.',
           pain: 'Coordinating six international skiers on a four-day lodge week over email takes hours of chasing deposits and gear lists.',
           fix: 'Send one structured Embark quote with payment link or invoice that locks your guide calendar the moment it is confirmed.',
         },
         {
           title: 'Equipment notes ready before dawn.',
-          pain: 'Learning at 07.45 in the car park that two skiers need beacons or crampons slows the whole approach.',
+          pain: 'Learning at kl. 07.45 in the car park that two skiers need beacons or crampons slows the whole approach.',
           fix: 'Capture avalanche kit rentals and skier experience notes inside checkout so guides pack the van the evening before.',
         },
       ],
@@ -1622,7 +1628,7 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
         totalAmount: '38 400,00 kr',
         giftCardTitle: 'Guided Day Gift Cards live',
         giftCardMeta: 'Popular Christmas gift for Nordic skiers with online date redemption',
-        giftCardValue: 'Instant digital code',
+        giftCardValue: 'Digital code',
         partnerPortalNote: 'Boutique ski lodges and sailing yachts can request certified guides against live availability.',
       },
     },
@@ -1637,17 +1643,17 @@ export const ARCTIC_VERTICALS: readonly VerticalConfig[] = [
     },
     pricing: {
       showPublicPrices: false,
-      heading: 'Built for independent guide teams.',
-      summary: 'No percentage surcharges skimming multi-day private ski packages. Tell us your guide roster and season dates.',
+      heading: 'Pricing for independent guide teams.',
+      summary: 'Season pricing depends on your annual booking volume, the number of guides and tour products you run, and whether you connect cruise-trade allocations. Ask for a quote in the walkthrough request.',
       highlights: [
-        'Keep 100% of direct bookings and private multi-day quotes',
         'Direct payouts to your own Stripe and Vipps accounts once configured',
-        'Lumen website template (when the website option is enabled) and mobile manifests',
+        'Private multi-day quotes and guide ratio locks from the same workspace',
+        'Embark website template with the website option, and mobile manifests',
       ],
     },
     walkthrough: {
       heading: 'See Embark on your guide roster.',
-      description: 'Walk through private ski quotes, ratio locks and the Lumen template with the Portlink team.',
+      description: 'Walk through private ski quotes, ratio locks and the website option with the Portlink team.',
     },
   },
 ]

@@ -1,11 +1,13 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from 'next/link'
 import type { ProductKey } from '@/lib/brand/product-marks'
-import { VELA_NORDIC, customerFocusAttribute } from '@/lib/customers/vela-nordic'
-import { focusObjectPosition } from '@/lib/embark-verticals/media'
+import { VELA_NORDIC } from '@/lib/customers/vela-nordic'
 import { getActiveLocale } from '@/lib/i18n/request-locale'
 import { localizeHref } from '@/lib/i18n/routing'
 import './customers.css'
+
+/** 192 px square cut from photos.karoline at its focal point (50 34), so the 64 px slot gets 3x without a cover crop; the full photo stays on the story page. */
+const KAROLINE_AVATAR_SRC = '/images/customers/vela-nordic/karoline-handberg-192.jpg'
 
 export default function CustomerProofStrip({
   product,
@@ -17,7 +19,6 @@ export default function CustomerProofStrip({
   const locale = getActiveLocale()
   const lHref = (href: string) => localizeHref(href, locale)
   const strip = VELA_NORDIC.productStrips[product]
-  const { karoline } = VELA_NORDIC.photos
   const logo = tone === 'brand' ? VELA_NORDIC.logos.white : VELA_NORDIC.logos.dark
   const headingId = `vela-strip-${product}`
 
@@ -34,14 +35,12 @@ export default function CustomerProofStrip({
         <div className="cp-strip-copy">
           <div className="cp-strip-head">
             <img
-              src={karoline.src}
+              src={KAROLINE_AVATAR_SRC}
               alt={VELA_NORDIC.founder.name}
               width={64}
               height={64}
               loading="lazy"
               className="cp-avatar"
-              data-focus={customerFocusAttribute(karoline.focus)}
-              style={{ objectPosition: focusObjectPosition(karoline, 1) }}
             />
             <img
               src={logo.src}
@@ -60,7 +59,8 @@ export default function CustomerProofStrip({
         </div>
 
         <div className="cp-strip-action">
-          <Link href={lHref(VELA_NORDIC.href)} className="commit-action">
+          {/* No prefetch: the story's payload preloads its 1201 px hero, 649 KB on every product page view (TR-3). */}
+          <Link href={lHref(VELA_NORDIC.href)} className="commit-action" prefetch={false}>
             {strip.cta}
           </Link>
         </div>

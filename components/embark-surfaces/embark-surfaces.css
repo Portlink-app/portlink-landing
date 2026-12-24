@@ -298,7 +298,7 @@
   gap: 4px;
   padding: 4px 8px;
   border-radius: 8px;
-  border: 1px solid #b8d0b8;
+  border: 1px solid color-mix(in srgb, var(--ds-success) 30%, transparent);
   background: var(--ds-success-bg);
   color: var(--ds-success);
   font-size: 12px;
@@ -324,6 +324,13 @@
   display: grid;
   gap: 16px;
   padding: 16px;
+  min-width: 0;
+}
+
+/* The APG tab panel wraps what used to be direct .es-body grid items; same rhythm. */
+.es-tabpanel {
+  display: grid;
+  gap: 16px;
   min-width: 0;
 }
 
@@ -699,9 +706,9 @@
   flex: none;
 }
 
-.es-cat-dot--water { background: #2d6a9f; }
-.es-cat-dot--walk { background: #4a7c4e; }
-.es-cat-dot--cruise { background: #8c5a18; }
+.es-cat-dot--water { background: var(--ds-shorex-type-boat); }
+.es-cat-dot--walk { background: var(--ds-shorex-type-walk); }
+.es-cat-dot--cruise { background: var(--ds-shorex-type-shuttle); }
 
 .es-tour-name {
   font-size: 13px;
@@ -776,7 +783,7 @@
   border-radius: 50%;
   background: var(--ds-surface-3);
   color: var(--ds-primary);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   border: 1px solid var(--ds-border-1);
 }
@@ -1388,7 +1395,7 @@
 
   .es-kpi-grid,
   .es-kpi-grid--3 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .es-kpi-card {
@@ -1429,8 +1436,9 @@
     gap: 8px;
   }
 
+  /* One chip per row: 22-character vessel names never clip (VM-2). */
   .es-shell [data-testid="embark-departure-studio"] [role="group"] {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: 4px;
   }
 
@@ -1438,6 +1446,7 @@
     min-height: 44px;
     padding: 4px 8px;
     font-size: 12px;
+    white-space: normal;
   }
 
   .es-shell [data-testid="embark-departure-studio"] [aria-label="Assign vessel or equipment"] button span,

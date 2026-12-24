@@ -77,7 +77,7 @@ export function QuayCheckinChapter({ bar = true }: { bar?: boolean }) {
         <h2 id="checkin-title">{t('checkinTitle')}</h2>
         <p>{t('checkinLead')}</p>
       </div>
-      <InlineBrandBar placeholder="Fjordland Adventures AS" />
+      <InlineBrandBar placeholder="Fjordland Adventures AS" labelledBy="checkin-title" />
       <div className="u-sample pp pp--embark">
         <p className="u-sample-label"><strong>{tCommon('interactiveExample')}</strong><span>{tCommon('sampleDeparturesNotLive')}</span></p>
         <EmbarkQuayCheckInSample />

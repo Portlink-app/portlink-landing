@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { WALKTHROUGH_CTA } from '@/lib/cta'
 import { ArrowLeft, ArrowRight, Check, CheckCircle2, ShieldCheck } from 'lucide-react'
 import MotionProvider from '@/components/MotionProvider'
 import ContactForm from '@/components/contact/ContactForm'
@@ -163,7 +164,7 @@ export default function DemoSignupTransition() {
       {/* Right column: direct self-serve creation OR walkthrough request (never mixed) */}
       <section
         className={styles.signupFormCol}
-        aria-label={showingSelfServe ? 'Create account' : 'Book a walkthrough'}
+        aria-label={showingSelfServe ? 'Create account' : WALKTHROUGH_CTA}
       >
         {showingSelfServe ? (
           <div className={styles.selfServeCard} data-testid="demo-self-serve-card">
@@ -225,7 +226,7 @@ export default function DemoSignupTransition() {
               data-testid="demo-switch-walkthrough"
               onClick={() => setShowWalkthroughForm(true)}
             >
-              Want a live walkthrough first? Book a walkthrough instead
+              Want a live walkthrough first? Request a walkthrough instead
             </button>
           </div>
         ) : (

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 import VisitorName from '@/components/brand/VisitorName'
 import PlatformAppShell from './PlatformAppShell'
 import {
@@ -89,7 +89,7 @@ export default function PlatformReadinessSurface({
             <span className="pls-chip pls-chip--alert">Action required</span>
           </div>
           <span className="pl-kpi-value">05.08 kl. 12.00</span>
-          <span className="pl-kpi-note">Confirm tug slot (BB Borgøy) · Upload FAL 2 &amp; 3</span>
+          <span className="pl-kpi-note">Confirm tug slot (Nordhav Towage) · Upload FAL 5 &amp; 6</span>
         </div>
       </div>
 
@@ -114,33 +114,41 @@ export default function PlatformReadinessSurface({
                 {checklistRows.map((item) => {
                   const isSelected = item.id === selected.id
                   return (
-                    <div
-                      key={item.id}
-                      className="pl-checklist-row"
-                      data-selected={isSelected ? 'true' : undefined}
-                      onClick={() => setSelectedId(item.id)}
-                    >
-                      <button
-                        type="button"
-                        className="pl-row-select-btn"
-                        aria-pressed={isSelected}
+                    <Fragment key={item.id}>
+                      {compact && item.step === 6 && (
+                        <div className="pl-checklist-row" style={{ cursor: 'default' }}>
+                          <span className="pl-item-sub" style={{ gridColumn: '1 / -1' }}>
+                            Steps 4 and 5 done (SafeSeaNet &amp; clearance, pilotage booked)
+                          </span>
+                        </div>
+                      )}
+                      <div
+                        className="pl-checklist-row"
+                        data-selected={isSelected ? 'true' : undefined}
                         onClick={() => setSelectedId(item.id)}
                       >
-                        {item.step}. {item.label}
-                      </button>
-                      <span className="pl-item-sub pl-checklist-owner">
-                        {item.owner === 'line' ? (
-                          <VisitorName fallback={item.ownerLabel} clamp />
-                        ) : (
-                          item.ownerLabel
-                        )}
-                      </span>
-                      <span className="pl-item-sub pl-checklist-detail">{item.detail}</span>
-                      <span className="pl-item-sub pl-mono pl-checklist-due">{item.due}</span>
-                      <span className="pl-checklist-status">
-                        <span className={`pls-chip pls-chip--${item.tone}`}>{item.status}</span>
-                      </span>
-                    </div>
+                        <button
+                          type="button"
+                          className="pl-row-select-btn"
+                          aria-pressed={isSelected}
+                          onClick={() => setSelectedId(item.id)}
+                        >
+                          {item.step}. {item.label}
+                        </button>
+                        <span className="pl-item-sub pl-checklist-owner">
+                          {item.owner === 'line' ? (
+                            <VisitorName fallback={item.ownerLabel} clamp />
+                          ) : (
+                            item.ownerLabel
+                          )}
+                        </span>
+                        <span className="pl-item-sub pl-checklist-detail">{item.detail}</span>
+                        <span className="pl-item-sub pl-mono pl-checklist-due">{item.due}</span>
+                        <span className="pl-checklist-status">
+                          <span className={`pls-chip pls-chip--${item.tone}`}>{item.status}</span>
+                        </span>
+                      </div>
+                    </Fragment>
                   )
                 })}
               </div>

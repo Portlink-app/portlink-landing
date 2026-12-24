@@ -26,6 +26,13 @@ function initialCheckedMap(): Record<string, boolean> {
   return map
 }
 
+
+/* Each departure opens on the vessel and guide its preset names (components/embark-surfaces/embark-data.ts),
+   so the studio and the departures board agree without a second copy of the assignment here. */
+const presetVessels = () => Object.fromEntries(DEPARTURES.map((d) => [d.id, d.defaultVessel])) as Record<DepartureId, VesselId>
+const presetGuides = () => Object.fromEntries(DEPARTURES.map((d) => [d.id, d.defaultGuide])) as Record<DepartureId, GuideId>
+const noWalkins = () => Object.fromEntries(DEPARTURES.map((d) => [d.id, false])) as Record<DepartureId, boolean>
+
 export default function EmbarkDepartureStudio({
   onInteract,
   onContinueToSignup,
@@ -33,22 +40,10 @@ export default function EmbarkDepartureStudio({
   onInteract?: () => void
   onContinueToSignup?: () => void
 }) {
-  const [departureId, setDepartureId] = useState<DepartureId>('kayak10')
-  const [vesselByDep, setVesselByDep] = useState<Record<DepartureId, VesselId>>({
-    kayak10: 'rib12',
-    rib13: 'rib12',
-    fjord16: 'cruiser24',
-  })
-  const [guideByDep, setGuideByDep] = useState<Record<DepartureId, GuideId>>({
-    kayak10: 'marte',
-    rib13: 'erik',
-    fjord16: 'sindre',
-  })
-  const [walkinByDep, setWalkinByDep] = useState<Record<DepartureId, boolean>>({
-    kayak10: false,
-    rib13: false,
-    fjord16: false,
-  })
+  const [departureId, setDepartureId] = useState<DepartureId>(DEPARTURES[0].id)
+  const [vesselByDep, setVesselByDep] = useState<Record<DepartureId, VesselId>>(presetVessels)
+  const [guideByDep, setGuideByDep] = useState<Record<DepartureId, GuideId>>(presetGuides)
+  const [walkinByDep, setWalkinByDep] = useState<Record<DepartureId, boolean>>(noWalkins)
   const [checkedMap, setCheckedMap] = useState<Record<string, boolean>>(initialCheckedMap)
   const [interacted, setInteracted] = useState(false)
 
@@ -101,9 +96,9 @@ export default function EmbarkDepartureStudio({
   }
 
   function handleReset() {
-    setVesselByDep({ kayak10: 'rib12', rib13: 'rib12', fjord16: 'cruiser24' })
-    setGuideByDep({ kayak10: 'marte', rib13: 'erik', fjord16: 'sindre' })
-    setWalkinByDep({ kayak10: false, rib13: false, fjord16: false })
+    setVesselByDep(presetVessels())
+    setGuideByDep(presetGuides())
+    setWalkinByDep(noWalkins())
     setCheckedMap(initialCheckedMap())
   }
 

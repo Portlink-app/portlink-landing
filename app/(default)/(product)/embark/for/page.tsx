@@ -2,10 +2,11 @@ import type { Metadata } from 'next'
 import VerticalHubPage from '@/components/embark-verticals/VerticalHubPage'
 import { ogDefaults, twitterDefaults } from '@/lib/metadata'
 import { robotsFor } from '@/lib/routes'
+import { EMBARK_FOR_META } from '@/lib/i18n/en-overrides'
 
-const title = 'Embark for Tour Operators · Built for Every Vertical'
-const description =
-  'Explore Embark booking, departures, guide check-in and Nordic payments configured for RIB safaris, floating saunas, food tours and more.'
+/* The same strings the /[locale]/ route reads through EN_OVERRIDES.meta. */
+const title = EMBARK_FOR_META.title
+const description = EMBARK_FOR_META.description
 
 export const metadata: Metadata = {
   title,

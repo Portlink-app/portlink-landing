@@ -13,7 +13,7 @@ export default function WheelhouseHeroCard({ href }: { href: (p: string) => stri
       <div className="htp-head">
         <div>
           <p className="htp-context">Sample task · Standalone or inside Platform</p>
-          <p className="htp-title">Confirm berth allocation · Skolten North 3</p>
+          <p className="htp-title">Confirm tug slot · Skolten North 3</p>
         </div>
         <span className={`htp-badge ${status === 'Confirmed' ? 'htp-badge--ok' : 'htp-badge--warn'}`}>
           {status}
@@ -27,7 +27,7 @@ export default function WheelhouseHeroCard({ href }: { href: (p: string) => stri
         </div>
         <div>
           <span className="htp-metric-label">Owner</span>
-          <strong className="htp-metric-val">M. Solberg</strong>
+          <strong className="htp-metric-val">H. Lindqvist</strong>
         </div>
         <div className="htp-metric-wide">
           <span className="htp-metric-label">Deadline</span>
@@ -38,8 +38,8 @@ export default function WheelhouseHeroCard({ href }: { href: (p: string) => stri
       {opened && (
         <div className="htp-row">
           <div className="htp-row-info">
-            <strong>Berth confirmation #BGO-2026-104</strong>
-            <span>Linked to port call arrival (06.08 kl. 08.00). Shift the call and due dates follow.</span>
+            <strong>Towage slot · 2 x ASD tugs (Nordhav Towage)</strong>
+            <span>Linked to the MS Aster Brisa call, Bergen, arrival 06.08.2026 kl. 08.00.</span>
           </div>
           <button
             type="button"
@@ -47,7 +47,7 @@ export default function WheelhouseHeroCard({ href }: { href: (p: string) => stri
             aria-pressed={status === 'Confirmed'}
             onClick={() => setStatus((s) => (s === 'Confirmed' ? 'In review' : 'Confirmed'))}
           >
-            {status === 'Confirmed' ? 'Reopen task' : 'Confirm berth'}
+            {status === 'Confirmed' ? 'Reopen task' : 'Confirm tug slot'}
           </button>
         </div>
       )}

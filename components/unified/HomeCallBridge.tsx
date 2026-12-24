@@ -49,7 +49,7 @@ export default function HomeCallBridge() {
         <div>
           <span className="htp-metric-label">Embark · Tour departure</span>
           <strong className="htp-metric-val">
-            {delayed ? 'RIB Safari shifted to 11.30' : 'RIB Safari at 10.00 (10/12)'}
+            {delayed ? 'RIB Safari shifted to 11.30' : 'RIB Safari at 10.00 (12/12)'}
           </strong>
         </div>
         <div>

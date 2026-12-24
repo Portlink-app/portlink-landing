@@ -54,10 +54,12 @@ export default function ResourcesDirectory({
   )
 
   const hasFilter = selectedProduct !== 'all' || selectedTopic !== 'all'
+  /* Filter chrome exists in English only; inside a translated page it is marked as English (WCAG 3.1.2). */
+  const en = activeLocale === 'en' ? undefined : 'en'
 
   return (
     <div>
-      <div className="res-filters" role="region" aria-label="Filter guides">
+      <div className="res-filters" role="region" aria-label="Filter guides" lang={en}>
         <div className="res-filter-group" role="group" aria-label="Filter by product">
           <span className="res-filter-label">Product</span>
           <button
@@ -105,7 +107,7 @@ export default function ResourcesDirectory({
         </div>
       </div>
 
-      <div className="res-filter-status" aria-live="polite">
+      <div className="res-filter-status" aria-live="polite" lang={en}>
         <span>
           Showing {filtered.length} {filtered.length === 1 ? 'guide' : 'guides'}
         </span>
@@ -154,7 +156,7 @@ export default function ResourcesDirectory({
                   <h3>{item.title}</h3>
                   <p>{item.description}</p>
                   <span className="doc-guide-meta">
-                    {item.authorName} · {item.minutesLabel} · {item.publishedLabel}
+                    {item.authorName} · {item.minutesLabel} · <span className="doc-guide-date">{item.publishedLabel}</span>
                   </span>
                 </div>
               </Link>
@@ -162,7 +164,7 @@ export default function ResourcesDirectory({
           ))}
         </ul>
       ) : (
-        <div className="res-empty-state">
+        <div className="res-empty-state" lang={en}>
           <h3>No published guides match this filter yet</h3>
           <p>
             New guides for Portlink Platform and Wheelhouse are in preparation. Clear the active

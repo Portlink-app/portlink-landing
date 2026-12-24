@@ -15,7 +15,7 @@ import type { VerticalOperationsScenario, VerticalTradeScenario } from '@/lib/em
 
 const DEFAULT_OPERATIONS_SCENARIO: VerticalOperationsScenario = {
   operatorFallback: 'Fjordland Adventures AS',
-  defaultAccentHex: '#be4412',
+  defaultAccentHex: '#176d7a',
   resourceControlLabel: '1. Assign vessel (live capacity & conflict lock)',
   resourceAriaLabel: 'Assign vessel',
   guideControlLabel: '2. Assign certified guide',
@@ -33,14 +33,14 @@ const DEFAULT_OPERATIONS_SCENARIO: VerticalOperationsScenario = {
   guideKpiLabel: 'Assigned Guide',
   checkedInBadgeLabel: 'Aboard',
   allCheckedLabel: 'Ready to Cast Off',
-  phoneAllCheckedLabel: '100% Aboard · Ready to Cast Off',
-  footerNote: 'Check-ins update the departure manifest and Portlink DMC record in real time.',
+  phoneAllCheckedLabel: '100 % Aboard · Ready to Cast Off',
+  footerNote: 'Check-ins update the departure manifest.',
   resources: {
     primary: {
       id: 'primary',
       name: 'RIB Havørn',
       capacity: 12,
-      location: 'Pontoon B2 · Zachariasbryggen',
+      location: 'Pier 2 · Zachariasbryggen',
       typeLabel: '12-seat High-Speed RIB',
       buttonLabel: 'RIB Havørn (12 seats)',
     },
@@ -59,14 +59,14 @@ const DEFAULT_OPERATIONS_SCENARIO: VerticalOperationsScenario = {
       name: 'Marte Lind',
       shortName: 'Marte L.',
       langs: 'NO / EN / DE',
-      cert: 'STCW Crowd & High-Speed Craft',
+      cert: 'NPF Sea Guide & STCW',
     },
     backup: {
       id: 'backup',
-      name: 'Erik Solberg',
-      shortName: 'Erik S.',
+      name: 'Erik Vang',
+      shortName: 'Erik V.',
       langs: 'NO / EN',
-      cert: 'STCW Master <24m & Rescue',
+      cert: 'STCW Master <24m',
     },
   },
   baseGuests: [
@@ -81,9 +81,9 @@ const DEFAULT_OPERATIONS_SCENARIO: VerticalOperationsScenario = {
     {
       id: 'bergmann',
       label: 'Bergmann #81',
-      pax: 2,
+      pax: 4,
       channel: 'Direct Web (/w/fjordland)',
-      payment: 'Paid 2 980,00 kr (Stripe)',
+      payment: 'Paid 5 960,00 kr (Stripe)',
       defaultChecked: true,
     },
     {
@@ -92,14 +92,6 @@ const DEFAULT_OPERATIONS_SCENARIO: VerticalOperationsScenario = {
       pax: 4,
       channel: 'Fjordhaven Shorex DMC',
       payment: 'Trade Voucher #BGO-104',
-      defaultChecked: false,
-    },
-    {
-      id: 'booking88',
-      label: 'Direct Booking #88 (Lindqvist)',
-      pax: 2,
-      channel: 'Direct Web (/w/fjordland)',
-      payment: 'Paid 2 980,00 kr (Vipps)',
       defaultChecked: false,
     },
   ],
@@ -115,11 +107,11 @@ const DEFAULT_OPERATIONS_SCENARIO: VerticalOperationsScenario = {
 
 const DEFAULT_TRADE_SCENARIO: VerticalTradeScenario = {
   operatorFallback: 'Fjordland Adventures AS',
-  defaultAccentHex: '#be4412',
+  defaultAccentHex: '#176d7a',
   sideATitle: 'Fjordhaven Shorex DMC · Bergen Call',
   sideASubtitle: 'Side A · Shorex DMC in Portlink',
   arrivalLabel: 'Vessel & Berth Arrival',
-  arrivalSub: 'MS Aster Brisa (IMO 9842114) · Skolten North Berth 3',
+  arrivalSub: 'MS Aster Brisa · Skolten North Berth 3',
   arrivalTime: '06.08.2026 kl. 08.00',
   excursions: [
     { title: '09.30 Mount Fløyen & Bryggen Walk', sub: 'Coach #4 + Certified Guide (DE / EN)', seats: '48 seats' },
@@ -130,8 +122,8 @@ const DEFAULT_TRADE_SCENARIO: VerticalTradeScenario = {
   requestTitle: 'Trade Request #TR-2026-806',
   requestSub: 'From Fjordhaven Shorex DMC · 60 seats total across 2 departures',
   requestAmount: '60 000,00 kr net',
-  allocationSub: 'MS Fjordsyn + Coach #4 · Guides Marte L. & Erik S.',
-  confirmedNote: 'Allocation confirmed for call BGO-2026-0806. These seats leave public widget inventory.',
+  allocationSub: 'MS Fjordsyn + Coach #4 · Guides Marte L. & Erik V.',
+  confirmedNote: 'Allocation confirmed for call BGO-2026-104. These seats leave public widget inventory.',
   pendingNote: 'Prices are only ever shared on request; confirming locks quota on your departure board.',
 }
 
@@ -278,12 +270,12 @@ export function EmbarkQuayCheckInSample({ scenario }: { scenario?: VerticalOpera
                   <VisitorName fallback={s.operatorFallback} />
                 </span>
               </div>
-              <h3 className="pp-ui-title">{s.departureTitle}</h3>
+              <p className="pp-ui-title">{s.departureTitle}</p>
             </div>
             <span className={`pp-chip ${allAboard ? 'pp-chip--ok' : 'pp-chip--info'}`}>
               {allAboard
                 ? `${aboardSeats}/${resource.capacity} ${s.checkedInBadgeLabel} · ${s.allCheckedLabel}`
-                : `${aboardSeats} of ${bookedSeats} Checked In`}
+                : `${aboardSeats} of ${bookedSeats} checked in`}
             </span>
           </div>
 
@@ -472,7 +464,7 @@ export function EmbarkCruiseTradeBridge({ scenario }: { scenario?: VerticalTrade
           <div className="pp-ui-hd">
             <div>
               <span className="pp-ui-meta pp-mono">{s.sideASubtitle}</span>
-              <h3 className="pp-ui-title">{s.sideATitle}</h3>
+              <p className="pp-ui-title">{s.sideATitle}</p>
             </div>
             <span className={`pp-chip ${confirmed ? 'pp-chip--ok' : 'pp-chip--warn'}`}>
               {confirmed ? 'Programme Confirmed' : 'Awaiting Operator'}
@@ -521,7 +513,7 @@ export function EmbarkCruiseTradeBridge({ scenario }: { scenario?: VerticalTrade
                   <VisitorName fallback={s.operatorFallback} />
                 </span>
               </div>
-              <h3 className="pp-ui-title"><VisitorName fallback={s.operatorFallback} /> · Trade Inbox</h3>
+              <p className="pp-ui-title"><VisitorName fallback={s.operatorFallback} /> · Trade Inbox</p>
             </div>
             <span className="pp-chip pp-chip--info">{s.portsBadge}</span>
           </div>

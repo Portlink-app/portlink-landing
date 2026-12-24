@@ -37,6 +37,8 @@ export default function ResourcesIndexView() {
   const author = EDITORIAL_AUTHORS[DEFAULT_AUTHOR]
   const feedHref = resolvedFeedPathForLocale(locale)
   const heroPhoto = resolveEditorialPhoto(RESOURCES_INDEX_HERO.photo)
+  /* The hub copy exists in English only; inside a translated page it is marked as English (WCAG 3.1.2). */
+  const en = locale === 'en' ? undefined : 'en'
 
   const approved = approvedGuideDocs()
     .map((d) => docForLocale(d, locale))
@@ -121,9 +123,9 @@ export default function ResourcesIndexView() {
 
       <section className="u-chapter u-chapter--first" aria-labelledby="resources-title">
         <div className="unified-wrap u-grid doc-index-hero">
-          <div className="doc-index-head">
-            <nav className="doc-crumbs" aria-label={t('docsBreadcrumb')}>
-              <ol>
+          <div className="doc-index-head" lang={en}>
+            <nav className="doc-crumbs" aria-label={t('docsBreadcrumb')} lang={en ? locale : undefined}>
+              <ol lang={en}>
                 <li><Link href={L('/')}>Portlink</Link></li>
                 <li aria-current="page">Resources</li>
               </ol>
@@ -151,16 +153,16 @@ export default function ResourcesIndexView() {
               />
               <figcaption>{heroPhoto.caption}</figcaption>
             </figure>
-            <div className="doc-index-surface">
-              <ProductSurface surface={RESOURCES_INDEX_HERO.surface} compact decorative={false} />
-            </div>
+          </div>
+          <div className="doc-index-surface">
+            <ProductSurface surface={RESOURCES_INDEX_HERO.surface} compact decorative={false} />
           </div>
         </div>
       </section>
 
       <section className="u-chapter" aria-labelledby="resources-directory-title">
         <div className="unified-wrap">
-          <h2 id="resources-directory-title">Published guides</h2>
+          <h2 id="resources-directory-title" lang={en}>Published guides</h2>
           <ResourcesDirectory
             items={items}
             products={productOptions}
@@ -172,20 +174,26 @@ export default function ResourcesIndexView() {
 
       <section className="u-chapter" data-tone="surface" aria-labelledby="resources-topics-title">
         <div className="unified-wrap">
-          <h2 id="resources-topics-title">Browse by topic</h2>
+          <h2 id="resources-topics-title" lang={en}>Browse by topic</h2>
           <ul className="res-topic-grid">
             {RESOURCE_TOPIC_IDS.map((topicId) => {
               const topic = RESOURCE_TOPICS[topicId]
               const count = topicGuideDocs(topicId, true).length
               return (
                 <li key={topicId}>
-                  <Link href={L(topic.href)} className="res-topic-card">
-                    <h3>{topic.label}</h3>
-                    <p>{topic.description}</p>
-                    <span className="res-topic-meta">
-                      {count > 0 ? `${count} published ${count === 1 ? 'guide' : 'guides'}` : 'In preparation'}
-                    </span>
-                  </Link>
+                  {count > 0 ? (
+                    <Link href={L(topic.href)} className="res-topic-card" lang={en}>
+                      <h3>{topic.label}</h3>
+                      <p>{topic.description}</p>
+                      <span className="res-topic-meta">{`${count} published ${count === 1 ? 'guide' : 'guides'}`}</span>
+                    </Link>
+                  ) : (
+                    <div className="res-topic-card" lang={en} aria-disabled="true">
+                      <h3>{topic.label}</h3>
+                      <p>{topic.description}</p>
+                      <span className="res-topic-meta">In preparation</span>
+                    </div>
+                  )}
                 </li>
               )
             })}
@@ -195,20 +203,26 @@ export default function ResourcesIndexView() {
 
       <section className="u-chapter" aria-labelledby="resources-products-title">
         <div className="unified-wrap">
-          <h2 id="resources-products-title">Product guide hubs</h2>
+          <h2 id="resources-products-title" lang={en}>Product guide hubs</h2>
           <ul className="res-topic-grid">
             {GUIDE_PRODUCTS.map((productId) => {
               const meta = PRODUCT_GUIDE_META[productId]
               const count = approvedGuideDocs(productId).length
               return (
                 <li key={productId}>
-                  <Link href={L(meta.guidesHref)} className="res-topic-card">
-                    <h3>{meta.label}</h3>
-                    <p>{meta.indexDescription}</p>
-                    <span className="res-topic-meta">
-                      {count > 0 ? `${count} published ${count === 1 ? 'guide' : 'guides'}` : 'Guides in preparation'}
-                    </span>
-                  </Link>
+                  {count > 0 ? (
+                    <Link href={L(meta.guidesHref)} className="res-topic-card" lang={en}>
+                      <h3>{meta.label}</h3>
+                      <p>{meta.indexDescription}</p>
+                      <span className="res-topic-meta">{`${count} published ${count === 1 ? 'guide' : 'guides'}`}</span>
+                    </Link>
+                  ) : (
+                    <div className="res-topic-card" lang={en} aria-disabled="true">
+                      <h3>{meta.label}</h3>
+                      <p>{meta.indexDescription}</p>
+                      <span className="res-topic-meta">Guides in preparation</span>
+                    </div>
+                  )}
                 </li>
               )
             })}

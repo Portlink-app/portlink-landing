@@ -3,12 +3,13 @@ import type { VerticalConfig } from '../types'
 export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
   {
     slug: 'walking-tours',
-    name: 'Guided Walking & Heritage Tours',
+    name: 'Guided walking and heritage tours',
     shortLabel: 'Walking & Heritage',
+    sampleLabel: 'walking tour departures',
     cluster: 'city-land',
     template: 'atlas',
     seo: {
-      title: 'Booking Software for Guided Walking & Heritage Tours · Embark',
+      title: 'Booking software for guided walking tours · Embark',
       description:
         'Schedule language-specific city walking tours, manage guide rosters, scan QR tickets on the square and accept cruise shorex blocks in Embark.',
       keywords: [
@@ -20,9 +21,9 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
     },
     hero: {
       h1: 'Booking software for walking tours.',
-      lead: 'Schedule English, German and Norwegian departures cleanly, cap groups for city streets and check guests in on mobile.',
+      lead: 'Schedule English, German and Norwegian departures, cap groups for city streets and check guests in on mobile.',
       primaryCtaLabel: 'Start with Embark',
-      secondaryCtaLabel: 'Try the live board',
+      secondaryCtaLabel: 'Try the sample board',
       photoKey: 'walking-tours-hero',
       surface: {
         product: 'embark',
@@ -38,10 +39,10 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
         },
         listTitle: 'Live walking schedule',
         rows: [
-          { lead: '09:30 Old Town Architecture (EN)', sub: 'Guide Clara S. · 18 of 18 on route', status: 'On route', tone: 'ok' },
-          { lead: '10:30 Hanseatic Quarter Walk (EN)', sub: 'Guide Jonas V. · 14 of 18 checked in', status: 'Check-in', tone: 'warn' },
-          { lead: '11:00 Historischer Rundgang (DE)', sub: 'Guide Katrin B. · 14 of 16 booked', status: '2 open', tone: 'info' },
-          { lead: '14:30 Private Museum & Alley Walk', sub: 'Guide Clara S. · 8 of 8 private', status: 'Locked', tone: 'ok' },
+          { lead: '09.30 Old Town Architecture (EN)', sub: 'Guide Clara S. · 18 of 18 on route', status: 'On route', tone: 'ok' },
+          { lead: '10.30 Hanseatic Quarter Walk (EN)', sub: 'Guide Jonas V. · 14 of 18 checked in', status: 'Check-in', tone: 'warn' },
+          { lead: '11.00 Historischer Rundgang (DE)', sub: 'Guide Katrin B. · 14 of 16 booked', status: '2 open', tone: 'info' },
+          { lead: '14.30 Private Museum & Alley Walk', sub: 'Guide Clara S. · 8 of 8 private', status: 'Locked', tone: 'ok' },
         ],
       },
     },
@@ -58,17 +59,17 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
         allocationControlLabel: '3. Incoming Portlink cruise DMC walk block',
         allocationOffLabel: 'Accept Bergen Shorex walking group (+18 cruise guests)',
         allocationOnLabel: 'Accepted: Bergen Shorex (+18 guests on Split Groups 36)',
-        dateTimeLabel: '07.08.2026 10:30',
+        dateTimeLabel: '07.08.2026 kl. 10.30',
         departureTitle: '10.30 Hanseatic Wharf & Old Town Walk',
         phoneShortTitle: '10.30 Hanseatic Walk',
-        phoneTimeLabel: '10:22 · Bryggen fountain',
+        phoneTimeLabel: 'kl. 10.22 · Bryggen fountain',
         boardingMeterLabel: 'Meeting point check-in',
         unitLabelPlural: 'guests',
         resourceKpiLabel: 'Group Cap',
         guideKpiLabel: 'City Guide',
         checkedInBadgeLabel: 'Checked in',
         allCheckedLabel: 'All Checked In · Start Walk',
-        phoneAllCheckedLabel: '100% Checked In · Start Walk',
+        phoneAllCheckedLabel: '100 % Checked In · Start Walk',
         footerNote: 'Meeting-point scans update your office roster and partner headcount immediately.',
         resources: {
           primary: {
@@ -150,7 +151,7 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
     },
     widget: {
       heading: 'Clear times, fast mobile tickets.',
-      lead: 'Publish English, German and seasonal walking timetables on the clean Atlas storefront so travellers book directly on their phone.',
+      lead: 'Publish English, German and seasonal walking timetables on an Embark website template (website option) so travellers book directly on their phone.',
       photoKey: 'walking-tours-experience',
       scenario: {
         operatorFallback: 'Bryggen Heritage Walks',
@@ -167,14 +168,14 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
         defaultGuests: 2,
         maxGuests: 18,
         dates: [
-          { id: 'fri', label: 'Fri 07.08', iso: '2026-08-07' },
           { id: 'sat', label: 'Sat 08.08', iso: '2026-08-08' },
           { id: 'sun', label: 'Sun 09.08', iso: '2026-08-09' },
+          { id: 'mon', label: 'Mon 10.08', iso: '2026-08-10' },
         ],
         slots: [
-          { id: 's0930', time: '09:30', seatsLeft: 6, resourceLabel: 'English Walk' },
-          { id: 's1030', time: '10:30', seatsLeft: 4, resourceLabel: 'Hanseatic EN' },
-          { id: 's1100', time: '11:00', seatsLeft: 8, resourceLabel: 'German Walk' },
+          { id: 's0930', time: '09.30', seatsLeft: 6, resourceLabel: 'English Walk' },
+          { id: 's1030', time: '10.30', seatsLeft: 4, resourceLabel: 'Hanseatic EN' },
+          { id: 's1100', time: '11.00', seatsLeft: 8, resourceLabel: 'German Walk' },
         ],
         addons: [
           { id: 'museum-entry', label: 'Hanseatic Museum timed entry ticket', price: 145, perGuest: true },
@@ -194,8 +195,8 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
         },
         {
           title: 'Keep margins on 390 kr city walks.',
-          pain: 'Marketplace cuts and per-ticket booking fees eat nearly a third of every affordable walking tour ticket.',
-          fix: 'Take direct Stripe and Vipps bookings on your own website once configured, with zero guest checkout surcharges.',
+          pain: 'Marketplace commissions and reconciliation work add up on low-priced walking tour tickets.',
+          fix: 'Take direct Stripe and Vipps bookings on your own website once configured, with every ticket on the same departure record.',
         },
         {
           title: 'Fast QR check-in on busy squares.',
@@ -237,8 +238,8 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
         sideATitle: 'Bergen Shorex DMC · Skolten Call',
         sideASubtitle: 'Side A · Shorex DMC in Portlink',
         arrivalLabel: 'Vessel & Berth Arrival',
-        arrivalSub: 'MS Queen Anne (IMO 9839399) · Skolten Pier',
-        arrivalTime: '07.08.2026 08:00',
+        arrivalSub: 'MS Nordkyst Aurora · Skolten Pier',
+        arrivalTime: '07.08.2026 kl. 08.00',
         excursions: [
           { title: '10.30 Hanseatic Wharf Walk (EN)', sub: 'Group B + Guide Jonas V.', seats: '18 guests' },
           { title: '11.00 Historischer Rundgang (DE)', sub: 'Group C + Guide Katrin B.', seats: '16 guests' },
@@ -264,12 +265,12 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
     },
     pricing: {
       showPublicPrices: false,
-      heading: 'Built for high-frequency city walks.',
-      summary: 'No per-ticket booking fees slicing into 390 kr walking tickets. Tell us how many weekly departures you run.',
+      heading: 'Pricing for high-frequency city walks.',
+      summary: 'Season pricing depends on your annual booking volume, the number of guides and weekly departures you run, and whether you connect cruise-trade allocations. Ask for a quote in the walkthrough request.',
       highlights: [
-        'Zero guest checkout surcharges on direct mobile tickets',
-        'Unlimited freelance city guides on one workspace',
-        'Direct payouts to Stripe and Vipps once configured',
+        'Direct payouts to your own Stripe and Vipps accounts once configured',
+        'Language rosters, QR check-in and guide manifests on one board',
+        'Cruise-trade allocations and public walks on one board',
       ],
     },
     walkthrough: {
@@ -279,12 +280,13 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
   },
   {
     slug: 'food-tours',
-    name: 'Food, Drink & Tasting Tours',
+    name: 'Food, drink and tasting tours',
     shortLabel: 'Food & Tasting',
+    sampleLabel: 'food tour departures',
     cluster: 'city-land',
     template: 'mercado',
     seo: {
-      title: 'Booking Software for Food, Drink & Tasting Tours · Embark',
+      title: 'Booking software for food, drink and tasting tours · Embark',
       description:
         'Manage small-group food tours, dietary notes, guide rosters, tasting add-ons, private group quotes and direct Stripe or Vipps checkout in Embark.',
       keywords: [
@@ -298,7 +300,7 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
       h1: 'Booking software for food tours.',
       lead: 'Keep tasting group caps tight, collect dietary notes at checkout and hand every guide a live mobile guest list.',
       primaryCtaLabel: 'Start with Embark',
-      secondaryCtaLabel: 'Try the live board',
+      secondaryCtaLabel: 'Try the sample board',
       photoKey: 'food-tours-hero',
       surface: {
         product: 'embark',
@@ -314,10 +316,10 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
         },
         listTitle: 'Live tasting schedule',
         rows: [
-          { lead: '10:00 Morning Bakery & Coffee Walk', sub: 'Guide Sofie K. · 10 of 10 checked in', status: 'On route', tone: 'ok' },
-          { lead: '11:30 Harbour Seafood & Cheese Tour', sub: 'Guide Sofie K. · 8 of 12 checked in', status: 'Check-in', tone: 'warn' },
-          { lead: '14:00 Nordic Craft Beer & Bites', sub: 'Guide Henrik B. · 10 of 10 booked', status: 'Full', tone: 'ok' },
-          { lead: '17:30 Private Corporate Tasting', sub: 'Guide Sofie K. · 14 of 14 private', status: 'Locked', tone: 'info' },
+          { lead: '10.00 Morning Bakery & Coffee Walk', sub: 'Guide Sofie K. · 10 of 10 checked in', status: 'On route', tone: 'ok' },
+          { lead: '11.30 Harbour Seafood & Cheese Tour', sub: 'Guide Sofie K. · 8 of 12 checked in', status: 'Check-in', tone: 'warn' },
+          { lead: '14.00 Nordic Craft Beer & Bites', sub: 'Guide Henrik B. · 10 of 10 booked', status: 'Full', tone: 'ok' },
+          { lead: '17.30 Private Corporate Tasting', sub: 'Guide Sofie K. · 14 of 14 private', status: 'Locked', tone: 'info' },
         ],
       },
     },
@@ -334,17 +336,17 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
         allocationControlLabel: '3. Incoming hotel concierge group',
         allocationOffLabel: 'Accept Grand Hotel concierge group (+10 guests, 2nd group)',
         allocationOnLabel: 'Accepted: Grand Hotel group (+10 guests on Split Group 22)',
-        dateTimeLabel: '08.08.2026 11:30',
+        dateTimeLabel: '08.08.2026 kl. 11.30',
         departureTitle: '11.30 Harbour Seafood & Artisan Market Walk',
         phoneShortTitle: '11.30 Seafood Walk',
-        phoneTimeLabel: '11:22 · Meeting point manifest',
+        phoneTimeLabel: 'kl. 11.22 · Meeting point manifest',
         boardingMeterLabel: 'Meeting point check-in',
         unitLabelPlural: 'guests',
         resourceKpiLabel: 'Group Allocation',
         guideKpiLabel: 'Assigned Guide',
         checkedInBadgeLabel: 'Checked in',
         allCheckedLabel: 'All Guests Here · Start Walk',
-        phoneAllCheckedLabel: '100% Checked In · Start Walk',
+        phoneAllCheckedLabel: '100 % Checked In · Start Walk',
         footerNote: 'Check-ins and guest headcounts stay aligned with your tasting stops in real time.',
         resources: {
           primary: {
@@ -426,7 +428,7 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
     },
     widget: {
       heading: 'Sell pairings and upgrades direct.',
-      lead: 'Launch on the warm Mercado storefront template or drop the booking widget onto your existing site with drink pairings built in.',
+      lead: 'Launch on an Embark website template (website option) or drop the booking widget onto your existing site with drink pairings built in.',
       photoKey: 'food-tours-experience',
       scenario: {
         operatorFallback: 'Nordic Table Walks',
@@ -443,14 +445,14 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
         defaultGuests: 2,
         maxGuests: 12,
         dates: [
-          { id: 'sat', label: 'Sat 08.08', iso: '2026-08-08' },
           { id: 'sun', label: 'Sun 09.08', iso: '2026-08-09' },
-          { id: 'tue', label: 'Tue 11.08', iso: '2026-08-11' },
+          { id: 'mon', label: 'Mon 10.08', iso: '2026-08-10' },
+          { id: 'wed', label: 'Wed 12.08', iso: '2026-08-12' },
         ],
         slots: [
-          { id: 's1130', time: '11:30', seatsLeft: 4, resourceLabel: 'Tasting Group A' },
-          { id: 's1400', time: '14:00', seatsLeft: 6, resourceLabel: 'Tasting Group B' },
-          { id: 's1700', time: '17:00', seatsLeft: 8, resourceLabel: 'Evening Walk' },
+          { id: 's1130', time: '11.30', seatsLeft: 4, resourceLabel: 'Tasting Group A' },
+          { id: 's1400', time: '14.00', seatsLeft: 6, resourceLabel: 'Tasting Group B' },
+          { id: 's1700', time: '17.00', seatsLeft: 8, resourceLabel: 'Evening Walk' },
         ],
         addons: [
           { id: 'craft-pairing', label: 'Nordic cider & craft beer flight (3 pours)', price: 290, perGuest: true },
@@ -515,14 +517,14 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
         inquiryClient: 'Fjord Consulting AS (14 guests)',
         inquiryMeta: '5 artisan tasting stops + Nordic cider pairing + 2 vegetarian menus',
         sessionTitle: 'Private Corporate Culinary Walk (3 h)',
-        sessionSlot: 'Thu 20.08.2026 17:30',
+        sessionSlot: 'Thu 20.08.2026 kl. 17.30',
         resourceName: 'Dedicated Guide Sofie K. + 5 Stops',
         guestCount: '14 guests',
         subtotal: '16 660,00 kr',
         vatNote: 'Direct invoice or Stripe link · locks guide schedule',
         totalAmount: '18 900,00 kr',
         giftCardTitle: 'Tasting Gift Cards built in',
-        giftCardMeta: 'Popular for birthdays and corporate client gifts with instant digital codes',
+        giftCardMeta: 'Popular for birthdays and corporate client gifts with digital codes',
         giftCardValue: 'Redeemable online',
         partnerPortalNote: 'Hotels and concierges can refer or request private groups without breaking your seat caps.',
       },
@@ -538,12 +540,12 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
     },
     pricing: {
       showPublicPrices: false,
-      heading: 'Pricing that protects your margin.',
-      summary: 'No guest checkout surcharges or marketplace commissions on your own website traffic. Tell us how many tours you run.',
+      heading: 'Pricing for food and tasting tours.',
+      summary: 'Season pricing depends on your annual booking volume, the number of tours and tasting stops you run, and whether you connect cruise-trade allocations. Ask for a quote in the walkthrough request.',
       highlights: [
-        'Keep direct website bookings and pairing upsells fee-free for guests',
-        'Gift cards, promo codes and corporate invoicing in one workspace',
-        'Guide mobile check-in included for your whole roster',
+        'Direct payouts to your own Stripe and Vipps accounts once configured',
+        'Gift cards, promo codes and corporate invoicing from the same workspace',
+        'Guide mobile check-in for your whole roster',
       ],
     },
     walkthrough: {
@@ -553,12 +555,13 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
   },
   {
     slug: 'bike-tours',
-    name: 'E-Bike & Guided Cycling Tours',
+    name: 'E-bike and guided cycling tours',
     shortLabel: 'E-Bike & Cycling',
+    sampleLabel: 'e-bike tour departures',
     cluster: 'city-land',
     template: 'terminal',
     seo: {
-      title: 'Booking Software for E-Bike & Guided Cycling Tours · Embark',
+      title: 'Booking software for e-bike and cycling tours · Embark',
       description:
         'Manage e-bike fleet inventory, frame sizes, guide ratios, corporate ride quotes, gift cards and Vipps or Stripe checkout in Embark.',
       keywords: [
@@ -570,16 +573,16 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
     },
     hero: {
       h1: 'Booking software for e-bike tours.',
-      lead: 'Match rider counts to your charged e-bike fleet, collect rider heights at checkout and dispatch guides cleanly.',
+      lead: 'Match rider counts to your charged e-bike fleet, collect rider heights at checkout and dispatch guides from one board.',
       primaryCtaLabel: 'Start with Embark',
-      secondaryCtaLabel: 'Try the live board',
+      secondaryCtaLabel: 'Try the sample board',
       photoKey: 'bike-tours-hero',
       surface: {
         product: 'embark',
         source: '/embark-verticals/responsive/bike-tours-hero-1440.webp',
         context: 'Fjord & Harbour E-Bike · Fleet Ops',
         title: "Today's cycling tours",
-        meta: 'Sun 09.08.2026 · 20 e-bikes · 100% charged',
+        meta: 'Sun 09.08.2026 · 20 e-bikes · 100 % charged',
         kpi: {
           label: 'Riders checked in at bike hub',
           value: '26 of 30',
@@ -588,10 +591,10 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
         },
         listTitle: 'Live cycling schedule',
         rows: [
-          { lead: '09:30 Panoramic Fjord E-Bike', sub: '10 E-Bikes · Guide Espen N. · 10 of 10 rolling', status: 'On route', tone: 'ok' },
-          { lead: '10:00 Harbour & Island Loop', sub: '10 E-Bikes · Guide Lea M. · 6 of 10 checked in', status: 'Bike fit', tone: 'warn' },
-          { lead: '13:30 Afternoon Coastal Trail', sub: '10 E-Bikes · Guide Espen N. · 8 of 10 booked', status: '2 open', tone: 'info' },
-          { lead: '17:00 Private Team Sunset Ride', sub: '10 E-Bikes · Guide Lea M. · 10 of 10 private', status: 'Locked', tone: 'ok' },
+          { lead: '09.30 Panoramic Fjord E-Bike', sub: '10 E-Bikes · Guide Espen N. · 10 of 10 rolling', status: 'On route', tone: 'ok' },
+          { lead: '10.00 Harbour & Island Loop', sub: '10 E-Bikes · Guide Lea M. · 6 of 10 checked in', status: 'Bike fit', tone: 'warn' },
+          { lead: '13.30 Afternoon Coastal Trail', sub: '10 E-Bikes · Guide Espen N. · 8 of 10 booked', status: '2 open', tone: 'info' },
+          { lead: '17.00 Private Team Sunset Ride', sub: '10 E-Bikes · Guide Lea M. · 10 of 10 private', status: 'Locked', tone: 'ok' },
         ],
       },
     },
@@ -608,17 +611,17 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
         allocationControlLabel: '3. Incoming corporate team-ride quote',
         allocationOffLabel: 'Accept Nordic Bank cycling social (+10 riders, 2nd rack)',
         allocationOnLabel: 'Accepted: Nordic Bank (+10 riders on Full Fleet 20)',
-        dateTimeLabel: '09.08.2026 10:00',
+        dateTimeLabel: '09.08.2026 kl. 10.00',
         departureTitle: '10.00 Harbour & Island Guided E-Bike Loop',
         phoneShortTitle: '10.00 E-Bike Loop',
-        phoneTimeLabel: '09:48 · Waterfront bike hub',
+        phoneTimeLabel: 'kl. 09.48 · Waterfront bike hub',
         boardingMeterLabel: 'Rack check-in',
         unitLabelPlural: 'riders',
         resourceKpiLabel: 'Assigned Fleet',
         guideKpiLabel: 'Lead Guide',
         checkedInBadgeLabel: 'Fitted & In',
         allCheckedLabel: 'All Fitted · Roll Out',
-        phoneAllCheckedLabel: '100% Checked In · Ready to Ride',
+        phoneAllCheckedLabel: '100 % Checked In · Ready to Ride',
         footerNote: 'Hub check-ins show rider heights and child-seat add-ons before departure.',
         resources: {
           primary: {
@@ -700,7 +703,7 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
     },
     widget: {
       heading: 'Fast slot booking for every rider.',
-      lead: 'Show live e-bike availability across morning, midday and sunset rides on the Terminal template with child seats and picnic add-ons.',
+      lead: 'Show live e-bike availability across morning, midday and sunset rides on an Embark website template (website option) with child seats and picnic add-ons.',
       photoKey: 'bike-tours-experience',
       scenario: {
         operatorFallback: 'Fjord & Harbour E-Bike',
@@ -717,14 +720,14 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
         defaultGuests: 2,
         maxGuests: 10,
         dates: [
-          { id: 'sun', label: 'Sun 09.08', iso: '2026-08-09' },
           { id: 'mon', label: 'Mon 10.08', iso: '2026-08-10' },
           { id: 'tue', label: 'Tue 11.08', iso: '2026-08-11' },
+          { id: 'wed', label: 'Wed 12.08', iso: '2026-08-12' },
         ],
         slots: [
-          { id: 's0930', time: '09:30', seatsLeft: 3, resourceLabel: 'Panoramic Loop' },
-          { id: 's1000', time: '10:00', seatsLeft: 4, resourceLabel: 'Harbour Loop' },
-          { id: 's1330', time: '13:30', seatsLeft: 6, resourceLabel: 'Coastal Trail' },
+          { id: 's0930', time: '09.30', seatsLeft: 3, resourceLabel: 'Panoramic Loop' },
+          { id: 's1000', time: '10.00', seatsLeft: 4, resourceLabel: 'Harbour Loop' },
+          { id: 's1330', time: '13.30', seatsLeft: 6, resourceLabel: 'Coastal Trail' },
         ],
         addons: [
           { id: 'child-seat', label: 'Rear child bike seat or trailer', price: 150, perGuest: false },
@@ -740,11 +743,11 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
         {
           title: 'Exact bike counts per departure.',
           pain: 'Overlapping morning and midday tours on the same rack leaves riders waiting while batteries are still charging.',
-          fix: 'Bind departures to real fleet racks so capacity locks atomically and matches your physical e-bikes.',
+          fix: 'Bind departures to real fleet racks so capacity locks at checkout and matches your physical e-bikes.',
         },
         {
           title: 'Rider heights and seats before arrival.',
-          pain: 'Discovering two guests need XS frames or a child trailer at 09.55 delays the entire group rollout.',
+          pain: 'Discovering two guests need XS frames or a child trailer at kl. 09.55 delays the entire group rollout.',
           fix: 'Collect rider height notes and child-seat add-ons during checkout so mechanics prep bikes in advance.',
         },
         {
@@ -789,7 +792,7 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
         inquiryClient: 'Nordic Bank Oslo Team (10 riders)',
         inquiryMeta: '10 charged e-bikes + dedicated guide + harbour bakery picnic stop',
         sessionTitle: 'Private Guided E-Bike Social (2.5 h)',
-        sessionSlot: 'Thu 20.08.2026 17:00',
+        sessionSlot: 'Thu 20.08.2026 kl. 17.00',
         resourceName: 'Rack B (10 E-Bikes) + Guide Lea M.',
         guestCount: '10 riders',
         subtotal: '8 839,00 kr',
@@ -812,12 +815,12 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
     },
     pricing: {
       showPublicPrices: false,
-      heading: 'Pricing that scales with your fleet.',
-      summary: 'No guest booking fees added to 890 kr cycling tickets. Tell us how many bikes and daily tours you run.',
+      heading: 'Pricing for e-bike fleets.',
+      summary: 'Season pricing depends on your annual booking volume, the number of bikes and daily tours you run, and whether you connect cruise-trade allocations. Ask for a quote in the walkthrough request.',
       highlights: [
-        'Keep 100% of direct bookings without checkout surcharges',
-        'Corporate quotes, gift cards and discount codes included',
         'Direct payouts to your own Stripe and Vipps accounts once configured',
+        'Corporate quotes, gift cards and discount codes from the same workspace',
+        'Rack capacity locks and rider height notes at checkout',
       ],
     },
     walkthrough: {
@@ -827,12 +830,13 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
   },
   {
     slug: 'bus-day-tours',
-    name: 'Bus, Coach & Day-Trip Operators',
+    name: 'Bus, coach and day trips',
     shortLabel: 'Bus & Day Trips',
+    sampleLabel: 'coach departures',
     cluster: 'city-land',
     template: 'atlas',
     seo: {
-      title: 'Booking & Dispatch Software for Bus & Coach Day Tours · Embark',
+      title: 'Booking software for bus and coach day tours · Embark',
       description:
         'Manage 16-seat minibuses and 49-seat touring coaches, pickup manifests, driver and guide rosters, Vipps or Stripe checkout and cruise shorex in Embark.',
       keywords: [
@@ -844,9 +848,9 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
     },
     hero: {
       h1: 'Booking software for bus day tours.',
-      lead: 'Fill 49-seat coaches and 16-seat minibuses cleanly, sync pickup lists on mobile and confirm cruise shorex in one view.',
+      lead: 'Fill 49-seat coaches and 16-seat minibuses, sync pickup lists on mobile and confirm cruise shorex in one view.',
       primaryCtaLabel: 'Start with Embark',
-      secondaryCtaLabel: 'Try the live board',
+      secondaryCtaLabel: 'Try the sample board',
       photoKey: 'bus-day-tours-hero',
       surface: {
         product: 'embark',
@@ -862,15 +866,15 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
         },
         listTitle: 'Live coach schedule',
         rows: [
-          { lead: '08:00 Geiranger Panorama Coach', sub: 'Coach 1 (49) · 48 of 49 on road', status: 'Departed', tone: 'ok' },
-          { lead: '08:30 Trollstigen & Valley Day Trip', sub: 'Coach 2 (49) · 36 of 49 boarded', status: 'Boarding', tone: 'warn' },
-          { lead: '09:15 Atlantic Road Minibus', sub: 'Sprinter 1 (16) · 16 of 16 boarded', status: 'Departed', tone: 'ok' },
-          { lead: '11:00 Half-Day Viewpoint Shuttle', sub: 'Coach 3 (49) · 34 of 49 booked', status: '15 open', tone: 'info' },
+          { lead: '08.00 Geiranger Panorama Coach', sub: 'Coach 1 (49) · 48 of 49 on road', status: 'Departed', tone: 'ok' },
+          { lead: '08.30 Trollstigen & Valley Day Trip', sub: 'Coach 2 (49) · 36 of 49 boarded', status: 'Boarding', tone: 'warn' },
+          { lead: '09.15 Atlantic Road Minibus', sub: 'Sprinter 1 (16) · 16 of 16 boarded', status: 'Departed', tone: 'ok' },
+          { lead: '11.00 Half-Day Viewpoint Shuttle', sub: 'Coach 3 (49) · 34 of 49 booked', status: '15 open', tone: 'info' },
         ],
       },
     },
     operations: {
-      heading: 'Dispatch coaches and guides cleanly.',
+      heading: 'Dispatch coaches and guides.',
       lead: 'Upgrade a busy departure from a 16-seat Sprinter to a 49-seat touring coach in one click, assign driver and tour leader and scan QR tickets at the coach door.',
       scenario: {
         operatorFallback: 'Vestland Scenic Coaches',
@@ -882,17 +886,17 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
         allocationControlLabel: '3. Incoming Portlink cruise shorex coach block',
         allocationOffLabel: 'Accept Sunnmøre Shorex group (+30 guests, upgrade to 49-seat)',
         allocationOnLabel: 'Accepted: Sunnmøre Shorex (+30 guests on Touring Coach 49)',
-        dateTimeLabel: '10.08.2026 08:30',
+        dateTimeLabel: '10.08.2026 kl. 08.30',
         departureTitle: '08.30 Trollstigen & Fjord Valley Full-Day Coach',
         phoneShortTitle: '08.30 Trollstigen Bus',
-        phoneTimeLabel: '08:15 · Cruise Terminal Bay 2',
+        phoneTimeLabel: 'kl. 08.15 · Cruise Terminal Bay 2',
         boardingMeterLabel: 'Coach door boarding',
         unitLabelPlural: 'passengers',
         resourceKpiLabel: 'Assigned Coach',
         guideKpiLabel: 'Tour Leader',
         checkedInBadgeLabel: 'Boarded',
         allCheckedLabel: 'Doors Closed · Depart',
-        phoneAllCheckedLabel: '100% Boarded · Ready to Roll',
+        phoneAllCheckedLabel: '100 % Boarded · Ready to Roll',
         footerNote: 'Door check-ins sync live passenger totals and lunch stop counts with dispatch.',
         resources: {
           primary: {
@@ -964,7 +968,7 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
         ],
         extraAllocationRow: {
           id: 'dmc-812',
-          label: 'Sunnmøre Shorex DMC #812 (MS Iona)',
+          label: 'Sunnmøre Shorex DMC #812 (MS Aster Solvind)',
           pax: 30,
           channel: 'Portlink Trade Allocation',
           payment: 'Net Contract · 26 700,00 kr',
@@ -974,7 +978,7 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
     },
     widget: {
       heading: 'Structured timetables, direct seats.',
-      lead: 'Publish full-day and half-day coach excursions on the Atlas storefront with lunch stops and front-row seat upgrades built into checkout.',
+      lead: 'Publish full-day and half-day coach excursions on an Embark website template (website option) with lunch stops and front-row seat upgrades built into checkout.',
       photoKey: 'bus-day-tours-experience',
       scenario: {
         operatorFallback: 'Vestland Scenic Coaches',
@@ -987,18 +991,18 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
         meetingPoint: 'Bay 2, Ålesund Cruise Terminal',
         currency: 'NOK',
         unitPrice: 1090,
-        vatLabel: 'Includes 12% passenger transport VAT',
+        vatLabel: 'Includes 12 % passenger transport VAT',
         defaultGuests: 2,
         maxGuests: 24,
         dates: [
-          { id: 'mon', label: 'Mon 10.08', iso: '2026-08-10' },
           { id: 'tue', label: 'Tue 11.08', iso: '2026-08-11' },
           { id: 'wed', label: 'Wed 12.08', iso: '2026-08-12' },
+          { id: 'thu', label: 'Thu 13.08', iso: '2026-08-13' },
         ],
         slots: [
-          { id: 's0800', time: '08:00', seatsLeft: 12, resourceLabel: 'Geiranger Coach' },
-          { id: 's0830', time: '08:30', seatsLeft: 13, resourceLabel: 'Trollstigen Coach' },
-          { id: 's1100', time: '11:00', seatsLeft: 15, resourceLabel: 'Viewpoint Shuttle' },
+          { id: 's0800', time: '08.00', seatsLeft: 12, resourceLabel: 'Geiranger Coach' },
+          { id: 's0830', time: '08.30', seatsLeft: 13, resourceLabel: 'Trollstigen Coach' },
+          { id: 's1100', time: '11.00', seatsLeft: 15, resourceLabel: 'Viewpoint Shuttle' },
         ],
         addons: [
           { id: 'valley-lunch', label: 'Hot Norwegian buffet lunch at Valldal', price: 245, perGuest: true },
@@ -1019,7 +1023,7 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
         {
           title: 'Fast QR door boarding for 49 guests.',
           pain: 'Checking paper printouts at the coach steps delays departure and puts tight cruise ship back-on-board times at risk.',
-          fix: 'Tour leaders scan mobile QR tickets on their phone browser, verifying every guest and lunch voucher in seconds.',
+          fix: 'Tour leaders scan mobile QR tickets on their phone browser, verifying every guest and lunch voucher at the door.',
         },
         {
           title: 'Hotel pickups and cruise blocks aligned.',
@@ -1061,8 +1065,8 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
         sideATitle: 'Sunnmøre Shorex DMC · Ålesund Call',
         sideASubtitle: 'Side A · Shorex DMC in Portlink',
         arrivalLabel: 'Vessel & Berth Arrival',
-        arrivalSub: 'MS Iona (IMO 9826548) · Stornespiren',
-        arrivalTime: '10.08.2026 07:30',
+        arrivalSub: 'MS Aster Solvind · Stornespiren',
+        arrivalTime: '10.08.2026 kl. 07.30',
         excursions: [
           { title: '08.30 Trollstigen & Valley Coach', sub: 'Volvo 9700 + Helene V.', seats: '30 seats' },
           { title: '11.00 Half-Day Viewpoint Shuttle', sub: 'Coach 3 + Arne K.', seats: '36 seats' },
@@ -1088,12 +1092,12 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
     },
     pricing: {
       showPublicPrices: false,
-      heading: 'Built for regional coach fleets.',
-      summary: 'No per-seat guest checkout fees cutting into coach margins. Tell us how many coaches and daily routes you operate.',
+      heading: 'Pricing for regional coach fleets.',
+      summary: 'Season pricing depends on your annual booking volume, the number of coaches and daily routes you operate, and whether you connect cruise-trade allocations. Ask for a quote in the walkthrough request.',
       highlights: [
-        'Zero guest booking surcharges on direct web sales',
-        'Direct payouts to Stripe and Vipps once configured',
-        'Unlimited drivers, tour leaders and dispatch logins',
+        'Direct payouts to your own Stripe and Vipps accounts once configured',
+        'Vehicle swaps, QR boarding and driver manifests on one board',
+        'Cruise-trade allocations and public routes on one board',
       ],
     },
     walkthrough: {
@@ -1103,12 +1107,13 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
   },
   {
     slug: 'wildlife-photography-tours',
-    name: 'Wildlife & Photography Safaris',
+    name: 'Wildlife and photography safaris',
     shortLabel: 'Wildlife & Photo',
+    sampleLabel: 'photo safari departures',
     cluster: 'city-land',
     template: 'atlas',
     seo: {
-      title: 'Booking Software for Wildlife & Photography Safaris · Embark',
+      title: 'Booking software for wildlife photo safaris · Embark',
       description:
         'Run small-group wildlife and photography workshops, manage 6-seat vehicle caps, quote private expeditions and take Stripe or Vipps payments in Embark.',
       keywords: [
@@ -1122,7 +1127,7 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
       h1: 'Booking software for wildlife safaris.',
       lead: 'Keep photography groups small for window seats and hides, quote bespoke private safaris and collect lens or tripod notes upfront.',
       primaryCtaLabel: 'Start with Embark',
-      secondaryCtaLabel: 'Try the live board',
+      secondaryCtaLabel: 'Try the sample board',
       photoKey: 'wildlife-photography-tours-hero',
       surface: {
         product: 'embark',
@@ -1138,9 +1143,9 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
         },
         listTitle: 'Live safari schedule',
         rows: [
-          { lead: '05:30 Dawn Bird Cliff Hide', sub: 'Hide 1 · Guide Torstein M. · 4 of 4 seated', status: 'In hide', tone: 'ok' },
-          { lead: '06:00 Musk Ox Tundra Safari', sub: '4x4 Van · Guide Ingrid K. · 4 of 6 checked in', status: 'Check-in', tone: 'warn' },
-          { lead: '16:00 Golden-Hour Fjord Photo Walk', sub: 'Small Group · Guide Torstein M. · 6 of 6 booked', status: 'Full', tone: 'ok' },
+          { lead: '05.30 Dawn Bird Cliff Hide', sub: 'Hide 1 · Guide Torstein M. · 4 of 4 seated', status: 'In hide', tone: 'ok' },
+          { lead: '06.00 Musk Ox Tundra Safari', sub: '4x4 Van · Guide Ingrid K. · 4 of 6 checked in', status: 'Check-in', tone: 'warn' },
+          { lead: '16.00 Golden-Hour Fjord Photo Walk', sub: 'Small Group · Guide Torstein M. · 6 of 6 booked', status: 'Full', tone: 'ok' },
         ],
       },
     },
@@ -1157,17 +1162,17 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
         allocationControlLabel: '3. Incoming photography club workshop quote',
         allocationOffLabel: 'Accept Nordic Photo Society (+6 guests, 2nd 4x4 van)',
         allocationOnLabel: 'Accepted: Photo Society (+6 guests on Dual 4x4 / 12)',
-        dateTimeLabel: '18.08.2026 06:00',
+        dateTimeLabel: '18.08.2026 kl. 06.00',
         departureTitle: '06.00 Musk Ox Highland Tundra Safari',
         phoneShortTitle: '06.00 Musk Ox Safari',
-        phoneTimeLabel: '05:48 · Kongsvoll trailhead',
+        phoneTimeLabel: 'kl. 05.48 · Kongsvoll trailhead',
         boardingMeterLabel: 'Trailhead check-in',
         unitLabelPlural: 'guests',
         resourceKpiLabel: 'Assigned 4x4',
         guideKpiLabel: 'Photo Guide',
         checkedInBadgeLabel: 'Checked in',
         allCheckedLabel: 'All Packed · Depart Base',
-        phoneAllCheckedLabel: '100% Checked In · Ready for Field',
+        phoneAllCheckedLabel: '100 % Checked In · Ready for Field',
         footerNote: 'Field manifests keep tripod rentals, dietary notes and pickup points aligned.',
         resources: {
           primary: {
@@ -1249,7 +1254,7 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
     },
     widget: {
       heading: 'Book hides and field workshops direct.',
-      lead: 'Publish dawn hides, tundra safaris and telephoto lens rentals on the structured Atlas template with transparent pricing.',
+      lead: 'Publish dawn hides, tundra safaris and telephoto lens rentals on an Embark website template (website option) with the price per guest shown before checkout.',
       photoKey: 'wildlife-photography-tours-experience',
       scenario: {
         operatorFallback: 'Dovrefjell Wildlife Photo',
@@ -1266,14 +1271,14 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
         defaultGuests: 2,
         maxGuests: 6,
         dates: [
-          { id: 'tue', label: 'Tue 18.08', iso: '2026-08-18' },
           { id: 'wed', label: 'Wed 19.08', iso: '2026-08-19' },
           { id: 'thu', label: 'Thu 20.08', iso: '2026-08-20' },
+          { id: 'fri', label: 'Fri 21.08', iso: '2026-08-21' },
         ],
         slots: [
-          { id: 's0530', time: '05:30', seatsLeft: 2, resourceLabel: 'Dawn Hide' },
-          { id: 's0600', time: '06:00', seatsLeft: 2, resourceLabel: 'Musk Ox Van' },
-          { id: 's1600', time: '16:00', seatsLeft: 4, resourceLabel: 'Golden Hour' },
+          { id: 's0530', time: '05.30', seatsLeft: 2, resourceLabel: 'Dawn Hide' },
+          { id: 's0600', time: '06.00', seatsLeft: 2, resourceLabel: 'Musk Ox Van' },
+          { id: 's1600', time: '16.00', seatsLeft: 4, resourceLabel: 'Golden Hour' },
         ],
         addons: [
           { id: 'telephoto-lens', label: '150-600mm telephoto lens rental', price: 500, perGuest: true },
@@ -1289,7 +1294,7 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
         {
           title: 'Strict 6-guest window and hide caps.',
           pain: 'Accidentally confirming a seventh photographer ruins hide silence and forces someone out of a window seat.',
-          fix: 'Lock exact hide and vehicle caps atomically at checkout so small-group promises are always kept.',
+          fix: 'Lock exact hide and vehicle caps at checkout so small-group limits hold.',
         },
         {
           title: 'Optics and tripod rentals upfront.',
@@ -1297,7 +1302,7 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
           fix: 'Sell lens, tripod and field-lunch add-ons inside checkout so your guide packs the exact Pelican cases the night before.',
         },
         {
-          title: 'Close private photo clubs cleanly.',
+          title: 'Close private photo club bookings.',
           pain: 'Managing international photo workshop deposits and final invoices manually eats days of admin.',
           fix: 'Send one structured Embark quote with payment link or invoice that locks your guide and hides automatically.',
         },
@@ -1329,7 +1334,7 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
     growthChannel: {
       kind: 'group-quotes',
       heading: 'Private workshops and gift cards.',
-      lead: 'Quote custom multi-day photo safaris cleanly and let nature lovers buy digital safari gift cards year-round.',
+      lead: 'Quote custom multi-day photo safaris and let nature lovers buy digital safari gift cards year-round.',
       scenario: {
         operatorFallback: 'Dovrefjell Wildlife Photo',
         defaultAccentHex: '#3f6212',
@@ -1346,7 +1351,7 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
         totalAmount: '26 400,00 kr',
         giftCardTitle: 'Wildlife Safari Gift Cards live',
         giftCardMeta: 'Sell 1 990 kr day-safari vouchers with automatic online booking',
-        giftCardValue: 'Instant digital code',
+        giftCardValue: 'Digital code',
         partnerPortalNote: 'Mountain lodges can reserve guest safari seats directly against your live hide calendar.',
       },
     },
@@ -1361,12 +1366,12 @@ export const CITY_LAND_VERTICALS: readonly VerticalConfig[] = [
     },
     pricing: {
       showPublicPrices: false,
-      heading: 'Built for boutique specialist guides.',
-      summary: 'No marketplace fees or guest checkout charges slicing into small-group expeditions. Tell us your seasonal calendar.',
+      heading: 'Pricing for specialist guides.',
+      summary: 'Season pricing depends on your annual booking volume, the number of hides, vehicles and tour products you run, and whether you connect cruise-trade allocations. Ask for a quote in the walkthrough request.',
       highlights: [
-        'Keep 100% of direct bookings and lens rental add-ons',
-        'Private workshop quotes, invoicing and gift cards included',
         'Direct payouts to your own Stripe and Vipps accounts once configured',
+        'Private workshop quotes, invoicing and gift cards from the same workspace',
+        'Hide and vehicle capacity locks at checkout',
       ],
     },
     walkthrough: {

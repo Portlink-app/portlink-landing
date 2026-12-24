@@ -19,7 +19,7 @@ const board: { column: string; tone: Tone; tasks: Task[] }[] = [
     column: 'To do',
     tone: 'neutral',
     tasks: [
-      { title: 'Confirm berth window, Bergen', record: 'Call · Bergen',            due: 'Today 16:00', tone: 'warning' },
+      { title: 'Confirm berth window, Bergen', record: 'Call · Bergen',            due: 'Today kl. 16.00', tone: 'warning' },
       { title: 'Send shore programme brief',   record: 'Voyage · Norwegian Fjords', due: 'Tomorrow',    tone: 'neutral' },
     ],
   },
@@ -27,16 +27,16 @@ const board: { column: string; tone: Tone; tasks: Task[] }[] = [
     column: 'In progress',
     tone: 'primary',
     tasks: [
-      { title: 'Review draft FDA variance',    record: 'Call · Oslo',              due: 'Today 12:00', tone: 'warning' },
-      { title: 'Check vessel P&I renewal',     record: 'Vessel · Nordvik Aurora',  due: '22 Sep',      tone: 'neutral' },
+      { title: 'Review draft FDA variance',    record: 'Call · Oslo',              due: 'Today kl. 12.00', tone: 'warning' },
+      { title: 'Check vessel P&I renewal',     record: 'Vessel · Nordvik Aurora',  due: '22.09',       tone: 'neutral' },
     ],
   },
   {
     column: 'Done',
     tone: 'success',
     tasks: [
-      { title: 'Appoint agent, Ålesund',       record: 'Call · Ålesund',           due: '17 Sep',      tone: 'success' },
-      { title: 'Confirm pilot boarding time',  record: 'Call · Oslo',              due: '17 Sep',      tone: 'success' },
+      { title: 'Appoint agent, Ålesund',       record: 'Call · Ålesund',           due: '17.09',       tone: 'success' },
+      { title: 'Confirm pilot boarding time',  record: 'Call · Oslo',              due: '17.09',      tone: 'success' },
     ],
   },
 ]
@@ -45,17 +45,17 @@ const views = ['Board', 'Pipeline', 'Calendar', 'Timeline', 'Table', 'To-do']
 
 const byDay = [
   {
-    day: 'Today · 19 Sep',
+    day: 'Today · 19.09',
     tasks: [
-      { title: 'Review draft FDA variance',    record: 'Call · Oslo',              due: '12:00', tone: 'warning' as Tone },
-      { title: 'Confirm berth window, Bergen', record: 'Call · Bergen',            due: '16:00', tone: 'warning' as Tone },
+      { title: 'Review draft FDA variance',    record: 'Call · Oslo',              due: 'kl. 12.00', tone: 'warning' as Tone },
+      { title: 'Confirm berth window, Bergen', record: 'Call · Bergen',            due: 'kl. 16.00', tone: 'warning' as Tone },
     ],
   },
   {
-    day: 'Tomorrow · 20 Sep',
+    day: 'Tomorrow · 20.09',
     tasks: [
-      { title: 'Send shore programme brief',   record: 'Voyage · Norwegian Fjords', due: '09:00', tone: 'neutral' as Tone },
-      { title: 'Check vessel P&I renewal',     record: 'Vessel · Nordvik Aurora',  due: '14:30', tone: 'neutral' as Tone },
+      { title: 'Send shore programme brief',   record: 'Voyage · Norwegian Fjords', due: 'kl. 09.00', tone: 'neutral' as Tone },
+      { title: 'Check vessel P&I renewal',     record: 'Vessel · Nordvik Aurora',  due: 'kl. 14.30', tone: 'neutral' as Tone },
     ],
   },
 ]

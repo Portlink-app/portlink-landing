@@ -1,7 +1,7 @@
 /* =========================================================
    Portlink Landing: Global Styles
 
-   Canonical tokens come from @portlink/tokens v3.0.0
+   Canonical tokens come from @portlink/tokens v3.1.0
    (vendor/portlink-tokens/tokens.css + generated vendor/tokens.d14.css,
    Portlink Rule #51). Do NOT define or override --ds-* or --wh-lane-*
    custom properties downstream; add shared roles upstream in
@@ -16,7 +16,7 @@
    from app/_fonts/ (components/acquisition/fonts.ts), and scripts/check-font-hosts.mjs fails the
    build if a Google font URL comes back into source, server HTML or built CSS. */
 
-/* --- Canonical @portlink/tokens v3.0.0 (D14 preset light + dark) --- */
+/* --- Canonical @portlink/tokens v3.1.0 (D14 preset light + dark) --- */
 @import "../vendor/portlink-tokens/tokens.css";
 @import "../vendor/tokens.d14.css";
 
@@ -81,7 +81,8 @@
   --shadow-1:               var(--ds-shadow-1);
   --shadow-2:               var(--ds-shadow-2);
   --shadow-3:               var(--ds-shadow-3);
-  --shadow-brand:           var(--ds-shadow-brand);
+  /* --shadow-brand was an alias of --ds-shadow-brand; removed 23.12.2026 with no consumers, because
+     DIRECTION.md forbids decorative shadow and the token gains one in @portlink/tokens 3.5.0. */
 }
 
 /* =========================================================

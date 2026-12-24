@@ -22,9 +22,11 @@
  * /<product>/guides/ or /embark/help/ must resolve to a page that exists.
  */
 import fs from 'node:fs'
+import { WALKTHROUGH_CTA } from '@/lib/cta'
 import path from 'node:path'
 import { articleLocaleStatus, indexableArticleLocales, translatedArticleSource } from '@/lib/i18n/content-locales'
-import { DEFAULT_LOCALE, isCanonicalLocale, type AppLocale } from '@/lib/i18n/locales'
+import { DEFAULT_LOCALE, getLocaleMeta, isCanonicalLocale, type AppLocale } from '@/lib/i18n/locales'
+import { ogDefaults } from '@/lib/metadata'
 import { siteUrl } from '@/lib/site'
 
 export type GuideProduct = 'platform' | 'wheelhouse' | 'embark'
@@ -62,7 +64,7 @@ export const PRODUCT_GUIDE_META: Record<GuideProduct, ProductGuideMeta> = {
   platform: {
     id: 'platform',
     label: 'Portlink Platform',
-    shortName: 'Platform',
+    shortName: 'Portlink Platform',
     softwareName: 'Portlink Platform',
     productHref: '/platform/',
     guidesHref: '/platform/guides/',
@@ -80,7 +82,7 @@ export const PRODUCT_GUIDE_META: Record<GuideProduct, ProductGuideMeta> = {
     ctaTitle: 'See Portlink Platform on your next port call.',
     ctaBody:
       'Walk through shared port-call records, role-based access and readiness checklists with the Portlink team.',
-    ctaBookLabel: 'Book a walkthrough',
+    ctaBookLabel: WALKTHROUGH_CTA,
     ctaExploreLabel: 'Explore Portlink Platform',
   },
   wheelhouse: {
@@ -104,7 +106,7 @@ export const PRODUCT_GUIDE_META: Record<GuideProduct, ProductGuideMeta> = {
     ctaTitle: 'See Wheelhouse on your agency workflow.',
     ctaBody:
       'Walk through maritime deal pipelines, linked port calls and operational boards with the Portlink team.',
-    ctaBookLabel: 'Book a walkthrough',
+    ctaBookLabel: WALKTHROUGH_CTA,
     ctaExploreLabel: 'Explore Wheelhouse',
   },
   embark: {
@@ -128,7 +130,7 @@ export const PRODUCT_GUIDE_META: Record<GuideProduct, ProductGuideMeta> = {
     ctaTitle: 'See Embark on your own departures.',
     ctaBody:
       'Walk through your tours, booking widget and payout setup with Portlink\'s team.',
-    ctaBookLabel: 'Book a walkthrough',
+    ctaBookLabel: WALKTHROUGH_CTA,
     ctaExploreLabel: 'Explore Embark',
   },
 }
@@ -493,13 +495,13 @@ export function resolvedFeedPathForLocale(locale: AppLocale | string = DEFAULT_L
   return feedPathForLocale(resolvedFeedLocale(locale))
 }
 
+/** The feed's language as its readers name it ("Norsk", not "nb"); link title and channel title use the same word. */
+const feedLanguageName = (locale: string) => getLocaleMeta(locale).nativeName
+
 export function rssAlternateTypes(locale: AppLocale | string = DEFAULT_LOCALE): Record<string, { url: string; title: string }[]> {
   const targetLocale = resolvedFeedLocale(locale)
   const url = `${siteUrl}${resolvedFeedPathForLocale(locale)}`
-  const title =
-    targetLocale === DEFAULT_LOCALE
-      ? 'Portlink Resources RSS feed (English)'
-      : `Portlink Resources RSS feed (${targetLocale})`
+  const title = `Portlink Resources RSS feed (${feedLanguageName(targetLocale)})`
   return {
     'application/rss+xml': [{ url, title }],
   }
@@ -536,7 +538,7 @@ export function buildRssFeedXml(locale: string = DEFAULT_LOCALE): string {
   const selfUrl = `${siteUrl}${selfPath}`
   const channelLink = locale === DEFAULT_LOCALE ? `${siteUrl}/resources/` : `${siteUrl}/${locale}/resources/`
   const channelTitle =
-    locale === DEFAULT_LOCALE ? 'Portlink Resources' : `Portlink Resources (${locale})`
+    locale === DEFAULT_LOCALE ? 'Portlink Resources' : `Portlink Resources (${feedLanguageName(locale)})`
   const channelDescription =
     'Operational guides for cruise lines, port agents, maritime agencies and tour operators from Portlink AS.'
 
@@ -632,6 +634,91 @@ export function extractHeadings(body: string): DocHeading[] {
 export function firstShotSrc(body: string): string | null {
   const m = /<Shot\b[^>]*\bsrc="([^"]+)"/.exec(body)
   return m?.[1] ?? null
+}
+
+export type ArticleImage = { url: string; width?: number; height?: number; alt: string }
+
+/**
+ * One image for an article's share card and its JSON-LD alike (they named different files before):
+ * the first screenshot in the body, with the size the MDX declares for it, else the site card.
+ * The URL is site-relative; JSON-LD prefixes siteUrl.
+ */
+export function articleImage(doc: Pick<Doc, 'body' | 'title'>): ArticleImage {
+  const tag = /<Shot\b[^>]*>/.exec(doc.body)?.[0]
+  const attr = (name: string) => (tag ? new RegExp(`\\b${name}="([^"]*)"`).exec(tag)?.[1] : undefined)
+  const src = attr('src')
+  if (src) {
+    const width = Number(attr('width'))
+    const height = Number(attr('height'))
+    return { url: src, width: width > 0 ? width : undefined, height: height > 0 ? height : undefined, alt: attr('alt') || doc.title }
+  }
+  const card = ogDefaults.images[0]
+  return { url: card.url, width: card.width, height: card.height, alt: card.alt }
+}
+
+/** The longest description a result page shows whole, and the shortest whole-sentence cut preferred over a word cut. */
+const META_DESCRIPTION_MAX = 160
+const META_DESCRIPTION_SENTENCE_FLOOR = 110
+
+/**
+ * <title> text for the two articles whose frontmatter title plus " · Embark" passes 60 characters.
+ * The MDX stays as authored (an English edit de-indexes every verified translation); H1, JSON-LD
+ * and share cards keep doc.title.
+ */
+const SEO_TITLE_OVERRIDES: Record<string, string> = {
+  '/embark/guides/fareharbor-and-bokun-alternatives/': 'FareHarbor and Bokun alternatives',
+  '/embark/help/invoicing/invoice-groups-and-export-to-accounting/': 'Invoice groups and accounting export',
+}
+export function seoTitle(doc: Pick<Doc, 'href' | 'title'>): string {
+  return SEO_TITLE_OVERRIDES[doc.href] ?? doc.title
+}
+
+/** The first prose paragraph of an MDX body as plain text: no headings, components, lists, code, emphasis or link targets. */
+function firstParagraph(body: string): string {
+  let inFence = false
+  for (const raw of body.split('\n')) {
+    const line = raw.trim()
+    if (line.startsWith('```')) {
+      inFence = !inFence
+      continue
+    }
+    if (inFence || !line) continue
+    if (/^(#|<|>|[-*+]\s|\d+\.\s|\||!\[|import\s|export\s)/.test(line)) continue
+    return line
+      .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+      .replace(/[*_`]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+  }
+  return ''
+}
+
+/** Cut at the last sentence end inside the limit when the whole sentences reach the floor; else at a word, with an ellipsis. */
+function trimToMetaLength(text: string): string {
+  if (text.length <= META_DESCRIPTION_MAX) return text
+  const probe = text.slice(0, META_DESCRIPTION_MAX + 1)
+  let sentenceEnd = Math.max(probe.lastIndexOf('. '), probe.lastIndexOf('? '), probe.lastIndexOf('! '))
+  if (/[.?!]$/.test(text.slice(0, META_DESCRIPTION_MAX))) sentenceEnd = Math.max(sentenceEnd, META_DESCRIPTION_MAX - 1)
+  if (sentenceEnd + 1 >= META_DESCRIPTION_SENTENCE_FLOOR) return probe.slice(0, sentenceEnd + 1)
+  const space = probe.slice(0, META_DESCRIPTION_MAX - 1).lastIndexOf(' ')
+  const cut = space > 0 ? space : META_DESCRIPTION_MAX - 1
+  return `${probe.slice(0, cut).replace(/[,;:]$/, '')}…`
+}
+
+/**
+ * The meta, og and twitter description of an article: the frontmatter description when a result
+ * page shows it whole; else its whole sentences inside 160 characters; else the body's first
+ * paragraph cut the same way, at a sentence or, failing that, a word. The frontmatter description
+ * stays the lede and the JSON-LD description, and the MDX is never edited for this: an English
+ * edit de-indexes every verified translation until the Language Hub re-syncs
+ * (lib/i18n/content-locales.ts).
+ */
+export function metaDescription(doc: Pick<Doc, 'description' | 'body'>): string {
+  const own = doc.description.trim()
+  if (own.length <= META_DESCRIPTION_MAX) return own
+  const ownCut = trimToMetaLength(own)
+  if (!ownCut.endsWith('…')) return ownCut
+  return trimToMetaLength(firstParagraph(doc.body) || own)
 }
 
 /** Estimated reading time in minutes (at 210 words per minute), excluding JSX tags and URLs. */

@@ -8,7 +8,7 @@
  * Enforces portlink-platform SECTION_VIS role gating (finance = cl + pa, programme = cl + dmc,
  * services = cl + pa; ship master sees Overview, Readiness, Tasks, Comms only).
  */
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useOptionalProductSession } from '@/components/acquisition/ProductSession'
 import type { AcquisitionAudience } from '@/lib/acquisition-preferences'
 import { customerBrand } from '@/lib/customer-brand'
@@ -75,7 +75,7 @@ const SEATS: SeatConfig[] = [
     id: 'ship',
     label: 'Ship Master',
     org: 'MS Aster Brisa',
-    person: 'Capt. Magnus Vik (Master, IMO 9842114)',
+    person: 'Capt. E. Solberg (Master)',
     roleBadge: 'Viewing as MS Aster Brisa Bridge (Overview, Readiness, Tasks & Comms only)',
     callout: 'Reviews berth geometry, pilot boarding window, gangway consumption sign-off, and bridge comms.',
     accessNote: 'The Ship sees berth readiness, tasks, and gangway sign-off; commercial pricing and supplier boards stay off the bridge.',
@@ -133,7 +133,7 @@ const STAGES: StageConfig[] = [
     shortLabel: 'T-48h Readiness (5/7 arranged)',
     clock: 'T-48h · 04.08.2026 kl. 08.00',
     headline: '48-Hour Berth & Arrival Readiness',
-    subline: 'Five of seven mandatory pre-arrival milestones confirmed; tugs due in 24 h and passenger manifest flagged.',
+    subline: 'Five of seven mandatory pre-arrival milestones confirmed; tug slot due 05.08 kl. 12.00 and guest manifest due 05.08 kl. 16.00.',
     activeTabBySeat: { cl: 'readiness', pa: 'readiness', dmc: 'readiness', ship: 'readiness' },
     readinessCount: 5,
     readinessLabel: '5 of 7 milestones arranged',
@@ -152,7 +152,7 @@ const STAGES: StageConfig[] = [
       },
       {
         item: 'Berth & bollard window confirmed',
-        detail: 'Skolten North Berth 3 · Bollards 12 to 28 (245 m LOA)',
+        detail: 'Skolten North Berth 3 (280 m) · Bollards 12 to 28 · 245 m LOA',
         ownerBySeat: { cl: 'Port via Agent', pa: 'You (Port Auth)', dmc: 'Port via Agent', ship: 'Bridge verified' },
         metric: 'kl. 08.00 to 18.00',
         chip: 'Confirmed',
@@ -160,7 +160,7 @@ const STAGES: StageConfig[] = [
       },
       {
         item: 'Proforma Disbursement Account (PDA)',
-        detail: 'Tariff revision 2026-BGO-v2 · 5 cost categories',
+        detail: 'PDA #BGO-2026-104 · Tariff revision 2026-BGO-v2 · 6 cost categories',
         ownerBySeat: { cl: 'Approved by You', pa: 'Sent by You', dmc: 'Role-gated (CL/PA)', ship: 'Role-gated (CL/PA)' },
         metric: '412 380,00 kr',
         chip: 'Approved',
@@ -168,34 +168,34 @@ const STAGES: StageConfig[] = [
       },
       {
         item: 'SafeSeaNet & customs clearance',
-        detail: 'NO BGO-2026-08411 · ISPS Level 1 declared',
+        detail: 'NO-BGO-2026-884 · Customs & ISPS Level 1 declared',
         ownerBySeat: { cl: 'Vestkyst Agency', pa: 'You (Filed)', dmc: 'Vestkyst Agency', ship: 'Master signed' },
-        metric: 'Ref #8411',
+        metric: 'Ref 884',
         chip: 'Filed',
         tone: 'ok',
       },
       {
         item: 'Pilotage boarding window',
-        detail: 'Fedje VTS boarding point · 24,0 m air draft',
-        ownerBySeat: { cl: 'Vestkyst Agency', pa: 'You (Booked)', dmc: 'Vestkyst Agency', ship: 'Bridge kl. 07.15' },
-        metric: 'kl. 07.15 to 08.00',
+        detail: 'Kystverket Fedje boarding point · 24,0 m air draft',
+        ownerBySeat: { cl: 'Vestkyst Agency', pa: 'You (Booked)', dmc: 'Vestkyst Agency', ship: 'Bridge kl. 06.15' },
+        metric: 'In kl. 06.15 · Out kl. 17.45',
         chip: 'Booked',
         tone: 'ok',
       },
       {
         item: 'Harbour tug escort (2 tugs)',
-        detail: '2 x ASD tugs requested for arrival swing',
+        detail: '2 x ASD tugs (Nordhav Towage) requested for arrival swing',
         ownerBySeat: { cl: 'Vestkyst Agency', pa: 'You (Action)', dmc: 'Vestkyst Agency', ship: 'Master requested' },
-        metric: 'Due in 1 d',
-        chip: 'Due in 1 d',
+        metric: 'Due 05.08 kl. 12.00',
+        chip: 'Awaiting tug slot',
         tone: 'warn',
       },
       {
         item: 'Final guest & crew manifest upload',
-        detail: '940 guests · 410 crew · FAL Form 5 & 6',
+        detail: '940 guests · 380 crew · FAL Form 5 & 6',
         ownerBySeat: { cl: 'You (Action)', pa: 'Nordkyst Line', dmc: 'Nordkyst Line', ship: 'Purser office' },
-        metric: 'Overdue 1 d',
-        chip: 'Overdue 1 d',
+        metric: 'Due 05.08 kl. 16.00',
+        chip: 'Action required',
         tone: 'bad',
       },
     ],
@@ -216,9 +216,9 @@ const STAGES: StageConfig[] = [
     rows: [
       {
         item: 'Inbound pilotage completed',
-        detail: 'Fedje VTS to Skolten North Berth 3 · Zero delay',
+        detail: 'Fedje pilot station to Skolten North Berth 3 · Zero delay',
         ownerBySeat: { cl: 'Vestkyst Agency', pa: 'You (Logged)', dmc: 'Port Ops', ship: 'Master verified' },
-        metric: 'kl. 07.15 to 08.00',
+        metric: 'kl. 06.15 to 07.52',
         chip: 'Completed',
         tone: 'ok',
       },
@@ -307,16 +307,16 @@ const STAGES: StageConfig[] = [
   {
     id: 'settlement',
     shortLabel: '21.00 PDA vs FDA Variance',
-    clock: '06.08.2026 kl. 21.00 · Under Way to Geiranger',
+    clock: '06.08.2026 kl. 21.00 · Under way to Florø',
     headline: 'Signed Departure Report Feeds Final Account (FDA)',
-    subline: 'Port Agent signed kl. 17.28 and Master signed kl. 17.31; unused tug overtime (-11 130,00 kr) reconciles FDA to 401 250,00 kr.',
+    subline: 'Port Agent signed kl. 17.24 and Master signed kl. 17.30; unused tug overtime (-11 130,00 kr) reconciles FDA to 401 250,00 kr.',
     activeTabBySeat: { cl: 'finance', pa: 'finance', dmc: 'comms', ship: 'comms' },
     readinessCount: 7,
     readinessLabel: 'Dual gangway signatures locked; FDA ready to settle',
     kpiPrimaryLabel: 'Approved PDA vs FDA',
-    kpiPrimaryValue: '412 380,00 kr → 401 250,00 kr',
+    kpiPrimaryValue: '412 380,00 kr to 401 250,00 kr',
     kpiSecondaryLabel: 'Net Gangway Variance',
-    kpiSecondaryValue: '-11 130,00 kr (-2,7%)',
+    kpiSecondaryValue: '-11 130,00 kr (-2,7 %)',
     rows: [
       {
         item: 'Approved Proforma Disbursement (PDA)',
@@ -328,7 +328,7 @@ const STAGES: StageConfig[] = [
       },
       {
         item: 'Signed Gangway Departure Report',
-        detail: 'Port Agent signed kl. 17.28 · Master signed kl. 17.31 on board',
+        detail: 'Port Agent signed kl. 17.24 · Master signed kl. 17.30 on board',
         ownerBySeat: { cl: 'Verified', pa: 'Signed by You', dmc: 'Sailed kl. 18.00', ship: 'Signed by Master' },
         metric: '-11 130,00 kr',
         chip: 'Dual Signed',
@@ -449,13 +449,13 @@ export function PortlinkLiveWorkspaceSample() {
         <div className="pp-ui-hd">
           <div>
             <div className="pp-ui-meta">
-              <span className="pp-mono">MS Aster Brisa · IMO 9842114</span>
+              <span className="pp-mono">MS Aster Brisa · Call BGO-2026-104</span>
               <span className="pp-sep" aria-hidden="true">·</span>
               <span className="pp-mono">Bergen, Skolten North (Berth 3)</span>
               <span className="pp-sep" aria-hidden="true">·</span>
               <span className="pp-mono"><VisitorName fallback={seat.org} /></span>
             </div>
-            <h3 className="pp-ui-title">{stage.headline}</h3>
+            <p className="pp-ui-title">{stage.headline}</p>
           </div>
           <div className="pp-ui-clock-badge pp-mono">{stage.clock}</div>
         </div>
@@ -538,53 +538,75 @@ interface LedgerLine {
 const LEDGER_LINES: LedgerLine[] = [
   {
     code: 'BGO-101',
-    item: 'Harbour, Quay & ISPS Passenger Dues',
-    basis: '86 400 GT · 940 guests · Berth 3 (10 h)',
-    pdaAmount: '148 200,00 kr',
+    item: 'Quay & ISPS dues (Bergen Havn)',
+    basis: 'Skolten North Berth 3 · 940 guests · 10 h alongside',
+    pdaAmount: '168 300,00 kr',
     gangwayNote: 'Verified alongside kl. 08.00 to 18.00',
-    fdaAmount: '148 200,00 kr',
+    fdaAmount: '168 300,00 kr',
     delta: '0,00 kr',
   },
   {
     code: 'BGO-204',
-    item: 'Inbound & Outbound Pilotage (Fedje VTS)',
-    basis: 'Pilot boarding kl. 07.15 · Sailing kl. 18.00',
-    pdaAmount: '86 400,00 kr',
-    gangwayNote: 'Pilot signed kl. 08.00 & kl. 18.00',
-    fdaAmount: '86 400,00 kr',
+    item: 'Pilotage in/out (Kystverket Fedje)',
+    basis: 'Pilot in kl. 06.15 · Pilot out kl. 17.45',
+    pdaAmount: '68 400,00 kr',
+    gangwayNote: 'Booked windows held · no deviation',
+    fdaAmount: '68 400,00 kr',
     delta: '0,00 kr',
   },
   {
     code: 'BGO-308',
-    item: 'Harbour Towage & Tug Escort (2 ASD Tugs)',
+    item: 'Harbour towage (2 ASD tugs, Nordhav Towage)',
     basis: 'PDA included 1,5 h overtime buffer',
-    pdaAmount: '103 130,00 kr',
-    gangwayNote: '2 tugs used · 0 overtime (signed kl. 17.28)',
-    fdaAmount: '92 000,00 kr',
+    pdaAmount: '103 980,00 kr',
+    gangwayNote: '2 tugs used · 0 overtime (signed kl. 17.24)',
+    fdaAmount: '92 850,00 kr',
     delta: '-11 130,00 kr',
     hasVariance: true,
   },
   {
     code: 'BGO-412',
-    item: 'Mooring & Gangway Line Handling',
-    basis: '6 lines in / 6 lines out · Skolten North',
-    pdaAmount: '34 650,00 kr',
-    gangwayNote: '6 lines verified by Master kl. 17.31',
-    fdaAmount: '34 650,00 kr',
+    item: 'Mooring & line handlers (Bergen Havn quay crew)',
+    basis: '6 lines fore & aft · in and out',
+    pdaAmount: '24 800,00 kr',
+    gangwayNote: '6 lines verified by Master kl. 17.30',
+    fdaAmount: '24 800,00 kr',
     delta: '0,00 kr',
   },
   {
     code: 'BGO-519',
-    item: 'Fresh Water (180 t) & Waste Offload (6 m³)',
-    basis: 'Hydrant meter #3 + MARPOL receipt',
-    pdaAmount: '40 000,00 kr',
-    gangwayNote: '180 t + 6 m³ signed on board kl. 17.31',
-    fdaAmount: '40 000,00 kr',
+    item: 'Fresh water bunkering (Skolten hydrant #3)',
+    basis: '180,0 t metered',
+    pdaAmount: '28 500,00 kr',
+    gangwayNote: 'Meter reading signed on board kl. 17.30',
+    fdaAmount: '28 500,00 kr',
+    delta: '0,00 kr',
+  },
+  {
+    code: 'BGO-623',
+    item: 'MARPOL Annex V waste (Vest Renovasjon AS)',
+    basis: '6,0 m³ segregated domestic & galley waste',
+    pdaAmount: '18 400,00 kr',
+    gangwayNote: 'MARPOL receipt signed on board kl. 17.30',
+    fdaAmount: '18 400,00 kr',
     delta: '0,00 kr',
   },
 ]
 
 export function PortlinkPdaFdaDiffSample() {
+  // The scroll hint is visually hidden until the ledger really overflows (unified.css [data-scroll-help]).
+  const scrollRegionRef = useRef<HTMLDivElement>(null)
+  const scrollHelpRef = useRef<HTMLParagraphElement>(null)
+  useEffect(() => {
+    const el = scrollRegionRef.current
+    const help = scrollHelpRef.current
+    if (!el || !help) return
+    const update = () => { help.dataset.overflow = String(el.scrollWidth > el.clientWidth + 1) }
+    update()
+    const ro = new ResizeObserver(update)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
   const [diffMode, setDiffMode] = useState<DiffStageId>('fda')
 
   return (
@@ -613,10 +635,10 @@ export function PortlinkPdaFdaDiffSample() {
         >
           <div className="pp-diff-card-top">
             <span className="pp-diff-step">2. Signed Gangway Consumption</span>
-            <span className="pp-chip pp-chip--ok">Dual Signed kl. 17.31</span>
+            <span className="pp-chip pp-chip--ok">Dual Signed kl. 17.30</span>
           </div>
           <div className="pp-diff-amount pp-diff-amount--delta">-11 130,00 kr</div>
-          <p className="pp-diff-sub">Tug overtime buffer unused alongside; signed on board by Agent (17.28) and Master (17.31).</p>
+          <p className="pp-diff-sub">Tug overtime buffer unused alongside; signed on board by Agent (17.24) and Master (17.30).</p>
         </button>
 
         <button
@@ -643,7 +665,7 @@ export function PortlinkPdaFdaDiffSample() {
         <div className="pp-ui-hd">
           <div>
             <div className="pp-ui-meta pp-mono">
-              <span>Disbursement Ledger · Call BGO-2026-0806 · MS Aster Brisa</span>
+              <span>Disbursement Ledger · Call BGO-2026-104 · MS Aster Brisa</span>
               <span className="pp-sep" aria-hidden="true">·</span>
               <span
                 className="pp-brand-badge"
@@ -652,17 +674,17 @@ export function PortlinkPdaFdaDiffSample() {
                 <VisitorName fallback="Nordkyst Cruise Line" />
               </span>
             </div>
-            <h3 className="pp-ui-title">
+            <p className="pp-ui-title">
               {diffMode === 'pda' && 'Approved Proforma Baseline (412 380,00 kr)'}
               {diffMode === 'gangway' && 'Gangway Departure Report Variance (-11 130,00 kr)'}
               {diffMode === 'fda' && 'Final Disbursement Account Settlement (401 250,00 kr)'}
-            </h3>
+            </p>
           </div>
           <span className="pp-chip pp-chip--ok">Variance auto-flagged: 1 line</span>
         </div>
 
-        <p className="pp-scroll-help" id="ledger-scroll-help">Scroll horizontally to review every column. Keyboard: focus the table region, then use the arrow keys.</p>
-        <div className="pp-table-scroll" role="region" aria-label="Illustrative disbursement ledger" aria-describedby="ledger-scroll-help" tabIndex={0}>
+        <p className="pp-scroll-help" id="ledger-scroll-help" data-scroll-help="" ref={scrollHelpRef}>Scroll horizontally to review every column. <span className="pp-scroll-help-kbd">Keyboard: focus the table region, then use the arrow keys.</span></p>
+        <div className="pp-table-scroll" role="region" ref={scrollRegionRef} aria-label="Illustrative disbursement ledger" aria-describedby="ledger-scroll-help" tabIndex={0}>
           <table className="pp-ledger-table">
             <thead>
               <tr>
@@ -695,11 +717,12 @@ export function PortlinkPdaFdaDiffSample() {
             </tbody>
             <tfoot>
               <tr>
-                <td colSpan={2}>
-                  <strong>Total Port Call Settlement (NOK)</strong>
+                <td className="pp-mono" aria-hidden="true" />
+                <td>
+                  <strong>Total Port Call Settlement (kr)</strong>
                 </td>
                 <td className="pp-mono is-num">412 380,00 kr</td>
-                <td>Signed by Port Agent (17.28) &amp; Ship Master (17.31)</td>
+                <td>Signed by Port Agent (17.24) &amp; Ship Master (17.30)</td>
                 <td className="pp-mono is-num is-credit">-11 130,00 kr</td>
                 <td className="pp-mono is-num">
                   <strong>401 250,00 kr</strong>

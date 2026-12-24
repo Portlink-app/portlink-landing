@@ -18,6 +18,7 @@
 [data-unified] .sr-hero h1 { color: var(--landing-on-brand); max-width: 14ch; }
 [data-unified] .sr-lead { margin-top: 24px; max-width: 46ch; font-size: var(--type-lead); color: var(--landing-on-brand-muted); }
 [data-unified] .sr-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 24px; }
+[data-unified] .sr-actions-secondary { display: contents; }
 [data-unified] .sr-primary { display: inline-flex; align-items: center; min-height: 44px; padding: 12px 20px; border-radius: var(--ds-radius-md); background: var(--landing-on-brand); color: var(--landing-brand); font-weight: 600; text-decoration: none; transition: transform 0.18s ease; }
 [data-unified] .sr-primary:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 [data-unified] .sr-primary:active { transform: scale(0.97); }
@@ -31,6 +32,8 @@
 [data-unified] .sr-panel.sr-panel-turned { display: none; }
 [data-unified] .sr-chip { align-self: flex-start; padding: 4px 12px; border-radius: var(--ds-radius-md); background: var(--landing-brand-raised); color: var(--landing-on-brand); font-size: var(--type-small); font-weight: 600; white-space: nowrap; }
 [data-unified] .sr-caption { margin: 0; font-size: var(--type-small); font-weight: 400; color: var(--landing-on-brand-muted); line-height: 1.4; }
+/* The readiness panel's caption is English sample copy: an LTR island on RTL pages (I18N-06). */
+[dir="rtl"] [data-unified] .sr-panel > .sr-caption { direction: ltr; unicode-bidi: isolate; text-align: start; }
 [data-unified] .sr-frame { min-width: 0; min-height: 0; overflow: hidden; border-radius: 12px; background: var(--ds-surface-1); }
 /* Readable surfaces (components/product/ProductSurface.tsx) in portrait boxes: 4:5 when the box has no height of its own. */
 [data-unified] .sr-frame-surface { aspect-ratio: 4 / 5; max-height: 72vh; }
@@ -91,10 +94,17 @@ html[data-showreel] [data-unified] [data-gl="ready"] > .sr-canvas, html[data-sho
 html[data-showreel] [data-unified] .sr-hero-copy { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; justify-content: space-between; padding: 3.4cqmin 3.6cqmin; pointer-events: none; }
 /* The copy layer lets the pointer reach the card for tilt; its text itself stays the top hit target. */
 html[data-showreel] [data-unified] .sr-hero-copy :is(h1, .sr-lead, .sr-actions) { pointer-events: auto; }
-html[data-showreel] [data-unified] .sr-hero h1 { font-size: clamp(30px, 3.6cqw, 72px); max-width: 30cqw; line-height: 0.98; }
-html[data-showreel] [data-unified] .sr-hero-foot { max-width: 28cqw; pointer-events: auto; }
+html[data-showreel] [data-unified] .sr-hero h1 { font-size: clamp(30px, 3.6cqw, 72px); max-width: min(30cqw, calc(50cqw - min(90cqw, 46cqh) / 2 - 9.6cqmin)); line-height: 0.98; }
+/* Space-less scripts have one word, so the word may wrap inside; the letter-drop animation keeps the word whole. */
+html[data-showreel] [data-unified] .sr-hero h1:is(:lang(ja), :lang(zh), :lang(ko), :lang(th)) .sr-word { display: inline; white-space: normal; }
+html[data-showreel] [data-unified] .sr-hero h1:is(:lang(ja), :lang(zh), :lang(ko), :lang(th)) .sr-l { display: inline; }
+/* The foot takes the copy column up to the centred slider (half stage minus half slider width, minus the
+   hero inset and copy padding of 7.6cqmin and a 2cqmin gap), so it never runs under the card at any size. */
+html[data-showreel] [data-unified] .sr-hero-foot { max-width: min(34cqw, calc(50cqw - min(90cqw, 46cqh) / 2 - 9.6cqmin)); pointer-events: auto; }
 html[data-showreel] [data-unified] .sr-lead { margin-top: 0; font-size: clamp(15px, 1.15cqw, 19px); color: var(--landing-on-brand); }
 html[data-showreel] [data-unified] .sr-actions { margin-top: 20px; }
+/* The primary action stands alone on its row; both product links share the row below it. */
+html[data-showreel] [data-unified] .sr-actions-secondary { display: flex; flex-wrap: wrap; align-items: center; gap: inherit; flex-basis: 100%; }
 
 html[data-showreel] [data-unified] .sr-slider-wrap { position: absolute; inset: 0; z-index: 2; perspective: 1400px; pointer-events: none; }
 html[data-showreel] [data-unified] .sr-slider {
@@ -144,7 +154,7 @@ html[data-showreel] [data-unified] .sr-rail-track { display: flex; align-items: 
 html[data-showreel] [data-unified] .sr-rail-card { flex: 0 0 60cqw; display: flex; flex-direction: column; gap: 2cqmin; padding: 3.2cqmin; border-radius: 2.6cqmin; background: var(--landing-brand-raised); color: var(--landing-on-brand); }
 html[data-showreel] [data-unified] .sr-rail-tags { display: flex; gap: 1.4cqmin; font-size: clamp(13px, 1.7cqmin, 17px); font-weight: 600; }
 html[data-showreel] [data-unified] .sr-rail-tags span + span { color: var(--landing-on-brand-muted); font-weight: 400; }
-html[data-showreel] [data-unified] .sr-rail .sr-frame { flex: 1; display: flex; align-items: stretch; justify-content: center; background: #0d2440; border-radius: 1.4cqmin; }
+html[data-showreel] [data-unified] .sr-rail .sr-frame { flex: 1; display: flex; align-items: stretch; justify-content: center; background: var(--landing-brand); border-radius: 1.4cqmin; }
 html[data-showreel] [data-unified] .sr-rail .sr-rail-surface { display: flex; padding: 0; background: none; aspect-ratio: auto; max-height: none; }
 html[data-showreel] [data-unified] .sr-rail .sr-rail-surface > .ps { height: auto; min-height: 100%; }
 html[data-showreel] [data-unified] .sr-rail .sr-rail-surface > .ps .ps-in { height: 100%; align-content: center; }
@@ -173,6 +183,13 @@ html[data-showreel] [data-unified] .sr-sculpture[data-gl="ready"] svg { opacity:
 html[data-showreel] [data-unified] .sr-finale-ink { fill: var(--landing-on-brand); }
 html[data-showreel] [data-unified] .sr-finale-frame { position: absolute; inset: -4cqmin; border: 8cqmin solid var(--sr-light); border-radius: 11cqmin; opacity: 0; pointer-events: none; }
 
+/* Short landscape viewports (13-inch laptops, 1280x720 to 1366x768): the hero window takes more of the stage
+   height and the panel caption is held to two lines, so the readiness record is never cut through a row. */
+@media (orientation: landscape) and (min-width: 1024px) and (max-height: 768px) {
+  html[data-showreel] [data-unified] .sr-stage { --sr-h0f: 0.7; }
+  html[data-showreel] [data-unified] .sr-panel > .sr-caption { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+}
+
 /* Portrait tablets and phones: stack hero copy above and below the slider so .sr-hero-foot never overlaps .sr-slider. */
 @media (orientation: portrait) and (max-width: 1023px) {
   html[data-showreel] [data-unified] .sr-stage { --sr-h0f: 0.46; }
@@ -191,8 +208,12 @@ html[data-showreel] [data-unified] .sr-finale-frame { position: absolute; inset:
   html[data-showreel] [data-unified] .sr-rail { align-items: center; }
   html[data-showreel] [data-unified] .sr-rail-track { height: auto; align-items: center; }
   html[data-showreel] [data-unified] .sr-rail-card { flex-basis: 84cqw; }
-  /* The hero window is shorter on phones so the lead and actions fit cleanly below it without clipping the card. */
-  html[data-showreel] [data-unified] .sr-stage { --sr-rail-snap: 1; --sr-h0f: 0.44; }
+  /* The hero window is shorter on phones so a four-line lead (de, fi) and two action rows fit below it without
+     touching the card; the copy starts lower so the headline sits nearer the card. The panel's English caption
+     gives its height to the record on phones. */
+  html[data-showreel] [data-unified] .sr-stage { --sr-rail-snap: 1; --sr-h0f: 0.34; }
+  html[data-showreel] [data-unified] .sr-hero-copy { padding-top: 16cqmin; }
+  html[data-showreel] [data-unified] .sr-panel > .sr-caption { display: none; }
   html[data-showreel] [data-unified] :is(.sr-panel, .sr-side) .ps-context,
   html[data-showreel] [data-unified] :is(.sr-panel, .sr-side) .ps-row-sub,
   html[data-showreel] [data-unified] :is(.sr-panel, .sr-side) .ps-rows li:nth-child(n + 2) { display: none; }

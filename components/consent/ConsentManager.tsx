@@ -17,7 +17,7 @@
  * of interest: a scroll past most of the first screen, a second page, or ENGAGE_MS on the page.
  */
 import { createPortal } from 'react-dom'
-import { useEffect, useState, useSyncExternalStore } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { usePathname } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { allChoices, choose, closeRequested, isExcludedPath, isOpenRequested, loadAllowed, subscribe } from '@/lib/consent'
@@ -43,6 +43,7 @@ export default function ConsentManager() {
   const [firstPath] = useState(pathname)
   const target = useSyncExternalStore(subscribeSlot, readSlot, () => null)
   const excluded = isExcludedPath(pathname)
+  const titleRef = useRef<HTMLHeadingElement>(null)
 
   // Reopening from the footer goes straight to the switches: that is what the visitor came for.
   // Set in the store callback, not in an effect on `reopened`, so it is one render, not two.
@@ -67,6 +68,12 @@ export default function ConsentManager() {
   }, [engaged, secondPage, excluded, state, gpc])
 
   const visible = !excluded && !gpc && (reopened || (state === 'unset' && (engaged || secondPage)))
+
+  // Settings unmounts the button that opened it; focus follows to the heading of the new layer.
+  useEffect(() => {
+    if (visible && layer === 'settings') titleRef.current?.focus()
+  }, [visible, layer])
+
   if (!visible) return null
 
   const banner = (
@@ -84,7 +91,7 @@ export default function ConsentManager() {
         </>
       ) : (
         <>
-          <h2 id="consent-title" className={styles.title}>{t('consentTitle')}</h2>
+          <h2 id="consent-title" ref={titleRef} tabIndex={-1} className={styles.title}>{t('consentTitle')}</h2>
           <ConsentPreferences key={JSON.stringify(choices)} idPrefix="banner" />
           <p className={styles.fine}>
             <LocalizedLink href="/privacy/#choices" className={styles.more}>{t('consentPrivacyLink')}</LocalizedLink>.

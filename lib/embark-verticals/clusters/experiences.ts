@@ -3,12 +3,13 @@ import type { VerticalConfig } from '../types'
 export const EXPERIENCES_VERTICALS: readonly VerticalConfig[] = [
   {
     slug: 'brewery-winery-tours',
-    name: 'Winery, Brewery & Distillery Tours',
+    name: 'Winery, brewery and distillery tours',
     shortLabel: 'Brewery & Winery',
+    sampleLabel: 'tasting sessions',
     cluster: 'experiences',
     template: 'mercado',
     seo: {
-      title: 'Booking Software for Brewery, Cider & Winery Tours · Embark',
+      title: 'Booking software for brewery and winery tours · Embark',
       description:
         'Sell guided brewhouse and cider farm tastings, private corporate tastings, pairing flights, gift cards and Vipps or Stripe checkout in Embark.',
       keywords: [
@@ -20,9 +21,9 @@ export const EXPERIENCES_VERTICALS: readonly VerticalConfig[] = [
     },
     hero: {
       h1: 'Booking software for brewery tours.',
-      lead: 'Fill taproom and cellar tastings direct, bundle flight upgrades cleanly and close private corporate tastings in minutes.',
+      lead: 'Fill taproom and cellar tastings direct, bundle flight upgrades and close private corporate tastings with one quote.',
       primaryCtaLabel: 'Start with Embark',
-      secondaryCtaLabel: 'Try the live board',
+      secondaryCtaLabel: 'Try the sample board',
       photoKey: 'brewery-winery-tours-hero',
       surface: {
         product: 'embark',
@@ -38,10 +39,10 @@ export const EXPERIENCES_VERTICALS: readonly VerticalConfig[] = [
         },
         listTitle: 'Live tasting room schedule',
         rows: [
-          { lead: '12:00 Orchard Walk & Cider Flight', sub: 'Barrel Hall · 16 of 16 seated', status: 'In session', tone: 'ok' },
-          { lead: '14:00 Brewhouse & 5-Pour Tasting', sub: 'Brewdeck · 12 of 16 checked in', status: 'Check-in', tone: 'warn' },
-          { lead: '16:30 Cellar Barrel Reserve Tasting', sub: 'Barrel Hall · 12 of 12 booked', status: 'Full', tone: 'ok' },
-          { lead: '19:00 Private Corporate Dinner & Flight', sub: 'Long Table · 18 of 18 private', status: 'Locked', tone: 'info' },
+          { lead: '12.00 Orchard Walk & Cider Flight', sub: 'Barrel Hall · 16 of 16 seated', status: 'In session', tone: 'ok' },
+          { lead: '14.00 Brewhouse & 5-Pour Tasting', sub: 'Brewdeck · 12 of 16 checked in', status: 'Check-in', tone: 'warn' },
+          { lead: '16.30 Cellar Barrel Reserve Tasting', sub: 'Barrel Hall · 12 of 12 booked', status: 'Full', tone: 'ok' },
+          { lead: '19.00 Private Corporate Dinner & Flight', sub: 'Long Table · 18 of 18 private', status: 'Locked', tone: 'info' },
         ],
       },
     },
@@ -58,17 +59,17 @@ export const EXPERIENCES_VERTICALS: readonly VerticalConfig[] = [
         allocationControlLabel: '3. Incoming corporate private tasting quote',
         allocationOffLabel: 'Accept Bergen Architects outing (+16 guests, Barrel Hall)',
         allocationOnLabel: 'Accepted: Bergen Architects (+16 guests across Full Venue 32)',
-        dateTimeLabel: '22.08.2026 14:00',
+        dateTimeLabel: '22.08.2026 kl. 14.00',
         departureTitle: '14.00 Brewhouse Tour & 5-Pour Tasting Flight',
         phoneShortTitle: '14.00 Brewery Tasting',
-        phoneTimeLabel: '13:50 · Taproom entrance',
+        phoneTimeLabel: 'kl. 13.50 · Taproom entrance',
         boardingMeterLabel: 'Taproom check-in',
         unitLabelPlural: 'guests',
         resourceKpiLabel: 'Tasting Room',
         guideKpiLabel: 'Tasting Host',
         checkedInBadgeLabel: 'Seated',
         allCheckedLabel: 'All Seated · Pour Flight 1',
-        phoneAllCheckedLabel: '100% Seated · Ready to Pour',
+        phoneAllCheckedLabel: '100 % Seated · Ready to Pour',
         footerNote: 'Door check-ins show non-alcoholic flight counts and cheese platter add-ons immediately.',
         resources: {
           primary: {
@@ -149,8 +150,8 @@ export const EXPERIENCES_VERTICALS: readonly VerticalConfig[] = [
       },
     },
     widget: {
-      heading: 'Warm craft framing, instant flights.',
-      lead: 'Publish orchard walks, brewery tours and cellar flights on the Mercado storefront with local cheese platters and alcohol-free flights built in.',
+      heading: 'Tastings booked online.',
+      lead: 'Publish orchard walks, brewery tours and cellar flights on an Embark website template (website option) with local cheese platters and alcohol-free flights built in.',
       photoKey: 'brewery-winery-tours-experience',
       scenario: {
         operatorFallback: 'Hardanger Sider & Bryggeri',
@@ -167,14 +168,14 @@ export const EXPERIENCES_VERTICALS: readonly VerticalConfig[] = [
         defaultGuests: 2,
         maxGuests: 16,
         dates: [
-          { id: 'sat', label: 'Sat 22.08', iso: '2026-08-22' },
           { id: 'sun', label: 'Sun 23.08', iso: '2026-08-23' },
-          { id: 'fri', label: 'Fri 28.08', iso: '2026-08-28' },
+          { id: 'mon', label: 'Mon 24.08', iso: '2026-08-24' },
+          { id: 'sat', label: 'Sat 29.08', iso: '2026-08-29' },
         ],
         slots: [
-          { id: 's1200', time: '12:00', seatsLeft: 4, resourceLabel: 'Orchard & Flight' },
-          { id: 's1400', time: '14:00', seatsLeft: 4, resourceLabel: 'Brewhouse Bar' },
-          { id: 's1630', time: '16:30', seatsLeft: 6, resourceLabel: 'Barrel Reserve' },
+          { id: 's1200', time: '12.00', seatsLeft: 4, resourceLabel: 'Orchard & Flight' },
+          { id: 's1400', time: '14.00', seatsLeft: 4, resourceLabel: 'Brewhouse Bar' },
+          { id: 's1630', time: '16.30', seatsLeft: 6, resourceLabel: 'Barrel Reserve' },
         ],
         addons: [
           { id: 'cheese-board', label: 'Local farmstead cheese & cured-meat board', price: 240, perGuest: false },
@@ -239,14 +240,14 @@ export const EXPERIENCES_VERTICALS: readonly VerticalConfig[] = [
         inquiryClient: 'Bergen Architects AS (16 guests)',
         inquiryMeta: 'Guided cellar tour + 5-pour craft cider flight + farmstead cheese boards',
         sessionTitle: 'Private Brewhouse & Barrel Tasting (2 h)',
-        sessionSlot: 'Fri 28.08.2026 18:00',
+        sessionSlot: 'Fri 28.08.2026 kl. 18.00',
         resourceName: 'Barrel Hall (Private) + Host Olav B.',
         guestCount: '16 guests',
         subtotal: '9 472,00 kr',
         vatNote: 'Direct invoice or Vipps link · locks Barrel Hall',
         totalAmount: '11 840,00 kr',
         giftCardTitle: 'Tasting Gift Cards built in',
-        giftCardMeta: 'Sell 980 kr tasting-for-two vouchers with instant digital redemption',
+        giftCardMeta: 'Sell 980 kr tasting-for-two vouchers with digital redemption',
         giftCardValue: 'Zero manual codes',
         partnerPortalNote: 'Local hotels and fjord resorts can book guest tastings straight into open taproom slots.',
       },
@@ -262,12 +263,12 @@ export const EXPERIENCES_VERTICALS: readonly VerticalConfig[] = [
     },
     pricing: {
       showPublicPrices: false,
-      heading: 'Pricing that fits hospitality margins.',
-      summary: 'No per-guest checkout fees stacked onto 490 kr tasting tickets. Tell us how many weekly sessions you host.',
+      heading: 'Pricing for tasting rooms.',
+      summary: 'Season pricing depends on your annual booking volume, the number of weekly sessions and tasting products you host, and whether you connect cruise-trade allocations. Ask for a quote in the walkthrough request.',
       highlights: [
-        'Keep 100% of direct tasting bookings and platter add-ons',
-        'Digital gift cards, discount codes and corporate invoicing included',
-        'Direct payouts to your own Vipps and Stripe accounts once configured',
+        'Direct payouts to your own Stripe and Vipps accounts once configured',
+        'Digital gift cards, discount codes and corporate invoicing from the same workspace',
+        'Platter add-ons and seat counts captured at checkout',
       ],
     },
     walkthrough: {
@@ -277,12 +278,13 @@ export const EXPERIENCES_VERTICALS: readonly VerticalConfig[] = [
   },
   {
     slug: 'zipline-adventure-parks',
-    name: 'Adventure Parks, Zipline & Via Ferrata',
+    name: 'Adventure parks, zipline and via ferrata',
     shortLabel: 'Zipline & Parks',
+    sampleLabel: 'harness waves',
     cluster: 'experiences',
     template: 'terminal',
     seo: {
-      title: 'Booking Software for Ziplines, Climbing Parks & Via Ferrata · Embark',
+      title: 'Booking software for ziplines and climbing parks · Embark',
       description:
         'Manage timed harness waves, climbing park capacity, instructor rosters, group quotes, gift cards and Vipps or Stripe checkout in Embark.',
       keywords: [
@@ -294,9 +296,9 @@ export const EXPERIENCES_VERTICALS: readonly VerticalConfig[] = [
     },
     hero: {
       h1: 'Booking software for zipline parks.',
-      lead: 'Pace 30-minute harness waves cleanly, stop course bottlenecks and check families and school groups in fast with QR tickets.',
+      lead: 'Pace 30-minute harness waves, stop course bottlenecks and check families and school groups in fast with QR tickets.',
       primaryCtaLabel: 'Start with Embark',
-      secondaryCtaLabel: 'Try the live board',
+      secondaryCtaLabel: 'Try the sample board',
       photoKey: 'zipline-adventure-parks-hero',
       surface: {
         product: 'embark',
@@ -312,10 +314,10 @@ export const EXPERIENCES_VERTICALS: readonly VerticalConfig[] = [
         },
         listTitle: 'Live wave schedule',
         rows: [
-          { lead: '10:00 Treetop Course Wave A', sub: '24 Harnesses · 24 of 24 on course', status: 'Active', tone: 'ok' },
-          { lead: '11:00 Canyon Zipline Express', sub: '12 Harnesses · 8 of 12 checked in', status: 'Harness fit', tone: 'warn' },
-          { lead: '12:00 Via Ferrata Guided Climb', sub: 'Guide Bendik S. · 8 of 8 booked', status: 'Full', tone: 'ok' },
-          { lead: '13:30 Afternoon Park Wave B', sub: '24 Harnesses · 18 of 24 booked', status: '6 open', tone: 'info' },
+          { lead: '10.00 Treetop Course Wave A', sub: '24 Harnesses · 24 of 24 on course', status: 'Active', tone: 'ok' },
+          { lead: '11.00 Canyon Zipline Express', sub: '12 Harnesses · 8 of 12 checked in', status: 'Harness fit', tone: 'warn' },
+          { lead: '12.00 Via Ferrata Guided Climb', sub: 'Guide Bendik S. · 8 of 8 booked', status: 'Full', tone: 'ok' },
+          { lead: '13.30 Afternoon Park Wave B', sub: '24 Harnesses · 18 of 24 booked', status: '6 open', tone: 'info' },
         ],
       },
     },
@@ -332,17 +334,17 @@ export const EXPERIENCES_VERTICALS: readonly VerticalConfig[] = [
         allocationControlLabel: '3. Incoming school & corporate park quote',
         allocationOffLabel: 'Accept Bergen Sports Club (+16 climbers, Wave B)',
         allocationOnLabel: 'Accepted: Bergen Sports Club (+16 climbers on Dual Wave 28)',
-        dateTimeLabel: '16.08.2026 11:00',
+        dateTimeLabel: '16.08.2026 kl. 11.00',
         departureTitle: '11.00 Canyon Zipline & High-Ropes Wave',
         phoneShortTitle: '11.00 Zipline Wave',
-        phoneTimeLabel: '10:48 · Harness Deck 1',
+        phoneTimeLabel: 'kl. 10.48 · Harness Deck 1',
         boardingMeterLabel: 'Gear deck check-in',
         unitLabelPlural: 'climbers',
         resourceKpiLabel: 'Harness Wave',
         guideKpiLabel: 'Lead Instructor',
         checkedInBadgeLabel: 'Checked in',
         allCheckedLabel: 'All Harnessed · Start Brief',
-        phoneAllCheckedLabel: '100% Checked In · Start Briefing',
+        phoneAllCheckedLabel: '100 % Checked In · Start Briefing',
         footerNote: 'Gear deck QR scans keep briefing groups and glove add-ons aligned in real time.',
         resources: {
           primary: {
@@ -424,7 +426,7 @@ export const EXPERIENCES_VERTICALS: readonly VerticalConfig[] = [
     },
     widget: {
       heading: 'Timed entry waves, zero queue.',
-      lead: 'Display every 30-minute launch wave with live harness counts on the fast Terminal template so families book and pay on mobile.',
+      lead: 'Display every 30-minute launch wave with live harness counts on an Embark website template (website option) so families book and pay on mobile.',
       photoKey: 'zipline-adventure-parks-experience',
       scenario: {
         operatorFallback: 'Voss Canyon Zipline & Park',
@@ -441,14 +443,14 @@ export const EXPERIENCES_VERTICALS: readonly VerticalConfig[] = [
         defaultGuests: 4,
         maxGuests: 12,
         dates: [
-          { id: 'sun', label: 'Sun 16.08', iso: '2026-08-16' },
           { id: 'mon', label: 'Mon 17.08', iso: '2026-08-17' },
           { id: 'tue', label: 'Tue 18.08', iso: '2026-08-18' },
+          { id: 'wed', label: 'Wed 19.08', iso: '2026-08-19' },
         ],
         slots: [
-          { id: 's1000', time: '10:00', seatsLeft: 6, resourceLabel: 'Treetop Wave A' },
-          { id: 's1100', time: '11:00', seatsLeft: 4, resourceLabel: 'Canyon Zipline' },
-          { id: 's1330', time: '13:30', seatsLeft: 10, resourceLabel: 'Afternoon Wave B' },
+          { id: 's1000', time: '10.00', seatsLeft: 6, resourceLabel: 'Treetop Wave A' },
+          { id: 's1100', time: '11.00', seatsLeft: 4, resourceLabel: 'Canyon Zipline' },
+          { id: 's1330', time: '13.30', seatsLeft: 10, resourceLabel: 'Afternoon Wave B' },
         ],
         addons: [
           { id: 'grip-gloves', label: 'Reinforced climbing & zip gloves', price: 75, perGuest: true },
@@ -463,13 +465,13 @@ export const EXPERIENCES_VERTICALS: readonly VerticalConfig[] = [
       items: [
         {
           title: 'Stop treetop queue jams.',
-          pain: 'When too many climbers arrive at 11.00 without timed entry limits, the harness deck backs up and platforms stall.',
-          fix: 'Lock exact harness counts per 30-minute wave atomically at checkout so every briefing starts on time.',
+          pain: 'When too many climbers arrive at kl. 11.00 without timed entry limits, the harness deck backs up and platforms stall.',
+          fix: 'Lock exact harness counts per 30-minute wave at checkout so every briefing starts on time.',
         },
         {
           title: 'Fast family Vipps checkout on mobile.',
           pain: 'Parents booking a Saturday climbing pass from the car park abandon clunky multi-page forms.',
-          fix: 'Offer mobile-first Vipps MobilePay and Stripe card checkout once configured, with instant QR tickets for gear deck scan.',
+          fix: 'Offer mobile-first Vipps MobilePay and Stripe card checkout once configured, with QR tickets for the gear deck scan.',
         },
         {
           title: 'School classes and birthday groups quoted fast.',
@@ -513,14 +515,14 @@ export const EXPERIENCES_VERTICALS: readonly VerticalConfig[] = [
         inquiryClient: 'Bergen Sports Club (16 climbers)',
         inquiryMeta: 'Private 11.00 harness wave + 2 instructors + grip gloves for all climbers',
         sessionTitle: 'Private Zipline & High-Ropes Wave (2.5 h)',
-        sessionSlot: 'Sun 16.08.2026 11:00',
+        sessionSlot: 'Sun 16.08.2026 kl. 11.00',
         resourceName: 'Wave B (16 Harnesses) + Bendik S.',
         guestCount: '16 climbers',
         subtotal: '8 000,00 kr',
         vatNote: 'Direct invoice or Vipps link · locks Wave B',
         totalAmount: '8 960,00 kr',
         giftCardTitle: 'Adventure Park Gift Cards active',
-        giftCardMeta: 'Popular birthday gift for families with instant online wave redemption',
+        giftCardMeta: 'Popular birthday gift for families with online wave redemption',
         giftCardValue: 'Zero manual codes',
         partnerPortalNote: 'Local camp sites and hotels can book family passes directly into live timed waves.',
       },
@@ -536,12 +538,12 @@ export const EXPERIENCES_VERTICALS: readonly VerticalConfig[] = [
     },
     pricing: {
       showPublicPrices: false,
-      heading: 'Built for high-volume family parks.',
-      summary: 'No per-ticket guest fees penalising family passes or school bookings. Tell us your wave schedule and season.',
+      heading: 'Pricing for high-volume family parks.',
+      summary: 'Season pricing depends on your annual booking volume, the number of timed waves and pass types you run, and whether you connect cruise-trade allocations. Ask for a quote in the walkthrough request.',
       highlights: [
-        'Zero guest checkout surcharges on direct park passes',
-        'Timed wave capacity, QR check-in and gift cards included',
-        'Direct payouts to your own Vipps and Stripe accounts once configured',
+        'Direct payouts to your own Stripe and Vipps accounts once configured',
+        'Timed wave capacity, QR check-in and gift cards from the same workspace',
+        'School and group quotes with invoicing from the same workspace',
       ],
     },
     walkthrough: {

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next'
-import { isProduction, siteUrl } from '@/lib/site'
+import { siteUrl } from '@/lib/site'
 
 /**
  * robots.txt. There was no such file, and until 15.09.2026 that did not matter: the homepage was
@@ -26,6 +26,5 @@ export default function robots(): MetadataRoute.Robots {
       },
     ],
     sitemap: `${siteUrl}/sitemap.xml`,
-    host: isProduction ? siteUrl : undefined,
   }
 }

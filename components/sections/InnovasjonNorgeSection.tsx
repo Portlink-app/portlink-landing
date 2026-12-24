@@ -104,7 +104,7 @@ export default function InnovasjonNorgeSection() {
   const sectionRef = useReveal()
 
   return (
-    <section ref={sectionRef} style={{ padding: 'clamp(56px, 8vw, 96px) 0' }}>
+    <section ref={sectionRef} lang="nb" style={{ padding: 'clamp(56px, 8vw, 96px) 0' }}>
       <div style={wrap}>
         <p
           className="reveal"
@@ -135,10 +135,16 @@ export default function InnovasjonNorgeSection() {
           Denne siden hører til Portlink AS sin søknad om Oppstartstilskudd 1. Den svarer på feltet
           om hva som er unikt ved løsningen, med konkurranseanalysen og mer informasjon om
           løsningen samlet ett sted. Forsiden på{' '}
-          <Link href="/" style={{ color: 'var(--brand)' }}>
+          <Link href="/" className="interactive-link">
             portlink.app
           </Link>{' '}
           viser produktet slik bransjen møter det.
+        </p>
+        <p className="reveal" role="note" style={{ ...lead, fontSize: '15px', padding: '12px 16px', border: '1px solid var(--border)', borderRadius: 'var(--ds-radius-md)', background: 'var(--surface-plain)' }}>
+          <strong>Status per 21.09.2026</strong>, da søknaden ble levert. Tallene og vurderingene under er
+          gjengitt slik de sto i søknaden. Dagens status finner du på{' '}
+          <Link href="/" className="interactive-link">forsiden</Link> og i{' '}
+          <Link href="/customers/vela-nordic/" className="interactive-link">kundehistorien om Vela</Link>.
         </p>
 
         <div

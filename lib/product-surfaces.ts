@@ -6,9 +6,11 @@
  * 2/3 for every crop. So the hero panel, the carousel cards, the phone rail cards and the Products
  * menu show these surfaces instead: the same records, read off the captures below, set in live type.
  *
- * Every figure, name and status is copied from the named capture (historical demonstration data, the
- * same records the desktop evidence shows). Dates use Norwegian formats. Nothing here is invented;
- * a row that does not fit is cut, never paraphrased into a new claim.
+ * Every figure, name and status was read from the named capture (historical demonstration data, the
+ * same records the desktop evidence shows), then reconciled on 23.12.2026 with the canonical sample
+ * world in components/platform-surfaces/platform-data.ts and components/embark-surfaces/embark-data.ts
+ * (one Bergen call, fictional counterparties only, house date and money formats). Nothing here is
+ * invented beyond that world; a row that does not fit is cut, never paraphrased into a new claim.
  */
 import type { ProductKey } from '@/lib/brand/product-marks'
 
@@ -35,7 +37,7 @@ export const PRODUCT_SURFACES = {
     source: `${P}/portlink-ch1-hero-readiness-2880x1800.webp`,
     context: 'Nordkyst Cruise Line · Port calls',
     title: 'MS Aster Brisa at Bergen',
-    meta: 'Skolten North (Berth 3) · 06.08.2026 08:00 to 18:00',
+    meta: 'Skolten North (Berth 3) · 06.08.2026 kl. 08.00 to 18.00',
     kpi: { label: 'Pre-arrival readiness', value: '5 of 7 arranged', note: '2 items due within 24 h', bar: ['ok', 'ok', 'ok', 'ok', 'ok', 'warn', 'neutral'] },
     listTitle: '7-step port-call readiness checklist',
     rows: [
@@ -43,9 +45,9 @@ export const PRODUCT_SURFACES = {
       { lead: 'Berth allocation', sub: 'Bergen Havn · Skolten North', status: 'Confirmed', tone: 'ok' },
       { lead: 'Proforma PDA approved', sub: '412 380,00 kr', status: 'Approved', tone: 'ok' },
       { lead: 'SafeSeaNet & clearance', sub: 'Customs & ISPS Level 1', status: 'Filed', tone: 'ok' },
-      { lead: 'Pilotage booked', sub: 'Fedje Pilot 06:15', status: 'Booked', tone: 'ok' },
-      { lead: 'Towage & line handlers', sub: 'Due 05.08 12:00', status: 'Awaiting tug slot', tone: 'warn' },
-      { lead: 'Crew & guest manifest', sub: 'Due 05.08 16:00', status: 'Action required', tone: 'alert' },
+      { lead: 'Pilotage booked', sub: 'Kystverket Fedje kl. 06.15', status: 'Booked', tone: 'ok' },
+      { lead: 'Towage & line handlers', sub: 'Due 05.08 kl. 12.00', status: 'Awaiting tug slot', tone: 'warn' },
+      { lead: 'Crew & guest manifest', sub: 'Due 05.08 kl. 16.00', status: 'Action required', tone: 'alert' },
     ],
   },
   gangway: {
@@ -53,14 +55,16 @@ export const PRODUCT_SURFACES = {
     source: `${P}/portlink-ch4-gangway-signoff-mobile-780x1688.webp`,
     context: 'Port calls / Bergen',
     title: 'On-board departure report',
-    meta: 'MS Aster Brisa · Skolten 3 · 06.08.2026 17:30',
+    meta: 'MS Aster Brisa · Skolten 3 · 06.08.2026 kl. 17.30',
     kpi: { label: 'Signed alongside', value: '401 250,00 kr', note: 'Approved PDA 412 380,00 kr' },
     listTitle: 'Services used alongside (6 of 6 reviewed)',
     rows: [
-      { lead: 'Pilotage in/out', sub: '06:15 / 17:45', status: '68 400 kr', tone: 'ok' },
+      { lead: 'Pilotage in/out', sub: '06.15 / 17.45', status: '68 400 kr', tone: 'ok' },
       { lead: 'Towage', sub: '-11 130 kr OT unused', status: '92 850 kr', tone: 'warn' },
       { lead: 'Mooring', sub: '6 lines fore & aft', status: '24 800 kr', tone: 'ok' },
       { lead: 'Fresh water', sub: '180 t metered', status: '28 500 kr', tone: 'ok' },
+      { lead: 'MARPOL Annex V waste', sub: '6,0 m3 segregated', status: '18 400 kr', tone: 'ok' },
+      { lead: 'Quay & ISPS dues', sub: 'Skolten North Berth 3', status: '168 300 kr', tone: 'ok' },
     ],
   },
   voyage: {
@@ -68,13 +72,13 @@ export const PRODUCT_SURFACES = {
     source: `${P}/portlink-ch3-voyage-ais-2880x1800.webp`,
     context: 'Nordkyst Cruise Line · Voyages',
     title: 'Western Fjords & Møre',
-    meta: 'MS Aster Brisa · In transit, 14,3 kn',
-    kpi: { label: 'Ship at 07.08.2026 07:49', value: '161,4 of 257,0 NM', note: '95,6 NM remaining', bar: ['ok', 'ok', 'ok', 'ok', 'ok', 'ok', 'neutral', 'neutral', 'neutral', 'neutral'] },
+    meta: 'MS Aster Brisa · In transit, 13,2 kn',
+    kpi: { label: 'Ship at 07.08.2026 kl. 13.30', value: '160,6 of 257,0 NM', note: '96,4 NM remaining', bar: ['ok', 'ok', 'ok', 'ok', 'ok', 'ok', 'neutral', 'neutral', 'neutral', 'neutral'] },
     listTitle: 'Passage schedule',
     rows: [
-      { lead: 'Bergen to Florø', sub: '06.08 18:00 to 07.08 02:00 · 88,0 NM', status: '14,0 kn', tone: 'neutral' },
-      { lead: 'Florø to Ålesund', sub: '07.08 08:00 to 16:30 · 112,0 NM', status: 'Active leg', tone: 'info' },
-      { lead: 'Ålesund to Molde', sub: '08.08 09:00 to 13:00 · 57,0 NM', status: '14,2 kn', tone: 'neutral' },
+      { lead: 'Bergen to Florø', sub: '06.08 kl. 18.00 to 07.08 kl. 02.00 · 88,0 NM', status: '11,0 kn', tone: 'neutral' },
+      { lead: 'Florø to Ålesund', sub: '07.08 kl. 08.00 to 16.30 · 112,0 NM', status: 'Active leg', tone: 'info' },
+      { lead: 'Ålesund to Molde', sub: '08.08 kl. 09.00 to 13.00 · 57,0 NM', status: '14,3 kn', tone: 'neutral' },
     ],
   },
   departures: {
@@ -83,15 +87,15 @@ export const PRODUCT_SURFACES = {
     context: 'Fjordland Adventures AS · Operations',
     title: "Today's departures",
     meta: 'Thu 06.08.2026 · MS Aster Brisa in port',
-    kpi: { label: 'Guests checked in on quay', value: '118 of 142', note: 'Icefjord RIB Safari boarding at Pier 2', bar: ['ok', 'ok', 'ok', 'ok', 'ok', 'warn'] },
+    kpi: { label: 'Guests checked in on quay', value: '80 of 116', note: 'Icefjord RIB Safari boarding at Pier 2', bar: ['ok', 'ok', 'ok', 'warn', 'neutral', 'neutral'] },
     listTitle: 'Live departure schedule',
     rows: [
-      { lead: '08:30 Morning Fjord & Mostraumen RIB', sub: '12 of 12 aboard', status: 'On water', tone: 'ok' },
-      { lead: '09:00 Geiranger & Nærøyfjord RIB Safari', sub: '12 of 12 aboard', status: 'Returned', tone: 'ok' },
-      { lead: '09:30 Mount Fløyen & Bryggen Heritage Walk', sub: '48 of 48 aboard', status: 'On tour', tone: 'ok' },
-      { lead: '10:00 Icefjord & Fjord RIB Safari', sub: '6 of 12 aboard', status: 'Boarding', tone: 'warn' },
-      { lead: '13:30 Mostraumen Fjord Sightseeing Cruise', sub: '22 of 24 booked', status: 'Scheduled', tone: 'info' },
-      { lead: '15:00 Afternoon Fjord Kayak & Skjerjehamn', sub: '14 of 16 booked', status: 'Scheduled', tone: 'info' },
+      { lead: '08.30 Icefjord & Fjord RIB Safari', sub: '12 of 12 aboard', status: 'On water', tone: 'ok' },
+      { lead: '09.00 Geiranger Seven Sisters RIB Expedition', sub: '12 of 12 aboard', status: 'Returned', tone: 'ok' },
+      { lead: '09.30 Mount Fløyen & Bryggen Heritage Walk', sub: '48 of 48 aboard', status: 'On tour', tone: 'ok' },
+      { lead: '10.00 Icefjord & Fjord RIB Safari', sub: '8 of 12 aboard', status: 'Boarding', tone: 'warn' },
+      { lead: '13.30 Mostraumen Fjord Sightseeing Cruise', sub: '22 of 24 booked', status: 'Scheduled', tone: 'info' },
+      { lead: '15.00 Afternoon Fjord Kayak & Skjerjehamn', sub: '10 of 10 booked', status: 'Scheduled', tone: 'info' },
     ],
   },
   dispatch: {
@@ -100,10 +104,10 @@ export const PRODUCT_SURFACES = {
     context: 'Fjordland Adventures AS · Dispatch',
     title: 'Fleet & guide roster',
     meta: 'Thu 06.08.2026 · 0 double-bookings',
-    kpi: { label: 'Capacity upgrade, 10:00 Icefjord Safari', value: '16 of 24 seats', note: '+12 cruise DMC seats unlocked' },
+    kpi: { label: 'Capacity upgrade, kl. 10.00 Icefjord Safari', value: '24 of 24 seats', note: '+12 cruise DMC seats unlocked' },
     listTitle: 'Vessel & boat allocation',
     rows: [
-      { lead: 'MS Fjordsyn', sub: '24 pax · Icefjord Safari 16/24', status: 'Assigned', tone: 'ok' },
+      { lead: 'MS Fjordsyn', sub: '24 pax · Icefjord Safari 24/24', status: 'Assigned', tone: 'ok' },
       { lead: 'RIB Havørn', sub: '12 pax · Geiranger 12/12', status: 'Ready', tone: 'info' },
       { lead: 'RIB Bremsnes', sub: '12 pax · Mostraumen 12/12', status: 'Assigned', tone: 'ok' },
       { lead: 'Coach #4 (Volvo 9700)', sub: '48 pax · Bryggen Walk 48/48', status: 'Assigned', tone: 'ok' },
@@ -117,27 +121,26 @@ export const PRODUCT_SURFACES = {
     meta: 'Backlog 10 · In progress 9 · Review 11',
     listTitle: 'Cards linked to port calls',
     rows: [
-      { lead: 'PDA review: Viking, Civitavecchia', sub: 'ITCVV · 08.09.2026', status: 'Urgent', tone: 'alert' },
-      { lead: 'Terminal slot confirmation · Longyearbyen', sub: '26.08.2026', status: 'High', tone: 'warn' },
-      { lead: 'Renew P&I certificate · Bergen', sub: '15.08.2026', status: 'Open', tone: 'neutral' },
-      { lead: 'Confirm fresh water supply · Flåm', sub: '27.08.2026', status: 'High', tone: 'warn' },
-      { lead: 'Crew change logistics · Ålesund', sub: '31.08.2026', status: 'Open', tone: 'neutral' },
-      { lead: 'Submit ISPS pre-arrival notice · Tromsø', sub: '22.08.2026', status: 'Urgent', tone: 'alert' },
+      { lead: 'PDA review: MS Aster Solvind, Civitavecchia', sub: 'ITCVV · 08.09.2026', status: 'Urgent', tone: 'alert' },
+      { lead: 'Confirm berth allocation · Tromsø', sub: 'NOTOS · 26.08.2026', status: 'Urgent', tone: 'alert' },
+      { lead: 'Terminal slot confirmation · Longyearbyen', sub: 'SJLYR · 26.08.2026', status: 'High', tone: 'warn' },
+      { lead: 'Renew P&I certificate · Bergen', sub: 'MS Aster Brisa · 27.08.2026', status: 'High', tone: 'warn' },
+      { lead: 'Crew change logistics · Ålesund', sub: 'NOAES · 31.08.2026', status: 'Urgent', tone: 'alert' },
     ],
   },
   timeline: {
     product: 'wheelhouse',
     source: `${W}/A08-cl-wheelhouse-timeline-1440-dark-portlink.jpg`,
     context: 'Wheelhouse · Timeline',
-    title: 'Week of 17.08',
+    title: 'Week of 31.08',
     meta: "Cards sit on their linked port call's week",
     listTitle: 'What is due, by lane',
     rows: [
-      { lead: 'Confirm berth allocation · Tromsø', sub: 'Backlog', status: 'Due', tone: 'alert' },
-      { lead: 'Bunker contract renewal', sub: 'Backlog', status: 'Due', tone: 'warn' },
-      { lead: 'Crew change logistics · Ålesund', sub: 'In progress', status: 'Due', tone: 'alert' },
-      { lead: 'Agent appointment letter', sub: 'Review', status: 'Review', tone: 'info' },
-      { lead: 'Shorex capacity review · Longyearbyen', sub: 'Done', status: 'Done', tone: 'ok' },
+      { lead: 'Pilot exemption renewal · Honningsvåg', sub: 'Backlog', status: 'Due 03.09', tone: 'alert' },
+      { lead: 'Bunker contract renewal · Reykjavik', sub: 'Backlog', status: 'Due 02.09', tone: 'warn' },
+      { lead: 'Crew change logistics · Ålesund', sub: 'In progress', status: 'Due 31.08', tone: 'alert' },
+      { lead: 'Agent appointment letter · Honningsvåg', sub: 'Review', status: 'Review 31.08', tone: 'info' },
+      { lead: 'Shorex capacity review · Longyearbyen', sub: 'Done', status: 'Done 01.09', tone: 'ok' },
     ],
   },
   deployment: {
@@ -149,12 +152,14 @@ export const PRODUCT_SURFACES = {
     kpi: { label: 'Confirmed berths', value: '40 of 42', note: '2 anchorages pending pilot window' },
     listTitle: 'Upcoming August 2026 fleet calls',
     rows: [
-      { lead: 'MS Aster Brisa · Bergen, Skolten North 3', sub: '06.08.2026 08:00 to 18:00 · 412 380,00 kr', status: '5 / 7 Ready', tone: 'warn' },
-      { lead: 'MS Aster Brisa · Geiranger, Seawalk #1', sub: '07.08.2026 07:30 to 17:00 · 348 900,00 kr', status: '7 / 7 Ready', tone: 'ok' },
-      { lead: 'MS Aster Brisa · Ålesund, Prestebrygga', sub: '08.08.2026 07:00 to 16:00 · 389 400,00 kr', status: '7 / 7 Ready', tone: 'ok' },
-      { lead: 'MS Aster Solvind · Flåm, Quay North', sub: '08.08.2026 08:00 to 19:00 · 364 100,00 kr', status: '6 / 7 Ready', tone: 'warn' },
-      { lead: 'MS Aster Brisa · Tromsø, Breivika Berth 24', sub: '09.08.2026 07:30 to 18:00 · 428 600,00 kr', status: '6 / 7 Ready', tone: 'warn' },
-      { lead: 'MS Nordkyst Aurora · Stavanger, Strandkaien', sub: '10.08.2026 08:00 to 17:00 · 395 200,00 kr', status: '7 / 7 Ready', tone: 'ok' },
+      { lead: 'MS Aster Brisa · Bergen, Skolten North 3', sub: '06.08.2026 kl. 08.00 to 18.00 · 412 380,00 kr', status: '5 / 7 Ready', tone: 'warn' },
+      { lead: 'MS Aster Brisa · Florø, Fugleskjærskaia', sub: '07.08.2026 kl. 02.00 to 08.00 · 96 400,00 kr', status: '7 / 7 Ready', tone: 'ok' },
+      { lead: 'MS Aster Brisa · Ålesund, Prestebrygga', sub: '07.08.2026 kl. 16.30 to 08.08 kl. 09.00 · 389 400,00 kr', status: '7 / 7 Ready', tone: 'ok' },
+      { lead: 'MS Aster Brisa · Molde, Storkaia', sub: '08.08.2026 kl. 13.00 to 19.00 · 268 300,00 kr', status: '7 / 7 Ready', tone: 'ok' },
+      { lead: 'MS Aster Solvind · Flåm, Quay North', sub: '08.08.2026 kl. 08.00 to 19.00 · 364 100,00 kr', status: '6 / 7 Ready', tone: 'warn' },
+      { lead: 'MS Aster Brisa · Geiranger, Seawalk #1', sub: '09.08.2026 kl. 07.30 to 17.00 · 348 900,00 kr', status: '7 / 7 Ready', tone: 'ok' },
+      { lead: 'MS Nordkyst Aurora · Stavanger, Strandkaien', sub: '10.08.2026 kl. 08.00 to 17.00 · 395 200,00 kr', status: '7 / 7 Ready', tone: 'ok' },
+      { lead: 'MS Aster Brisa · Tromsø, Breivika Berth 24', sub: '12.08.2026 kl. 07.30 to 18.00 · 428 600,00 kr', status: '6 / 7 Ready', tone: 'warn' },
     ],
   },
   bookings: {
@@ -162,8 +167,8 @@ export const PRODUCT_SURFACES = {
     source: `${P}/embark-ch4-widget-invoicing-2880x1800.webp`,
     context: 'Fjordland Adventures AS · Booking widget',
     title: 'Icefjord & Fjord RIB Safari (2,5 h)',
-    meta: 'Thu 06.08.2026 10:00 · 2 adults (1 490,00 kr / ea)',
-    kpi: { label: 'Total incl. 12% passenger VAT', value: '2 980,00 kr', note: 'Pay with Vipps or card via Stripe' },
+    meta: 'Fri 07.08.2026 kl. 10.00 · 2 adults (1 490,00 kr / ea)',
+    kpi: { label: 'Total incl. 12 % passenger VAT', value: '2 980,00 kr', note: 'Pay with Vipps or card via Stripe' },
     listTitle: 'Invoices, Vipps & Stripe settlement ledger',
     rows: [
       { lead: 'INV #2026-2048 · Fjordhaven Shorex DMC', sub: 'Bank / EHF · 57 600,00 kr', status: 'Paid 14 d prior', tone: 'ok' },
@@ -177,16 +182,16 @@ export const PRODUCT_SURFACES = {
     product: 'embark',
     source: `${P}/embark-ch6-operator-overview-2880x1800.webp`,
     context: 'Fjordland Adventures AS · Insights',
-    title: '2026 season catalog & utilization',
-    meta: '8 active tours · 98,4% on time · 8 420 guests checked in',
-    kpi: { label: 'Seat load factor', value: '89,6%', note: 'Up from 71% before the Portlink DMC bridge' },
+    title: '2026 season catalogue & utilisation',
+    meta: '5 active tours · 98,3 % on time · 7 704 guests checked in',
+    kpi: { label: 'Seat load factor', value: '90,7 %', note: 'Season to date' },
     listTitle: 'Active tour products',
     rows: [
-      { lead: 'Icefjord & Fjord RIB Safari', sub: '1 490,00 kr · 148 departures', status: '94,2%', tone: 'ok' },
-      { lead: 'Mostraumen Fjord Sightseeing Cruise', sub: '1 190,00 kr · 110 departures', status: '91,0%', tone: 'ok' },
-      { lead: 'Mount Fløyen & Bryggen Heritage Walk', sub: '890,00 kr · 64 departures', status: '88,5%', tone: 'ok' },
-      { lead: 'Geiranger Seven Sisters RIB Expedition', sub: '1 590,00 kr · 52 departures', status: '96,0%', tone: 'ok' },
-      { lead: 'Afternoon Fjord Kayak & Skjerjehamn', sub: '1 290,00 kr · 38 departures', status: '82,4%', tone: 'neutral' },
+      { lead: 'Icefjord & Fjord RIB Safari', sub: '1 490,00 kr · 148 departures', status: '94,1 %', tone: 'ok' },
+      { lead: 'Mostraumen Fjord Sightseeing Cruise', sub: '1 190,00 kr · 110 departures', status: '91,0 %', tone: 'ok' },
+      { lead: 'Mount Fløyen & Bryggen Heritage Walk', sub: '890,00 kr · 64 departures', status: '88,5 %', tone: 'ok' },
+      { lead: 'Geiranger Seven Sisters RIB Expedition', sub: '1 590,00 kr · 52 departures', status: '96,0 %', tone: 'ok' },
+      { lead: 'Afternoon Fjord Kayak & Skjerjehamn', sub: '1 290,00 kr · 38 departures', status: '82,4 %', tone: 'neutral' },
     ],
   },
   pipeline: {
@@ -195,13 +200,13 @@ export const PRODUCT_SURFACES = {
     context: 'Wheelhouse · Pipeline',
     title: 'Pipeline',
     meta: 'Deals linked to the same port calls and contacts as the boards',
-    kpi: { label: 'Open deals', value: '29', note: 'Won: 421 500 EUR · 179 700 USD' },
+    kpi: { label: 'Open deals', value: '20', note: 'Won: 421 500 EUR · 179 700 USD' },
     listTitle: 'Totals by stage',
     rows: [
       { lead: 'Lead', sub: '524 400 EUR · 135 600 USD', status: '4 deals', tone: 'neutral' },
-      { lead: 'Contacted', sub: '227 200 EUR · 143 000 DKK · 104 800 NOK', status: '5 deals', tone: 'info' },
+      { lead: 'Contacted', sub: '227 200 EUR · 143 000 DKK · 104 800 kr', status: '5 deals', tone: 'info' },
       { lead: 'Qualified', sub: '444 100 EUR · 119 400 USD', status: '6 deals', tone: 'ok' },
-      { lead: 'Demo', sub: '256 600 NOK · 181 700 EUR · 98 900 DKK', status: 'Demo', tone: 'warn' },
+      { lead: 'Demo', sub: '256 600 kr · 181 700 EUR · 98 900 DKK', status: '5 deals', tone: 'warn' },
     ],
   },
   calendar: {
@@ -218,6 +223,7 @@ export const PRODUCT_SURFACES = {
       { lead: 'Port cost benchmark · Tromsø', sub: 'Tue 01.09', status: 'Due', tone: 'neutral' },
       { lead: 'Bunker contract renewal · Reykjavik', sub: 'Wed 02.09', status: 'Due', tone: 'neutral' },
       { lead: 'Pilot exemption renewal · Honningsvåg', sub: 'Thu 03.09', status: 'Today', tone: 'info' },
+      { lead: 'Fresh water supply · Flåm', sub: 'Fri 04.09', status: 'Due', tone: 'neutral' },
     ],
   },
 } satisfies Record<string, ProductSurfaceData>
@@ -263,7 +269,7 @@ export type WheelhousePipelineColumn = {
   stage: string
   count: number
   total: string
-  dot: 'slate' | 'sky' | 'teal'
+  dot: 'slate' | 'sky' | 'violet' | 'teal'
   deals: readonly { name: string; value: string; scope: string }[]
 }
 
@@ -280,9 +286,9 @@ export const WHEELHOUSE_BOARD_LANES: readonly WheelhouseLane[] = [
     count: 10,
     dot: 'slate',
     cards: [
-      { title: 'Pilot exemption renewal', priority: 'Urgent', tone: 'alert', call: 'NOHVG · Honningsvåg', due: '16.08.2026', owner: 'HL' },
-      { title: 'Confirm pilot for MS Trollfjord', priority: 'High', tone: 'warn', call: 'ITGOA · Genoa', due: '05.09.2026', owner: 'KM' },
-      { title: 'Confirm berth allocation', priority: 'Open', tone: 'neutral', call: 'NOTOS · Tromsø', due: '26.08.2026', owner: 'AS' },
+      { title: 'Pilot exemption renewal', priority: 'Urgent', tone: 'alert', call: 'NOHVG · Honningsvåg', due: '03.09.2026', owner: 'HL' },
+      { title: 'Confirm pilot for MS Nordkyst Aurora', priority: 'High', tone: 'warn', call: 'ITGOA · Genoa', due: '05.09.2026', owner: 'MS' },
+      { title: 'Bunker contract renewal', priority: 'Urgent', tone: 'alert', call: 'Deal · Bunker Q3', due: '02.09.2026', owner: 'SH' },
     ],
   },
   {
@@ -290,9 +296,9 @@ export const WHEELHOUSE_BOARD_LANES: readonly WheelhouseLane[] = [
     count: 9,
     dot: 'sky',
     cards: [
-      { title: 'PDA review: Viking, Civitavecchia', priority: 'Urgent', tone: 'alert', call: 'ITCVV · Civitavecchia', due: '08.09.2026', owner: 'DL' },
-      { title: 'Terminal slot confirmation', priority: 'High', tone: 'warn', call: 'SJLYR · Longyearbyen', due: '26.08.2026', owner: 'HL' },
-      { title: 'Renew P&I certificate', priority: 'Open', tone: 'neutral', call: 'MS Aster Brisa · Bergen', due: '15.08.2026', owner: 'KM' },
+      { title: 'PDA review: MS Aster Solvind, Civitavecchia', priority: 'Urgent', tone: 'alert', call: 'ITCVV · Civitavecchia', due: '08.09.2026', owner: 'HL' },
+      { title: 'Terminal slot confirmation', priority: 'High', tone: 'warn', call: 'SJLYR · Longyearbyen', due: '26.08.2026', owner: 'MS' },
+      { title: 'Renew P&I certificate', priority: 'High', tone: 'warn', call: 'MS Aster Brisa · Bergen', due: '27.08.2026', owner: 'HL' },
     ],
   },
   {
@@ -300,29 +306,29 @@ export const WHEELHOUSE_BOARD_LANES: readonly WheelhouseLane[] = [
     count: 11,
     dot: 'violet',
     cards: [
-      { title: 'Agent appointment letter', priority: 'High', tone: 'warn', call: 'NOHVG · Honningsvåg', due: '31.08.2026', owner: 'DL' },
-      { title: 'Provisioning schedule sign-off', priority: 'Review', tone: 'info', call: 'ISREK · Reykjavik', due: '27.08.2026', owner: 'AS' },
-      { title: 'Shorex capacity & pier berth', priority: 'Ready', tone: 'ok', call: 'NOBGO · Bergen', due: '29.08.2026', owner: 'HL' },
+      { title: 'Agent appointment letter', priority: 'High', tone: 'warn', call: 'NOHVG · Honningsvåg', due: '31.08.2026', owner: 'HL' },
+      { title: 'Provisioning schedule', priority: 'Urgent', tone: 'alert', call: 'ISREK · Reykjavik', due: '27.08.2026', owner: 'SH' },
+      { title: 'Port cost benchmark', priority: 'Open', tone: 'neutral', call: 'Voyage · Arctic Loop', due: '01.09.2026', owner: 'MS' },
     ],
   },
 ]
 
 export const WHEELHOUSE_MOBILE_CARDS: readonly WheelhouseCard[] = [
-  { title: 'PDA review: Viking, Civitavecchia', priority: 'Urgent', tone: 'alert', call: 'ITCVV · Civitavecchia', due: '08.09.2026', owner: 'DL' },
-  { title: 'Terminal slot confirmation', priority: 'High', tone: 'warn', call: 'SJLYR · Longyearbyen', due: '26.08.2026', owner: 'HL' },
-  { title: 'Renew P&I certificate', priority: 'Open', tone: 'neutral', call: 'MS Aster Brisa · Bergen', due: '15.08.2026', owner: 'KM' },
-  { title: 'Submit ISPS pre-arrival notice', priority: 'Urgent', tone: 'alert', call: 'NOTOS · Tromsø', due: '22.08.2026', owner: 'AS' },
+  { title: 'PDA review: MS Aster Solvind, Civitavecchia', priority: 'Urgent', tone: 'alert', call: 'ITCVV · Civitavecchia', due: '08.09.2026', owner: 'HL' },
+  { title: 'Terminal slot confirmation', priority: 'High', tone: 'warn', call: 'SJLYR · Longyearbyen', due: '26.08.2026', owner: 'MS' },
+  { title: 'Renew P&I certificate', priority: 'High', tone: 'warn', call: 'MS Aster Brisa · Bergen', due: '27.08.2026', owner: 'HL' },
+  { title: 'Confirm berth allocation', priority: 'Urgent', tone: 'alert', call: 'NOTOS · Tromsø', due: '26.08.2026', owner: 'HL' },
 ]
 
-export const WHEELHOUSE_TIMELINE_WEEKS = ['Aug 18', 'Aug 25', 'Sep 01', 'Sep 08'] as const
+export const WHEELHOUSE_TIMELINE_WEEKS = ['17.08', '24.08', '31.08', '07.09'] as const
 
 export const WHEELHOUSE_TIMELINE_ROWS: readonly WheelhouseTimelineRow[] = [
-  { title: 'Confirm berth · Tromsø', lane: 'Backlog', dates: '18 to 26.08', tone: 'alert', start: 1, end: 4 },
-  { title: 'P&I certificate · Bergen', lane: 'In progress', dates: '18 to 24.08', tone: 'info', start: 1, end: 4 },
-  { title: 'Terminal slot · Longyearbyen', lane: 'In progress', dates: '24 to 29.08', tone: 'warn', start: 3, end: 6 },
-  { title: 'Crew change · Ålesund', lane: 'In progress', dates: '25.08 to 03.09', tone: 'info', start: 3, end: 7 },
-  { title: 'Agent appointment · Honningsvåg', lane: 'Review', dates: '31.08 to 05.09', tone: 'ok', start: 5, end: 8 },
-  { title: 'PDA review · Civitavecchia', lane: 'In progress', dates: '01 to 08.09', tone: 'alert', start: 5, end: 9 },
+  { title: 'Confirm berth · Tromsø', lane: 'In progress', dates: '26.08', tone: 'alert', start: 3, end: 4 },
+  { title: 'P&I certificate · Bergen', lane: 'In progress', dates: '27.08', tone: 'warn', start: 4, end: 5 },
+  { title: 'Crew change · Ålesund', lane: 'In progress', dates: '31.08', tone: 'alert', start: 5, end: 6 },
+  { title: 'Agent appointment · Honningsvåg', lane: 'Review', dates: '31.08', tone: 'info', start: 5, end: 6 },
+  { title: 'Pilot exemption · Honningsvåg', lane: 'Backlog', dates: '03.09', tone: 'alert', start: 6, end: 7 },
+  { title: 'PDA review · Civitavecchia', lane: 'In progress', dates: '08.09', tone: 'alert', start: 7, end: 8 },
 ]
 
 export const WHEELHOUSE_CALENDAR_DAYS: readonly WheelhouseCalendarDay[] = [
@@ -356,54 +362,62 @@ export const WHEELHOUSE_CALENDAR_DAYS: readonly WheelhouseCalendarDay[] = [
     today: true,
     events: [
       { title: 'Pilot exemption renewal', port: 'Honningsvåg', tone: 'alert' },
-      { title: 'MS Aster Brisa berth', port: 'Bergen', tone: 'ok' },
     ],
   },
   {
     day: 'Fri',
     date: '04.09',
     events: [
-      { title: 'PDA final sign-off', port: 'Civitavecchia', tone: 'alert' },
       { title: 'Fresh water supply', port: 'Flåm', tone: 'info' },
     ],
   },
 ]
 
 export const WHEELHOUSE_PIPELINE_KPIS = [
-  { label: 'Open deals', value: '29' },
-  { label: 'Active pipeline', value: '2 332 000 kr' },
-  { label: 'Confirmed', value: '1 580 000 kr' },
+  { label: 'Open deals', value: '20' },
+  { label: 'Won 2026', value: '421 500 EUR' },
+  { label: 'Won 2026 (USD)', value: '179 700 USD' },
 ] as const
 
 export const WHEELHOUSE_PIPELINE_COLUMNS: readonly WheelhousePipelineColumn[] = [
   {
     stage: 'Lead',
     count: 4,
-    total: '1 092 000 kr',
+    total: '524 400 EUR · 135 600 USD',
     dot: 'slate',
     deals: [
-      { name: 'Nordkyst Season Agency 2027', value: '680 000 kr', scope: 'Bergen · 14 calls' },
-      { name: 'Coastal Husbandry Retainer', value: '412 000 kr', scope: 'Tromsø · 9 calls' },
+      { name: 'Nordvik Line season agency 2027', value: '253 200 EUR', scope: '14 Norwegian calls' },
+      { name: 'Saltvik Cruises season agency 2027', value: '194 400 EUR', scope: 'Coastal voyage loop' },
     ],
   },
   {
-    stage: 'Quote sent',
+    stage: 'Contacted',
     count: 5,
-    total: '1 240 000 kr',
+    total: '227 200 EUR · 143 000 DKK · 104 800 kr',
     dot: 'sky',
     deals: [
-      { name: 'Fjord Port Agency Retainer', value: '740 000 kr', scope: 'Flåm & Geiranger' },
-      { name: 'Arctic Expedition Support', value: '500 000 kr', scope: 'Longyearbyen' },
+      { name: 'Nordvik Line port agency retainer 2026', value: '201 800 EUR', scope: 'Western Fjords' },
+      { name: 'Fjordway Expeditions port agency retainer 2027', value: '143 000 DKK', scope: 'Svalbard & Tromsø' },
     ],
   },
   {
-    stage: 'Confirmed',
+    stage: 'Qualified',
     count: 6,
-    total: '1 580 000 kr',
+    total: '444 100 EUR · 119 400 USD',
+    dot: 'violet',
+    deals: [
+      { name: 'Saltvik Cruises husbandry pilot 2026', value: '209 100 EUR', scope: '8 port calls' },
+      { name: 'Fjordway Expeditions husbandry pilot 2027', value: '150 300 EUR', scope: 'Nordic expedition' },
+    ],
+  },
+  {
+    stage: 'Demo',
+    count: 5,
+    total: '256 600 kr · 181 700 EUR · 98 900 DKK',
     dot: 'teal',
     deals: [
-      { name: 'Turnaround Agency Framework', value: '1 240 000 kr', scope: 'Bergen · Signed' },
-      { name: 'Shorex Dispatch Bridge', value: '340 000 kr', scope: 'Ålesund · Live' },
+      { name: 'Nordvik Line shorex framework 2027', value: '216 500 kr', scope: 'Shorex DMC intake' },
+      { name: 'Saltvik Cruises shorex framework 2027', value: '157 700 EUR', scope: 'Fjord programme' },
     ],
   },
 ]

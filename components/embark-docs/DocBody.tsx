@@ -39,13 +39,13 @@ function Shot({ src, alt, caption, width, height, narrow }: { src: string; alt: 
   )
 }
 
-/** A short aside: surface tone step + left accent bar. */
+/** A short note: surface tone step + left accent bar. A note, not an unnamed complementary landmark. */
 function Note({ children, title }: { children: ReactNode; title?: string }) {
   return (
-    <aside className="doc-note">
+    <div className="doc-note" role="note">
       {title ? <strong className="doc-note-title">{title}</strong> : null}
       {children}
-    </aside>
+    </div>
   )
 }
 

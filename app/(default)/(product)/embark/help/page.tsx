@@ -3,7 +3,7 @@ import DocIndex from '@/components/embark-docs/DocIndex'
 import { ogDefaults, twitterDefaults } from '@/lib/metadata'
 import { robotsFor } from '@/lib/routes'
 
-const title = 'Embark help center · Booking and operations software for tour operators'
+const title = 'Help center for tour operators · Embark'
 const description =
   'Step-by-step help for running tours, departures, bookings, payments and gift cards in Embark by Portlink.'
 

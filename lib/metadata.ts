@@ -21,9 +21,12 @@ import { siteUrl } from './site'
    cached entry on a name that never changes. Rebuild with scripts/build-og-card.sh, never by hand. */
 export const ogImage = '/og/portlink-2026-11-28.png'
 
-export const siteTitle = 'Portlink · The Port Call Platform'
+/* The site-wide fallbacks match the home page's own title and description (lib/i18n/en-overrides.ts,
+   13.12.2026 positioning); a page that declares nothing inherits the current positioning, not the
+   2026-09 "Port Call Platform" line. */
+export const siteTitle = 'Portlink | Port call planning and tour booking software'
 export const siteDescription =
-  'One platform for cruise lines, port agents, and tour operators to coordinate port calls in real time.'
+  'Plan port calls, run tour departures and track linked maritime tasks in one system. Built in Norway for cruise lines, port agents and tour operators.'
 
 export const ogDefaults = {
   type: 'website',

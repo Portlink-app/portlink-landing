@@ -7,11 +7,11 @@ import {
   resolveEditorialPhoto,
 } from '@/lib/editorial-media'
 import {
+  articleImage,
   docForLocale,
   EDITORIAL_AUTHORS,
   extractHeadings,
   findDoc,
-  firstShotSrc,
   formatDate,
   HELP_CATEGORIES,
   helpDocs,
@@ -21,7 +21,6 @@ import {
   RESOURCE_TOPICS,
   type Doc,
 } from '@/lib/guides'
-import { ogImage } from '@/lib/metadata'
 import { getActiveLocale, getServerTranslator } from '@/lib/i18n/request-locale'
 import { localizeHref } from '@/lib/i18n/routing'
 import { siteUrl } from '@/lib/site'
@@ -43,6 +42,8 @@ function SidebarNav({ doc, t, locale }: { doc: Doc; t: T; locale: ReturnType<typ
   const guides = productGuideDocs(doc.product).map((d) => docForLocale(d, locale))
   const productMeta = PRODUCT_GUIDE_META[doc.product]
   const L = (href: string) => localizeHref(href, locale)
+  /* English-only chrome inside a translated page is marked as English (WCAG 3.1.2). */
+  const en = locale === 'en' ? undefined : 'en'
 
   if (doc.kind === 'help') {
     return (
@@ -68,7 +69,7 @@ function SidebarNav({ doc, t, locale }: { doc: Doc; t: T; locale: ReturnType<typ
         })}
         <div className="doc-nav-switch">
           <Link href={L('/embark/guides/')} className="interactive-link">{t('docsOperatorGuides')}</Link>
-          <Link href={L('/resources/')} className="interactive-link">All resources</Link>
+          <Link href={L('/resources/')} className="interactive-link" lang={en}>All resources</Link>
         </div>
       </div>
     )
@@ -77,7 +78,7 @@ function SidebarNav({ doc, t, locale }: { doc: Doc; t: T; locale: ReturnType<typ
   return (
     <div className="doc-nav-groups">
       <div>
-        <Link href={L(productMeta.guidesHref)} className="doc-nav-group-title">
+        <Link href={L(productMeta.guidesHref)} className="doc-nav-group-title" lang={doc.product === 'embark' ? undefined : en}>
           {doc.product === 'embark' ? t('docsOperatorGuides') : `${productMeta.label} guides`}
         </Link>
         <ul className="doc-nav-list">
@@ -91,11 +92,11 @@ function SidebarNav({ doc, t, locale }: { doc: Doc; t: T; locale: ReturnType<typ
         </ul>
       </div>
       <div className="doc-nav-switch">
-        <Link href={L('/resources/')} className="interactive-link">All resources</Link>
+        <Link href={L('/resources/')} className="interactive-link" lang={en}>All resources</Link>
         {doc.product === 'embark' ? (
           <Link href={L('/embark/help/')} className="interactive-link">{t('docsEmbarkHelpCenter')}</Link>
         ) : (
-          <Link href={L(productMeta.productHref)} className="interactive-link">{productMeta.ctaExploreLabel}</Link>
+          <Link href={L(productMeta.productHref)} className="interactive-link" lang={en}>{productMeta.ctaExploreLabel}</Link>
         )}
       </div>
     </div>
@@ -115,12 +116,14 @@ export default function DocArticle({ doc }: { doc: Doc }) {
   const crumbs: Crumb[] =
     doc.kind === 'help'
       ? [
+          { label: 'Portlink', href: L('/') },
           { label: 'Embark', href: L('/embark/') },
           { label: t('docsHelp'), href: L('/embark/help/') },
           { label: category?.label ?? '', href: L(`/embark/help/#${doc.category}`) },
           { label: doc.title },
         ]
       : [
+          { label: 'Portlink', href: L('/') },
           { label: productMeta.shortName, href: L(productMeta.productHref) },
           { label: t('docsGuides'), href: L(productMeta.guidesHref) },
           { label: doc.title },
@@ -144,7 +147,8 @@ export default function DocArticle({ doc }: { doc: Doc }) {
     doc.kind === 'help' && doc.category
       ? resolveEditorialPhoto(getHelpCategoryMedia(doc.category).photo)
       : null
-  const articleImage = `${siteUrl}${firstShotSrc(doc.body) ?? guideHeroPhoto?.src ?? ogImage}`
+  /* The same file the page's og:image names (lib/guides.ts articleImage), so the card and the JSON-LD agree. */
+  const image = `${siteUrl}${articleImage(doc).url}`
   const hasDistinctUpdate = doc.updated !== doc.published
 
   const jsonLd = [
@@ -153,7 +157,7 @@ export default function DocArticle({ doc }: { doc: Doc }) {
       '@type': doc.kind === 'help' ? 'TechArticle' : 'Article',
       headline: doc.title,
       description: doc.description,
-      image: articleImage,
+      image,
       datePublished: doc.published,
       dateModified: doc.updated,
       inLanguage: doc.lang,
@@ -184,7 +188,9 @@ export default function DocArticle({ doc }: { doc: Doc }) {
     {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
-      itemListElement: crumbs.map((c, i) => ({
+      /* A crumb whose target is a fragment (the help category on /embark/help/#id) is a visible
+         shortcut, not a page, so it stays out of the structured trail. */
+      itemListElement: crumbs.filter((c) => !c.href?.includes('#')).map((c, i) => ({
         '@type': 'ListItem',
         position: i + 1,
         name: c.label,
@@ -197,6 +203,8 @@ export default function DocArticle({ doc }: { doc: Doc }) {
   const ctaBody = doc.product === 'embark' ? t('docsCtaBody') : productMeta.ctaBody
   const ctaBook = doc.product === 'embark' ? t('docsCtaBook') : productMeta.ctaBookLabel
   const ctaExplore = doc.product === 'embark' ? t('docsCtaExplore') : productMeta.ctaExploreLabel
+  /* Platform and Wheelhouse CTA copy and nav labels exist in English only; mark them inside a translated page. */
+  const en = locale === 'en' ? undefined : 'en'
 
   return (
     <UnifiedShell motion={false} access={productMeta.contactHref}>
@@ -216,7 +224,7 @@ export default function DocArticle({ doc }: { doc: Doc }) {
           </aside>
 
           <article className="doc-main" lang={doc.lang !== locale ? doc.lang : undefined}>
-            <nav className="doc-crumbs" aria-label={t('docsBreadcrumb')}>
+            <nav className="doc-crumbs" aria-label={t('docsBreadcrumb')} lang={doc.lang !== locale ? locale : undefined}>
               <ol>
                 {crumbs.map((c, i) => (
                   <li key={`${c.label}-${i}`} aria-current={c.href ? undefined : 'page'}>
@@ -227,7 +235,7 @@ export default function DocArticle({ doc }: { doc: Doc }) {
             </nav>
 
             {doc.status === 'draft' ? (
-              <p className="doc-draft">{t('docsDraftBanner')}</p>
+              <p className="doc-draft" lang={doc.lang !== locale ? locale : undefined}>{t('docsDraftBanner')}</p>
             ) : null}
 
             {englishFallback ? (
@@ -297,7 +305,7 @@ export default function DocArticle({ doc }: { doc: Doc }) {
               </aside>
             ) : null}
 
-            <DocToc headings={headings} variant="mobile" {...tocLabels} />
+            <DocToc headings={headings} variant="mobile" contentLang={doc.lang} {...tocLabels} />
 
             <DocBody source={doc.body} />
 
@@ -318,13 +326,13 @@ export default function DocArticle({ doc }: { doc: Doc }) {
             ) : null}
           </article>
 
-          <DocToc headings={headings} variant="desktop" {...tocLabels} />
+          <DocToc headings={headings} variant="desktop" contentLang={doc.lang} {...tocLabels} />
         </div>
       </section>
 
       <section className="u-chapter" data-tone="surface" aria-labelledby="doc-article-cta">
         <div className="unified-wrap doc-layout">
-          <div className="doc-cta-inner">
+          <div className="doc-cta-inner" lang={doc.product === 'embark' ? undefined : en}>
             <h2 id="doc-article-cta">{ctaTitle}</h2>
             <p>{ctaBody}</p>
             <div className="doc-cta-actions">

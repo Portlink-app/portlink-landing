@@ -55,7 +55,7 @@ export default function HelpPage() {
           <div className="u-pair u-pair--even">
             <article id="embark-help" className="u-help-card" aria-labelledby="embark-help-title">
               <p className="u-product-name"><ProductMark product="embark" size={28} /></p>
-              <h3 id="embark-help-title">{tNav('operatorGroup')}</h3>
+              <h2 id="embark-help-title">{tNav('operatorGroup')}</h2>
               <p>{t('helpEmbarkDesc')}</p>
               <ul className="u-help-links">
                 <li>
@@ -88,7 +88,7 @@ export default function HelpPage() {
                 <ProductMark product="platform" size={28} />
                 <ProductMark product="wheelhouse" size={28} />
               </div>
-              <h3 id="maritime-help-title">{tNav('maritimeGroup')}</h3>
+              <h2 id="maritime-help-title">{tNav('maritimeGroup')}</h2>
               <p>{t('helpMaritimeDesc')}</p>
               <ul className="u-help-links">
                 <li>

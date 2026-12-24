@@ -219,12 +219,13 @@ console.log('accept')
   await check('no header can be smuggled into a subject line', () => {
     for (const b of bodies) assert.equal(/[\r\n]/.test(b.subject), false, 'newline in a subject')
   })
-  /* The homepage's only pilot mount is "Book a 20-minute demo" (conversion Batch 1, 01.11.2026), so
-     the visitor's confirmation must answer a demo request, not an application. */
-  await check('the visitor confirmation answers a demo request', () => {
+  /* The homepage's only pilot mount is "Request a walkthrough" (lib/cta.ts; "Book a 20-minute demo" until the
+     23.12.2026 audit), so the visitor's confirmation must answer a walkthrough request, not an application. */
+  await check('the visitor confirmation answers a walkthrough request', () => {
     const toVisitor = bodies.find(b => String(b.to).includes('nordicportagency'))
-    assert.match(toVisitor.subject, /^We received your demo request, /)
-    assert.match(toVisitor.html, /20-minute demo/)
+    assert.match(toVisitor.subject, /^We received your walkthrough request, /)
+    assert.match(toVisitor.html, /requesting a walkthrough/)
+    assert.doesNotMatch(toVisitor.html, /20-minute/)
     assert.doesNotMatch(toVisitor.html, /application|pilot request/i)
   })
   delete process.env.RESEND_API_KEY

@@ -1,6 +1,6 @@
 'use client'
 
-import type { ReactNode } from 'react'
+import { useId, useRef, type KeyboardEvent, type ReactNode } from 'react'
 import {
   CalendarCheck,
   ChartColumnIncreasing,
@@ -112,9 +112,31 @@ export default function LiveAppShell({
   testId?: string
   children: ReactNode
 }) {
+  // APG tabs: one tab stop, arrows move and select, the panel names its tab.
+  const tabsId = useId()
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([])
+  const hasTabs = Boolean(tabs && tabs.length > 0 && onTabChange)
+  const selectedIndex = tabs ? Math.max(0, tabs.findIndex((tab) => tab.id === activeTab)) : 0
+  const panelId = `${tabsId}-panel`
+  const tabId = (id: string) => `${tabsId}-tab-${id}`
+
+  function onTabKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    if (!tabs || !onTabChange) return
+    let next: number
+    if (event.key === 'ArrowRight') next = (index + 1) % tabs.length
+    else if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length
+    else if (event.key === 'Home') next = 0
+    else if (event.key === 'End') next = tabs.length - 1
+    else return
+    event.preventDefault()
+    onTabChange(tabs[next].id)
+    tabRefs.current[next]?.focus()
+  }
+
   return (
     <div
       className="es-shell"
+      dir="ltr"
       data-ui=""
       data-theme="light"
       data-compact={compact ? '' : undefined}
@@ -122,18 +144,18 @@ export default function LiveAppShell({
       data-testid={testId}
     >
       <div className="es-layout">
-      <aside className="es-sidebar" aria-label="Embark workspace navigation">
+      <div className="es-sidebar">
         <div className="es-workspace">
           <ProductMark product="embark" ground="navy" size={20} showName={false} />
           <div className="es-workspace-text">
             <span className="es-workspace-name">
               <VisitorName fallback="Fjordland Adventures AS" />
             </span>
-            <span className="es-workspace-sub">Bergen · NOK</span>
+            <span className="es-workspace-sub">Bergen · kr</span>
           </div>
         </div>
 
-        <nav className="es-nav-groups" aria-label="Workspace sections">
+        <div className="es-nav-groups">
           <ul className="es-nav-list">
             {TOP_NAV.map(({ key, label, badge, Icon }) => (
               <li key={key} className="es-nav-item" data-active={activeNav === key ? 'true' : undefined}>
@@ -164,7 +186,7 @@ export default function LiveAppShell({
               </ul>
             </div>
           ))}
-        </nav>
+        </div>
 
         <div className="es-sidebar-user">
           <span className="es-user-avatar" aria-hidden="true">ML</span>
@@ -173,7 +195,7 @@ export default function LiveAppShell({
             <span>Operations · Bergen</span>
           </div>
         </div>
-      </aside>
+      </div>
 
       <div className="es-main">
         <div className="es-topbar">
@@ -201,16 +223,21 @@ export default function LiveAppShell({
           <div className="es-page-header">
             <div className="es-page-header-left">
               <p className="es-page-title">{pageTitle}</p>
-              {tabs && tabs.length > 0 && onTabChange && (
+              {hasTabs && tabs && (
                 <div className="es-tabs" role="tablist" aria-label={pageTitle}>
-                  {tabs.map((tab) => (
+                  {tabs.map((tab, index) => (
                     <button
                       key={tab.id}
+                      ref={(node) => { tabRefs.current[index] = node }}
+                      id={tabId(tab.id)}
                       type="button"
                       role="tab"
                       className="es-tab"
                       aria-selected={activeTab === tab.id}
-                      onClick={() => onTabChange(tab.id)}
+                      aria-controls={panelId}
+                      tabIndex={index === selectedIndex ? 0 : -1}
+                      onClick={() => onTabChange?.(tab.id)}
+                      onKeyDown={(event) => onTabKeyDown(event, index)}
                     >
                       <span>{tab.label}</span>
                       {tab.count !== undefined && <span className="es-tab-count">{tab.count}</span>}
@@ -222,7 +249,18 @@ export default function LiveAppShell({
             {headerAction}
           </div>
 
-          {children}
+          {hasTabs && tabs ? (
+            <div
+              role="tabpanel"
+              id={panelId}
+              aria-labelledby={tabId(tabs[selectedIndex].id)}
+              className="es-tabpanel"
+            >
+              {children}
+            </div>
+          ) : (
+            children
+          )}
         </div>
       </div>
       </div>

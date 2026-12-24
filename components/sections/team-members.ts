@@ -25,6 +25,8 @@ export type Member = {
   affiliation?: string
   href?: string
   photo: string
+  /** 192 px square of `photo` for the 56 to 64 px renders (home strip); every larger render keeps `photo`. */
+  avatar: string
 }
 
 export const founders: Member[] = [
@@ -34,6 +36,7 @@ export const founders: Member[] = [
     bio: 'Digital product and e-commerce. Sixteen years building and running digital services at Volkswagen Møller Bilfinans, Telenor and Nortura, with executive education in artificial intelligence at MIT.',
     short: 'Sixteen years building digital services at Volkswagen Møller Bilfinans, Telenor and Nortura.',
     photo: '/team/david.jpg',
+    avatar: '/team/david-192.jpg',
   },
   {
     name: 'Kris Willassen',
@@ -41,6 +44,7 @@ export const founders: Member[] = [
     bio: 'Cruise port operations. A decade of itinerary planning, deployment and nautical planning at SeaDream Yacht Club and Hurtigruten Expeditions, including expedition compliance and permitting, most recently as Vice President of Deployment and Port Operations.',
     short: 'A decade of itinerary planning and nautical operations at SeaDream Yacht Club and Hurtigruten Expeditions, most recently as Vice President of Deployment and Port Operations.',
     photo: '/team/kris.jpg',
+    avatar: '/team/kris-192.jpg',
   },
 ]
 
@@ -52,6 +56,7 @@ export const advisors: Member[] = [
     bio: 'Industry and ownership. From the graphic industry to timber and forestry. Today he owns Handberg Holding and a group of companies, among them je.dk, SkovPro and Feldborg Savværk.',
     short: 'Owner of Handberg Holding, with companies from je.dk to SkovPro and Feldborg Savværk.',
     photo: '/team/dann.jpg',
+    avatar: '/team/dann-192.jpg',
   },
   {
     name: 'Leo Hansen',
@@ -60,6 +65,7 @@ export const advisors: Member[] = [
     bio: 'Finance and leadership. Three decades in finance, as CFO of Handberg Holding, Aurion and Nupark Innovation, CEO of Solid Production and the Nupark Accelerace investment fund, and ERP lead at Vestas.',
     short: 'Three decades in finance, as CFO of Handberg Holding, Aurion and Nupark Innovation.',
     photo: '/team/leo.jpg',
+    avatar: '/team/leo-192.jpg',
   },
 ]
 

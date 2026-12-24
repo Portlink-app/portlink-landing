@@ -2,7 +2,7 @@ import Link from 'next/link'
 import SeatradeShell from '@/components/seatrade/Shell'
 import { EVENT } from '@/lib/seatrade/config'
 import { BANDS, QUESTIONS } from '@/lib/seatrade/scorecard'
-import { readPublicStats } from '@/lib/seatrade/store'
+import { flooredPublicStats, MIN_PUBLIC_RESPONDENTS, readPublicStats } from '@/lib/seatrade/store'
 import { robotsFor } from '@/lib/routes'
 
 /**
@@ -47,7 +47,8 @@ function Bar({ label, count, total }: { label: string; count: number; total: num
 }
 
 export default async function ReportPage() {
-  const stats = await readPublicStats({ fresh: true })
+  const raw = await readPublicStats({ fresh: true })
+  const stats = raw ? flooredPublicStats(raw) : null
   if (!stats) {
     return (
       <SeatradeShell wide>
@@ -62,6 +63,8 @@ export default async function ReportPage() {
     )
   }
   const { n } = stats
+  const bands = stats.bands
+  const answers = stats.answers
 
   return (
     <SeatradeShell wide>
@@ -73,9 +76,13 @@ export default async function ReportPage() {
         Every scorecard from {EVENT.city}, aggregated. Counts and shares only, no names, no companies. Updates as people answer.
       </p>
 
-      {n === 0 ? (
+      {n === 0 || stats.avg === null || stats.emailShare === null || bands === null || answers === null ? (
         <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 'var(--ds-radius-xl)', padding: 'var(--ds-gap-8)', textAlign: 'center' }}>
-          <p style={{ fontSize: 'var(--ds-text-body)', color: 'var(--text-secondary)', margin: '0 0 var(--ds-gap-4)' }}>No scorecards yet. The first one sets the benchmark.</p>
+          <p style={{ fontSize: 'var(--ds-text-body)', color: 'var(--text-secondary)', margin: '0 0 var(--ds-gap-4)' }}>
+            {n === 0
+              ? 'No scorecards yet. The first one sets the benchmark.'
+              : `${n} of ${MIN_PUBLIC_RESPONDENTS} scorecards so far. Averages, bands and answers appear from ${MIN_PUBLIC_RESPONDENTS} scorecards, so no single answer can be read off the benchmark.`}
+          </p>
           <Link href="/seatrade/" style={{ display: 'inline-block', background: 'var(--brand)', color: 'var(--ds-primary-ink)', padding: '14px 28px', borderRadius: 'var(--ds-radius-pill)', fontWeight: 600, textDecoration: 'none' }}>Score your port calls</Link>
         </div>
       ) : (
@@ -104,7 +111,7 @@ export default async function ReportPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10, marginBottom: 'var(--ds-gap-8)' }}>
             {BANDS.map(b => {
               const tone = BAND_TONE[b.id]
-              const count = stats.bands[b.id] ?? 0
+              const count = bands[b.id] ?? 0
               return (
                 <div key={b.id} style={{ background: tone.bg, borderRadius: 'var(--ds-radius-lg)', padding: '14px 12px' }}>
                   <span style={{ display: 'block', fontSize: 'var(--ds-text-xs)', color: tone.fg, fontWeight: 700 }}>{b.label}</span>
@@ -118,7 +125,7 @@ export default async function ReportPage() {
           {QUESTIONS.map(q => (
             <section key={q.id} style={{ marginBottom: 'var(--ds-gap-8)' }}>
               <h2 style={{ fontSize: 'var(--ds-h3)', fontWeight: 700, margin: '0 0 var(--ds-gap-4)', lineHeight: 1.3 }}>{q.title}</h2>
-              {q.options.map(o => <Bar key={o.id} label={o.label} count={stats.answers[q.id]?.[o.id] ?? 0} total={n} />)}
+              {q.options.map(o => <Bar key={o.id} label={o.label} count={answers[q.id]?.[o.id] ?? 0} total={n} />)}
             </section>
           ))}
 

@@ -93,6 +93,10 @@ export default function DocIndex({ kind, product = 'embark' }: { kind: DocKind; 
   const L = (href: string) => localizeHref(href, locale)
   const productMeta = PRODUCT_GUIDE_META[product]
   const isEmbark = product === 'embark'
+  /* Platform and Wheelhouse hub copy and the shared nav labels exist in English only; inside a
+     translated page they are marked as English (WCAG 3.1.2) rather than read in the page language. */
+  const en = locale === 'en' ? undefined : 'en'
+  const productEn = isEmbark ? undefined : en
   const isHelp = kind === 'help' && isEmbark
 
   const help = isEmbark ? helpDocs().map((d) => docForLocale(d, locale)) : []
@@ -149,12 +153,18 @@ export default function DocIndex({ kind, product = 'embark' }: { kind: DocKind; 
       {
         '@type': 'ListItem',
         position: 1,
+        name: 'Portlink',
+        item: `${siteUrl}${L('/')}`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
         name: productMeta.shortName,
         item: `${siteUrl}${L(productMeta.productHref)}`,
       },
       {
         '@type': 'ListItem',
-        position: 2,
+        position: 3,
         name: isHelp ? t('docsHelp') : t('docsGuides'),
         item: `${siteUrl}${pageHref}`,
       },
@@ -169,12 +179,13 @@ export default function DocIndex({ kind, product = 'embark' }: { kind: DocKind; 
           <div className="doc-index-head">
             <nav className="doc-crumbs" aria-label={t('docsBreadcrumb')}>
               <ol>
+                <li><Link href={L('/')}>Portlink</Link></li>
                 <li><Link href={L(productMeta.productHref)}>{productMeta.shortName}</Link></li>
                 <li aria-current="page">{isHelp ? t('docsHelp') : t('docsGuides')}</li>
               </ol>
             </nav>
-            <h1 id="doc-index-title">{indexTitle}</h1>
-            <p className="lead">{indexLead}</p>
+            <h1 id="doc-index-title" lang={productEn}>{indexTitle}</h1>
+            <p className="lead" lang={productEn}>{indexLead}</p>
             <nav className="doc-switcher" aria-label={isEmbark ? t('docsDocumentation') : `${productMeta.label} resources`}>
               {isEmbark ? (
                 <>
@@ -182,10 +193,10 @@ export default function DocIndex({ kind, product = 'embark' }: { kind: DocKind; 
                   <Link href={L('/embark/guides/')} aria-current={!isHelp ? 'page' : undefined}>{t('docsOperatorGuides')}</Link>
                 </>
               ) : (
-                <Link href={L(productMeta.guidesHref)} aria-current="page">{productMeta.shortName} guides</Link>
+                <Link href={L(productMeta.guidesHref)} aria-current="page" lang={en}>{productMeta.shortName} guides</Link>
               )}
-              <Link href={L('/resources/')}>All resources</Link>
-              <a href={feedHref}>RSS feed</a>
+              <Link href={L('/resources/')} lang={en}>All resources</Link>
+              <a href={feedHref} lang={en}>RSS feed</a>
             </nav>
             {searchItems.length > 0 ? <DocSearch items={searchItems} /> : null}
           </div>
@@ -201,9 +212,9 @@ export default function DocIndex({ kind, product = 'embark' }: { kind: DocKind; 
               />
               <figcaption>{heroPhoto.caption}</figcaption>
             </figure>
-            <div className="doc-index-surface">
-              <ProductSurface surface={heroSpec.surface} compact decorative={false} />
-            </div>
+          </div>
+          <div className="doc-index-surface">
+            <ProductSurface surface={heroSpec.surface} compact decorative={false} />
           </div>
         </div>
       </section>
@@ -270,11 +281,11 @@ export default function DocIndex({ kind, product = 'embark' }: { kind: DocKind; 
       ) : (
         <section className="u-chapter" aria-labelledby="all-guides-title">
           <div className="unified-wrap">
-            <h2 id="all-guides-title">{isEmbark ? t('docsOperatorGuides') : `${productMeta.label} guides`}</h2>
+            <h2 id="all-guides-title" lang={productEn}>{isEmbark ? t('docsOperatorGuides') : `${productMeta.label} guides`}</h2>
             {guides.length > 0 ? (
               <GuideCards guides={guides} t={t} locale={locale} />
             ) : (
-              <div className="doc-empty-state">
+              <div className="doc-empty-state" lang={en}>
                 <h3>{productMeta.emptyStateTitle}</h3>
                 <p>{productMeta.emptyStateBody}</p>
                 <div className="doc-cta-actions">
@@ -289,7 +300,7 @@ export default function DocIndex({ kind, product = 'embark' }: { kind: DocKind; 
 
       <section className="u-chapter" data-tone={isHelp ? undefined : 'surface'} aria-labelledby="doc-index-cta">
         <div className="unified-wrap u-grid">
-          <div className="doc-cta-inner u-span-8">
+          <div className="doc-cta-inner u-span-8" lang={productEn}>
             <h2 id="doc-index-cta">{ctaTitle}</h2>
             <p>{ctaBody}</p>
             <div className="doc-cta-actions">

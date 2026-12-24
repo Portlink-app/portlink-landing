@@ -1,4 +1,5 @@
 import { resolveAcquisitionEntry, type AcquisitionEntry } from '@/lib/acquisition'
+import { WALKTHROUGH_CTA, WALKTHROUGH_CTA_EMBARK, WALKTHROUGH_CTA_PLATFORM } from '@/lib/cta'
 import type { AcquisitionAudience, AcquisitionProduct } from '@/lib/acquisition-preferences'
 import { embarkSelfServeUrl, selfServeUrl } from '@/lib/site'
 
@@ -35,17 +36,17 @@ export function resolveDemoHandoff(
   const isSelfServe = entry.kind === 'trial'
   const productLabel = product === 'embark' ? 'Embark' : 'Portlink Platform'
   const walkthroughHeading =
-    product === 'embark' ? 'Book an Embark walkthrough' : 'Book a Portlink Platform walkthrough'
+    product === 'embark' ? WALKTHROUGH_CTA_EMBARK : WALKTHROUGH_CTA_PLATFORM
 
   return {
     entry,
     isSelfServe,
     productLabel,
-    headerTitle: isSelfServe ? 'Create account' : 'Book a walkthrough',
+    headerTitle: isSelfServe ? 'Create account' : WALKTHROUGH_CTA,
     headerBadge: isSelfServe ? 'Self-serve setup' : 'Guided walkthrough',
-    navLabel: isSelfServe ? 'Create account' : 'Book a walkthrough',
+    navLabel: isSelfServe ? 'Create account' : WALKTHROUGH_CTA,
     navAriaLabel: isSelfServe ? 'Demo steps and account creation' : 'Demo steps and walkthrough',
-    ctaLabel: isSelfServe ? 'Create your account' : 'Book a walkthrough',
+    ctaLabel: isSelfServe ? 'Create your account' : WALKTHROUGH_CTA,
     railHeading: isSelfServe ? 'Ready to create your account?' : 'See this on your own operation',
     railNote: isSelfServe
       ? 'Your company name and brand colour carry straight into account creation.'

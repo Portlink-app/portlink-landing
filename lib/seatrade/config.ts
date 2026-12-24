@@ -9,7 +9,7 @@ export const EVENT = {
   name: 'Seatrade Cruise Med 2026',
   city: 'Las Palmas de Gran Canaria',
   venue: 'Santa Catalina Terminal',
-  dates: '16–17 September 2026',
+  dates: '16 to 17 September 2026',
   hashtag: '#STCMed',
   /** Last day of the show, used to phrase the follow-ups ("after the show"). */
   endsOn: '2026-09-17',

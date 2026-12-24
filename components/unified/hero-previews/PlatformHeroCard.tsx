@@ -7,7 +7,7 @@ import { VELA_NORDIC } from '@/lib/customers/vela-nordic'
 const OPEN_ITEMS = [
   {
     id: 'towage',
-    title: 'Towage slot · BB Borgøy',
+    title: 'Towage slot · Nordhav Towage',
     owner: 'agent' as const,
     ownerLabel: 'Port agent',
     due: '05.08 kl. 12.00',
@@ -16,7 +16,7 @@ const OPEN_ITEMS = [
   },
   {
     id: 'fal',
-    title: 'FAL 2 & 3 crew manifest',
+    title: 'Crew & guest manifest (FAL 5 & 6)',
     owner: 'line' as const,
     ownerLabel: 'Cruise line',
     due: '05.08 kl. 16.00',

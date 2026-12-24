@@ -1,3 +1,5 @@
+import { WALKTHROUGH_CTA } from '@/lib/cta'
+
 /**
  * Shared settings for the product pages /portlink and /embark.
  *
@@ -9,6 +11,6 @@
  */
 export const PRODUCT_PAGE_ROBOTS = { index: true, follow: true } as const
 
-/** The site's one primary action, worded and routed as everywhere else (Nav.tsx, conversion Batch 1). */
+/** The site's one primary action, worded and routed as everywhere else (lib/cta.ts, conversion Batch 1). */
 export const DEMO_HREF = '/#access'
-export const DEMO_LABEL = 'Book a walkthrough'
+export const DEMO_LABEL = WALKTHROUGH_CTA

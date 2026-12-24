@@ -1,6 +1,6 @@
 'use client'
 
-import { useId, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { BRAND_PRESETS } from './BrandPanel'
 import { clearBrand, setBrand, useBrand } from './useBrand'
@@ -16,10 +16,13 @@ export default function InlineBrandBar({
   placeholder,
   label,
   collapsible = false,
+  labelledBy,
 }: {
   placeholder?: string
   label?: string
   collapsible?: boolean
+  /** id of the heading this bar sits under, so two expanded bars on one page have different region names. */
+  labelledBy?: string
 }) {
   const t = useTranslations('company')
   const { brand, stored } = useBrand()
@@ -31,12 +34,22 @@ export default function InlineBrandBar({
   const [error, setError] = useState('')
   const [colourError, setColourError] = useState('')
   const [expanded, setExpanded] = useState(false)
+  const inputRef = useRef<HTMLInputElement>(null)
+  const focusOnOpen = useRef(false)
 
   const activeColor = brand.brandColor
   const derived = activeColor ? customerBrand(activeColor) : null
   const custom = Boolean(activeColor && !BRAND_PRESETS.some(([, value]) => value === activeColor))
   const hasValue = Boolean(brand.companyName || brand.brandColor)
   const isOpen = !collapsible || expanded || hasValue
+
+  // The toggle button unmounts when the bar expands; focus follows to the field it revealed.
+  useEffect(() => {
+    if (isOpen && focusOnOpen.current) {
+      focusOnOpen.current = false
+      inputRef.current?.focus()
+    }
+  }, [isOpen])
 
   function onNameChange(value: string) {
     setDraft(value)
@@ -62,8 +75,6 @@ export default function InlineBrandBar({
     return (
       <div
         className="ib-bar ib-bar--collapsed"
-        role="region"
-        aria-label={resolvedLabel}
         data-testid="inline-brand-bar"
       >
         <span className="ib-collapsed-note">{resolvedLabel}</span>
@@ -71,7 +82,7 @@ export default function InlineBrandBar({
           type="button"
           className="ib-toggle-btn"
           aria-expanded={false}
-          onClick={() => setExpanded(true)}
+          onClick={() => { focusOnOpen.current = true; setExpanded(true) }}
         >
           {t('brandSeeWithYourBrand')}
         </button>
@@ -83,14 +94,16 @@ export default function InlineBrandBar({
     <div
       className="ib-bar"
       role="region"
-      aria-label={resolvedLabel}
+      aria-label={labelledBy ? undefined : resolvedLabel}
+      aria-labelledby={labelledBy ? `${labelledBy} ${id}-label` : undefined}
       data-testid="inline-brand-bar"
     >
       <div className="ib-field">
-        <label htmlFor={`${id}-company`} className="ib-label">
+        <label htmlFor={`${id}-company`} id={`${id}-label`} className="ib-label">
           {resolvedLabel}
         </label>
         <input
+          ref={inputRef}
           id={`${id}-company`}
           type="text"
           className="ib-input"

@@ -110,7 +110,7 @@ export default function PlatformExplorer() {
                   <div><h3>{t(keys.title)}</h3></div>
                   <p>{t(keys.body)}</p>
                 </div>
-                <div className={styles.stage} data-brand-scope=""><Scene /></div>
+                <div className={styles.stage} data-brand-scope="" dir="ltr" lang="en"><Scene /></div>
               </div>
             )
           })}
@@ -119,7 +119,7 @@ export default function PlatformExplorer() {
             <button type="button" data-platform-next onClick={() => select(nextIndex, true)}>
               {active === chapters.length - 1
                 ? t('explorerBackToOverview')
-                : t('explorerExploreNext', { surface: nextLabel.toLocaleLowerCase(locale) })}
+                : t('explorerExploreNext', { surface: nextLabel })}
               {rtl ? <ArrowLeft size={16} aria-hidden="true" /> : <ArrowRight size={16} aria-hidden="true" />}
             </button>
           </div>

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { ogDefaults, twitterDefaults } from '@/lib/metadata'
 
 const title = 'Port Call Friction Score · Seatrade Cruise Med 2026'
 const description =
@@ -9,15 +10,14 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: 'https://portlink.app/seatrade/' },
   openGraph: {
+    ...ogDefaults,
     title,
     description,
     url: 'https://portlink.app/seatrade/',
-    siteName: 'Portlink',
-    type: 'website',
     images: [{ url: 'https://portlink.app/seatrade/og.png', width: 1200, height: 630, alt: 'What is your port call friction score?' }],
   },
   twitter: {
-    card: 'summary_large_image',
+    ...twitterDefaults,
     title,
     description,
     images: ['https://portlink.app/seatrade/og.png'],

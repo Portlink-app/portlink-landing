@@ -9,7 +9,7 @@ import type { VerticalGroupQuoteScenario } from '@/lib/embark-verticals/types'
 type QuoteStage = 'inquiry' | 'sent' | 'paid'
 
 const STAGES: readonly { id: QuoteStage; label: string }[] = [
-  { id: 'inquiry', label: '1. Group inquiry' },
+  { id: 'inquiry', label: '1. Group enquiry' },
   { id: 'sent', label: '2. Quote & payment link sent' },
   { id: 'paid', label: '3. Paid & locked on schedule' },
 ]
@@ -20,7 +20,7 @@ export default function EmbarkGroupQuoteSample({ scenario }: { scenario: Vertica
 
   const statusBadge =
     stage === 'inquiry'
-      ? { text: 'New Inquiry', cls: 'pp-chip--warn' }
+      ? { text: 'New Enquiry', cls: 'pp-chip--warn' }
       : stage === 'sent'
         ? { text: 'Quote Sent', cls: 'pp-chip--info' }
         : { text: 'Paid & Locked', cls: 'pp-chip--ok' }
@@ -78,7 +78,7 @@ export default function EmbarkGroupQuoteSample({ scenario }: { scenario: Vertica
                   <VisitorName fallback={scenario.operatorFallback} />
                 </span>
               </div>
-              <h3 className="pp-ui-title">{scenario.inquiryTitle}</h3>
+              <p className="pp-ui-title">{scenario.inquiryTitle}</p>
             </div>
             <span className={`pp-chip ${statusBadge.cls}`}>{statusBadge.text}</span>
           </div>
@@ -117,7 +117,7 @@ export default function EmbarkGroupQuoteSample({ scenario }: { scenario: Vertica
                 ? 'Payment settled and departure locked on your calendar, closing overlapping public slots.'
                 : stage === 'sent'
                   ? 'Customer can pay by Stripe link, Vipps or corporate invoice directly from the quote once configured for your account.'
-                  : 'Incoming private inquiries stay tied to live resource availability instead of email threads.'}
+                  : 'Incoming private enquiries stay tied to live resource availability instead of email threads.'}
             </span>
             <button type="button" className="pp-action-primary" onClick={advanceStage}>
               {stage === 'paid' ? (
@@ -135,7 +135,7 @@ export default function EmbarkGroupQuoteSample({ scenario }: { scenario: Vertica
           <div className="pp-ui-hd">
             <div>
               <span className="pp-ui-meta pp-mono">Always-On Direct Channels</span>
-              <h3 className="pp-ui-title">Gift Cards &amp; Local Partners</h3>
+              <p className="pp-ui-title">Gift Cards &amp; Local Partners</p>
             </div>
             <span className="pp-chip pp-chip--ok">Included Online</span>
           </div>

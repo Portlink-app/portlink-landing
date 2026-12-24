@@ -43,7 +43,7 @@ export default function TeamProofSection({ layout = 'compact' }: { layout?: 'com
         <ul className={`${styles.grid} reveal`} data-layout={layout}>
           {everyone.map((m) => (
             <li key={m.name} className={styles.person}>
-              <img src={m.photo} alt="" width={132} height={132} loading="lazy" decoding="async" className={styles.photo} />
+              <img src={layout === 'compact' ? m.avatar : m.photo} alt="" width={132} height={132} loading="lazy" decoding="async" className={styles.photo} />
               <div className={styles.bio}>
                 <div className={styles.name}>{m.name}</div>
                 <div className={styles.role}>{roleLabel(m.role)}</div>

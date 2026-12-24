@@ -82,7 +82,7 @@ function StatPill({ stats }: { stats: LiveStats | null }) {
   if (!stats) return null
   const text = stats.n >= 5 && stats.avg !== null
     ? `${stats.n} scored so far · show average ${stats.avg}/100`
-    : 'Be one of the first to set the Med benchmark'
+    : 'Be one of the first to set the benchmark'
   return (
     <span
       style={{
@@ -259,7 +259,7 @@ export default function Scorecard() {
           ) : (
             <div style={{ margin: '0 0 var(--ds-gap-4)', background: 'var(--surface-plain)', border: '1px solid var(--border)', borderRadius: 'var(--ds-radius-lg)', padding: 12 }}>
               <p style={{ fontSize: 'var(--pl-text-14)', color: 'var(--text-secondary)', lineHeight: 1.5, margin: 0 }}>
-                <strong style={{ color: 'var(--text-primary)' }}>Prize draw closed.</strong> Entries for the Seatrade Cruise Med 2026 draw closed on {DRAW.closesLabel}. You can still complete the port call friction assessment below. <Link href={TERMS_PATH} style={{ color: 'var(--text-muted)' }}>Archived terms</Link>
+                <strong style={{ color: 'var(--text-primary)' }}>Prize draw closed.</strong> Entries for the Seatrade Cruise Med 2026 draw closed on {DRAW.closesLabel}. You can still complete the port call friction assessment below. <Link href={TERMS_PATH} className="interactive-link">Archived terms</Link>
               </p>
             </div>
           )}
@@ -452,7 +452,7 @@ export default function Scorecard() {
             </div>
             <div style={{ background: 'var(--surface-plain)', border: '1px solid var(--border)', borderRadius: 'var(--ds-radius-lg)', padding: '14px 12px' }}>
               <span style={{ display: 'block', fontSize: 'var(--ds-text-xs)', color: 'var(--text-muted)', fontWeight: 700 }}>Show average</span>
-              <span style={{ display: 'block', fontSize: '2rem', fontWeight: 800, lineHeight: 1.1 }}>{response.stats.n >= 5 && response.stats.avg !== null ? response.stats.avg : '–'}</span>
+              <span style={{ display: 'block', fontSize: '2rem', fontWeight: 800, lineHeight: 1.1 }}>{response.stats.n >= 5 && response.stats.avg !== null ? response.stats.avg : '-'}</span>
               <span style={{ fontSize: 'var(--ds-text-xs)', color: 'var(--text-muted)', fontWeight: 500 }}>{response.stats.n >= 5 ? `${response.stats.n} scorecards` : 'needs 5 scorecards'}</span>
             </div>
           </div>

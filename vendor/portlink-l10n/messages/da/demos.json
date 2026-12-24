@@ -1,6 +1,6 @@
 {
   "explorerAria": "Udforsk Portlink-platformen",
-  "explorerTitle": "Inde i platformen",
+  "explorerTitle": "Indblik i platformen",
   "explorerInstruction": "Vælg en visning. Forhåndsvisninger bruger eksempeldata.",
   "explorerTabsAria": "Platformvisninger",
   "explorerFooterNote": "Forhåndsvisning af brugerfladen · Eksempeldata",
@@ -36,7 +36,7 @@
   "whMovedDays": "{days, plural, one {Afgangen er flyttet # dag. Tilknyttede frister vises mod ny dato.} other {Afgangen er flyttet # dage. Tilknyttede frister vises mod ny dato.}}",
   "whTasksAria": "Opgaver knyttet til denne afgang",
   "whTask1": "Bekræft båd og skipper",
-  "whTask2": "Send gæstelisten til kajen",
+  "whTask2": "Send gæstelisten til tjek-ind ved kajen",
   "whTask3": "Brief guiden",
   "whTask4": "Fakturer krydstogt-DMC'en",
   "whOwnerOps": "Drift",

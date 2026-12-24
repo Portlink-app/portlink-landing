@@ -10,9 +10,9 @@ export const EN_OVERRIDES: Partial<{ [K in keyof LocaleMessages]: Partial<Locale
     homeTitle: 'Portlink | Port call planning and tour booking software',
     homeDescription:
       'Plan port calls, run tour departures and track linked maritime tasks in one system. Built in Norway for cruise lines, port agents and tour operators.',
-    platformTitle: 'Portlink Platform | One record for each port call',
+    platformTitle: 'Port call management software | Portlink Platform',
     platformDescription:
-      'See which port-call arrangements are confirmed, which are still open and who can act on them. Shared across cruise lines, port agents, DMCs and vessels.',
+      'Cruise port call management software. See what is confirmed, what is still open and who can act, shared by cruise lines, port agents and DMCs.',
     embarkTitle: 'Embark by Portlink | Tour bookings and check-in',
     embarkDescription:
       'Take bookings on your website, manage capacity and see who has arrived for each departure, on water or on land.',

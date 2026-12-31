@@ -412,6 +412,25 @@ async function checkOfficeVisit(page, label) {
   if (await name.inputValue() !== 'Test visitor') throw new Error(`${label}: office visit cleared the enquiry`)
 }
 
+/**
+ * The jump above, on a slow phone. Filling the field starts a smooth focus scroll, and Chromium can drop
+ * the fragment jump that follows while it runs. It is a race: without the fix in UnifiedMotion about three
+ * of four throttled visits stop short, so four visits make a regression all but certain to show.
+ */
+async function checkOfficeVisitThrottled(browser, baseUrl, [width, height]) {
+  for (let visit = 1; visit <= 4; visit++) {
+    const ctx = await browser.newContext({ viewport: { width, height }, reducedMotion: 'no-preference' })
+    await ctx.addCookies([{ name: 'pl_consent', value: 'v4.1.analytics-0_remember-0', url: baseUrl }])
+    const page = await ctx.newPage()
+    const cdp = await ctx.newCDPSession(page)
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 8 })
+    await page.goto(baseUrl + '/contact/?product=embark')
+    await page.getByTestId('contact-product-context').waitFor({ timeout: 15000 })
+    await checkOfficeVisit(page, `${width}x${height} /contact/ throttled visit ${visit}`)
+    await ctx.close()
+  }
+}
+
 async function main() {
   let baseUrl = process.env.BASE
   let server = null
@@ -502,6 +521,10 @@ async function main() {
       await checkOfficeVisit(page, `${w}x${h} /contact/`)
       pagesChecked++
       await ctx.close()
+      if (w === 390) {
+        await checkOfficeVisitThrottled(browser, baseUrl, [w, h])
+        pagesChecked++
+      }
     }
   } finally {
     await browser.close()

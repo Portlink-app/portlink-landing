@@ -125,6 +125,7 @@ export default function UnifiedMotion() {
     let onOutsideScroll: (() => void) | null = null
     let onHashChange: (() => void) | null = null
     let onScrollKeyDown: ((event: KeyboardEvent) => void) | null = null
+    let onAnchorClick: ((event: MouseEvent) => void) | null = null
     if (window.matchMedia('(pointer: fine) and (min-width: 1024px)').matches) {
       document.documentElement.style.removeProperty('scroll-behavior')
       lenis = new Lenis({
@@ -166,6 +167,24 @@ export default function UnifiedMotion() {
       window.addEventListener('scroll', onOutsideScroll, { passive: true })
       window.addEventListener('hashchange', onHashChange)
       window.addEventListener('keydown', onScrollKeyDown, { passive: true })
+    } else {
+      // Chromium drops a smooth fragment jump that starts while another smooth scroll is running
+      // (moving focus to an off-screen field or link starts one), so the page stops short of the target.
+      // Ask again once the browser has handled the click. Not on hashchange: that also fires on Back,
+      // where the browser restores the visitor's own position.
+      onAnchorClick = (event: MouseEvent) => {
+        if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+        const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href*="#"]') : null
+        if (!link?.hash || (link.target && link.target !== '_self')) return
+        // Assistive tech can follow a link with a click alone; the load-time hash alignment must not cut in.
+        scrolledByVisitorRef.current = true
+        window.setTimeout(() => {
+          if (link.href !== window.location.href) return
+          const top = hashTargetTop()
+          if (top !== null) window.scrollTo({ top })
+        })
+      }
+      window.addEventListener('click', onAnchorClick)
     }
 
     const restores: (() => void)[] = []
@@ -313,6 +332,7 @@ export default function UnifiedMotion() {
       if (onOutsideScroll) window.removeEventListener('scroll', onOutsideScroll)
       if (onHashChange) window.removeEventListener('hashchange', onHashChange)
       if (onScrollKeyDown) window.removeEventListener('keydown', onScrollKeyDown)
+      if (onAnchorClick) window.removeEventListener('click', onAnchorClick)
       lenis?.destroy()
       document.documentElement.style.removeProperty('scroll-behavior')
     }

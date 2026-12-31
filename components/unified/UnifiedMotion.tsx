@@ -125,6 +125,7 @@ export default function UnifiedMotion() {
     let onOutsideScroll: (() => void) | null = null
     let onHashChange: (() => void) | null = null
     let onScrollKeyDown: ((event: KeyboardEvent) => void) | null = null
+    let stopJumps: (() => void) | null = null
     if (window.matchMedia('(pointer: fine) and (min-width: 1024px)').matches) {
       document.documentElement.style.removeProperty('scroll-behavior')
       lenis = new Lenis({
@@ -166,6 +167,68 @@ export default function UnifiedMotion() {
       window.addEventListener('scroll', onOutsideScroll, { passive: true })
       window.addEventListener('hashchange', onHashChange)
       window.addEventListener('keydown', onScrollKeyDown, { passive: true })
+    } else {
+      // Two things stop a native smooth jump to an in-page link short of its target:
+      //  - Chromium can drop it when another smooth scroll is running (focusing an off-screen field starts one);
+      //  - ScrollTrigger.refresh() puts back the scroll position it recorded, which cancels a jump in flight.
+      // Asking again at that moment can be dropped the same way, so follow the jump: whenever the page rests
+      // short of the target, ask again, until it lands, the visitor does something else, or time is up.
+      // Not started by hashchange: that also fires on Back, where the browser restores the visitor's position.
+      let jumpFrame = 0
+      const endJump = () => {
+        cancelAnimationFrame(jumpFrame)
+        jumpFrame = 0
+      }
+      const followJump = () => {
+        endJump()
+        const started = performance.now()
+        let lastY = window.scrollY
+        let movedAt = started
+        const ask = () => {
+          const top = hashTargetTop()
+          // Explicit, because ScrollTrigger leaves an inline scroll-behavior: auto until the next frame.
+          if (top !== null) window.scrollTo({ top, behavior: 'smooth' })
+        }
+        const step = () => {
+          const now = performance.now()
+          if (window.scrollY !== lastY) {
+            lastY = window.scrollY
+            movedAt = now
+          }
+          if (now - movedAt > 120) {
+            const top = hashTargetTop()
+            const max = document.documentElement.scrollHeight - window.innerHeight
+            if (top === null || now - started > 4000 || Math.abs(lastY - Math.min(top, max)) <= 2) {
+              jumpFrame = 0
+              return
+            }
+            ask()
+            movedAt = now
+          }
+          jumpFrame = requestAnimationFrame(step)
+        }
+        ask()
+        jumpFrame = requestAnimationFrame(step)
+      }
+      const onAnchorClick = (event: MouseEvent) => {
+        if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+        const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href*="#"]') : null
+        if (!link?.hash || (link.target && link.target !== '_self')) return
+        // Assistive tech can follow a link with a click alone; the load-time hash alignment must not cut in.
+        scrolledByVisitorRef.current = true
+        window.setTimeout(() => {
+          if (link.href === window.location.href) followJump()
+        })
+      }
+      INPUT.forEach(t => window.addEventListener(t, endJump, { capture: true, passive: true }))
+      window.addEventListener('popstate', endJump)
+      window.addEventListener('click', onAnchorClick)
+      stopJumps = () => {
+        endJump()
+        INPUT.forEach(t => window.removeEventListener(t, endJump, true))
+        window.removeEventListener('popstate', endJump)
+        window.removeEventListener('click', onAnchorClick)
+      }
     }
 
     const restores: (() => void)[] = []
@@ -313,6 +376,7 @@ export default function UnifiedMotion() {
       if (onOutsideScroll) window.removeEventListener('scroll', onOutsideScroll)
       if (onHashChange) window.removeEventListener('hashchange', onHashChange)
       if (onScrollKeyDown) window.removeEventListener('keydown', onScrollKeyDown)
+      stopJumps?.()
       lenis?.destroy()
       document.documentElement.style.removeProperty('scroll-behavior')
     }

@@ -1,0 +1,2655 @@
+{
+  "schema": "portlink.seo-run/1",
+  "generatedAt": "2026-12-21T06:35:56.022Z",
+  "site": "sc-domain:portlink.app",
+  "serviceAccount": "seo-agent@portlink-seo-agent.iam.gserviceaccount.com",
+  "permissionLevel": "siteOwner",
+  "window": {
+    "current": {
+      "start": "2026-11-21",
+      "end": "2026-12-18",
+      "days": 28
+    },
+    "previous": {
+      "start": "2026-10-24",
+      "end": "2026-11-20",
+      "days": 28
+    }
+  },
+  "totals": {
+    "clicks": 8,
+    "impressions": 767,
+    "ctr": 0.010430247718383311,
+    "position": 18.5
+  },
+  "previousTotals": {
+    "clicks": 0,
+    "impressions": 0,
+    "ctr": 0,
+    "position": null
+  },
+  "products": {
+    "embark": {
+      "search": {
+        "clicks": 0,
+        "impressions": 462,
+        "ctr": 0,
+        "position": 21.8
+      },
+      "previous": {
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": null
+      },
+      "sessions": 0,
+      "keyEvents": 0,
+      "findings": 89
+    },
+    "wheelhouse": {
+      "search": {
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 70.4
+      },
+      "previous": {
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": null
+      },
+      "sessions": 0,
+      "keyEvents": 0,
+      "findings": 5
+    },
+    "platform": {
+      "search": {
+        "clicks": 7,
+        "impressions": 242,
+        "ctr": 0.028925619834710745,
+        "position": 10
+      },
+      "previous": {
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": null
+      },
+      "sessions": 1,
+      "keyEvents": 0,
+      "findings": 11
+    },
+    "other": {
+      "search": {
+        "clicks": 1,
+        "impressions": 58,
+        "ctr": 0.017241379310344827,
+        "position": 23.4
+      },
+      "previous": {
+        "clicks": 0,
+        "impressions": 0,
+        "ctr": 0,
+        "position": null
+      },
+      "sessions": 0,
+      "keyEvents": 0,
+      "findings": 1
+    }
+  },
+  "sitemaps": [
+    {
+      "path": "https://portlink.app/sitemap.xml",
+      "errors": 0,
+      "warnings": 0,
+      "submitted": 348,
+      "indexed": 0
+    }
+  ],
+  "pagesCrawled": 348,
+  "suggestionsRead": 269,
+  "findings": [
+    {
+      "product": "platform",
+      "kind": "ctr",
+      "url": "https://portlink.app/",
+      "query": "portlink",
+      "impressions": 125,
+      "clicks": 0,
+      "position": 5.5,
+      "ctr": 0,
+      "score": 6.3,
+      "action": "Rewrite the title and meta description of / so \"portlink\" searchers see their answer and a reason to click (usual rate at position 5 is 5.0 %, ours 0.0 %)."
+    },
+    {
+      "product": "embark",
+      "kind": "striking",
+      "url": "https://portlink.app/embark/for/rafting-tours/",
+      "query": "river rafting and tubing ticket software",
+      "impressions": 32,
+      "clicks": 0,
+      "position": 14.4,
+      "score": 3.2,
+      "action": "Strengthen /embark/for/rafting-tours/ for \"river rafting and tubing ticket software\": put the phrase in the title, H1 and first paragraph, answer it in a section, and link to the page from related pages."
+    },
+    {
+      "product": "embark",
+      "kind": "wording",
+      "url": "https://portlink.app/embark/guides/rib-and-boat-tour-booking-system/",
+      "query": "quay check-in app",
+      "queries": [
+        "quay check-in app"
+      ],
+      "needs": [
+        "quay",
+        "check"
+      ],
+      "seed": "quay check-in app",
+      "language": "English",
+      "coverage": 0.5,
+      "bodyCoverage": 0.5,
+      "score": null,
+      "action": "Put \"quay check-in app\" (English) in the title, H1 or meta description of /embark/guides/rib-and-boat-tour-booking-system/: its text already answers it, its headline fields do not."
+    },
+    {
+      "product": "embark",
+      "kind": "wording",
+      "url": "https://portlink.app/nb/embark/guides/rib-and-boat-tour-booking-system/",
+      "query": "bookingsystem for turoperatører",
+      "queries": [
+        "bookingsystem for turoperatører"
+      ],
+      "needs": [
+        "booking",
+        "turoperatør"
+      ],
+      "seed": "bookingsystem for turoperatører",
+      "language": "Norwegian",
+      "coverage": 0.5,
+      "bodyCoverage": 1,
+      "score": null,
+      "action": "Put \"bookingsystem for turoperatører\" (Norwegian) in the title, H1 or meta description of /nb/embark/guides/rib-and-boat-tour-booking-system/: its text already answers it, its headline fields do not."
+    },
+    {
+      "product": "wheelhouse",
+      "kind": "wording",
+      "url": "https://portlink.app/resources/",
+      "query": "maritime crm",
+      "queries": [
+        "maritime crm"
+      ],
+      "needs": [
+        "maritime",
+        "crm"
+      ],
+      "seed": "maritime crm",
+      "language": "English",
+      "coverage": 0.5,
+      "bodyCoverage": 1,
+      "score": null,
+      "action": "Put \"maritime crm\" (English) in the title, H1 or meta description of /resources/: its text already answers it, its headline fields do not."
+    },
+    {
+      "product": "wheelhouse",
+      "kind": "wording",
+      "url": "https://portlink.app/resources/topics/tour-operations/",
+      "query": "what is crm in shipping",
+      "queries": [
+        "what is crm in shipping"
+      ],
+      "needs": [
+        "crm",
+        "ship"
+      ],
+      "seed": "maritime crm",
+      "language": "English",
+      "coverage": 0.5,
+      "bodyCoverage": 1,
+      "score": null,
+      "action": "Put \"what is crm in shipping\" (English) in the title, H1 or meta description of /resources/topics/tour-operations/: its text already answers it, its headline fields do not."
+    },
+    {
+      "product": "wheelhouse",
+      "kind": "wording",
+      "url": "https://portlink.app/resources/topics/tour-operations/",
+      "query": "shipping sales pipeline",
+      "queries": [
+        "shipping sales pipeline"
+      ],
+      "needs": [
+        "ship",
+        "sale",
+        "pipeline"
+      ],
+      "seed": "shipping sales pipeline",
+      "language": "English",
+      "coverage": 0.3,
+      "bodyCoverage": 1,
+      "score": null,
+      "action": "Put \"shipping sales pipeline\" (English) in the title, H1 or meta description of /resources/topics/tour-operations/: its text already answers it, its headline fields do not."
+    },
+    {
+      "product": "platform",
+      "kind": "wording",
+      "url": "https://portlink.app/resources/",
+      "query": "port call coordination",
+      "queries": [
+        "port call coordination"
+      ],
+      "needs": [
+        "port",
+        "call",
+        "coordinate"
+      ],
+      "seed": "port call coordination",
+      "language": "English",
+      "coverage": 0.7,
+      "bodyCoverage": 1,
+      "score": null,
+      "action": "Put \"port call coordination\" (English) in the title, H1 or meta description of /resources/: its text already answers it, its headline fields do not."
+    },
+    {
+      "product": "platform",
+      "kind": "wording",
+      "url": "https://portlink.app/resources/",
+      "query": "shorex operations software",
+      "queries": [
+        "shorex operations software"
+      ],
+      "needs": [
+        "excursion",
+        "operation"
+      ],
+      "seed": "shorex operations software",
+      "language": "English",
+      "coverage": 0.5,
+      "bodyCoverage": 1,
+      "score": null,
+      "action": "Put \"shorex operations software\" (English) in the title, H1 or meta description of /resources/: its text already answers it, its headline fields do not."
+    },
+    {
+      "product": "embark",
+      "kind": "wording",
+      "url": "https://portlink.app/da/",
+      "query": "bookingsystem til turoperatører",
+      "queries": [
+        "bookingsystem til turoperatører"
+      ],
+      "needs": [
+        "bookin",
+        "turope"
+      ],
+      "seed": "bookingsystem til turoperatører",
+      "language": "Danish",
+      "coverage": 0.5,
+      "bodyCoverage": 1,
+      "score": null,
+      "action": "Put \"bookingsystem til turoperatører\" (Danish) in the title, H1 or meta description of /da/: its text already answers it, its headline fields do not."
+    },
+    {
+      "product": "embark",
+      "kind": "wording",
+      "url": "https://portlink.app/fr/embark/guides/rib-and-boat-tour-booking-system/",
+      "query": "système de réservation pour excursions",
+      "queries": [
+        "système de réservation pour excursions"
+      ],
+      "needs": [
+        "system",
+        "reserv",
+        "excurs"
+      ],
+      "seed": "système de réservation pour excursions",
+      "language": "French",
+      "coverage": 0.7,
+      "bodyCoverage": 1,
+      "score": null,
+      "action": "Put \"système de réservation pour excursions\" (French) in the title, H1 or meta description of /fr/embark/guides/rib-and-boat-tour-booking-system/: its text already answers it, its headline fields do not."
+    },
+    {
+      "product": "embark",
+      "kind": "wording",
+      "url": "https://portlink.app/it/embark/guides/weather-cancellation-policy-for-boat-tours/",
+      "query": "cancellazione per maltempo escursioni in barca",
+      "queries": [
+        "cancellazione per maltempo escursioni in barca"
+      ],
+      "needs": [
+        "cancel",
+        "maltem",
+        "escurs",
+        "barca"
+      ],
+      "seed": "cancellazione per maltempo escursioni in barca",
+      "language": "Italian",
+      "coverage": 0.5,
+      "bodyCoverage": 0.5,
+      "score": null,
+      "action": "Put \"cancellazione per maltempo escursioni in barca\" (Italian) in the title, H1 or meta description of /it/embark/guides/weather-cancellation-policy-for-boat-tours/: its text already answers it, its headline fields do not."
+    },
+    {
+      "product": "embark",
+      "kind": "wording",
+      "url": "https://portlink.app/nl/embark/",
+      "query": "boekingssysteem voor touroperators",
+      "queries": [
+        "boekingssysteem voor touroperators"
+      ],
+      "needs": [
+        "boekin",
+        "tourop"
+      ],
+      "seed": "boekingssysteem voor touroperators",
+      "language": "Dutch",
+      "coverage": 0.5,
+      "bodyCoverage": 0.5,
+      "score": null,
+      "action": "Put \"boekingssysteem voor touroperators\" (Dutch) in the title, H1 or meta description of /nl/embark/: its text already answers it, its headline fields do not."
+    },
+    {
+      "product": "embark",
+      "kind": "wording",
+      "url": "https://portlink.app/pl/embark/guides/sell-gift-cards-for-tours/",
+      "query": "karty podarunkowe na wycieczki",
+      "queries": [
+        "karty podarunkowe na wycieczki"
+      ],
+      "needs": [
+        "karty",
+        "podaru",
+        "wyciec"
+      ],
+      "seed": "karty podarunkowe na wycieczki",
+      "language": "Polish",
+      "coverage": 0.7,
+      "bodyCoverage": 1,
+      "score": null,
+      "action": "Put \"karty podarunkowe na wycieczki\" (Polish) in the title, H1 or meta description of /pl/embark/guides/sell-gift-cards-for-tours/: its text already answers it, its headline fields do not."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "tour guide booking system",
+      "queries": [
+        "tour guide booking system"
+      ],
+      "needs": [
+        "tour",
+        "guide",
+        "book"
+      ],
+      "seed": "tour operator booking system",
+      "language": "English",
+      "coverage": 0.7,
+      "nearest": null,
+      "score": null,
+      "action": "Write a page or guide in English that answers \"tour guide booking system\" (English) for Embark buyers, linked from the product page."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "rib safari booking system",
+      "queries": [
+        "rib safari booking system"
+      ],
+      "needs": [
+        "rib",
+        "safari",
+        "book"
+      ],
+      "seed": "rib safari booking system",
+      "language": "English",
+      "coverage": 0.7,
+      "nearest": {
+        "url": "https://portlink.app/embark/for/",
+        "share": 0.7
+      },
+      "score": null,
+      "action": "Write a page or guide in English that answers \"rib safari booking system\" (English) for Embark buyers, linked from the product page. Closest page today: /embark/for/, which answers only 2 of its 3 words."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "cruise ship tour booking",
+      "queries": [
+        "cruise ship tour booking"
+      ],
+      "needs": [
+        "cruise",
+        "ship",
+        "tour",
+        "book"
+      ],
+      "seed": "cruise passenger excursion booking",
+      "language": "English",
+      "coverage": 0.5,
+      "nearest": {
+        "url": "https://portlink.app/embark/guides/sell-shore-excursions-to-cruise-passengers/",
+        "share": 0.5
+      },
+      "score": null,
+      "action": "Write a page or guide in English that answers \"cruise ship tour booking\" (English) for Embark buyers, linked from the product page. Closest page today: /embark/guides/sell-shore-excursions-to-cruise-passengers/, which answers only 2 of its 4 words."
+    },
+    {
+      "product": "wheelhouse",
+      "kind": "gap",
+      "url": null,
+      "query": "ship agency crm",
+      "queries": [
+        "ship agency crm"
+      ],
+      "needs": [
+        "ship",
+        "agency",
+        "crm"
+      ],
+      "seed": "ship agency crm",
+      "language": "English",
+      "coverage": 0.3,
+      "nearest": {
+        "url": "https://portlink.app/resources/",
+        "share": 0.7
+      },
+      "score": null,
+      "action": "Write a page or guide in English that answers \"ship agency crm\" (English) for Wheelhouse buyers, linked from the product page. Closest page today: /resources/, which answers only 2 of its 3 words."
+    },
+    {
+      "product": "wheelhouse",
+      "kind": "gap",
+      "url": null,
+      "query": "maritime project management software",
+      "queries": [
+        "maritime project management software",
+        "marine project management software",
+        "maritime task management",
+        "maritime project management"
+      ],
+      "needs": [
+        "maritime",
+        "task",
+        "manage"
+      ],
+      "seed": "maritime project management software",
+      "language": "English",
+      "coverage": 0.7,
+      "nearest": {
+        "url": "https://portlink.app/",
+        "share": 0.7
+      },
+      "score": null,
+      "action": "Write a page or guide in English that answers \"maritime project management software\" and \"marine project management software\" and \"maritime task management\" and \"maritime project management\" (English) for Wheelhouse buyers, linked from the product page. Closest page today: /, which answers only 2 of its 3 words."
+    },
+    {
+      "product": "platform",
+      "kind": "gap",
+      "url": null,
+      "query": "port call management software",
+      "queries": [
+        "port call management software"
+      ],
+      "needs": [
+        "port",
+        "call",
+        "manage"
+      ],
+      "seed": "port call software",
+      "language": "English",
+      "coverage": 0.7,
+      "nearest": {
+        "url": "https://portlink.app/platform/",
+        "share": 0.7
+      },
+      "score": null,
+      "action": "Write a page or guide in English that answers \"port call management software\" (English) for Portlink Platform buyers, linked from the product page. Closest page today: /platform/, which answers only 2 of its 3 words."
+    },
+    {
+      "product": "platform",
+      "kind": "gap",
+      "url": null,
+      "query": "port call process",
+      "queries": [
+        "port call process"
+      ],
+      "needs": [
+        "port",
+        "call",
+        "process"
+      ],
+      "seed": "port call software",
+      "language": "English",
+      "coverage": 0.7,
+      "nearest": {
+        "url": "https://portlink.app/platform/",
+        "share": 0.7
+      },
+      "score": null,
+      "action": "Write a page or guide in English that answers \"port call process\" (English) for Portlink Platform buyers, linked from the product page. Closest page today: /platform/, which answers only 2 of its 3 words."
+    },
+    {
+      "product": "platform",
+      "kind": "gap",
+      "url": null,
+      "query": "shipping agent software platform",
+      "queries": [
+        "shipping agent software",
+        "shipping agent software platform"
+      ],
+      "needs": [
+        "ship",
+        "agent"
+      ],
+      "seed": "port agent software",
+      "language": "English",
+      "coverage": 0.5,
+      "nearest": null,
+      "score": null,
+      "action": "Write a page or guide in English that answers \"shipping agent software\" and \"shipping agent software platform\" (English) for Portlink Platform buyers, linked from the product page."
+    },
+    {
+      "product": "platform",
+      "kind": "gap",
+      "url": null,
+      "query": "shore excursion management software",
+      "queries": [
+        "shore excursion management software"
+      ],
+      "needs": [
+        "shore",
+        "excursion",
+        "manage"
+      ],
+      "seed": "shore excursion management software",
+      "language": "English",
+      "coverage": 0.7,
+      "nearest": {
+        "url": "https://portlink.app/embark/help/cruise/answer-dmc-requests-from-portlink/",
+        "share": 0.7
+      },
+      "score": null,
+      "action": "Write a page or guide in English that answers \"shore excursion management software\" (English) for Portlink Platform buyers, linked from the product page. Closest page today: /embark/help/cruise/answer-dmc-requests-from-portlink/, which answers only 2 of its 3 words."
+    },
+    {
+      "product": "platform",
+      "kind": "gap",
+      "url": null,
+      "query": "cruise port call management",
+      "queries": [
+        "cruise port call management"
+      ],
+      "needs": [
+        "cruise",
+        "port",
+        "call",
+        "manage"
+      ],
+      "seed": "cruise port call management",
+      "language": "English",
+      "coverage": 0.5,
+      "nearest": {
+        "url": "https://portlink.app/platform/",
+        "share": 0.8
+      },
+      "score": null,
+      "action": "Write a page or guide in English that answers \"cruise port call management\" (English) for Portlink Platform buyers, linked from the product page. Closest page today: /platform/, which answers only 3 of its 4 words."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "nettbooking for opplevelser",
+      "queries": [
+        "nettbooking for opplevelser"
+      ],
+      "needs": [
+        "nettbooking",
+        "opplevels"
+      ],
+      "seed": "nettbooking for opplevelser",
+      "language": "Norwegian",
+      "coverage": 0.5,
+      "nearest": null,
+      "score": null,
+      "action": "Write a page or guide in Norwegian that answers \"nettbooking for opplevelser\" (Norwegian) for Embark buyers, linked from the product page."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "unngå overbooking på turer",
+      "queries": [
+        "unngå overbooking på turer"
+      ],
+      "needs": [
+        "unng",
+        "overbooking",
+        "tur"
+      ],
+      "seed": "unngå overbooking på turer",
+      "language": "Norwegian",
+      "coverage": 0.7,
+      "nearest": {
+        "url": "https://portlink.app/nb/embark/guides/avoid-overbooking-boat-tours/",
+        "share": 0.7
+      },
+      "score": null,
+      "action": "Write a page or guide in Norwegian that answers \"unngå overbooking på turer\" (Norwegian) for Embark buyers, linked from the product page. Closest page today: /nb/embark/guides/avoid-overbooking-boat-tours/, which answers only 2 of its 3 words."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "gavekort for turoperatører",
+      "queries": [
+        "gavekort for turoperatører"
+      ],
+      "needs": [
+        "gavekort",
+        "turoperatør"
+      ],
+      "seed": "gavekort for turoperatører",
+      "language": "Norwegian",
+      "coverage": 0.5,
+      "nearest": null,
+      "score": null,
+      "action": "Write a page or guide in Norwegian that answers \"gavekort for turoperatører\" (Norwegian) for Embark buyers, linked from the product page."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "bokningssystem för turoperatörer",
+      "queries": [
+        "bokningssystem för turoperatörer"
+      ],
+      "needs": [
+        "boknin",
+        "turope"
+      ],
+      "seed": "bokningssystem för turoperatörer",
+      "language": "Swedish",
+      "coverage": 0.5,
+      "nearest": null,
+      "score": null,
+      "action": "Write a page or guide in Swedish that answers \"bokningssystem för turoperatörer\" (Swedish) for Embark buyers, linked from the product page."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "onlinebokning för upplevelser",
+      "queries": [
+        "onlinebokning för upplevelser"
+      ],
+      "needs": [
+        "online",
+        "upplev"
+      ],
+      "seed": "onlinebokning för upplevelser",
+      "language": "Swedish",
+      "coverage": 0.5,
+      "nearest": null,
+      "score": null,
+      "action": "Write a page or guide in Swedish that answers \"onlinebokning för upplevelser\" (Swedish) for Embark buyers, linked from the product page."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "undvika överbokning på turer",
+      "queries": [
+        "undvika överbokning på turer"
+      ],
+      "needs": [
+        "undvik",
+        "overbo",
+        "turer"
+      ],
+      "seed": "undvika överbokning på turer",
+      "language": "Swedish",
+      "coverage": 0.7,
+      "nearest": {
+        "url": "https://portlink.app/sv/embark/guides/avoid-overbooking-boat-tours/",
+        "share": 0.7
+      },
+      "score": null,
+      "action": "Write a page or guide in Swedish that answers \"undvika överbokning på turer\" (Swedish) for Embark buyers, linked from the product page. Closest page today: /sv/embark/guides/avoid-overbooking-boat-tours/, which answers only 2 of its 3 words."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "presentkort för båtturer",
+      "queries": [
+        "presentkort för båtturer"
+      ],
+      "needs": [
+        "presen",
+        "battur"
+      ],
+      "seed": "presentkort för båtturer",
+      "language": "Swedish",
+      "coverage": 0.5,
+      "nearest": null,
+      "score": null,
+      "action": "Write a page or guide in Swedish that answers \"presentkort för båtturer\" (Swedish) for Embark buyers, linked from the product page."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "bookingsystem til sejlture",
+      "queries": [
+        "bookingsystem til sejlture"
+      ],
+      "needs": [
+        "bookin",
+        "sejltu"
+      ],
+      "seed": "bookingsystem til sejlture",
+      "language": "Danish",
+      "coverage": 0.5,
+      "nearest": null,
+      "score": null,
+      "action": "Write a page or guide in Danish that answers \"bookingsystem til sejlture\" (Danish) for Embark buyers, linked from the product page."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "onlinebooking til oplevelser",
+      "queries": [
+        "onlinebooking til oplevelser"
+      ],
+      "needs": [
+        "online",
+        "opleve"
+      ],
+      "seed": "onlinebooking til oplevelser",
+      "language": "Danish",
+      "coverage": 0.5,
+      "nearest": null,
+      "score": null,
+      "action": "Write a page or guide in Danish that answers \"onlinebooking til oplevelser\" (Danish) for Embark buyers, linked from the product page."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "undgå overbooking på ture",
+      "queries": [
+        "undgå overbooking på ture"
+      ],
+      "needs": [
+        "undga",
+        "overbo",
+        "ture"
+      ],
+      "seed": "undgå overbooking på ture",
+      "language": "Danish",
+      "coverage": 0.7,
+      "nearest": {
+        "url": "https://portlink.app/da/embark/guides/avoid-overbooking-boat-tours/",
+        "share": 0.7
+      },
+      "score": null,
+      "action": "Write a page or guide in Danish that answers \"undgå overbooking på ture\" (Danish) for Embark buyers, linked from the product page. Closest page today: /da/embark/guides/avoid-overbooking-boat-tours/, which answers only 2 of its 3 words."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "varausjärjestelmä retkille",
+      "queries": [
+        "varausjärjestelmä retkille"
+      ],
+      "needs": [
+        "varaus",
+        "retkil"
+      ],
+      "seed": "varausjärjestelmä retkille",
+      "language": "Finnish",
+      "coverage": 0.5,
+      "nearest": null,
+      "score": null,
+      "action": "Write a page or guide in Finnish that answers \"varausjärjestelmä retkille\" (Finnish) for Embark buyers, linked from the product page."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "varausjärjestelmä venematkoille",
+      "queries": [
+        "varausjärjestelmä venematkoille"
+      ],
+      "needs": [
+        "varaus",
+        "venema"
+      ],
+      "seed": "varausjärjestelmä venematkoille",
+      "language": "Finnish",
+      "coverage": 0.5,
+      "nearest": null,
+      "score": null,
+      "action": "Write a page or guide in Finnish that answers \"varausjärjestelmä venematkoille\" (Finnish) for Embark buyers, linked from the product page."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "verkkovaraus retkijärjestäjälle",
+      "queries": [
+        "verkkovaraus retkijärjestäjälle"
+      ],
+      "needs": [
+        "verkko",
+        "retkij"
+      ],
+      "seed": "verkkovaraus retkijärjestäjälle",
+      "language": "Finnish",
+      "coverage": 0.5,
+      "nearest": null,
+      "score": null,
+      "action": "Write a page or guide in Finnish that answers \"verkkovaraus retkijärjestäjälle\" (Finnish) for Embark buyers, linked from the product page."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "ylivarausten estäminen retkillä",
+      "queries": [
+        "ylivarausten estäminen retkillä"
+      ],
+      "needs": [
+        "ylivar",
+        "estami",
+        "retkil"
+      ],
+      "seed": "ylivarausten estäminen retkillä",
+      "language": "Finnish",
+      "coverage": 0.7,
+      "nearest": {
+        "url": "https://portlink.app/fi/embark/guides/avoid-overbooking-boat-tours/",
+        "share": 0.7
+      },
+      "score": null,
+      "action": "Write a page or guide in Finnish that answers \"ylivarausten estäminen retkillä\" (Finnish) for Embark buyers, linked from the product page. Closest page today: /fi/embark/guides/avoid-overbooking-boat-tours/, which answers only 2 of its 3 words."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "lahjakortti retkille",
+      "queries": [
+        "lahjakortti retkille"
+      ],
+      "needs": [
+        "lahjak",
+        "retkil"
+      ],
+      "seed": "lahjakortti retkille",
+      "language": "Finnish",
+      "coverage": 0.5,
+      "nearest": null,
+      "score": null,
+      "action": "Write a page or guide in Finnish that answers \"lahjakortti retkille\" (Finnish) for Embark buyers, linked from the product page."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "buchungssystem für touranbieter",
+      "queries": [
+        "buchungssystem für touranbieter"
+      ],
+      "needs": [
+        "buchun",
+        "touran"
+      ],
+      "seed": "buchungssystem für touranbieter",
+      "language": "German",
+      "coverage": 0.5,
+      "nearest": null,
+      "score": null,
+      "action": "Write a page or guide in German that answers \"buchungssystem für touranbieter\" (German) for Embark buyers, linked from the product page."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "online buchung für ausflüge",
+      "queries": [
+        "online buchung für ausflüge"
+      ],
+      "needs": [
+        "online",
+        "buchun",
+        "ausflu"
+      ],
+      "seed": "online buchung für ausflüge",
+      "language": "German",
+      "coverage": 0.3,
+      "nearest": {
+        "url": "https://portlink.app/de/embark/guides/fareharbor-and-bokun-alternatives/",
+        "share": 0.7
+      },
+      "score": null,
+      "action": "Write a page or guide in German that answers \"online buchung für ausflüge\" (German) for Embark buyers, linked from the product page. Closest page today: /de/embark/guides/fareharbor-and-bokun-alternatives/, which answers only 2 of its 3 words."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "überbuchung vermeiden touren",
+      "queries": [
+        "überbuchung vermeiden touren"
+      ],
+      "needs": [
+        "uberbu",
+        "vermei",
+        "touren"
+      ],
+      "seed": "überbuchung vermeiden touren",
+      "language": "German",
+      "coverage": 0.7,
+      "nearest": {
+        "url": "https://portlink.app/de/embark/guides/avoid-overbooking-boat-tours/",
+        "share": 0.7
+      },
+      "score": null,
+      "action": "Write a page or guide in German that answers \"überbuchung vermeiden touren\" (German) for Embark buyers, linked from the product page. Closest page today: /de/embark/guides/avoid-overbooking-boat-tours/, which answers only 2 of its 3 words."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "réservation en ligne opérateur de tours",
+      "queries": [
+        "réservation en ligne opérateur de tours"
+      ],
+      "needs": [
+        "reserv",
+        "ligne",
+        "operat",
+        "tours"
+      ],
+      "seed": "réservation en ligne opérateur de tours",
+      "language": "French",
+      "coverage": 0.3,
+      "nearest": {
+        "url": "https://portlink.app/fr/embark/guides/avoid-overbooking-boat-tours/",
+        "share": 0.5
+      },
+      "score": null,
+      "action": "Write a page or guide in French that answers \"réservation en ligne opérateur de tours\" (French) for Embark buyers, linked from the product page. Closest page today: /fr/embark/guides/avoid-overbooking-boat-tours/, which answers only 2 of its 4 words."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "éviter la surréservation excursions",
+      "queries": [
+        "éviter la surréservation excursions"
+      ],
+      "needs": [
+        "eviter",
+        "surres",
+        "excurs"
+      ],
+      "seed": "éviter la surréservation excursions",
+      "language": "French",
+      "coverage": 0.3,
+      "nearest": null,
+      "score": null,
+      "action": "Write a page or guide in French that answers \"éviter la surréservation excursions\" (French) for Embark buyers, linked from the product page."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "cartes cadeaux pour excursions",
+      "queries": [
+        "cartes cadeaux pour excursions"
+      ],
+      "needs": [
+        "cartes",
+        "cadeau",
+        "excurs"
+      ],
+      "seed": "cartes cadeaux pour excursions",
+      "language": "French",
+      "coverage": 0.7,
+      "nearest": {
+        "url": "https://portlink.app/fr/embark/guides/sell-gift-cards-for-tours/",
+        "share": 0.7
+      },
+      "score": null,
+      "action": "Write a page or guide in French that answers \"cartes cadeaux pour excursions\" (French) for Embark buyers, linked from the product page. Closest page today: /fr/embark/guides/sell-gift-cards-for-tours/, which answers only 2 of its 3 words."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "software de reservas para operadores turísticos",
+      "queries": [
+        "software de reservas para operadores turísticos"
+      ],
+      "needs": [
+        "softwa",
+        "reserv",
+        "operad",
+        "turist"
+      ],
+      "seed": "software de reservas para operadores turísticos",
+      "language": "Spanish",
+      "coverage": 0.5,
+      "nearest": {
+        "url": "https://portlink.app/es/embark/guides/rib-and-boat-tour-booking-system/",
+        "share": 0.5
+      },
+      "score": null,
+      "action": "Write a page or guide in Spanish that answers \"software de reservas para operadores turísticos\" (Spanish) for Embark buyers, linked from the product page. Closest page today: /es/embark/guides/rib-and-boat-tour-booking-system/, which answers only 2 of its 4 words."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "reservas online para excursiones",
+      "queries": [
+        "reservas online para excursiones"
+      ],
+      "needs": [
+        "reserv",
+        "online",
+        "excurs"
+      ],
+      "seed": "reservas online para excursiones",
+      "language": "Spanish",
+      "coverage": 0.7,
+      "nearest": {
+        "url": "https://portlink.app/es/embark/guides/rib-and-boat-tour-booking-system/",
+        "share": 0.7
+      },
+      "score": null,
+      "action": "Write a page or guide in Spanish that answers \"reservas online para excursiones\" (Spanish) for Embark buyers, linked from the product page. Closest page today: /es/embark/guides/rib-and-boat-tour-booking-system/, which answers only 2 of its 3 words."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "evitar el overbooking en excursiones",
+      "queries": [
+        "evitar el overbooking en excursiones",
+        "evitar overbooking en excursiones"
+      ],
+      "needs": [
+        "evitar",
+        "overbo",
+        "excurs"
+      ],
+      "seed": "evitar el overbooking en excursiones",
+      "language": "Spanish",
+      "coverage": 0.7,
+      "nearest": {
+        "url": "https://portlink.app/es/embark/guides/avoid-overbooking-boat-tours/",
+        "share": 0.7
+      },
+      "score": null,
+      "action": "Write a page or guide in Spanish that answers \"evitar el overbooking en excursiones\" and \"evitar overbooking en excursiones\" (Spanish) for Embark buyers, linked from the product page. Closest page today: /es/embark/guides/avoid-overbooking-boat-tours/, which answers only 2 of its 3 words."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "sistema di prenotazione per tour operator",
+      "queries": [
+        "sistema di prenotazione per tour operator"
+      ],
+      "needs": [
+        "sistem",
+        "prenot",
+        "tour",
+        "operat"
+      ],
+      "seed": "sistema di prenotazione per tour operator",
+      "language": "Italian",
+      "coverage": 0.5,
+      "nearest": {
+        "url": "https://portlink.app/it/embark/guides/fareharbor-and-bokun-alternatives/",
+        "share": 0.8
+      },
+      "score": null,
+      "action": "Write a page or guide in Italian that answers \"sistema di prenotazione per tour operator\" (Italian) for Embark buyers, linked from the product page. Closest page today: /it/embark/guides/fareharbor-and-bokun-alternatives/, which answers only 3 of its 4 words."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "prenotazioni online per escursioni",
+      "queries": [
+        "prenotazioni online per escursioni"
+      ],
+      "needs": [
+        "prenot",
+        "online",
+        "escurs"
+      ],
+      "seed": "prenotazioni online per escursioni",
+      "language": "Italian",
+      "coverage": 0.7,
+      "nearest": {
+        "url": "https://portlink.app/it/embark/guides/rib-and-boat-tour-booking-system/",
+        "share": 0.7
+      },
+      "score": null,
+      "action": "Write a page or guide in Italian that answers \"prenotazioni online per escursioni\" (Italian) for Embark buyers, linked from the product page. Closest page today: /it/embark/guides/rib-and-boat-tour-booking-system/, which answers only 2 of its 3 words."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "evitare l'overbooking nelle escursioni",
+      "queries": [
+        "evitare l'overbooking nelle escursioni"
+      ],
+      "needs": [
+        "evitar",
+        "overbo",
+        "escurs"
+      ],
+      "seed": "evitare l'overbooking nelle escursioni",
+      "language": "Italian",
+      "coverage": 0.7,
+      "nearest": {
+        "url": "https://portlink.app/it/embark/guides/avoid-overbooking-boat-tours/",
+        "share": 0.7
+      },
+      "score": null,
+      "action": "Write a page or guide in Italian that answers \"evitare l'overbooking nelle escursioni\" (Italian) for Embark buyers, linked from the product page. Closest page today: /it/embark/guides/avoid-overbooking-boat-tours/, which answers only 2 of its 3 words."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "software de reservas para operadores turísticos",
+      "queries": [
+        "software de reservas para operadores turísticos"
+      ],
+      "needs": [
+        "softwa",
+        "reserv",
+        "operad",
+        "turist"
+      ],
+      "seed": "software de reservas para operadores turísticos",
+      "language": "Portuguese",
+      "coverage": 0.5,
+      "nearest": {
+        "url": "https://portlink.app/pt/contact/",
+        "share": 0.5
+      },
+      "score": null,
+      "action": "Write a page or guide in Portuguese that answers \"software de reservas para operadores turísticos\" (Portuguese) for Embark buyers, linked from the product page. Closest page today: /pt/contact/, which answers only 2 of its 4 words."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "reservas online para passeios",
+      "queries": [
+        "reservas online para passeios"
+      ],
+      "needs": [
+        "reserv",
+        "online",
+        "passei"
+      ],
+      "seed": "reservas online para passeios",
+      "language": "Portuguese",
+      "coverage": 0.7,
+      "nearest": {
+        "url": "https://portlink.app/pt/embark/guides/rib-and-boat-tour-booking-system/",
+        "share": 0.7
+      },
+      "score": null,
+      "action": "Write a page or guide in Portuguese that answers \"reservas online para passeios\" (Portuguese) for Embark buyers, linked from the product page. Closest page today: /pt/embark/guides/rib-and-boat-tour-booking-system/, which answers only 2 of its 3 words."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "vale-presente para passeios",
+      "queries": [
+        "vale-presente para passeios"
+      ],
+      "needs": [
+        "vale",
+        "presen",
+        "passei"
+      ],
+      "seed": "vale-presente para passeios",
+      "language": "Portuguese",
+      "coverage": 0.7,
+      "nearest": {
+        "url": "https://portlink.app/pt/embark/guides/sell-gift-cards-for-tours/",
+        "share": 0.7
+      },
+      "score": null,
+      "action": "Write a page or guide in Portuguese that answers \"vale-presente para passeios\" (Portuguese) for Embark buyers, linked from the product page. Closest page today: /pt/embark/guides/sell-gift-cards-for-tours/, which answers only 2 of its 3 words."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "boekingssysteem voor rondvaarten",
+      "queries": [
+        "boekingssysteem voor rondvaarten"
+      ],
+      "needs": [
+        "boekin",
+        "rondva"
+      ],
+      "seed": "boekingssysteem voor rondvaarten",
+      "language": "Dutch",
+      "coverage": 0.5,
+      "nearest": null,
+      "score": null,
+      "action": "Write a page or guide in Dutch that answers \"boekingssysteem voor rondvaarten\" (Dutch) for Embark buyers, linked from the product page."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "online boeken voor excursies",
+      "queries": [
+        "online boeken voor excursies"
+      ],
+      "needs": [
+        "online",
+        "boeken",
+        "excurs"
+      ],
+      "seed": "online boeken voor excursies",
+      "language": "Dutch",
+      "coverage": 0.3,
+      "nearest": null,
+      "score": null,
+      "action": "Write a page or guide in Dutch that answers \"online boeken voor excursies\" (Dutch) for Embark buyers, linked from the product page."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "overboeking voorkomen bij rondvaarten",
+      "queries": [
+        "overboeking voorkomen bij rondvaarten"
+      ],
+      "needs": [
+        "overbo",
+        "voorko",
+        "rondva"
+      ],
+      "seed": "overboeking voorkomen bij rondvaarten",
+      "language": "Dutch",
+      "coverage": 0.7,
+      "nearest": {
+        "url": "https://portlink.app/nl/embark/guides/avoid-overbooking-boat-tours/",
+        "share": 0.7
+      },
+      "score": null,
+      "action": "Write a page or guide in Dutch that answers \"overboeking voorkomen bij rondvaarten\" (Dutch) for Embark buyers, linked from the product page. Closest page today: /nl/embark/guides/avoid-overbooking-boat-tours/, which answers only 2 of its 3 words."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "cadeaubonnen voor rondvaarten",
+      "queries": [
+        "cadeaubonnen voor rondvaarten"
+      ],
+      "needs": [
+        "cadeau",
+        "rondva"
+      ],
+      "seed": "cadeaubonnen voor rondvaarten",
+      "language": "Dutch",
+      "coverage": 0.5,
+      "nearest": null,
+      "score": null,
+      "action": "Write a page or guide in Dutch that answers \"cadeaubonnen voor rondvaarten\" (Dutch) for Embark buyers, linked from the product page."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "system rezerwacji wycieczek łodzią",
+      "queries": [
+        "system rezerwacji wycieczek łodzią"
+      ],
+      "needs": [
+        "system",
+        "rezerw",
+        "wyciec",
+        "łodzia"
+      ],
+      "seed": "system rezerwacji wycieczek łodzią",
+      "language": "Polish",
+      "coverage": 0.5,
+      "nearest": {
+        "url": "https://portlink.app/pl/embark/guides/rib-and-boat-tour-booking-system/",
+        "share": 0.8
+      },
+      "score": null,
+      "action": "Write a page or guide in Polish that answers \"system rezerwacji wycieczek łodzią\" (Polish) for Embark buyers, linked from the product page. Closest page today: /pl/embark/guides/rib-and-boat-tour-booking-system/, which answers only 3 of its 4 words."
+    },
+    {
+      "product": "embark",
+      "kind": "gap",
+      "url": null,
+      "query": "rezerwacje online na wycieczki",
+      "queries": [
+        "rezerwacje online na wycieczki"
+      ],
+      "needs": [
+        "rezerw",
+        "online",
+        "wyciec"
+      ],
+      "seed": "rezerwacje online na wycieczki",
+      "language": "Polish",
+      "coverage": 0.7,
+      "nearest": {
+        "url": "https://portlink.app/pl/embark/guides/reduce-no-shows-on-tours/",
+        "share": 0.7
+      },
+      "score": null,
+      "action": "Write a page or guide in Polish that answers \"rezerwacje online na wycieczki\" (Polish) for Embark buyers, linked from the product page. Closest page today: /pl/embark/guides/reduce-no-shows-on-tours/, which answers only 2 of its 3 words."
+    },
+    {
+      "product": "platform",
+      "kind": "technical",
+      "url": "https://portlink.app/portlink/planning/",
+      "issue": "meta description 59 characters (aim 70 to 160)",
+      "score": null,
+      "action": "/portlink/planning/: meta description 59 characters (aim 70 to 160)."
+    },
+    {
+      "product": "platform",
+      "kind": "technical",
+      "url": "https://portlink.app/portlink/coordination/",
+      "issue": "meta description 56 characters (aim 70 to 160)",
+      "score": null,
+      "action": "/portlink/coordination/: meta description 56 characters (aim 70 to 160)."
+    },
+    {
+      "product": "platform",
+      "kind": "technical",
+      "url": "https://portlink.app/portlink/accounts/",
+      "issue": "meta description 55 characters (aim 70 to 160)",
+      "score": null,
+      "action": "/portlink/accounts/: meta description 55 characters (aim 70 to 160)."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/departures/",
+      "issue": "meta description 60 characters (aim 70 to 160)",
+      "score": null,
+      "action": "/embark/departures/: meta description 60 characters (aim 70 to 160)."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/capacity/",
+      "issue": "meta description 54 characters (aim 70 to 160)",
+      "score": null,
+      "action": "/embark/capacity/: meta description 54 characters (aim 70 to 160)."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/for/snowmobile-tours/",
+      "issue": "title 61 characters (over 60, cut in results)",
+      "score": null,
+      "action": "/embark/for/snowmobile-tours/: title 61 characters (over 60, cut in results)."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/for/ski-touring/",
+      "issue": "title 61 characters (over 60, cut in results)",
+      "score": null,
+      "action": "/embark/for/ski-touring/: title 61 characters (over 60, cut in results)."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/for/walking-tours/",
+      "issue": "title 61 characters (over 60, cut in results)",
+      "score": null,
+      "action": "/embark/for/walking-tours/: title 61 characters (over 60, cut in results)."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/for/bus-day-tours/",
+      "issue": "title 62 characters (over 60, cut in results)",
+      "score": null,
+      "action": "/embark/for/bus-day-tours/: title 62 characters (over 60, cut in results)."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/for/zipline-adventure-parks/",
+      "issue": "title 68 characters (over 60, cut in results)",
+      "score": null,
+      "action": "/embark/for/zipline-adventure-parks/: title 68 characters (over 60, cut in results)."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/help/",
+      "issue": "title 71 characters (over 60, cut in results)",
+      "score": null,
+      "action": "/embark/help/: title 71 characters (over 60, cut in results)."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/guides/weather-cancellation-policy-for-boat-tours/",
+      "issue": "meta description 224 characters (aim 70 to 160)",
+      "score": null,
+      "action": "/embark/guides/weather-cancellation-policy-for-boat-tours/: meta description 224 characters (aim 70 to 160)."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/help/payments/accept-vipps-mobilepay/",
+      "issue": "meta description 164 characters (aim 70 to 160)",
+      "score": null,
+      "action": "/embark/help/payments/accept-vipps-mobilepay/: meta description 164 characters (aim 70 to 160)."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/help/selling-online/add-the-booking-widget-to-your-website/",
+      "issue": "meta description 161 characters (aim 70 to 160)",
+      "score": null,
+      "action": "/embark/help/selling-online/add-the-booking-widget-to-your-website/: meta description 161 characters (aim 70 to 160)."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/help/cruise/answer-dmc-requests-from-portlink/",
+      "issue": "meta description 196 characters (aim 70 to 160)",
+      "score": null,
+      "action": "/embark/help/cruise/answer-dmc-requests-from-portlink/: meta description 196 characters (aim 70 to 160)."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/help/bookings/cancel-and-refund-a-booking/",
+      "issue": "meta description 171 characters (aim 70 to 160)",
+      "score": null,
+      "action": "/embark/help/bookings/cancel-and-refund-a-booking/: meta description 171 characters (aim 70 to 160)."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/help/on-tour/check-in-guests-with-qr-tickets/",
+      "issue": "meta description 165 characters (aim 70 to 160)",
+      "score": null,
+      "action": "/embark/help/on-tour/check-in-guests-with-qr-tickets/: meta description 165 characters (aim 70 to 160)."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/help/selling-online/create-discount-codes/",
+      "issue": "meta description 170 characters (aim 70 to 160)",
+      "score": null,
+      "action": "/embark/help/selling-online/create-discount-codes/: meta description 170 characters (aim 70 to 160)."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/help/selling-online/embed-on-wordpress-wix-squarespace/",
+      "issue": "title 63 characters (over 60, cut in results)",
+      "score": null,
+      "action": "/embark/help/selling-online/embed-on-wordpress-wix-squarespace/: title 63 characters (over 60, cut in results)."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/guides/fareharbor-and-bokun-alternatives/",
+      "issue": "title 62 characters (over 60, cut in results); meta description 198 characters (aim 70 to 160)",
+      "score": null,
+      "action": "/embark/guides/fareharbor-and-bokun-alternatives/: title 62 characters (over 60, cut in results); meta description 198 characters (aim 70 to 160)."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/help/departures/generate-departures-for-a-season/",
+      "issue": "meta description 170 characters (aim 70 to 160)",
+      "score": null,
+      "action": "/embark/help/departures/generate-departures-for-a-season/: meta description 170 characters (aim 70 to 160)."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/guides/reduce-no-shows-on-tours/",
+      "issue": "meta description 282 characters (aim 70 to 160)",
+      "score": null,
+      "action": "/embark/guides/reduce-no-shows-on-tours/: meta description 282 characters (aim 70 to 160)."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/guides/sell-shore-excursions-to-cruise-passengers/",
+      "issue": "meta description 233 characters (aim 70 to 160)",
+      "score": null,
+      "action": "/embark/guides/sell-shore-excursions-to-cruise-passengers/: meta description 233 characters (aim 70 to 160)."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/guides/avoid-overbooking-boat-tours/",
+      "issue": "meta description 267 characters (aim 70 to 160)",
+      "score": null,
+      "action": "/embark/guides/avoid-overbooking-boat-tours/: meta description 267 characters (aim 70 to 160)."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/help/invoicing/invoice-groups-and-export-to-accounting/",
+      "issue": "title 72 characters (over 60, cut in results); meta description 210 characters (aim 70 to 160)",
+      "score": null,
+      "action": "/embark/help/invoicing/invoice-groups-and-export-to-accounting/: title 72 characters (over 60, cut in results); meta description 210 characters (aim 70 to 160)."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/help/bookings/let-guests-cancel-or-move/",
+      "issue": "meta description 164 characters (aim 70 to 160)",
+      "score": null,
+      "action": "/embark/help/bookings/let-guests-cancel-or-move/: meta description 164 characters (aim 70 to 160)."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/guides/sell-gift-cards-for-tours/",
+      "issue": "meta description 202 characters (aim 70 to 160)",
+      "score": null,
+      "action": "/embark/guides/sell-gift-cards-for-tours/: meta description 202 characters (aim 70 to 160)."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/guides/direct-bookings-without-ota-commission/",
+      "issue": "meta description 217 characters (aim 70 to 160)",
+      "score": null,
+      "action": "/embark/guides/direct-bookings-without-ota-commission/: meta description 217 characters (aim 70 to 160)."
+    },
+    {
+      "product": "embark",
+      "kind": "technical",
+      "url": "https://portlink.app/embark/guides/rib-and-boat-tour-booking-system/",
+      "issue": "meta description 276 characters (aim 70 to 160)",
+      "score": null,
+      "action": "/embark/guides/rib-and-boat-tour-booking-system/: meta description 276 characters (aim 70 to 160)."
+    },
+    {
+      "product": "other",
+      "kind": "technical",
+      "url": "https://portlink.app/contact/",
+      "issue": "meta description 188 characters (aim 70 to 160)",
+      "score": null,
+      "action": "/contact/: meta description 188 characters (aim 70 to 160)."
+    },
+    {
+      "product": "embark",
+      "kind": "locale",
+      "url": "/embark/help/bookings/cancel-and-refund-a-booking/",
+      "doc": "embark/help/bookings/cancel-and-refund-a-booking",
+      "locales": [
+        {
+          "locale": "nb",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "sv",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "da",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "fi",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "de",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "fr",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "es",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "it",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "pt",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "nl",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "pl",
+          "state": "missing",
+          "reason": "not translated yet"
+        }
+      ],
+      "score": null,
+      "action": "/embark/help/bookings/cancel-and-refund-a-booking/: 11 of 11 translated copies not indexable (nb missing: not translated yet; sv missing: not translated yet; da missing: not translated yet; fi missing: not translated yet; de missing: not translated yet; fr missing: not translated yet; es missing: not translated yet; it missing: not translated yet; pt missing: not translated yet; nl missing: not translated yet; pl missing: not translated yet). To unblock: translate the missing copy in the hub, then re-sync."
+    },
+    {
+      "product": "embark",
+      "kind": "locale",
+      "url": "/embark/help/bookings/let-guests-cancel-or-move/",
+      "doc": "embark/help/bookings/let-guests-cancel-or-move",
+      "locales": [
+        {
+          "locale": "nb",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "sv",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "da",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "fi",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "de",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "fr",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "es",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "it",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "pt",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "nl",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "pl",
+          "state": "missing",
+          "reason": "not translated yet"
+        }
+      ],
+      "score": null,
+      "action": "/embark/help/bookings/let-guests-cancel-or-move/: 11 of 11 translated copies not indexable (nb missing: not translated yet; sv missing: not translated yet; da missing: not translated yet; fi missing: not translated yet; de missing: not translated yet; fr missing: not translated yet; es missing: not translated yet; it missing: not translated yet; pt missing: not translated yet; nl missing: not translated yet; pl missing: not translated yet). To unblock: translate the missing copy in the hub, then re-sync."
+    },
+    {
+      "product": "embark",
+      "kind": "locale",
+      "url": "/embark/help/cruise/answer-dmc-requests-from-portlink/",
+      "doc": "embark/help/cruise/answer-dmc-requests-from-portlink",
+      "locales": [
+        {
+          "locale": "nb",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "sv",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "da",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "fi",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "de",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "fr",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "es",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "it",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "pt",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "nl",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "pl",
+          "state": "missing",
+          "reason": "not translated yet"
+        }
+      ],
+      "score": null,
+      "action": "/embark/help/cruise/answer-dmc-requests-from-portlink/: 11 of 11 translated copies not indexable (nb missing: not translated yet; sv missing: not translated yet; da missing: not translated yet; fi missing: not translated yet; de missing: not translated yet; fr missing: not translated yet; es missing: not translated yet; it missing: not translated yet; pt missing: not translated yet; nl missing: not translated yet; pl missing: not translated yet). To unblock: translate the missing copy in the hub, then re-sync."
+    },
+    {
+      "product": "embark",
+      "kind": "locale",
+      "url": "/embark/help/departures/assign-guides-and-equipment/",
+      "doc": "embark/help/departures/assign-guides-and-equipment",
+      "locales": [
+        {
+          "locale": "nb",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "sv",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "da",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "fi",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "de",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "fr",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "es",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "it",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "pt",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "nl",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "pl",
+          "state": "missing",
+          "reason": "not translated yet"
+        }
+      ],
+      "score": null,
+      "action": "/embark/help/departures/assign-guides-and-equipment/: 11 of 11 translated copies not indexable (nb missing: not translated yet; sv missing: not translated yet; da missing: not translated yet; fi missing: not translated yet; de missing: not translated yet; fr missing: not translated yet; es missing: not translated yet; it missing: not translated yet; pt missing: not translated yet; nl missing: not translated yet; pl missing: not translated yet). To unblock: translate the missing copy in the hub, then re-sync."
+    },
+    {
+      "product": "embark",
+      "kind": "locale",
+      "url": "/embark/help/departures/call-off-a-tour-for-weather/",
+      "doc": "embark/help/departures/call-off-a-tour-for-weather",
+      "locales": [
+        {
+          "locale": "nb",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "sv",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "da",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "fi",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "de",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "fr",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "es",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "it",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "pt",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "nl",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "pl",
+          "state": "missing",
+          "reason": "not translated yet"
+        }
+      ],
+      "score": null,
+      "action": "/embark/help/departures/call-off-a-tour-for-weather/: 11 of 11 translated copies not indexable (nb missing: not translated yet; sv missing: not translated yet; da missing: not translated yet; fi missing: not translated yet; de missing: not translated yet; fr missing: not translated yet; es missing: not translated yet; it missing: not translated yet; pt missing: not translated yet; nl missing: not translated yet; pl missing: not translated yet). To unblock: translate the missing copy in the hub, then re-sync."
+    },
+    {
+      "product": "embark",
+      "kind": "locale",
+      "url": "/embark/help/departures/generate-departures-for-a-season/",
+      "doc": "embark/help/departures/generate-departures-for-a-season",
+      "locales": [
+        {
+          "locale": "nb",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "sv",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "da",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "fi",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "de",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "fr",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "es",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "it",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "pt",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "nl",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "pl",
+          "state": "missing",
+          "reason": "not translated yet"
+        }
+      ],
+      "score": null,
+      "action": "/embark/help/departures/generate-departures-for-a-season/: 11 of 11 translated copies not indexable (nb missing: not translated yet; sv missing: not translated yet; da missing: not translated yet; fi missing: not translated yet; de missing: not translated yet; fr missing: not translated yet; es missing: not translated yet; it missing: not translated yet; pt missing: not translated yet; nl missing: not translated yet; pl missing: not translated yet). To unblock: translate the missing copy in the hub, then re-sync."
+    },
+    {
+      "product": "embark",
+      "kind": "locale",
+      "url": "/embark/help/getting-started/create-your-first-tour/",
+      "doc": "embark/help/getting-started/create-your-first-tour",
+      "locales": [
+        {
+          "locale": "nb",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "sv",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "da",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "fi",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "de",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "fr",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "es",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "it",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "pt",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "nl",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "pl",
+          "state": "missing",
+          "reason": "not translated yet"
+        }
+      ],
+      "score": null,
+      "action": "/embark/help/getting-started/create-your-first-tour/: 11 of 11 translated copies not indexable (nb missing: not translated yet; sv missing: not translated yet; da missing: not translated yet; fi missing: not translated yet; de missing: not translated yet; fr missing: not translated yet; es missing: not translated yet; it missing: not translated yet; pt missing: not translated yet; nl missing: not translated yet; pl missing: not translated yet). To unblock: translate the missing copy in the hub, then re-sync."
+    },
+    {
+      "product": "embark",
+      "kind": "locale",
+      "url": "/embark/help/getting-started/set-up-your-workspace/",
+      "doc": "embark/help/getting-started/set-up-your-workspace",
+      "locales": [
+        {
+          "locale": "nb",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "sv",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "da",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "fi",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "de",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "fr",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "es",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "it",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "pt",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "nl",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "pl",
+          "state": "missing",
+          "reason": "not translated yet"
+        }
+      ],
+      "score": null,
+      "action": "/embark/help/getting-started/set-up-your-workspace/: 11 of 11 translated copies not indexable (nb missing: not translated yet; sv missing: not translated yet; da missing: not translated yet; fi missing: not translated yet; de missing: not translated yet; fr missing: not translated yet; es missing: not translated yet; it missing: not translated yet; pt missing: not translated yet; nl missing: not translated yet; pl missing: not translated yet). To unblock: translate the missing copy in the hub, then re-sync."
+    },
+    {
+      "product": "embark",
+      "kind": "locale",
+      "url": "/embark/help/invoicing/invoice-groups-and-export-to-accounting/",
+      "doc": "embark/help/invoicing/invoice-groups-and-export-to-accounting",
+      "locales": [
+        {
+          "locale": "nb",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "sv",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "da",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "fi",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "de",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "fr",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "es",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "it",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "pt",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "nl",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "pl",
+          "state": "missing",
+          "reason": "not translated yet"
+        }
+      ],
+      "score": null,
+      "action": "/embark/help/invoicing/invoice-groups-and-export-to-accounting/: 11 of 11 translated copies not indexable (nb missing: not translated yet; sv missing: not translated yet; da missing: not translated yet; fi missing: not translated yet; de missing: not translated yet; fr missing: not translated yet; es missing: not translated yet; it missing: not translated yet; pt missing: not translated yet; nl missing: not translated yet; pl missing: not translated yet). To unblock: translate the missing copy in the hub, then re-sync."
+    },
+    {
+      "product": "embark",
+      "kind": "locale",
+      "url": "/embark/help/on-tour/check-in-guests-with-qr-tickets/",
+      "doc": "embark/help/on-tour/check-in-guests-with-qr-tickets",
+      "locales": [
+        {
+          "locale": "nb",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "sv",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "da",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "fi",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "de",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "fr",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "es",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "it",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "pt",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "nl",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "pl",
+          "state": "missing",
+          "reason": "not translated yet"
+        }
+      ],
+      "score": null,
+      "action": "/embark/help/on-tour/check-in-guests-with-qr-tickets/: 11 of 11 translated copies not indexable (nb missing: not translated yet; sv missing: not translated yet; da missing: not translated yet; fi missing: not translated yet; de missing: not translated yet; fr missing: not translated yet; es missing: not translated yet; it missing: not translated yet; pt missing: not translated yet; nl missing: not translated yet; pl missing: not translated yet). To unblock: translate the missing copy in the hub, then re-sync."
+    },
+    {
+      "product": "embark",
+      "kind": "locale",
+      "url": "/embark/help/payments/accept-card-payments-with-stripe/",
+      "doc": "embark/help/payments/accept-card-payments-with-stripe",
+      "locales": [
+        {
+          "locale": "nb",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "sv",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "da",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "fi",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "de",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "fr",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "es",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "it",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "pt",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "nl",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "pl",
+          "state": "missing",
+          "reason": "not translated yet"
+        }
+      ],
+      "score": null,
+      "action": "/embark/help/payments/accept-card-payments-with-stripe/: 11 of 11 translated copies not indexable (nb missing: not translated yet; sv missing: not translated yet; da missing: not translated yet; fi missing: not translated yet; de missing: not translated yet; fr missing: not translated yet; es missing: not translated yet; it missing: not translated yet; pt missing: not translated yet; nl missing: not translated yet; pl missing: not translated yet). To unblock: translate the missing copy in the hub, then re-sync."
+    },
+    {
+      "product": "embark",
+      "kind": "locale",
+      "url": "/embark/help/payments/accept-vipps-mobilepay/",
+      "doc": "embark/help/payments/accept-vipps-mobilepay",
+      "locales": [
+        {
+          "locale": "nb",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "sv",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "da",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "fi",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "de",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "fr",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "es",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "it",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "pt",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "nl",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "pl",
+          "state": "missing",
+          "reason": "not translated yet"
+        }
+      ],
+      "score": null,
+      "action": "/embark/help/payments/accept-vipps-mobilepay/: 11 of 11 translated copies not indexable (nb missing: not translated yet; sv missing: not translated yet; da missing: not translated yet; fi missing: not translated yet; de missing: not translated yet; fr missing: not translated yet; es missing: not translated yet; it missing: not translated yet; pt missing: not translated yet; nl missing: not translated yet; pl missing: not translated yet). To unblock: translate the missing copy in the hub, then re-sync."
+    },
+    {
+      "product": "embark",
+      "kind": "locale",
+      "url": "/embark/help/selling-online/add-the-booking-widget-to-your-website/",
+      "doc": "embark/help/selling-online/add-the-booking-widget-to-your-website",
+      "locales": [
+        {
+          "locale": "nb",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "sv",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "da",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "fi",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "de",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "fr",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "es",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "it",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "pt",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "nl",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "pl",
+          "state": "missing",
+          "reason": "not translated yet"
+        }
+      ],
+      "score": null,
+      "action": "/embark/help/selling-online/add-the-booking-widget-to-your-website/: 11 of 11 translated copies not indexable (nb missing: not translated yet; sv missing: not translated yet; da missing: not translated yet; fi missing: not translated yet; de missing: not translated yet; fr missing: not translated yet; es missing: not translated yet; it missing: not translated yet; pt missing: not translated yet; nl missing: not translated yet; pl missing: not translated yet). To unblock: translate the missing copy in the hub, then re-sync."
+    },
+    {
+      "product": "embark",
+      "kind": "locale",
+      "url": "/embark/help/selling-online/create-discount-codes/",
+      "doc": "embark/help/selling-online/create-discount-codes",
+      "locales": [
+        {
+          "locale": "nb",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "sv",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "da",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "fi",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "de",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "fr",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "es",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "it",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "pt",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "nl",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "pl",
+          "state": "missing",
+          "reason": "not translated yet"
+        }
+      ],
+      "score": null,
+      "action": "/embark/help/selling-online/create-discount-codes/: 11 of 11 translated copies not indexable (nb missing: not translated yet; sv missing: not translated yet; da missing: not translated yet; fi missing: not translated yet; de missing: not translated yet; fr missing: not translated yet; es missing: not translated yet; it missing: not translated yet; pt missing: not translated yet; nl missing: not translated yet; pl missing: not translated yet). To unblock: translate the missing copy in the hub, then re-sync."
+    },
+    {
+      "product": "embark",
+      "kind": "locale",
+      "url": "/embark/help/selling-online/embed-on-wordpress-wix-squarespace/",
+      "doc": "embark/help/selling-online/embed-on-wordpress-wix-squarespace",
+      "locales": [
+        {
+          "locale": "nb",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "sv",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "da",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "fi",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "de",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "fr",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "es",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "it",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "pt",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "nl",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "pl",
+          "state": "missing",
+          "reason": "not translated yet"
+        }
+      ],
+      "score": null,
+      "action": "/embark/help/selling-online/embed-on-wordpress-wix-squarespace/: 11 of 11 translated copies not indexable (nb missing: not translated yet; sv missing: not translated yet; da missing: not translated yet; fi missing: not translated yet; de missing: not translated yet; fr missing: not translated yet; es missing: not translated yet; it missing: not translated yet; pt missing: not translated yet; nl missing: not translated yet; pl missing: not translated yet). To unblock: translate the missing copy in the hub, then re-sync."
+    },
+    {
+      "product": "embark",
+      "kind": "locale",
+      "url": "/embark/help/selling-online/sell-gift-cards/",
+      "doc": "embark/help/selling-online/sell-gift-cards",
+      "locales": [
+        {
+          "locale": "nb",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "sv",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "da",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "fi",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "de",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "fr",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "es",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "it",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "pt",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "nl",
+          "state": "missing",
+          "reason": "not translated yet"
+        },
+        {
+          "locale": "pl",
+          "state": "missing",
+          "reason": "not translated yet"
+        }
+      ],
+      "score": null,
+      "action": "/embark/help/selling-online/sell-gift-cards/: 11 of 11 translated copies not indexable (nb missing: not translated yet; sv missing: not translated yet; da missing: not translated yet; fi missing: not translated yet; de missing: not translated yet; fr missing: not translated yet; es missing: not translated yet; it missing: not translated yet; pt missing: not translated yet; nl missing: not translated yet; pl missing: not translated yet). To unblock: translate the missing copy in the hub, then re-sync."
+    }
+  ],
+  "judgements": [],
+  "empty": false,
+  "note": null
+}

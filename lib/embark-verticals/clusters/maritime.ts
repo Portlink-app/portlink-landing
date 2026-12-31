@@ -8,10 +8,11 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
     cluster: 'maritime',
     template: 'basecamp',
     seo: {
-      title: 'Booking & Dispatch Software for RIB Boat Tours · Embark',
+      title: 'RIB Safari Booking System and Dispatch · Embark',
       description:
         'Run direct RIB bookings, live 12-seat vessel capacity, skipper check-in, Vipps and Stripe payments, and cruise shorex allocations in Embark.',
       keywords: [
+        'rib safari booking system',
         'rib boat tour booking software',
         'fjord safari dispatch system',
         'speedboat operator booking widget',
@@ -19,7 +20,7 @@ export const MARITIME_VERTICALS: readonly VerticalConfig[] = [
       ],
     },
     hero: {
-      h1: 'Booking software for RIB boat tours.',
+      h1: 'RIB safari booking system for boat tours.',
       lead: 'Lock 12-seat hull capacity at checkout, assign skippers and boats in one view, and check guests in on the pontoon.',
       primaryCtaLabel: 'Start with Embark',
       secondaryCtaLabel: 'Try the live board',

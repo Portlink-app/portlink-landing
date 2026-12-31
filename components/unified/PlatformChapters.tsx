@@ -2,6 +2,7 @@
  * /platform/ (and /portlink/) chapters, visual contract 3.4.
  */
 import Link from 'next/link'
+import { docForLocale, findDoc } from '@/lib/guides'
 import { PortlinkLiveWorkspaceSample, PortlinkPdaFdaDiffSample } from '@/components/product/PortlinkLiveWorkspaceSample'
 import { ProductTopicBar } from '@/components/product/ProductTopicBar'
 import PlatformDeploymentSurface from '@/components/platform-surfaces/PlatformDeploymentSurface'
@@ -34,12 +35,20 @@ function roleAction(
   return <a href={`/start/?product=platform&audience=tour${langSuffix}`} className="interactive-link">{startLabel}</a>
 }
 
+const PORT_CALL_PILLAR_HREF = '/platform/guides/cruise-port-call-process-and-coordination/'
+
 export function RolesChapter() {
   const locale = getActiveLocale()
   const t = getServerTranslator('platform', locale)
   const lHref = (href: string) => localizeHref(href, locale)
   const talkLabel = t('talkToTeam')
   const startLabel = t('startWithPlatform')
+  // The port call pillar guide, linked once it is approved. Link text is the guide's own title (translated when the Hub has verified a copy), so no new UI string is needed.
+  const pillarEnglish = findDoc(PORT_CALL_PILLAR_HREF)
+  // Shown only in a language the guide exists in: an English link text on a German page is a defect, so a locale without a verified copy gets no link.
+  const pillarDoc = pillarEnglish?.status === 'approved' ? docForLocale(pillarEnglish, locale) : null
+  const pillar = pillarDoc && pillarDoc.lang === locale ? pillarDoc : null
+  const pillarHref = lHref(PORT_CALL_PILLAR_HREF)
 
   const roles: Role[] = [
     {
@@ -83,6 +92,11 @@ export function RolesChapter() {
         <Link href={lHref('/wheelhouse/')}>Wheelhouse</Link> {t('suiteNoteMid')}{' '}
         <Link href={lHref('/embark/')}>Embark</Link>.
       </p>
+      {pillar ? (
+        <p className="u-suite-note">
+          <Link href={pillarHref}>{pillar.title}</Link>
+        </p>
+      ) : null}
       <PlatformRoles roles={roles} />
     </div>
   </section>

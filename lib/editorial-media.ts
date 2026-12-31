@@ -104,6 +104,10 @@ export const RESOURCES_INDEX_HERO: GuideMediaSpec = {
 }
 
 export const GUIDE_MEDIA: Record<string, GuideMediaSpec> = {
+  'cruise-port-call-process-and-coordination': {
+    photo: { source: 'contextual', id: 'agent-gangway-ots' },
+    surface: 'readiness',
+  },
   'avoid-overbooking-boat-tours': {
     photo: { source: 'vertical', id: 'boat-sightseeing-experience' },
     surface: 'dispatch',

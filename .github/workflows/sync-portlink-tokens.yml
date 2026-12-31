@@ -20,7 +20,7 @@ jobs:
       BOT_NAME: portlink-tokens-bot
       BRANCH: chore/portlink-tokens-sync
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: main
           fetch-depth: 0
@@ -33,7 +33,7 @@ jobs:
             exit 1
           fi
       - name: Check out canonical release and engine
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: Portlink-app/portlink-platform
           ref: main

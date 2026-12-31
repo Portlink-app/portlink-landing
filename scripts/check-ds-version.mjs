@@ -45,6 +45,17 @@ const PINNED_RELEASE = {
   checksumsSha256: "40bf009fb104b35ad2400afda054b02496c4446742186060f70a17fe52704589",
 };
 
+// The ten design rules, copied unchanged from portlink-platform's docs/design/DESIGN_RULES.md. An edited copy is refused:
+// change them there. Once the vendored token package carries the file, this copy and pin go, and the skill reads vendor/.
+const DESIGN_RULES_SHA256 = "5415f9b743b3637aaf702d7b5cc87ca8f9dd625fabc9d2262949a61a329dc113";
+
+/** Null when the copy is the pinned one; otherwise what is wrong. A missing file is wrong: the skill opens with it. */
+export function checkDesignRules(bytes, rel, pin = DESIGN_RULES_SHA256) {
+  if (bytes === null) return `${rel} is missing; copy docs/design/DESIGN_RULES.md from portlink-platform`;
+  if (createHash("sha256").update(bytes).digest("hex") === pin) return null;
+  return `${rel} was edited here; change docs/design/DESIGN_RULES.md in portlink-platform and copy it`;
+}
+
 export function checkReleasePin(version, checksumsBytes, pin = PINNED_RELEASE) {
   const got = createHash("sha256").update(checksumsBytes).digest("hex");
   if (version !== pin.version || got !== pin.checksumsSha256) {
@@ -209,11 +220,17 @@ function runSelftest() {
   check(checkReleasePin("3.0.0", "sample", samplePin) !== null, "fail arm failed: older version accepted");
   check(checkReleasePin("3.1.0", "sample edited", samplePin) !== null, "fail arm failed: edited CHECKSUMS accepted");
 
+  // Design rules: pass arm (the pinned copy) and fail arms (edited, or deleted)
+  const rulesPin = createHash("sha256").update("ten rules").digest("hex");
+  check(checkDesignRules("ten rules", "r.md", rulesPin) === null, "pass arm failed: the pinned design rules rejected");
+  check(checkDesignRules("nine rules", "r.md", rulesPin)?.includes("edited"), "fail arm failed: edited design rules accepted");
+  check(checkDesignRules(null, "r.md", rulesPin)?.includes("missing"), "fail arm failed: missing design rules accepted");
+
   if (failures.length) {
     console.error(`[ds-guard] selftest FAIL:\n  ${failures.join("\n  ")}`);
     process.exit(1);
   }
-  console.log("[ds-guard] selftest ok (7 pass cases + 8 fail cases verified)");
+  console.log("[ds-guard] selftest ok (8 pass cases + 10 fail cases verified)");
 }
 
 function fail(msg) {
@@ -243,6 +260,10 @@ function main() {
     const pinError = checkReleasePin(pkgVersion, readFileSync(path.join(VENDOR_DIR, "CHECKSUMS.txt")));
     if (pinError) fail(pinError);
   }
+
+  const rules = path.join(ROOT, "docs/DESIGN_RULES.md");
+  const rulesError = checkDesignRules(existsSync(rules) ? readFileSync(rules) : null, "docs/DESIGN_RULES.md");
+  if (rulesError) fail(rulesError);
 
   // 2. Generated D14 stylesheet parity check
   if (!existsSync(D14_SCRIPT) || !existsSync(D14_OUT)) {

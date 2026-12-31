@@ -8,6 +8,10 @@ description: >
 
 # Portlink design-system conformance (`portlink-landing`)
 
+**Read [the ten design rules](../../../docs/DESIGN_RULES.md) first.** They are the same in every Portlink repository and
+win over any older sentence here. The source is `docs/design/DESIGN_RULES.md` in `portlink-platform`; the copy ships in
+`@portlink/tokens` once this site takes a release that carries it. Change them there, never here.
+
 Portlink Rule #51 locks **one Portlink design system** across Portlink Platform, Wheelhouse,
 Embark, `portlink-landing`, and `portlink-ios`. All design tokens live in one canonical upstream
 source: **`@portlink/tokens`** inside **`Portlink-app/portlink-platform`** (`packages/portlink-tokens`).
@@ -43,6 +47,11 @@ If a shared semantic token is missing or wrong, add or fix it upstream in
 `Portlink-app/portlink-platform` (`src/design-system/tokens`), build and verify
 `packages/portlink-tokens`, then re-sync `vendor/portlink-tokens/`, update `PORTLINK_COMMIT` in
 `scripts/tokens-d14.mjs`, and regenerate `vendor/tokens.d14.css`.
+
+## No new raw values in CSS
+
+`npm run check:raw-values` holds every stylesheet at the number of hex colours and pixel text sizes it has. A new
+stylesheet starts at 0. After a clean-up run `node scripts/check-raw-values.mjs --update`.
 
 ## Required verification before committing
 

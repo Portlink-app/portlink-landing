@@ -392,7 +392,7 @@ async function auditPage(page, label, route, viewport) {
 }
 
 // Exercise the jump while the motion layer is still settling. The form must stay mounted.
-async function checkOfficeVisit(page, label) {
+async function checkOfficeVisit(page, label, stay = 0) {
   const name = page.locator('#contact-form input[autocomplete="name"]')
   await name.fill('Test visitor')
   await page.locator('a[href="#where-we-are"]').press('Enter')
@@ -406,6 +406,7 @@ async function checkOfficeVisit(page, label) {
   if (map.searchParams.get('destination') !== 'Schweigaards gate 15, 0191 Oslo, Norway') {
     throw new Error(`${label}: directions miss the office address`)
   }
+  if (stay) await page.waitForTimeout(stay)
   await office.locator('a[href="#contact-form"]').press('Enter')
   await page.waitForFunction(() => document.querySelector('#contact-form')?.getBoundingClientRect().top >= 0,
     null, { timeout: 5000 })
@@ -413,20 +414,26 @@ async function checkOfficeVisit(page, label) {
 }
 
 /**
- * The jump above, on a slow phone. Filling the field starts a smooth focus scroll, and Chromium can drop
- * the fragment jump that follows while it runs. It is a race: without the fix in UnifiedMotion about three
- * of four throttled visits stop short, so four visits make a regression all but certain to show.
+ * The two races that stopped these jumps short on a phone, provoked on purpose instead of left to a slow runner:
+ *  - way there, CPU 8x slower: Chromium drops the jump while the field's smooth focus scroll still runs
+ *    (about three of four visits without the fix in UnifiedMotion, hence four visits);
+ *  - way back, about 200 ms after landing: ScrollTrigger's deferred refresh cancels the jump.
  */
-async function checkOfficeVisitThrottled(browser, baseUrl, [width, height]) {
-  for (let visit = 1; visit <= 4; visit++) {
+const OFFICE_RACES = [
+  ...Array.from({ length: 4 }, () => ({ rate: 8, stay: 0 })),
+  ...[180, 200, 220].map(stay => ({ rate: 1, stay })),
+]
+
+async function checkOfficeRaces(browser, baseUrl, [width, height]) {
+  for (const { rate, stay } of OFFICE_RACES) {
     const ctx = await browser.newContext({ viewport: { width, height }, reducedMotion: 'no-preference' })
     await ctx.addCookies([{ name: 'pl_consent', value: 'v4.1.analytics-0_remember-0', url: baseUrl }])
     const page = await ctx.newPage()
     const cdp = await ctx.newCDPSession(page)
-    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 8 })
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate })
     await page.goto(baseUrl + '/contact/?product=embark')
     await page.getByTestId('contact-product-context').waitFor({ timeout: 15000 })
-    await checkOfficeVisit(page, `${width}x${height} /contact/ throttled visit ${visit}`)
+    await checkOfficeVisit(page, `${width}x${height} /contact/ cpu ${rate}x stay ${stay}`, stay)
     await ctx.close()
   }
 }
@@ -522,7 +529,7 @@ async function main() {
       pagesChecked++
       await ctx.close()
       if (w === 390) {
-        await checkOfficeVisitThrottled(browser, baseUrl, [w, h])
+        await checkOfficeRaces(browser, baseUrl, [w, h])
         pagesChecked++
       }
     }

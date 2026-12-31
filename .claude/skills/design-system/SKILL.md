@@ -10,7 +10,7 @@ description: >
 
 **Read [the ten design rules](../../../docs/DESIGN_RULES.md) first.** They are the same in every Portlink repository and
 win over any older sentence here. The source is `docs/design/DESIGN_RULES.md` in `portlink-platform`; the copy ships in
-`@portlink/tokens` from 4.1.0. Change them there, never here.
+`@portlink/tokens` once this site takes a release that carries it. Change them there, never here.
 
 Portlink Rule #51 locks **one Portlink design system** across Portlink Platform, Wheelhouse,
 Embark, `portlink-landing`, and `portlink-ios`. All design tokens live in one canonical upstream

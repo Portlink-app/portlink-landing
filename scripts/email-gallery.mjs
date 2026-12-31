@@ -10,6 +10,7 @@ const { renderAccessAdmin, renderConfirmation } = await import('../lib/email/acc
 const { renderAlert, renderDigest, renderHavn } = await import('../lib/email/operations.ts')
 const { renderE1, renderE2, renderE3, renderE4, renderVerifyReminder, renderReferralCredited, renderAdmin, renderOpenAnswers, renderExport, unsubscribeHeaders } = await import('../lib/seatrade/emails.ts')
 const { score, bandFor } = await import('../lib/seatrade/scorecard.ts')
+const { brandBand, darkRules, headerCell } = await import('../lib/email/wrap.ts')
 const { email } = JSON.parse(readFileSync('vendor/portlink-tokens/output-profiles.json', 'utf8'))
 const gallery = []
 const access = 'lib/email/access.ts'
@@ -71,11 +72,23 @@ add('answers', 'Seatrade follow-up answers', 'Internal', internal, 'A visitor ad
 add('export', 'Seatrade CSV export', 'Internal', internal, 'An authenticated administrator requests the lead list.', seatrade, renderExport(12, { n: 10, avg: 54, emailShare: 0.6 }, '2026-12-17 08:00'))
 
 assert.equal(new Set(gallery.map(row => row.id)).size, gallery.length)
+// The vendored profile decides which header and which dark rules every mail carries; both shapes are
+// asserted below, so the same checks hold before and after the 3.7.0 vendor sync.
+const band = brandBand(email)
+const night = email.dark?.colors
 for (const { id, html, text, subject, audience } of gallery) {
   assert.ok(text.length && subject.length && Buffer.byteLength(html) < 102400, id)
-  for (const value of ['role="presentation"', 'max-width:600px', 'prefers-color-scheme:dark', 'color-scheme', '[data-ogsc]', 'mso-hide:all', email.typography.fontFamily.split(',')[0], email.colors.canvas, email.colors.surface, email.colors.text]) {
+  // Gmail keeps at most 16 384 characters of style; past that it drops the block and the dark rules with it.
+  assert.ok((html.match(/<style>([^]*?)<\/style>/)?.[1].length ?? Infinity) < 16384, id + ' style block too long for Gmail')
+  for (const value of ['role="presentation"', 'max-width:600px', 'prefers-color-scheme:dark', '[data-ogsc]', '[data-ogsb]', 'mso-hide:all', email.typography.fontFamily.split(',')[0], email.colors.canvas, email.colors.surface, email.colors.text,
+    // The Gmail apps honour `light only` (09.2026); the CSS reset hands Apple Mail and Outlook.com the dark rules.
+    '<meta name="color-scheme" content="light only">', '<meta name="supported-color-schemes" content="light only">', '<meta name="x-apple-disable-message-reformatting">', ':root{color-scheme:light dark',
+    ...(band ? [`bgcolor="${band.brand}"`, `border-bottom:1px solid ${band.brandRaised}`, 'portlink-wordmark-on-navy.png" alt="Portlink" width="99" height="26"'] : ['portlink-logo.png" alt="Portlink" width="137" height="36"']),
+    ...(night ? [`.canvas{background:${night.canvas}!important;color:${night.text}!important}`, `.surface a.action{background:${night.accent}!important;color:${night.onAccent}!important}`] : [`.canvas{background:${email.colors.text}!important}`]),
+  ]) {
     assert.ok(html.includes(value), id + ' lacks ' + value)
   }
+  assert.ok(!html.includes(band ? 'portlink-logo.png' : 'portlink-wordmark-on-navy.png'), id + ' draws both header variants')
   assert.doesNotMatch(html, /<script|javascript:|[?&]k=|<iframe|[\u2013\u2014]/i, id)
   assert.doesNotMatch(text, /[?&]k=|[\u2013\u2014]/, id)
   if (html.includes('class="action"')) assert.ok(html.includes('<v:roundrect'), id)
@@ -111,5 +124,44 @@ assert.doesNotMatch(hostile.subject, /[\r\n]/)
 assert.match(hostile.html, /&lt;script&gt;/)
 assert.doesNotMatch(hostile.html, /<script>/)
 assert.match(hostile.text, /<script>/)
+// Known positive and known negative for the profile reader, independent of what is vendored. The 3.1.0 shape
+// (light roles only) must keep the logo box and the reversal of the light roles; the 3.7.0 shape (brand roles
+// and an authored dark set, values from the @portlink/tokens 3.7.0 release) must draw the navy band and paint
+// the dark set, with no light role reversed into it.
+const roles = ['accent', 'onAccent', 'text', 'muted', 'canvas', 'surface', 'border']
+const lightOnly = { ...email, colors: Object.fromEntries(roles.map(role => [role, email.colors[role]])), dark: undefined }
+const trio = { brand: '#0A2342', onBrand: '#FFFFFF', brandRaised: '#1E3A5F' }
+const released = {
+  ...email,
+  colors: { ...lightOnly.colors, accent: '#176D7A', onAccent: '#FFFFFF', ...trio },
+  dark: { colors: { accent: '#6BD9D4', onAccent: '#062B2E', text: '#F2F2F3', muted: '#A6A6AD', canvas: '#0E0E10', surface: '#19191C', border: '#26262B', ...trio } },
+}
+assert.equal(brandBand(lightOnly), null)
+assert.deepEqual(brandBand(released), trio)
+assert.equal(brandBand({ ...released, colors: { ...released.colors, brandRaised: undefined } }), null, 'two of three brand roles is not a band')
+const logoBox = headerCell(lightOnly)
+assert.ok(logoBox.includes('portlink-logo.png') && logoBox.includes(`background:${lightOnly.colors.surface};padding:6px`), 'the 3.1.0 shape keeps the logo box')
+assert.doesNotMatch(logoBox, /bgcolor|wordmark|class="brand/)
+const navyBand = headerCell(released)
+for (const value of ['class="brand pad"', 'bgcolor="#0A2342"', 'background:#0A2342', 'color:#FFFFFF', 'border-bottom:1px solid #1E3A5F', 'border-radius:11px 11px 0 0', 'portlink-wordmark-on-navy.png" alt="Portlink" width="99" height="26"']) {
+  assert.ok(navyBand.includes(value), 'the 3.7.0 band lacks ' + value)
+}
+assert.doesNotMatch(navyBand, /portlink-logo\.png|padding:6px/)
+const reversal = darkRules(lightOnly)
+for (const value of [`.canvas{background:${lightOnly.colors.text}!important}`, `.surface{background:${lightOnly.colors.accent}!important;border-color:${lightOnly.colors.muted}!important}`, `.surface a.action{color:${lightOnly.colors.text}!important;background:${lightOnly.colors.surface}!important}`, `.surface .footer{border-color:${lightOnly.colors.muted}!important}`]) {
+  assert.ok(reversal.includes(value), 'the 3.1.0 reversal lacks ' + value)
+}
+assert.doesNotMatch(reversal, /\.brand|\.muted/)
+const authored = darkRules(released)
+for (const value of ['.canvas{background:#0E0E10!important;color:#F2F2F3!important}', '.surface{background:#19191C!important;color:#F2F2F3!important;border-color:#26262B!important}', '.surface td,.surface h1,.surface h2,.surface p{color:#F2F2F3!important}', '.surface .muted{color:#A6A6AD!important}', '.surface a{color:#6BD9D4!important}', '.surface a.action{background:#6BD9D4!important;color:#062B2E!important}', '.surface .footer{border-color:#26262B!important}', '.surface .brand{background:#0A2342!important;color:#FFFFFF!important;border-color:#1E3A5F!important}']) {
+  assert.ok(authored.includes(value), 'the 3.7.0 dark set lacks ' + value)
+}
+for (const value of [released.colors.text, released.colors.accent, released.colors.canvas, released.colors.muted, released.colors.border]) assert.ok(!authored.includes(value), 'a light role is reversed into the authored dark set: ' + value)
+// Every selector part takes the Outlook.com prefix: one unprefixed part (`[data-ogsc] .surface td,.surface h1`)
+// would paint the h1 white in every client in light mode.
+for (const profile of [lightOnly, released]) {
+  const selectors = darkRules(profile, '[data-ogsc] ').split('}').filter(Boolean).flatMap(rule => rule.slice(0, rule.indexOf('{')).split(','))
+  assert.ok(selectors.length >= 6 && selectors.every(part => part.startsWith('[data-ogsc] .')), 'an unprefixed dark selector: ' + selectors.find(part => !part.startsWith('[data-ogsc] .')))
+}
 if (process.argv[2]) writeFileSync(process.argv[2], JSON.stringify(gallery, null, 2) + '\n')
 console.log(`Email checks passed for ${gallery.length} synthetic website previews.`)

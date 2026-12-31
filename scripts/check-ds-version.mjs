@@ -45,6 +45,10 @@ const PINNED_RELEASE = {
   checksumsSha256: "40bf009fb104b35ad2400afda054b02496c4446742186060f70a17fe52704589",
 };
 
+// The ten design rules, copied unchanged from portlink-platform's docs/design/DESIGN_RULES.md. An edited copy is refused:
+// change them there. From 4.1.0 the token package carries the file; then this copy and pin go, and the skill reads vendor/.
+const DESIGN_RULES_SHA256 = "5415f9b743b3637aaf702d7b5cc87ca8f9dd625fabc9d2262949a61a329dc113";
+
 export function checkReleasePin(version, checksumsBytes, pin = PINNED_RELEASE) {
   const got = createHash("sha256").update(checksumsBytes).digest("hex");
   if (version !== pin.version || got !== pin.checksumsSha256) {
@@ -242,6 +246,11 @@ function main() {
     const pkgVersion = JSON.parse(readFileSync(path.join(VENDOR_DIR, "package.json"), "utf8")).version;
     const pinError = checkReleasePin(pkgVersion, readFileSync(path.join(VENDOR_DIR, "CHECKSUMS.txt")));
     if (pinError) fail(pinError);
+  }
+
+  const rules = path.join(ROOT, "docs/DESIGN_RULES.md");
+  if (existsSync(rules) && createHash("sha256").update(readFileSync(rules)).digest("hex") !== DESIGN_RULES_SHA256) {
+    fail("docs/DESIGN_RULES.md was edited here; change docs/design/DESIGN_RULES.md in portlink-platform and copy it");
   }
 
   // 2. Generated D14 stylesheet parity check

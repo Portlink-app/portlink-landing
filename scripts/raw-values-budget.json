@@ -1,0 +1,105 @@
+{
+  "note": "hex colours and pixel text sizes per stylesheet; a count may only go down (scripts/check-raw-values.mjs)",
+  "total": {
+    "colour": 619,
+    "size": 477
+  },
+  "files": {
+    "app/(default)/(product)/product.css": {
+      "colour": 256,
+      "size": 68
+    },
+    "app/(default)/leads/leads.module.css": {
+      "colour": 0,
+      "size": 6
+    },
+    "app/globals.css": {
+      "colour": 4,
+      "size": 4
+    },
+    "app/master-palette.css": {
+      "colour": 8,
+      "size": 0
+    },
+    "components/acquisition/AcquisitionOpening.module.css": {
+      "colour": 32,
+      "size": 24
+    },
+    "components/acquisition/ProductJourney.module.css": {
+      "colour": 222,
+      "size": 71
+    },
+    "components/brand/brand-panel.css": {
+      "colour": 8,
+      "size": 8
+    },
+    "components/brand/inline-brand-bar.css": {
+      "colour": 0,
+      "size": 3
+    },
+    "components/consent/Consent.module.css": {
+      "colour": 0,
+      "size": 10
+    },
+    "components/embark-docs/docs.css": {
+      "colour": 0,
+      "size": 9
+    },
+    "components/embark-surfaces/embark-surfaces.css": {
+      "colour": 15,
+      "size": 59
+    },
+    "components/embark-verticals/verticals.css": {
+      "colour": 0,
+      "size": 2
+    },
+    "components/harbour/harbour-tokens.css": {
+      "colour": 9,
+      "size": 0
+    },
+    "components/harbour/harbour.module.css": {
+      "colour": 1,
+      "size": 0
+    },
+    "components/havn/havn.module.css": {
+      "colour": 0,
+      "size": 21
+    },
+    "components/i18n/i18n.css": {
+      "colour": 23,
+      "size": 11
+    },
+    "components/platform-surfaces/platform-surfaces.css": {
+      "colour": 5,
+      "size": 70
+    },
+    "components/product/product-surface.css": {
+      "colour": 32,
+      "size": 36
+    },
+    "components/scenes/PlatformExplorer.module.css": {
+      "colour": 0,
+      "size": 9
+    },
+    "components/sections/PainSection.module.css": {
+      "colour": 0,
+      "size": 7
+    },
+    "components/sections/TeamProofSection.module.css": {
+      "colour": 0,
+      "size": 5
+    },
+    "components/showreel/showreel.css": {
+      "colour": 1,
+      "size": 17
+    },
+    "components/unified/hero-task-preview.css": {
+      "colour": 0,
+      "size": 11
+    },
+    "components/unified/unified.css": {
+      "colour": 3,
+      "size": 26
+    }
+  }
+}
